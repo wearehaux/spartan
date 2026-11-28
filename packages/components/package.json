@@ -128,23 +128,25 @@
     "test:stories": "pnpm icons:generate && vitest run --project storybook"
   },
   "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/web": "0.1.0-beta.17",
     "lit": "3.3.3"
   },
   "devDependencies": {
     "@storybook/addon-designs": "11.1.4",
     "@storybook/addon-docs": "10.6.1",
+    "@storybook/addon-vitest": "10.6.1",
     "@storybook/web-components-vite": "10.6.1",
     "@types/react": "^19.3.0",
+    "@vitest/browser-playwright": "5.0.3",
+    "@vitest/coverage-v8": "5.0.3",
+    "playwright": "1.62.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "storybook": "10.6.1",
     "typescript": "~5.9.3",
     "vite": "8.2.2",
-    "@storybook/addon-vitest": "10.6.1",
-    "vitest": "5.0.3",
-    "@vitest/browser-playwright": "5.0.3",
-    "playwright": "1.62.1",
-    "@vitest/coverage-v8": "5.0.3"
+    "vitest": "5.0.3"
   },
   "optionalDependencies": {
     "@central-icons-react/round-outlined-radius-2-stroke-1.5": "1.2.8"

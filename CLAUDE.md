@@ -65,6 +65,14 @@ The token pipeline feeds the Lit components in `packages/components` (`@spartan/
 - Components consume only generated `--sp-*` variables. Sizes, paddings, type, and icon sizes come from the Component and Density collections, so Relaxed and Compact density change them.
 - The Next.js + Fumadocs app publishes the design-system usage docs from `content/docs` (Getting started, Foundations, Theming, Components) with static search at `/api/search`. Retired project routes redirect to Linear via `lib/linear-docs.json` (applied in `next.config.mjs`), and `app/api/tasks` returns 410. `content/archive` MDX and `data/tasks.json` are frozen migration snapshots; do not edit them as live docs or task state. `pnpm docs:build` also embeds the static Storybook at `/storybook`. Vercel projects and deploy steps are in `README.md`.
 
+## Session logs
+
+Session logging: **on** (set to `off` to stop).
+
+- At the end of a working session, or when the user says "log session", call the `session-logger` subagent (`.claude/agents/session-logger.md`, Haiku). Pass only the date and a summary of 25 words or fewer: what was done and where it stopped.
+- Do not read or rewrite the log yourself; the subagent prepends one line to `Spartan Session Log` in the Obsidian vault project `02 Projects/Active/spartan-design-system/` and bumps the hub's `updated` date.
+- The log is minimal on purpose. Decisions, status and plans still go in the project hub and its notes, and issue evidence still goes in Linear.
+
 ## Writing rules
 
 - Do not use em dashes in code or docs.
