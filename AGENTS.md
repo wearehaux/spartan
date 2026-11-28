@@ -35,8 +35,25 @@ This repository is the Spartan Design System. Its Lit components, Storybook, tok
 - In code, build reusable Lit Web Components with TypeScript. Use Lit `static styles` for component CSS and consume generated `--sp-*` tokens. Keep Storybook as the interactive playground. Verify behavior, keyboard access, and applicable states before marking Development Done. Run `pnpm test`, `pnpm typecheck`, `pnpm test:e2e`, and `pnpm test:stories` before opening a pull request; the current `validate` workflow includes the e2e suite.
 - Code-owned production v2 tokens feed generated CSS. The custom Figma plugin still accepts only v1; its production v2 upgrade is tracked in HAUX-85. Preserve existing variable IDs and aliases, preview imports, and verify changes in a disposable Figma file before applying them to the library. This Figma gate does not block code validation. Follow [the project guide](.doc/project.md).
 
+## ui-sdk
+
+`@ui-sdk/web` and `@ui-sdk/core` are installed in `packages/components`. Each component registers its tags when you import its entry, for example `@ui-sdk/web/dialog`. The default styles load once in `packages/components/.storybook/preview.ts` (`@ui-sdk/core/web.css`).
+
+- Before using ui-sdk, follow the `ui-sdk` skill if it is installed, and read `packages/components/node_modules/@ui-sdk/web/docs/llms.txt`.
+- To build a new component, also search `node_modules/@ui-sdk/web/docs/core.md` by heading, and read `rendering.md` in the same folder.
+
 ## Detailed guidance
 
 Use the relevant installed skill when a task needs more detail: `figma:figma-use` for Figma editing, `design:design-system` for system audits or documentation, and `better-accessibility` for component behavior. Adapt framework-specific examples to Lit. The linked project guides contain the local conventions.
 
 Do not use em dashes. If asked for `design.html`, make a browser-viewable design guideline with real swatches and component samples, not a Markdown file or website mockup.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

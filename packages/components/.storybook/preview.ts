@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/web-components-vite';
 import '../../../public/tokens.css';
+import '@ui-sdk/core/web.css';
 import '../src/index.js';
 import { COLOR_SCHEMES, DENSITIES, HUES, STYLES, applyTheme, fromLegacyTheme, type ThemeConfig } from '../src/theme.js';
 import './preview.css';
