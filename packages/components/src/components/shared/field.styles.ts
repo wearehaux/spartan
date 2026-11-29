@@ -18,6 +18,7 @@ export const fieldStyles = css`
   .field[data-size='sm'] { --_height: var(--sp-field-height-small); --_font: var(--sp-field-font-size-small); --_line: var(--sp-field-line-height-small); --_icon: var(--sp-field-icon-size-small); --_padding-x: var(--sp-field-padding-x-small); }
   .field[data-appearance='outlined'] { --_fill: var(--sp-style-field-outlined-background); --_border: var(--sp-style-field-outlined-border-default); --_side: var(--sp-style-field-outlined-side-width); --_bottom: var(--sp-style-field-outlined-side-width); }
   .field[data-appearance='filled'] { --_fill: var(--sp-style-field-filled-background); --_border: var(--sp-style-field-filled-border-default); --_side: var(--sp-style-field-filled-side-width); --_bottom: var(--sp-style-field-filled-side-width); }
+  ui-input, ui-textarea { display: contents; }
   .control { display: block; flex: 1; inline-size: 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; font: inherit; outline: none; }
   .control::placeholder { color: var(--sp-color-foreground-muted); opacity: 1; }
   .icon { display: flex; flex: none; inline-size: var(--_icon); block-size: var(--_icon); }

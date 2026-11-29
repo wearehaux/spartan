@@ -1,4 +1,5 @@
 import { html, nothing } from 'lit';
+import '@ui-sdk/web/button';
 import { SpActionBase, type ButtonType, type ButtonVariant } from '../shared/sp-action-base.js';
 import { buttonStyles } from './sp-button.styles.js';
 
@@ -6,7 +7,7 @@ export type { ButtonType, ButtonVariant };
 export type ButtonSize = 'sm' | 'base';
 
 /**
- * An action button. Renders a native `<button>` in its shadow root, so Tab,
+ * An action button. Renders a native `<button>`, wrapped in ui-sdk's `<ui-button>`, in its shadow root, so Tab,
  * Enter, and Space behave as for any button, and works with forms: `type="submit"`
  * and `type="reset"` act on the closest form.
  *
@@ -50,12 +51,12 @@ export class SpButton extends SpActionBase {
 
   override render() {
     return html`
-      <button part="button" type="button" ?disabled=${this.isDisabled} aria-busy=${this.loading ? 'true' : nothing} aria-disabled=${this.loading ? 'true' : nothing} @click=${this.handleClick}>
+      <ui-button ?disabled=${this.isDisabled}><button part="button" type="button" ?disabled=${this.isDisabled} aria-busy=${this.loading ? 'true' : nothing} aria-disabled=${this.loading ? 'true' : nothing} @click=${this.handleClick}>
         <span class="icon"><slot name="start" @slotchange=${this.#iconChange}></slot></span>
         <span class="label"><slot></slot></span>
         <span class="icon"><slot name="end" @slotchange=${this.#iconChange}></slot></span>
         <span class="spinner" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      </button>
+      </button></ui-button>
     `;
   }
 

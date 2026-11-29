@@ -16,6 +16,7 @@ export const actionStyles = css`
     display: none;
   }
 
+  ui-button { display: contents; }
   button {
     --_focus-color: var(--sp-button-focus-color);
     --_focus-radius: var(--sp-button-focus-radius);

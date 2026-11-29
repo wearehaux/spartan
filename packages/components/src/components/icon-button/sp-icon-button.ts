@@ -1,4 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
+import '@ui-sdk/web/button';
 import { SpActionBase, type ButtonType, type ButtonVariant } from '../shared/sp-action-base.js';
 import { iconButtonStyles } from './sp-icon-button.styles.js';
 
@@ -41,9 +42,9 @@ export class SpIconButton extends SpActionBase {
 
   override render() {
     return html`
-      <button part="button" type="button" aria-label=${(this.label ?? '').trim() || nothing} ?disabled=${this.isDisabled} @click=${this.handleClick}>
+      <ui-button ?disabled=${this.isDisabled}><button part="button" type="button" aria-label=${(this.label ?? '').trim() || nothing} ?disabled=${this.isDisabled} @click=${this.handleClick}>
         <span class="icon" aria-hidden="true"><slot></slot></span>
-      </button>
+      </button></ui-button>
     `;
   }
 

@@ -1,4 +1,5 @@
 import { html, nothing } from 'lit';
+import '@ui-sdk/web/textarea';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { TextControl, type TextControlSize, type TextControlAppearance } from '../shared/text-control.js';
@@ -9,7 +10,7 @@ export type TextareaAppearance = TextControlAppearance;
 export type TextareaResize = 'vertical' | 'none';
 export type TextareaWrap = 'soft' | 'off';
 
-/** Native multiline editing. Label, description and error slots compose the field. */
+/** Native multiline editing wrapped in ui-sdk's ui-textarea. Label, description and error slots compose the field. */
 export class SpTextarea extends TextControl {
   static override styles = textareaStyles;
   static override properties = {
@@ -64,14 +65,14 @@ export class SpTextarea extends TextControl {
   }
   protected renderControl(described: string) {
     const rows = Number.isFinite(this.rows) && this.rows > 0 ? Math.max(1, Math.floor(this.rows)) : 2;
-    return html`<textarea id="control" class="control" part="textarea" rows=${rows} name=${this.name ?? ''}
+    return html`<ui-textarea><textarea id="control" class="control" part="textarea" rows=${rows} name=${this.name ?? ''}
       .value=${live(this.value)} placeholder=${this.placeholder ?? ''} aria-label=${this.ariaLabel?.trim() || nothing}
       aria-describedby=${described || nothing} aria-invalid=${this.invalidState ? 'true' : nothing}
       ?disabled=${this.controlDisabled} ?readonly=${this.readOnly} ?required=${this.required}
       minlength=${ifDefined(this.minLength ?? undefined)} maxlength=${ifDefined(this.maxLength ?? undefined)}
       autocomplete=${this.autocomplete ?? ''} inputmode=${this.inputMode ?? ''} wrap=${this.wrap === 'off' ? 'off' : 'soft'}
       data-resize=${this.autoGrow || this.resize === 'none' ? 'none' : 'vertical'}
-      @input=${this.onInput} @change=${this.onChange} @focus=${this.syncA11y}></textarea>`;
+      @input=${this.onInput} @change=${this.onChange} @focus=${this.syncA11y}></textarea></ui-textarea>`;
   }
 }
 
