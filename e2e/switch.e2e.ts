@@ -27,12 +27,12 @@ test('required/custom validity blocks submit and disabled fieldsets exclude valu
   await page.locator('#b').evaluate(el => (el as any).setCustomValidity('Review this choice')); await page.getByRole('button', { name: 'Send' }).click(); assert.equal(await page.evaluate(() => (window as any).sent), 1);
   await page.locator('#b').evaluate(el => (el as any).setCustomValidity(''));
   await page.locator('fieldset').evaluate(el => (el as HTMLFieldSetElement).disabled = true);
-  await page.waitForFunction(() => document.querySelector('sp-switch')!.shadowRoot!.querySelector('input')!.disabled);
+  await page.waitForFunction(() => document.querySelector('sp-switch')!.shadowRoot!.querySelector('.control')!.hasAttribute('disabled'));
   assert.deepEqual(await page.locator('form').evaluate(el => [...new FormData(el as HTMLFormElement)]), []);
   assert.equal(await page.locator('#b').evaluate(el => (el as any).checked), true);
   assert.equal(await page.locator('#b').evaluate(el => (el as any).checkValidity()), true);
   await page.locator('fieldset').evaluate(el => (el as HTMLFieldSetElement).disabled = false);
-  await page.waitForFunction(() => !document.querySelector('sp-switch')!.shadowRoot!.querySelector('input')!.disabled);
+  await page.waitForFunction(() => !document.querySelector('sp-switch')!.shadowRoot!.querySelector('.control')!.hasAttribute('disabled'));
   assert.deepEqual(await page.locator('form').evaluate(el => [...new FormData(el as HTMLFormElement)]), [['terms', 'on']]);
   await page.close();
 });

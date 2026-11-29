@@ -10,7 +10,7 @@ export const switchStyles = css`
   .selection { display: grid; min-inline-size: 0; }
   .row { display: flex; align-items: flex-start; gap: var(--sp-switch-gap); cursor: pointer; min-inline-size: 0; }
   .target { display: grid; place-items: center; position: relative; flex: none; inline-size: max(var(--sp-switch-target-size), var(--_width)); block-size: var(--sp-switch-target-size); }
-  input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; padding: 0; margin: 0; opacity: 0; cursor: inherit; }
+  .control { position: absolute; z-index: 1; outline: none; inset: 0; inline-size: 100%; block-size: 100%; padding: 0; margin: 0; opacity: 0; cursor: inherit; }
   .box { --_boundary: var(--sp-switch-border-width); pointer-events: none; position: relative; inline-size: var(--_width); block-size: var(--_height); border: var(--_boundary) solid var(--sp-color-border-default); border-radius: var(--_radius); background: var(--sp-selection-track); }
   .thumb { position: absolute; inset-block-start: calc((var(--_height) - var(--_thumb-height)) / 2 - var(--_boundary)); inset-inline-start: calc(var(--sp-switch-inset) - var(--_boundary)); display: grid; place-items: center; inline-size: var(--_thumb-width); block-size: var(--_thumb-height); border-radius: var(--_thumb-radius); background: var(--sp-switch-thumb-color); border: var(--sp-switch-border-width) solid var(--sp-color-foreground-muted); }
   .selection[data-selected] .thumb { background: var(--sp-selection-foreground-checked); border-color: var(--sp-selection-foreground-checked); inset-inline-start: calc(var(--_width) - var(--_thumb-width) - var(--sp-switch-inset) - var(--_boundary)); }
@@ -32,7 +32,7 @@ export const switchStyles = css`
   .selection:not([data-disabled]) .row:active .box { border-color: var(--sp-color-border-strong); }
   .selection[data-selected]:not([data-disabled]) .row:active .box { background: var(--sp-selection-background-active); border-color: var(--sp-selection-background-active); }
   .selection[data-invalid] .box, .selection[data-invalid]:not([data-disabled]) .row:is(:hover, :active) .box { --_boundary: var(--sp-border-width-emphasis); border-color: var(--sp-color-danger-default); }
-  input:focus-visible + .box::after { content: ''; position: absolute; inset: calc(-1 * (var(--sp-switch-focus-offset) + var(--_boundary))); border: var(--sp-switch-focus-width) solid var(--sp-switch-focus-color); border-radius: calc(min(var(--_radius), var(--_height) / 2) + var(--sp-switch-focus-offset)); }
+  .control:focus-visible + .box::after { content: ''; position: absolute; inset: calc(-1 * (var(--sp-switch-focus-offset) + var(--_boundary))); border: var(--sp-switch-focus-width) solid var(--sp-switch-focus-color); border-radius: calc(min(var(--_radius), var(--_height) / 2) + var(--sp-switch-focus-offset)); }
   .selection[data-disabled] { color: var(--sp-color-foreground-disabled); }
   .selection[data-disabled] .row { cursor: not-allowed; }
   .selection[data-disabled] .box { background: var(--sp-color-surface-disabled); border-color: var(--sp-color-foreground-disabled); }
@@ -48,6 +48,6 @@ export const switchStyles = css`
     .selection[data-invalid] .box, .selection[data-invalid]:not([data-disabled]) .row:is(:hover, :active) .box { border-color: CanvasText; }
     .selection[data-disabled] .box { background: Canvas; border-color: GrayText; }
     .selection[data-disabled] .thumb { background: GrayText; border-color: GrayText; }
-    input:focus-visible + .box::after { border-color: Highlight; }
+    .control:focus-visible + .box::after { border-color: Highlight; }
   }
 `;

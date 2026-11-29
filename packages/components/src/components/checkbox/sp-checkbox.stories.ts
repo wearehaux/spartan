@@ -18,7 +18,7 @@ type Story = StoryObj<Args>;
 const stack = 'display:grid;gap:var(--sp-form-group-gap);max-inline-size:100%';
 
 export const Playground: Story = { play: async ({ canvasElement, args }) => {
-  const host = canvasElement.querySelector<SpCheckbox>('sp-checkbox')!, input = host.shadowRoot!.querySelector('input')!;
+  const host = canvasElement.querySelector<SpCheckbox>('sp-checkbox')!, input = host.shadowRoot!.querySelector<HTMLElement>('.control')!;
   await userEvent.click(input); await expect(host.checked).toBe(true); await expect(args.onInput).toHaveBeenCalledTimes(1); await expect(args.onChange).toHaveBeenCalledTimes(1);
 } };
 export const Values: Story = { render: () => html`<div style=${stack}><sp-checkbox label="Unchecked"></sp-checkbox><sp-checkbox label="Checked" checked></sp-checkbox><sp-checkbox label="Mixed" indeterminate></sp-checkbox></div>` };
@@ -37,8 +37,8 @@ export const Group: Story = {
   render: () => html`<fieldset style="border:0;padding:0;min-inline-size:0" @change=${updateGroup}><legend>Desktop items</legend><div style=${stack}><sp-checkbox data-all label="Select all" description="A mixed parent reflects some selected children"></sp-checkbox><div style="display:grid;margin-inline-start:var(--sp-checkbox-target-size)">${['Hard disks', 'External disks', 'Connected servers'].map(label => html`<sp-checkbox data-item label=${label}></sp-checkbox>`)}</div></div></fieldset>`,
   play: async ({ canvasElement }) => {
     const parent = canvasElement.querySelector<SpCheckbox>('[data-all]')!, child = canvasElement.querySelector<SpCheckbox>('[data-item]')!;
-    await userEvent.click(child.shadowRoot!.querySelector('input')!); await expect(parent.indeterminate).toBe(true);
-    await userEvent.click(parent.shadowRoot!.querySelector('input')!); await waitFor(() => expect([...canvasElement.querySelectorAll<SpCheckbox>('[data-item]')].every(el => el.checked)).toBe(true)); await expect(parent.indeterminate).toBe(false);
+    await userEvent.click(child.shadowRoot!.querySelector<HTMLElement>('.control')!); await expect(parent.indeterminate).toBe(true);
+    await userEvent.click(parent.shadowRoot!.querySelector<HTMLElement>('.control')!); await waitFor(() => expect([...canvasElement.querySelectorAll<SpCheckbox>('[data-item]')].every(el => el.checked)).toBe(true)); await expect(parent.indeterminate).toBe(false);
   },
 };
 export const Table: Story = { render: () => html`<div style="overflow:auto;max-inline-size:100%" @change=${updateGroup}><table style="border-collapse:collapse;text-align:start"><thead><tr><th><sp-checkbox data-all aria-label="Select all rows"></sp-checkbox></th><th style="padding-inline:var(--sp-table-cell-padding-x)">Name</th></tr></thead><tbody>${['Sarah Chen', 'Marcus Rodriguez', 'Priya Patel'].map(name => html`<tr><td><sp-checkbox data-item aria-label=${'Select ' + name}></sp-checkbox></td><td style="padding-inline:var(--sp-table-cell-padding-x)">${name}</td></tr>`)}</tbody></table></div>` };
@@ -46,7 +46,7 @@ export const InForm: Story = {
   render: () => html`<form style=${stack} @submit=${(event: SubmitEvent) => { event.preventDefault(); const form = event.target as HTMLFormElement; form.querySelector('output')!.value = String(new FormData(form).get('terms')); }}><sp-checkbox label="Required terms" name="terms" value="accepted" required></sp-checkbox><div style="display:flex;gap:var(--sp-form-group-gap)"><sp-button type="submit">Continue</sp-button><sp-button type="reset" variant="secondary">Reset</sp-button></div><output></output></form>`,
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector<SpCheckbox>('sp-checkbox')!;
-    await userEvent.click(host.shadowRoot!.querySelector('input')!); await userEvent.click(canvasElement.querySelector('[type=submit]')!.shadowRoot!.querySelector('button')!); await expect(canvasElement.querySelector('output')!.value).toBe('accepted');
+    await userEvent.click(host.shadowRoot!.querySelector<HTMLElement>('.control')!); await userEvent.click(canvasElement.querySelector('[type=submit]')!.shadowRoot!.querySelector('button')!); await expect(canvasElement.querySelector('output')!.value).toBe('accepted');
     await userEvent.click(canvasElement.querySelector('[type=reset]')!.shadowRoot!.querySelector('button')!); await expect(host.checked).toBe(false);
   },
 };
