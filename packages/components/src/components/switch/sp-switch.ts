@@ -1,7 +1,9 @@
 import { html, nothing } from 'lit';
-import '@ui-sdk/web/switch';
 import { BinarySelectionControl } from '../shared/binary-selection.js';
 import { switchStyles } from './sp-switch.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/switch');
 export type SwitchSize = 'sm' | 'base' | 'lg';
 export type SwitchShape = 'default' | 'rounded' | 'square';
 export type SwitchAppearance = 'plain' | 'boxed';

@@ -1,9 +1,11 @@
 import { html, nothing } from 'lit';
-import '@ui-sdk/web/input';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { TextControl, type TextControlSize, type TextControlAppearance } from '../shared/text-control.js';
 import { inputStyles } from './sp-input.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/input');
 
 export type InputType = 'text' | 'email' | 'password' | 'number';
 export type InputSize = TextControlSize;

@@ -1,6 +1,8 @@
 import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
-import '@ui-sdk/web/checkbox';
 import { accessibleLabelText, watchLabelAssociations } from './accessible-label.js';
+import { inBrowser } from './ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/checkbox');
 
 type CheckedState = boolean | 'indeterminate';
 /** The ui-sdk checkbox or switch element that owns press, keyboard and ARIA state. */

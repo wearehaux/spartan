@@ -1,7 +1,9 @@
 import { html, nothing } from 'lit';
-import '@ui-sdk/web/button';
 import { SpActionBase, type ButtonType, type ButtonVariant } from '../shared/sp-action-base.js';
 import { buttonStyles } from './sp-button.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/button');
 
 export type { ButtonType, ButtonVariant };
 export type ButtonSize = 'sm' | 'base';

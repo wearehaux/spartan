@@ -1,7 +1,9 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import '@ui-sdk/web/button';
 import { SpActionBase, type ButtonType, type ButtonVariant } from '../shared/sp-action-base.js';
 import { iconButtonStyles } from './sp-icon-button.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/button');
 
 export type IconButtonVariant = Exclude<ButtonVariant, 'danger-subtle' | 'warning'>;
 export type IconButtonSize = 'xs' | 'sm' | 'base';

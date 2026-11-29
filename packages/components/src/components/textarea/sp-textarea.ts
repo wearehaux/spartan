@@ -1,9 +1,11 @@
 import { html, nothing } from 'lit';
-import '@ui-sdk/web/textarea';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { TextControl, type TextControlSize, type TextControlAppearance } from '../shared/text-control.js';
 import { textareaStyles } from './sp-textarea.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/textarea');
 
 export type TextareaSize = TextControlSize;
 export type TextareaAppearance = TextControlAppearance;
