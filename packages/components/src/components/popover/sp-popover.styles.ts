@@ -1,0 +1,113 @@
+import { css } from 'lit';
+import { elevationShadow } from '../shared/elevation.js';
+import { motionDuration, motionEasing } from '../shared/motion.js';
+
+// Popover. The panel is a Surface (Style owns its radius, fill, border and outline) lifted with the
+// popover Elevation role, which is the overlay shadow, so Atlas, Selene, Helios and Ares change its
+// shape and weight. Width and padding are Popover Component tokens. Type follows the body role, colors
+// are Semantic roles, and the enter and exit use the Motion fast duration and standard easing, off under
+// reduced motion. ui-sdk writes position, inset and margin; this file never sets them. Layout uses
+// logical properties so an inherited or nested `dir` mirrors the panel and its arrow.
+export const popoverStyles = css`
+  :host {
+    --_width: var(--sp-popover-width);
+    --_padding: var(--sp-popover-padding);
+    --_radius: var(--sp-surface-radius);
+    --_background: var(--sp-surface-background);
+    --_border: var(--sp-surface-border);
+    --_border-width: var(--sp-surface-border-width);
+    --_foreground: var(--sp-color-foreground-default);
+    --_arrow-size: 8px;
+    --_scale-from: 0.96;
+    --_duration: ${motionDuration('fast')};
+    --_ease: ${motionEasing('standard')};
+
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  :host([hidden]) { display: none; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .trigger { display: inline-flex; max-inline-size: 100%; }
+
+  ui-popover-content {
+    --_avail: var(--available-height, 100vh);
+    inline-size: var(--_width);
+    max-inline-size: var(--available-width, 100vw);
+    padding: var(--_padding);
+    border: var(--_border-width) solid var(--_border);
+    border-radius: var(--_radius);
+    background: var(--_background);
+    color: var(--_foreground);
+    box-shadow: ${elevationShadow('popover')};
+    font-family: var(--sp-type-body-family), system-ui, sans-serif;
+    font-size: var(--sp-type-body-size);
+    line-height: var(--sp-type-body-line-height);
+    font-weight: var(--sp-type-body-weight);
+    letter-spacing: var(--sp-type-body-letter-spacing);
+    overflow: visible;
+    transform-origin: var(--transform-origin);
+    opacity: 1;
+    transition: opacity var(--_duration) var(--_ease), transform var(--_duration) var(--_ease);
+  }
+
+  ui-popover-content:focus { outline: none; }
+
+  ui-popover-content[data-starting-style],
+  ui-popover-content[data-ending-style] {
+    opacity: 0;
+    transform: scale(var(--_scale-from));
+  }
+
+  /* Rich content scrolls inside the panel so the arrow can sit outside its edge. */
+  .body {
+    max-block-size: calc(var(--_avail) - 2 * var(--_padding) - 2 * var(--_border-width));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .label {
+    position: absolute;
+    inline-size: 2px;
+    block-size: 2px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ui-sdk places the arrow along the edge with a physical \`left\` or \`top\` and reports the physical side
+     the panel landed on in \`data-side\`, so the cross-axis position and the outward borders follow it.
+     The square is turned 45 degrees with its center on the panel's outer border edge. */
+  ui-popover-arrow {
+    inline-size: var(--_arrow-size);
+    block-size: var(--_arrow-size);
+    background: var(--_background);
+    border: 0 solid var(--_border);
+    pointer-events: none;
+    transform: rotate(45deg);
+    --_edge: calc(-1 * var(--_arrow-size) / 2 - var(--_border-width));
+  }
+  ui-popover-arrow[data-side='bottom'] { top: var(--_edge); border-top-width: var(--_border-width); border-left-width: var(--_border-width); }
+  ui-popover-arrow[data-side='top'] { bottom: var(--_edge); border-bottom-width: var(--_border-width); border-right-width: var(--_border-width); }
+  ui-popover-arrow[data-side='right'] { left: var(--_edge); border-left-width: var(--_border-width); border-bottom-width: var(--_border-width); }
+  ui-popover-arrow[data-side='left'] { right: var(--_edge); border-top-width: var(--_border-width); border-right-width: var(--_border-width); }
+
+  @media (prefers-reduced-motion: reduce) {
+    ui-popover-content { transition: none; }
+    ui-popover-content[data-starting-style],
+    ui-popover-content[data-ending-style] { transform: none; }
+  }
+
+  @media (forced-colors: active) {
+    ui-popover-content {
+      forced-color-adjust: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    ui-popover-arrow { background: Canvas; border-color: CanvasText; }
+  }
+`;

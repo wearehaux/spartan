@@ -15,7 +15,7 @@ export default defineConfig({
   // Pre-bundle new Lit directives so a cold browser test run does not reload
   // the test modules midway through Vitest's suite collection. The ui-sdk
   // entries are loaded lazily, so list them for the same reason.
-  optimizeDeps: { include: ['lit/directives/if-defined.js', 'lit/directives/live.js', 'lit/static-html.js', '@ui-sdk/web/accordion', '@ui-sdk/web/button', '@ui-sdk/web/checkbox', '@ui-sdk/web/input', '@ui-sdk/web/segmented-control', '@ui-sdk/web/separator', '@ui-sdk/web/slider', '@ui-sdk/web/switch', '@ui-sdk/web/tabs', '@ui-sdk/web/textarea', '@ui-sdk/web/toggle'] },
+  optimizeDeps: { include: ['lit/directives/if-defined.js', 'lit/directives/live.js', 'lit/static-html.js', '@ui-sdk/web/accordion', '@ui-sdk/web/button', '@ui-sdk/web/checkbox', '@ui-sdk/web/input', '@ui-sdk/web/segmented-control', '@ui-sdk/web/separator', '@ui-sdk/web/slider', '@ui-sdk/web/switch', '@ui-sdk/web/tabs', '@ui-sdk/web/textarea', '@ui-sdk/web/toggle', '@ui-sdk/web/tooltip', '@ui-sdk/web/popover', '@ui-sdk/web/dialog', '@ui-sdk/web/alert-dialog', '@ui-sdk/web/drawer', '@ui-sdk/web/toast', '@ui-sdk/core/toast', '@ui-sdk/core/overlays', '@ui-sdk/web/hover-card'] },
   test: {
     projects: [
       {

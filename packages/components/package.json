@@ -210,6 +210,54 @@
     "./alert/class": {
       "types": "./dist/components/alert/sp-alert.d.ts",
       "default": "./dist/components/alert/sp-alert.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip/define.d.ts",
+      "default": "./dist/components/tooltip/define.js"
+    },
+    "./tooltip/class": {
+      "types": "./dist/components/tooltip/sp-tooltip.d.ts",
+      "default": "./dist/components/tooltip/sp-tooltip.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/define.d.ts",
+      "default": "./dist/components/popover/define.js"
+    },
+    "./popover/class": {
+      "types": "./dist/components/popover/sp-popover.d.ts",
+      "default": "./dist/components/popover/sp-popover.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog/define.d.ts",
+      "default": "./dist/components/dialog/define.js"
+    },
+    "./dialog/class": {
+      "types": "./dist/components/dialog/sp-dialog.d.ts",
+      "default": "./dist/components/dialog/sp-dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer/define.d.ts",
+      "default": "./dist/components/drawer/define.js"
+    },
+    "./drawer/class": {
+      "types": "./dist/components/drawer/sp-drawer.d.ts",
+      "default": "./dist/components/drawer/sp-drawer.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast/define.d.ts",
+      "default": "./dist/components/toast/define.js"
+    },
+    "./toast/class": {
+      "types": "./dist/components/toast/sp-toaster.d.ts",
+      "default": "./dist/components/toast/sp-toaster.js"
+    },
+    "./hover-card": {
+      "types": "./dist/components/hover-card/define.d.ts",
+      "default": "./dist/components/hover-card/define.js"
+    },
+    "./hover-card/class": {
+      "types": "./dist/components/hover-card/sp-hover-card.d.ts",
+      "default": "./dist/components/hover-card/sp-hover-card.js"
     }
   },
   "files": [
