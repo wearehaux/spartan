@@ -90,5 +90,6 @@ test('migration preserves every existing identity and value except documented sy
       if (JSON.stringify(resolveToken(s, token.key, assign)) !== JSON.stringify(resolveToken(old, token.key, assign))) changed.add(token.key);
     }
   }
-  assert.deepEqual([...changed].sort(), ['semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'style.style.field.border.hover']);
+  // style/field/shadow also strengthens in Helios high contrast, through the Elevation scale's shadow color roles.
+  assert.deepEqual([...changed].sort(), ['semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'style.style.field.border.hover', 'style.style.field.shadow']);
 });

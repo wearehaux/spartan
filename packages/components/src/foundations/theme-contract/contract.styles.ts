@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { elevationShadow } from '../../components/shared/elevation.js';
 
 // Infrastructure fixtures for reviewing the shared contract. Component owners consume these
 // tokens in their production implementations; this file does not define Input, Table or Menu.
@@ -6,7 +7,7 @@ export const contractStyles = css`
   .sp-contract { color: var(--sp-color-foreground-default); font-family: var(--sp-font-family-body), sans-serif; padding: var(--sp-surface-content-padding); }
   .sp-contract * { box-sizing: border-box; }
   .sp-contract .contract-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-form-group-gap); }
-  .sp-contract .contract-surface { padding: var(--sp-surface-content-padding); background: var(--sp-surface-background); border: var(--sp-surface-border-width) solid var(--sp-surface-border); border-radius: var(--sp-surface-radius); box-shadow: 0 var(--sp-surface-shadow-offset-y) var(--sp-surface-shadow-blur) var(--sp-surface-shadow); }
+  .sp-contract .contract-surface { padding: var(--sp-surface-content-padding); background: var(--sp-surface-background); border: var(--sp-surface-border-width) solid var(--sp-surface-border); border-radius: var(--sp-surface-radius); box-shadow: ${elevationShadow('surface')}; }
   .sp-contract h2 { margin: 0 0 var(--sp-form-group-gap); font-size: var(--sp-font-size-heading-small); }
   .sp-contract p { margin: 0 0 var(--sp-form-group-gap); }
   .sp-contract label { display: grid; gap: var(--sp-field-gap); margin-block: var(--sp-form-group-gap); }
@@ -24,7 +25,7 @@ export const contractStyles = css`
     border-style: solid; border-color: var(--_field-border);
     border-width: var(--_field-side); border-block-end-width: var(--_field-bottom);
     border-radius: var(--sp-field-radius);
-    box-shadow: 0 var(--sp-field-shadow-offset-y) var(--sp-field-shadow-blur) var(--sp-field-shadow);
+    box-shadow: ${elevationShadow('field')};
     font: inherit; font-size: var(--sp-field-font-size); line-height: var(--_field-line-height);
   }
   .sp-contract .contract-field[data-size='small'] { --_field-height: var(--sp-field-height-small); --_field-line-height: var(--sp-density-control-line-height-small); font-size: var(--sp-density-control-font-size-small); padding-inline: var(--sp-density-control-padding-x-small); }

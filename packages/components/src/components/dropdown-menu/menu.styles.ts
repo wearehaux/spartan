@@ -1,4 +1,5 @@
 import { css, unsafeCSS } from 'lit';
+import { elevationShadow } from '../shared/elevation.js';
 const check = unsafeCSS(`url("${new URL('./assets/check.svg', import.meta.url).href}")`);
 const chevron = unsafeCSS(`url("${new URL('./assets/chevron-right.svg', import.meta.url).href}")`);
 export const itemStyles = css `
@@ -14,7 +15,7 @@ export const itemStyles = css `
  @media(forced-colors:active){:host{color:CanvasText}:host(:focus),:host([data-active]),:host([variant=destructive]:focus),:host([variant=destructive][data-active]){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:Highlight}:host([disabled]),:host([data-disabled]){color:GrayText}.mark,.arrow{forced-color-adjust:none;background:currentColor}}
 `;
 export const contentStyles = css `
- :host{display:none;position:fixed;inset:auto;margin:0;box-sizing:border-box;inline-size:var(--sp-dropdown-menu-width-small);max-inline-size:calc(100vw - var(--sp-dropdown-menu-popup-gap)*2);max-block-size:min(var(--sp-dropdown-menu-viewport-max-height),var(--_available,100vh));overflow:auto;overscroll-behavior:contain;scroll-behavior:auto;padding:var(--sp-dropdown-menu-popup-padding);border:var(--sp-dropdown-menu-border-width) solid var(--sp-surface-border);border-radius:var(--sp-menu-radius);background:var(--sp-surface-background);color:var(--sp-color-foreground-default);box-shadow:0 var(--sp-surface-shadow-offset-y) var(--sp-surface-shadow-blur) var(--sp-surface-shadow);font-family:var(--sp-font-family-body),sans-serif;font-size:var(--sp-dropdown-menu-font-size);line-height:var(--sp-dropdown-menu-line-height);outline:none}
+ :host{display:none;position:fixed;inset:auto;margin:0;box-sizing:border-box;inline-size:var(--sp-dropdown-menu-width-small);max-inline-size:calc(100vw - var(--sp-dropdown-menu-popup-gap)*2);max-block-size:min(var(--sp-dropdown-menu-viewport-max-height),var(--_available,100vh));overflow:auto;overscroll-behavior:contain;scroll-behavior:auto;padding:var(--sp-dropdown-menu-popup-padding);border:var(--sp-dropdown-menu-border-width) solid var(--sp-surface-border);border-radius:var(--sp-menu-radius);background:var(--sp-surface-background);color:var(--sp-color-foreground-default);box-shadow:${elevationShadow('dropdown-menu')};font-family:var(--sp-font-family-body),sans-serif;font-size:var(--sp-dropdown-menu-font-size);line-height:var(--sp-dropdown-menu-line-height);outline:none}
  :host(:popover-open){display:block}:host([size=base]){inline-size:var(--sp-dropdown-menu-width-base)}:host([size=large]){inline-size:var(--sp-dropdown-menu-width-large)}
  .section{padding:var(--sp-dropdown-menu-section-padding);overflow-wrap:anywhere}.section[hidden]{display:none}.section[part=header]{font-weight:var(--sp-font-weight-emphasis)}.section[part=footer]{color:var(--sp-color-foreground-muted);font-size:var(--sp-font-size-body-small)}
  @media(forced-colors:active){:host{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}}

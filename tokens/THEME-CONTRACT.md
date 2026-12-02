@@ -219,3 +219,35 @@ Native top-layer content preserves theme inheritance while escaping clipping, fl
 Eighteen additive Component definitions bring 766 to 784. Thirteen aliases reuse Menu rows, Density spacing, Small Field type/icons, Selection corners/System states and Surface border widths; width tiers 240/280/320 and viewport maximum 288 are explicit anatomy, and section padding aliases Density space/3. All previous definitions, values and identities remain unchanged. Button owns the native trigger; Surface owns popup Style elevation/boundary/corners; System owns active/checked/focus independently of Brand. Destructive and disabled remain semantic. Content grows and scrolls, with no motion.
 
 Owned Root/Trigger/Content/Item/Group/Label/Separator/Shortcut and checkbox/radio/Sub parts share menu navigation and collision behavior. Popover manual top-layer content preserves DOM theme scope. Roving focus includes disabled items for discovery, while activation is suppressed. Figma master 34:54, Item 545:118 and Sub Trigger 918:1288 remain handoff checkpoints. Current code follows the adopted Style/Density/System recipe rather than older fixed shadows/type. No Figma writes, identity invention or historical migration JSON changes.
+
+## Typography and Elevation scales
+
+One hundred thirteen additive definitions bring 784 to 897. Four existing Avatar font-size aliases and the field and surface shadow Style tokens change alias target; every resolved value is unchanged in all 128 setting combinations except the Helios high-contrast shadow colors (see below). No Figma bindings are invented. Storybook: **Foundations / Typography** and **Foundations / Elevation**.
+
+### Type scale (04 Semantic Foundation)
+
+Each role has `size`, `line-height`, `weight`, `letter-spacing` and `family`, named `type/<role>/<property>` and `--sp-type-<role>-<property>`. They alias the existing `font/*` roles, so the old names and consumers are untouched.
+
+| Role | Size | Line height | Weight | Tracking | Family |
+| --- | --- | --- | --- | --- | --- |
+| display, title, heading, subheading | 36, 30, 24, 20 | heading | heading | heading | body |
+| body-large, body, body-small | 16, 14, 12 | body | body | body | body |
+| label, label-small | 14, 12 | caption | emphasis | body | body |
+| caption | 12 | caption | body | body | body |
+| code | 14 | body | body | body | code |
+
+`title` is `font/size/heading-large` and `subheading` is `font/size/heading-small`. Control type (Button, Field, Menu) stays on the Density collection (14/15/16 Relaxed, 13/14/15 Compact) and is deliberately not aliased to the scale, so changing a role cannot move density metrics. Avatar initials 32, 40, 48 and 64 alias caption, body-large and subheading sizes, which have identical values.
+
+### Elevation scale
+
+| Layer | Token | Collection |
+| --- | --- | --- |
+| Geometry | `elevation/<role>/{contact,ambient}/{offset-y,blur}` for `none, xs, sm, md, lg, overlay` | Semantic Foundation, aliasing the space primitives |
+| Focus ring | `elevation/focus/{width,offset}` (2px and 4px, matching Button and Field focus) | Semantic Foundation |
+| Color | `color/shadow/elevation/{contact,ambient}` | Semantic Color |
+| Family recipe | `style/{field,surface,overlay}/shadow[-ambient][-offset-y or -blur]` selects a role per Style | Style |
+| Consumption | `field`, `surface`, `popover` and `dropdown-menu` `shadow[-ambient][-offset-y or -blur]` | Component |
+
+Roles (offset-y/blur, px): xs contact 2/4; sm contact 4/16; md 2/8 and 8/24; lg 4/12 and 12/32; overlay 8/16 and 16/40. A layer is two shadows because a tight contact shadow and a soft ambient shadow read as one light source. Composite `box-shadow` is not a token type, so components compose the two layers from tokens with `elevationShadow(family)` in `packages/components/src/components/shared/elevation.ts`.
+
+Themeability: colors reuse the existing overlay shadow roles in Light and Dark, and use stronger neutral alpha in Light and Dark High Contrast (contact 15 and 20 percent, ambient 20 and 50 percent), so shadows respond to scheme and contrast through the existing Semantic Color modes. Style keeps current parity: Atlas, Selene and Ares have no field, surface or overlay shadow (borders carry the hierarchy); Helios uses xs for Field and sm for Surface and Overlay. The Helios high-contrast field and surface shadow colors therefore strengthen, the only visual change. Dropdown menu aliases Popover, and Select's popup consumes Popover.

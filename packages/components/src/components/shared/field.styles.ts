@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { elevationShadow } from './elevation.js';
 
 export const fieldStyles = css`
   :host { display: inline-grid; gap: var(--sp-field-gap); inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; color: var(--sp-color-foreground-default); font-family: var(--sp-font-family-body), sans-serif; }
@@ -12,7 +13,7 @@ export const fieldStyles = css`
     display: flex; align-items: center; gap: var(--sp-field-gap); position: relative; min-inline-size: 0; min-block-size: var(--_height);
     padding-inline: var(--_padding-x); padding-block: min(var(--sp-field-padding-y), max(var(--sp-prim-space-0), calc((var(--_height) - var(--_line) - var(--_side) - var(--_bottom)) / 2)));
     background: var(--_fill); color: var(--sp-color-foreground-default); border: var(--_side) solid var(--_border); border-block-end-width: var(--_bottom); border-radius: var(--_radius);
-    box-shadow: 0 var(--sp-field-shadow-offset-y) var(--sp-field-shadow-blur) var(--sp-field-shadow);
+    box-shadow: ${elevationShadow('field')};
     font-size: var(--_font); line-height: var(--_line); font-weight: var(--sp-prim-font-weight-regular);
   }
   .field[data-size='sm'] { --_height: var(--sp-field-height-small); --_font: var(--sp-field-font-size-small); --_line: var(--sp-field-line-height-small); --_icon: var(--sp-field-icon-size-small); --_padding-x: var(--sp-field-padding-x-small); }

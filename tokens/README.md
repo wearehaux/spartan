@@ -1,7 +1,9 @@
 # Token authoring
 
 The shared theme responsibilities, family recipes and Figma mapping are in
-[THEME-CONTRACT.md](THEME-CONTRACT.md). The current contract has 711 definitions;
+[THEME-CONTRACT.md](THEME-CONTRACT.md), which also defines the semantic type scale
+(`type/<role>/*`) and the elevation scale (`elevation/<role>/*`); the contract now has 897
+definitions. An earlier revision had 711 definitions;
 the HAUX-152 migration record lists its 138 additions and accepted alias changes,
 and the contract records nine additive Button aliases from HAUX-113 and ten
 Icon Button aliases from HAUX-90.
