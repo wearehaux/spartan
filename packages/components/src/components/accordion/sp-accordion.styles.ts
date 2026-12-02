@@ -1,34 +1,35 @@
 import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
+import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // Items are a disclosure list. Colors, type, radii, spacing and focus come from generated --sp-*
 // variables, so Style, color scheme, contrast, hue, density and direction all apply. The local
-// custom properties on :host are the proposed component tokens (see the token request), mapped to
-// the nearest existing variable until they exist. Spacing uses logical properties, so an inherited
-// or nested `dir` mirrors the layout.
+// custom properties on :host read the Accordion Component tokens, and the height and chevron
+// transitions use the Motion base duration and standard easing. Spacing uses logical properties,
+// so an inherited or nested `dir` mirrors the layout.
 export const accordionStyles = css`
   :host {
     --_foreground: var(--sp-color-foreground-default);
     --_muted: var(--sp-color-foreground-muted);
     --_disabled: var(--sp-color-foreground-disabled);
-    --_divider: var(--sp-color-border-default);
-    --_border-width: var(--sp-border-width-default);
-    --_radius: var(--sp-surface-radius);
+    --_divider: var(--sp-accordion-divider-color);
+    --_border-width: var(--sp-accordion-divider-width);
+    --_radius: var(--sp-accordion-item-radius);
     --_surface: var(--sp-surface-background);
     --_surface-border: var(--sp-surface-border);
     --_surface-border-width: var(--sp-surface-border-width);
-    --_trigger-hover: var(--sp-color-surface-subtle);
-    --_trigger-min-height: var(--sp-size-min-target);
-    --_pad-x: var(--sp-space-control-padding-x);
-    --_pad-y: var(--sp-space-control-padding-y);
-    --_content-pad-bottom: var(--sp-space-stack-gap);
+    --_trigger-hover: var(--sp-accordion-trigger-hover-background);
+    --_trigger-min-height: var(--sp-accordion-trigger-min-height);
+    --_pad-x: var(--sp-accordion-trigger-padding-x);
+    --_pad-y: var(--sp-accordion-trigger-padding-y);
+    --_content-pad-bottom: var(--sp-accordion-content-padding-bottom);
     --_gap: var(--sp-space-control-gap);
-    --_item-gap: var(--sp-space-control-gap);
-    --_icon-size: var(--sp-density-control-icon-size-small);
-    --_focus-color: var(--sp-color-system-focus);
-    --_focus-width: var(--sp-elevation-focus-width);
-    --_duration: 200ms;
-    --_ease: ease-out;
+    --_item-gap: var(--sp-accordion-item-gap);
+    --_icon-size: var(--sp-accordion-icon-size);
+    --_focus-color: var(--sp-accordion-focus-color);
+    --_focus-width: var(--sp-accordion-focus-width);
+    --_duration: ${motionDuration('base')};
+    --_ease: ${motionEasing('standard')};
 
     display: block;
     box-sizing: border-box;

@@ -5,8 +5,9 @@ import { css } from 'lit';
 //   soft    : the tone's surface with its text role
 //   outline : transparent with a tone border and the tone's text role
 // Neutral uses Semantic Foreground and Surface roles, Primary follows the Brand hue, and the other
-// tones are Semantic status roles. Every variant keeps a 1px border (transparent when it is not
-// drawn) so the three variants measure the same. Spacing and alignment use logical properties.
+// tones are Semantic status roles whose border role draws the outline. Every variant keeps a 1px
+// border (transparent when it is not drawn) so the three variants measure the same. Size, padding
+// and radius are Component tokens. Spacing and alignment use logical properties.
 export const badgeStyles = css`
   :host {
     --_fill: var(--sp-color-surface-muted);
@@ -38,7 +39,7 @@ export const badgeStyles = css`
     --_on-strong: var(--sp-color-success-foreground);
     --_surface: var(--sp-color-success-surface);
     --_text: var(--sp-color-success-text);
-    --_line: var(--sp-color-success-default);
+    --_line: var(--sp-color-success-border);
   }
 
   :host([tone='warning']) {
@@ -54,7 +55,7 @@ export const badgeStyles = css`
     --_on-strong: var(--sp-color-danger-foreground);
     --_surface: var(--sp-color-danger-surface);
     --_text: var(--sp-color-danger-text);
-    --_line: var(--sp-color-danger-default);
+    --_line: var(--sp-color-danger-border);
   }
 
   :host([tone='info']) {
@@ -62,14 +63,14 @@ export const badgeStyles = css`
     --_on-strong: var(--sp-color-information-foreground);
     --_surface: var(--sp-color-information-surface);
     --_text: var(--sp-color-information-text);
-    --_line: var(--sp-color-information-default);
+    --_line: var(--sp-color-information-border);
   }
 
   /* Soft is the default variant. */
   .base {
     --_font-size: var(--sp-type-label-small-size);
     --_line-height: var(--sp-type-label-small-line-height);
-    --_pad-x: var(--sp-density-space-1-5);
+    --_pad-x: var(--sp-badge-padding-x-sm);
     --_pad-y: var(--sp-density-space-0);
     --_min-height: 0;
     --_bg: var(--_surface);
@@ -87,7 +88,7 @@ export const badgeStyles = css`
     padding-block: var(--_pad-y);
     padding-inline: var(--_pad-x);
     border: var(--sp-border-width-default) solid var(--_border);
-    border-radius: var(--sp-radius-pill);
+    border-radius: var(--sp-badge-radius);
     background: var(--_bg);
     color: var(--_color);
     font-family: var(--sp-type-label-small-family), system-ui, sans-serif;
@@ -108,7 +109,7 @@ export const badgeStyles = css`
   :host([size='lg']) .base {
     --_font-size: var(--sp-type-label-size);
     --_line-height: var(--sp-type-label-line-height);
-    --_pad-x: var(--sp-density-space-2-5);
+    --_pad-x: var(--sp-badge-padding-x-lg);
     --_pad-y: var(--sp-density-space-0);
     --_min-height: var(--sp-badge-height);
 

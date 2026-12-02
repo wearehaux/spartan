@@ -1,0 +1,60 @@
+---
+title: Badge
+description: A small presentational status or label pill with variant, tone, size, an optional dot and a decorative start icon.
+---
+
+`sp-badge` is a small status or label pill. It is purely presentational: it has no role, no focus stop and no events. The label text carries the meaning, so a tone is never the only signal.
+
+<StorybookEmbed story="components-badge--playground" title="Badge playground" height={320} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/badge';
+```
+
+```html
+<sp-badge tone="success" variant="soft">Active</sp-badge>
+<sp-badge tone="danger" variant="solid" dot>Failed</sp-badge>
+<sp-badge variant="outline">
+  <svg slot="start" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"></svg>
+  Draft
+</sp-badge>
+```
+
+Keep the label short and meaningful on its own. A long label truncates inside the pill rather than wrapping. Badge is not a button, link or removable tag: wrap it in your own interactive element when it needs to act. The component has no dismiss, count or overflow behavior.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `variant` | `variant` | `soft` | `solid` filled pill, `soft` tinted pill, `outline` bordered transparent pill; reflected |
+| `tone` | `tone` | `neutral` | `neutral`, `primary`, `success`, `warning`, `danger`, `info`; reflected |
+| `size` | `size` | `md` | `sm`, `md`, `lg`; reflected |
+| `dot` | `dot` | `false` | Leading dot indicator in the current text color; decorative; reflected |
+
+`primary` follows the Brand hue. The other tones are semantic status roles. The component fires no events and exposes no methods.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Badge label |
+| `start` | Optional leading icon, decorative and hidden from assistive technology |
+
+Parts: `base` (the pill), `dot`, `icon` (wrapper around the `start` slot) and `label` (truncates when the badge is too narrow). The icon frame takes no space until something is slotted.
+
+<StorybookEmbed story="components-badge--tones" title="Badge tones" height={360} />
+
+## Accessibility
+
+Badge adds no role and no focus stop. The dot and the `start` icon are hidden from assistive technology, so state such as "Failed" must be in the label text. Do not rely on tone or color alone.
+
+## Theme ownership
+
+Variant picks the treatment and tone the meaning. Size sets type and padding, while height and spacing follow the Density collection, so Relaxed and Compact change them. The pill radius is fixed and does not follow the Style collection. Layout uses logical properties, so an inherited or nested `dir` mirrors the leading icon and dot. All five theme settings (style, color scheme, contrast, hue, density) apply through generated `--sp-*` tokens.
+
+<StorybookEmbed story="components-badge--theme-contract" title="Nested Badge themes and RTL" height={420} />
+
+- <StorybookLink story="components-badge--playground">Badge in Storybook</StorybookLink>

@@ -1,0 +1,82 @@
+---
+title: Slider
+description: A single or range slider with marks, formatted values, native form state and separate input and change events.
+---
+
+`sp-slider` picks one number, or two in range mode, on a numeric scale. The whole ui-sdk slider tree renders in the element's shadow root. ui-sdk owns pointer, keyboard, orientation, right to left and ARIA, and the host owns form participation, the label and the events.
+
+<StorybookEmbed story="components-slider--playground" title="Slider playground" height={360} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/slider';
+```
+
+```html
+<sp-slider name="volume" label="Volume" value="40" show-value></sp-slider>
+<sp-slider name="price" label="Price range" range value="20/80" min="0" max="200" step="5" show-value></sp-slider>
+```
+
+```js
+const slider = document.querySelector('sp-slider');
+slider.format = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 };
+slider.addEventListener('change', () => save(slider.value));
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | none | min | `number`, or `[start, end]` in range mode; clamped, snapped to `step` and sorted; script only |
+| `defaultValue` | `value` | none | Initial and reset value, `"40"` or `"20/80"`; reflected |
+| `min`, `max`, `step` | same | `0`, `100`, `1` | Scale; decimal steps snap without drift; reflected |
+| `largeStep` | `large-step` | ten steps | Distance moved by Page Up, Page Down and Shift with an arrow |
+| `name` | `name` | `''` | Form field name; nothing is submitted without one |
+| `disabled`, `readonly` | same | `false` | Disabled, or focusable and submitted but unchanged by pointer and keyboard |
+| `range` | `range` | `false` | Two thumbs; the form submits `"start/end"` |
+| `orientation` | `orientation` | `horizontal` | `horizontal` or `vertical` |
+| `size` | `size` | `base` | `sm`, `base`, `lg` |
+| `marks` | `marks` | `false` | `true`, empty or `step` draws a tick per step; a JSON array of numbers or `{ value, label }` draws chosen marks |
+| `showValue` | `show-value` | `false` | Formatted value beside the label |
+| `format` | none | none | `Intl.NumberFormat` options or a function, for the readout and announced value; property only |
+| `locale` | `locale` | none | Locale for number formatting |
+| `label`, `description`, `error` | same | `''` | Label, helper text and error text; a non-empty error makes the slider invalid |
+| `invalid` | `invalid` | `false` | Error treatment without a message |
+| `startLabel`, `endLabel` | `start-label`, `end-label` | label plus "minimum" and "maximum" | Names of the two range thumbs |
+| `ariaLabel` | `aria-label` | `null` | Name when there is no visible label |
+
+Step marks are capped: above 100 steps a boolean `marks` draws nothing. Marks outside `min` and `max` are dropped.
+
+Methods and getters: `focus({ thumb })` focuses a thumb, the first by default; `valueAsString` returns `"40"` or `"20/80"`; `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` and `setCustomValidity(message)` follow the form-associated contract. The only validity error the slider reports is custom, from `error` or `setCustomValidity`; it has no `required` property.
+
+Events, like a native range input: `input` fires on every step of a drag or key press and `change` once when the interaction ends. Both bubble and are composed, and the host stops the native events of its inner inputs so the outside sees exactly one of each. Setting `value` in script fires neither. A form reset restores `defaultValue`, and a disabled or form-disabled slider submits nothing.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `label` | Rich label; the `label` property is the text alternative |
+| `description` | Helper text under the control |
+| `error` | Error text |
+| `start`, `end` | Decorative content before and after the control, such as volume icons |
+
+Parts: `root`, `header`, `label`, `value`, `body`, `control`, `track`, `range`, `thumb`, `mark`, `mark-label`, `description` and `error`.
+
+<StorybookEmbed story="components-slider--range" title="Range Slider" height={380} />
+
+## Accessibility and keyboard
+
+Each thumb holds a native range input with a text name from the label. In range mode the thumbs are named by `startLabel` and `endLabel`, or the label plus "minimum" and "maximum". Description and error text are linked to the thumbs, and the error is a polite live region. Mark labels are hidden from assistive technology, so keep the formatted value meaningful.
+
+ui-sdk owns the key map for the focused thumb. Page Up, Page Down and Shift with an arrow move by `largeStep`. A `readonly` slider stays focusable and submitted but ignores pointer and keyboard changes. ui-sdk handles right to left.
+
+## Theme ownership
+
+Track and thumb dimensions stay fixed across Density, and the press target stays at 44 px; Density changes the surrounding type and gaps. The track and thumb radius follow the Switch style radius token. Selection and focus colors come from System roles, so color scheme and contrast apply independent of the Brand hue.
+
+<StorybookEmbed story="components-slider--theme-contract" title="Nested Slider themes and RTL" height={560} />
+
+- <StorybookLink story="components-slider--playground">Slider in Storybook</StorybookLink>
+- [WAI-ARIA APG Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)

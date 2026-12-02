@@ -2,14 +2,14 @@ import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
 
 /*
- * Slider metrics are local aliases of existing tokens (see the token request in the Batch 2 notes):
- * track thickness and thumb size per size, a 44px press target, and the Style selection radius.
- * Direction: horizontal positions use logical properties, so right to left mirrors the scale.
+ * Slider metrics are Slider Component tokens: track thickness and thumb size per size, a 44px press target,
+ * the Style selection radius, the System selection colors and focus, and the shared raised-control elevation
+ * on the thumb. Direction: horizontal positions use logical properties, so right to left mirrors the scale.
  */
 export const sliderStyles = css`
-  :host { --_track: var(--sp-prim-space-optical-6); --_thumb: var(--sp-prim-space-5); --_target: var(--sp-checkbox-target-size); --_length: calc(var(--sp-prim-space-16) * 3); --_gap: var(--sp-density-control-gap); --_radius: var(--sp-switch-radius); --_fill: var(--sp-selection-background-checked); --_fill-hover: var(--sp-selection-background-hover); --_fill-active: var(--sp-selection-background-active); --_rail: var(--sp-selection-track); --_edge: var(--sp-color-border-default); --_thumb-fill: var(--sp-switch-thumb-color); display: block; min-inline-size: 0; max-inline-size: 100%; color: var(--sp-color-foreground-default); font-family: var(--sp-type-body-family), sans-serif; }
-  :host([size=sm]) { --_track: var(--sp-prim-space-1); --_thumb: var(--sp-prim-space-4); }
-  :host([size=lg]) { --_track: var(--sp-prim-space-2); --_thumb: var(--sp-prim-space-6); }
+  :host { --_track: var(--sp-slider-track-size-base); --_thumb: var(--sp-slider-thumb-size-base); --_target: var(--sp-slider-target-size); --_length: var(--sp-slider-length-vertical); --_gap: var(--sp-slider-gap); --_radius: var(--sp-slider-radius); --_fill: var(--sp-slider-range-background); --_fill-hover: var(--sp-slider-range-background-hover); --_fill-active: var(--sp-slider-range-background-active); --_rail: var(--sp-slider-track-background); --_edge: var(--sp-slider-track-border-color); --_thumb-fill: var(--sp-slider-thumb-background); display: block; min-inline-size: 0; max-inline-size: 100%; color: var(--sp-color-foreground-default); font-family: var(--sp-type-body-family), sans-serif; }
+  :host([size=sm]) { --_track: var(--sp-slider-track-size-sm); --_thumb: var(--sp-slider-thumb-size-sm); }
+  :host([size=lg]) { --_track: var(--sp-slider-track-size-lg); --_thumb: var(--sp-slider-thumb-size-lg); }
   :host([orientation=vertical]) { display: inline-block; block-size: var(--_length); }
   :host([hidden]), [hidden] { display: none; }
   * { box-sizing: border-box; }
@@ -30,11 +30,11 @@ export const sliderStyles = css`
   ui-slider-track { position: relative; display: block; flex: 1; block-size: var(--_track); border-radius: min(var(--_radius), calc(var(--_track) / 2)); background: var(--_rail); box-shadow: inset 0 0 0 var(--sp-border-width-default) var(--_edge); }
   :host([orientation=vertical]) ui-slider-track { inline-size: var(--_track); block-size: 100%; flex: 1; }
   ui-slider-indicator { border-radius: inherit; background: var(--_fill); }
-  .tick { position: absolute; inline-size: var(--sp-prim-space-0-5); block-size: var(--sp-prim-space-0-5); inset-block-start: 50%; inset-inline-start: var(--_p); margin-inline-start: calc(var(--sp-prim-space-0-5) / -2); margin-block-start: calc(var(--sp-prim-space-0-5) / -2); border-radius: 100%; background: var(--sp-color-foreground-muted); pointer-events: none; }
+  .tick { position: absolute; inline-size: var(--sp-slider-mark-size); block-size: var(--sp-slider-mark-size); inset-block-start: 50%; inset-inline-start: var(--_p); margin-inline-start: calc(var(--sp-slider-mark-size) / -2); margin-block-start: calc(var(--sp-slider-mark-size) / -2); border-radius: 100%; background: var(--sp-color-foreground-muted); pointer-events: none; }
   .tick[data-active] { background: var(--sp-selection-foreground-checked); }
-  :host([orientation=vertical]) .tick { inset-block-start: auto; inset-block-end: var(--_p); inset-inline-start: 50%; margin-block-start: 0; margin-block-end: calc(var(--sp-prim-space-0-5) / -2); }
-  ui-slider-thumb { display: block; inline-size: var(--_thumb); block-size: var(--_thumb); border-radius: min(var(--_radius), calc(var(--_thumb) / 2)); background: var(--_thumb-fill); border: var(--sp-border-width-emphasis) solid var(--_fill); box-shadow: ${elevationShadow('field')}; cursor: pointer; }
-  ui-slider-thumb:has(:focus-visible) { outline: var(--sp-button-focus-width) solid var(--sp-selection-focus-color); outline-offset: var(--sp-button-focus-offset); }
+  :host([orientation=vertical]) .tick { inset-block-start: auto; inset-block-end: var(--_p); inset-inline-start: 50%; margin-block-start: 0; margin-block-end: calc(var(--sp-slider-mark-size) / -2); }
+  ui-slider-thumb { display: block; inline-size: var(--_thumb); block-size: var(--_thumb); border-radius: min(var(--_radius), calc(var(--_thumb) / 2)); background: var(--_thumb-fill); border: var(--sp-border-width-emphasis) solid var(--_fill); box-shadow: ${elevationShadow('raised')}; cursor: pointer; }
+  ui-slider-thumb:has(:focus-visible) { outline: var(--sp-slider-focus-width) solid var(--sp-slider-focus-color); outline-offset: var(--sp-slider-focus-offset); }
   .mark-labels { position: relative; block-size: var(--sp-type-body-small-line-height); margin-inline: calc(var(--_thumb) / 2); font-family: var(--sp-type-body-small-family), sans-serif; font-size: var(--sp-type-body-small-size); line-height: var(--sp-type-body-small-line-height); color: var(--sp-color-foreground-muted); }
   .mark-label { position: absolute; inset-inline-start: var(--_p); inline-size: 0; display: flex; justify-content: center; white-space: nowrap; }
   :host([orientation=vertical]) .mark-labels { display: grid; justify-items: start; block-size: auto; margin-inline: 0; margin-block: calc(var(--_thumb) / 2); padding-inline-start: var(--_gap); }

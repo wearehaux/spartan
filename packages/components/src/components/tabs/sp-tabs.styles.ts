@@ -1,36 +1,39 @@
 import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
+import { motionDuration, motionEasing } from '../shared/motion.js';
 
-// Tabs. Sizes, type and spacing come from the Button and Density variables, so Relaxed and Compact
-// change them. The Style collection owns the tab and track radius (Button radius), so Atlas, Selene,
-// Helios and Ares change the shape. Colors are Semantic roles, so scheme, contrast and hue apply.
-// The local custom properties below are proposed component tokens (see the token request), mapped to
-// the nearest existing variable until they exist. Layout uses logical properties and the indicator
-// is positioned from ui-sdk's measured box, so `dir="rtl"` mirrors the list and the arrow keys.
-const raised = elevationShadow('field');
+// Tabs. Sizes, type and spacing are Tabs Component tokens over the Button and Density variables, so
+// Relaxed and Compact change them. The Style collection owns the tab and track radius (Button radius), so
+// Atlas, Selene, Helios and Ares change the shape. Colors are Semantic roles, so scheme, contrast and hue
+// apply. The selected pill lifts with the shared raised-control elevation and the indicator slides with the
+// Motion fast duration. Layout uses logical properties and the indicator is positioned from ui-sdk's
+// measured box, so `dir="rtl"` mirrors the list and the arrow keys.
+const raised = elevationShadow('raised');
 
 export const tabsStyles = css`
   :host {
-    --_height: var(--sp-button-height-base);
-    --_padding-x: var(--sp-button-padding-x-base);
-    --_font: var(--sp-button-font-size-base);
-    --_line: var(--sp-button-line-height-base);
-    --_gap: var(--sp-space-control-gap);
-    --_panel-gap: var(--sp-space-stack-gap);
-    --_radius: var(--sp-style-button-radius);
-    --_focus-color: var(--sp-button-focus-color);
-    --_focus-width: var(--sp-button-focus-width);
-    --_baseline-color: var(--sp-color-border-default);
-    --_baseline-width: var(--sp-border-width-default);
-    --_bar-color: var(--sp-color-primary-default);
-    --_bar-width: var(--sp-border-width-emphasis);
-    --_track-background: var(--sp-color-surface-muted);
-    --_track-padding: var(--sp-density-control-padding-y);
-    --_pill-background: var(--sp-color-surface-default);
-    --_fade: var(--sp-density-control-padding-x-base);
-    --_text: var(--sp-color-foreground-muted);
-    --_text-hover: var(--sp-color-foreground-default);
-    --_text-selected: var(--sp-color-foreground-default);
+    --_height: var(--sp-tabs-height-base);
+    --_padding-x: var(--sp-tabs-padding-x-base);
+    --_font: var(--sp-tabs-font-size-base);
+    --_line: var(--sp-tabs-line-height-base);
+    --_gap: var(--sp-tabs-gap);
+    --_panel-gap: var(--sp-tabs-panel-gap);
+    --_radius: var(--sp-tabs-radius);
+    --_focus-color: var(--sp-tabs-focus-color);
+    --_focus-width: var(--sp-tabs-focus-width);
+    --_baseline-color: var(--sp-tabs-baseline-color);
+    --_baseline-width: var(--sp-tabs-baseline-width);
+    --_bar-color: var(--sp-tabs-bar-color);
+    --_bar-width: var(--sp-tabs-bar-width);
+    --_track-background: var(--sp-tabs-track-background);
+    --_track-padding: var(--sp-tabs-track-padding);
+    --_pill-background: var(--sp-tabs-pill-background);
+    --_fade: var(--sp-tabs-fade-size);
+    --_text: var(--sp-tabs-text);
+    --_text-hover: var(--sp-tabs-text-hover);
+    --_text-selected: var(--sp-tabs-text-selected);
+    --_duration: ${motionDuration('fast')};
+    --_ease: ${motionEasing('standard')};
 
     display: block;
     min-inline-size: 0;
@@ -40,10 +43,10 @@ export const tabsStyles = css`
 
   :host([hidden]) { display: none; }
   :host([size='sm']) {
-    --_height: var(--sp-button-height-sm);
-    --_padding-x: var(--sp-button-padding-x-sm);
-    --_font: var(--sp-button-font-size-sm);
-    --_line: var(--sp-button-line-height-sm);
+    --_height: var(--sp-tabs-height-sm);
+    --_padding-x: var(--sp-tabs-padding-x-sm);
+    --_font: var(--sp-tabs-font-size-sm);
+    --_line: var(--sp-tabs-line-height-sm);
   }
 
   * { box-sizing: border-box; }
@@ -119,7 +122,7 @@ export const tabsStyles = css`
   /* The ring sits inside the tab. The list scrolls, so an outside ring would be clipped. */
   button:focus-visible { outline: var(--_focus-width) solid var(--_focus-color); outline-offset: calc(-1 * var(--_focus-width)); }
 
-  button[data-disabled] { color: var(--sp-color-foreground-disabled); cursor: not-allowed; }
+  button[data-disabled] { color: var(--sp-tabs-text-disabled); cursor: not-allowed; }
 
   slot[name^='tab-'] { display: contents; }
 
@@ -138,7 +141,7 @@ export const tabsStyles = css`
     block-size: auto;
     inline-size: var(--_baseline-width);
   }
-  :host(:not([variant='pill'])) button { --_radius: var(--sp-style-selection-radius); }
+  :host(:not([variant='pill'])) button { --_radius: var(--sp-tabs-underline-radius); }
   @media (hover: hover) {
     :host(:not([variant='pill'])) button:hover:not([data-disabled]):not([data-selected]) { background: var(--sp-style-button-ghost-background-hover); }
   }
@@ -177,7 +180,7 @@ export const tabsStyles = css`
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    ui-tabs-indicator { transition-property: left, top, width, height; transition-duration: 150ms; transition-timing-function: ease-out; }
+    ui-tabs-indicator { transition-property: left, top, width, height; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
     ui-tabs-indicator[data-activation-direction='none'] { transition: none; }
   }
 

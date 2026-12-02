@@ -5,9 +5,9 @@ import { css } from 'lit';
 //   outline : transparent with a tone border and the tone's text role
 //   solid   : the tone's default fill with its foreground
 // Neutral uses Semantic Foreground, Surface and Border roles; the other tones are Semantic status
-// roles. Only warning has a border role, so the other outline borders use the tone's default fill.
+// roles, and outline draws its border with the tone's border role.
 // Every variant keeps a 1px border (transparent when it is not drawn), so the three measure the same.
-// Radius is the Style-owned surface radius. Spacing is Density, type is the type roles. All layout
+// Radius, padding, gap and the dismiss control are Component tokens. Type is the type roles. All layout
 // uses logical properties, so an inherited or nested `dir` mirrors the icon, text and dismiss button.
 export const alertStyles = css`
   :host {
@@ -31,7 +31,7 @@ export const alertStyles = css`
     --_on-strong: var(--sp-color-information-foreground);
     --_surface: var(--sp-color-information-surface);
     --_text: var(--sp-color-information-text);
-    --_line: var(--sp-color-information-default);
+    --_line: var(--sp-color-information-border);
   }
 
   :host([tone='success']) {
@@ -39,7 +39,7 @@ export const alertStyles = css`
     --_on-strong: var(--sp-color-success-foreground);
     --_surface: var(--sp-color-success-surface);
     --_text: var(--sp-color-success-text);
-    --_line: var(--sp-color-success-default);
+    --_line: var(--sp-color-success-border);
   }
 
   :host([tone='warning']) {
@@ -55,7 +55,7 @@ export const alertStyles = css`
     --_on-strong: var(--sp-color-danger-foreground);
     --_surface: var(--sp-color-danger-surface);
     --_text: var(--sp-color-danger-text);
-    --_line: var(--sp-color-danger-default);
+    --_line: var(--sp-color-danger-border);
   }
 
   /* Soft is the default variant. */
@@ -63,7 +63,7 @@ export const alertStyles = css`
     --_bg: var(--_surface);
     --_color: var(--_text);
     --_border: transparent;
-    --_focus: var(--sp-icon-button-focus-color);
+    --_focus: var(--sp-alert-dismiss-focus-color);
     /* The first text line sets the height of the icon and dismiss boxes, so both center on it. */
     --_line-size: calc(var(--sp-type-body-small-size) * var(--sp-type-body-small-line-height));
     --_title-line: calc(var(--sp-type-label-size) * var(--sp-type-label-line-height));
@@ -72,12 +72,12 @@ export const alertStyles = css`
     box-sizing: border-box;
     display: flex;
     align-items: flex-start;
-    gap: var(--sp-density-space-3);
+    gap: var(--sp-alert-gap);
     inline-size: 100%;
-    padding-block: var(--sp-density-space-3);
-    padding-inline: var(--sp-density-space-4);
+    padding-block: var(--sp-alert-padding-y);
+    padding-inline: var(--sp-alert-padding-x);
     border: var(--sp-border-width-default) solid var(--_border);
-    border-radius: var(--sp-surface-radius);
+    border-radius: var(--sp-alert-radius);
     background: var(--_bg);
     color: var(--_color);
     font-family: var(--sp-type-body-small-family), system-ui, sans-serif;
@@ -114,7 +114,7 @@ export const alertStyles = css`
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--sp-button-icon-size-sm);
+    inline-size: var(--sp-alert-icon-size);
     block-size: var(--_first-line);
   }
 
@@ -142,7 +142,7 @@ export const alertStyles = css`
 
   .content {
     display: grid;
-    flex: 1 1 calc(var(--sp-density-space-16) * 3);
+    flex: 1 1 var(--sp-alert-content-min-inline-size);
     gap: var(--sp-density-space-1);
     min-inline-size: 0;
     overflow-wrap: anywhere;
@@ -192,10 +192,10 @@ export const alertStyles = css`
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--sp-icon-button-size-xs);
-    block-size: var(--sp-icon-button-size-xs);
+    inline-size: var(--sp-alert-dismiss-size);
+    block-size: var(--sp-alert-dismiss-size);
     /* Center the button on the first text line without growing the row. */
-    margin-block: calc((var(--_first-line) - var(--sp-icon-button-size-xs)) / 2);
+    margin-block: calc((var(--_first-line) - var(--sp-alert-dismiss-size)) / 2);
     border-radius: var(--sp-style-button-radius);
     color: inherit;
     cursor: pointer;
@@ -204,8 +204,8 @@ export const alertStyles = css`
 
   .dismiss svg {
     display: block;
-    inline-size: var(--sp-icon-button-icon-size-xs);
-    block-size: var(--sp-icon-button-icon-size-xs);
+    inline-size: var(--sp-alert-dismiss-icon-size);
+    block-size: var(--sp-alert-dismiss-icon-size);
   }
 
   @media (hover: hover) {
@@ -219,8 +219,8 @@ export const alertStyles = css`
   }
 
   .dismiss:focus-visible {
-    outline: var(--sp-icon-button-focus-width) solid var(--_focus);
-    outline-offset: var(--sp-density-space-0-5);
+    outline: var(--sp-alert-dismiss-focus-width) solid var(--_focus);
+    outline-offset: var(--sp-alert-dismiss-focus-offset);
   }
 
   @media (forced-colors: active) {

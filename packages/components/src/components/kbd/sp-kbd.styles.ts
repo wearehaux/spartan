@@ -1,15 +1,16 @@
 import { css } from 'lit';
 
-// A key cap is a quiet muted surface with a heavier bottom edge. Height comes from the Density space
-// ramp, type from the Code family and Label Small role, and the corner from the Style Selection radius
-// capped to half the height so a pill Style never exceeds the cap. Colors are semantic, so Light, Dark,
-// and High contrast apply without extra rules. Logical properties mirror the layout under `dir`.
+// A key cap is a quiet muted surface with a heavier bottom edge. Height, padding, type and colors are
+// Kbd Component tokens over the Density space ramp, the Code and Label Small type roles and Semantic
+// colors, and the corner follows the Style Selection radius capped to half the height so a pill Style
+// never exceeds the cap. Light, Dark and High contrast apply without extra rules. Logical properties
+// mirror the layout under `dir`.
 export const kbdStyles = css`
   :host {
-    --_height: var(--sp-density-space-6);
-    --_pad: var(--sp-density-space-2);
-    --_font: var(--sp-type-code-size);
-    --_line: var(--sp-type-code-line-height);
+    --_height: var(--sp-kbd-height-md);
+    --_pad: var(--sp-kbd-padding-x-md);
+    --_font: var(--sp-kbd-font-size-md);
+    --_line: var(--sp-kbd-line-height-md);
 
     display: inline-flex;
     vertical-align: middle;
@@ -17,10 +18,10 @@ export const kbdStyles = css`
   }
 
   :host([size='sm']) {
-    --_height: var(--sp-density-space-5);
-    --_pad: var(--sp-density-space-1-5);
-    --_font: var(--sp-type-label-small-size);
-    --_line: var(--sp-type-label-small-line-height);
+    --_height: var(--sp-kbd-height-sm);
+    --_pad: var(--sp-kbd-padding-x-sm);
+    --_font: var(--sp-kbd-font-size-sm);
+    --_line: var(--sp-kbd-line-height-sm);
   }
 
   :host([hidden]) {
@@ -30,7 +31,7 @@ export const kbdStyles = css`
   .group {
     display: inline-flex;
     align-items: center;
-    gap: var(--sp-density-space-1);
+    gap: var(--sp-kbd-gap);
   }
 
   .key {
@@ -41,11 +42,11 @@ export const kbdStyles = css`
     block-size: var(--_height);
     min-inline-size: var(--_height);
     padding-inline: var(--_pad);
-    border: var(--sp-border-width-default) solid var(--sp-color-border-default);
+    border: var(--sp-border-width-default) solid var(--sp-kbd-border);
     border-block-end-width: var(--sp-border-width-emphasis);
-    border-radius: min(var(--sp-style-selection-radius), calc(var(--_height) / 2));
-    background: var(--sp-color-surface-muted);
-    color: var(--sp-color-foreground-default);
+    border-radius: min(var(--sp-kbd-radius), calc(var(--_height) / 2));
+    background: var(--sp-kbd-background);
+    color: var(--sp-kbd-foreground);
     font-family: var(--sp-type-code-family), ui-monospace, monospace;
     font-size: var(--_font);
     font-weight: var(--sp-type-label-small-weight);

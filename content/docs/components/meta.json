@@ -1,1 +1,1 @@
-{ "title": "Components", "pages": ["button", "icon-button", "input", "textarea", "checkbox", "radio-group", "switch", "select", "dropdown-menu"] }
+{ "title": "Components", "pages": ["button", "icon-button", "input", "textarea", "checkbox", "radio-group", "switch", "select", "dropdown-menu", "badge", "avatar", "skeleton", "spinner", "kbd", "separator", "alert", "tabs", "segmented-control", "toggle", "slider", "accordion"] }

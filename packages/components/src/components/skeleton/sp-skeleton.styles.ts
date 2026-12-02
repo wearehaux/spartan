@@ -1,15 +1,17 @@
 import { css } from 'lit';
+import { durationOf, motionEasing } from '../shared/motion.js';
 
 // The fill is the subtle border role, so it stays visible on every surface, in dark mode, and in
 // High contrast (where the role strengthens). The shimmer is a translucent sweep of the default
-// surface color: it lightens the fill in Light and darkens it in Dark, with no extra tokens.
+// surface color: it lightens the fill in Light and darkens it in Dark. Fill, shimmer, cycle time,
+// text height, gap and the last-line ratio are Component tokens; the sweep eases with the Motion loop curve.
 export const skeletonStyles = css`
   :host {
-    --_fill: var(--sp-color-border-subtle);
-    --_shine: color-mix(in srgb, var(--sp-color-surface-default) var(--sp-opacity-60), transparent);
-    --_duration: 1600ms;
-    --_last-line: 60%;
-    --_gap: var(--sp-density-space-2);
+    --_fill: var(--sp-skeleton-fill);
+    --_shine: var(--sp-skeleton-shine);
+    --_duration: ${durationOf('--sp-skeleton-duration')};
+    --_last-line: var(--sp-skeleton-last-line-width);
+    --_gap: var(--sp-skeleton-gap);
 
     /* Variant defaults. width and height props win, then the custom property hooks. */
     --_default-width: 100%;
@@ -24,7 +26,7 @@ export const skeletonStyles = css`
   }
 
   :host([variant='text']) {
-    --_default-height: var(--sp-type-body-size);
+    --_default-height: var(--sp-skeleton-text-height);
     --_radius: var(--sp-radius-control);
   }
 
@@ -57,7 +59,7 @@ export const skeletonStyles = css`
     background-image: linear-gradient(90deg, transparent 0, var(--_shine) 50%, transparent 100%);
     background-repeat: no-repeat;
     background-size: 200% 100%;
-    animation: shimmer var(--_duration) ease-in-out infinite;
+    animation: shimmer var(--_duration) ${motionEasing('loop')} infinite;
   }
 
   /* A single circle is square: size it by whichever of width or height is given. */

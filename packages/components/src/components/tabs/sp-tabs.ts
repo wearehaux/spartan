@@ -1,4 +1,4 @@
-import { LitElement, html, nothing, type PropertyValues } from 'lit';
+import { LitElement, css, html, nothing, type PropertyValues } from 'lit';
 import { tabsStyles } from './sp-tabs.styles.js';
 import { inBrowser } from '../shared/ui-sdk.js';
 
@@ -42,7 +42,17 @@ type UiTabs = HTMLElement & { value: string | null; api: { focus(): void } };
  * @attr disabled - Focusable but not selectable.
  */
 export class SpTab extends LitElement {
-  protected override render() { return nothing; }
+  static override styles = css`
+    :host {
+      display: block;
+    }
+
+    :host([hidden]) {
+      display: none;
+    }
+  `;
+
+  protected override render() { return html`<slot></slot>`; }
   get value() { return this.getAttribute('value') ?? ''; }
   set value(next: string) { this.setAttribute('value', next); }
   get label() { return this.getAttribute('label') ?? ''; }

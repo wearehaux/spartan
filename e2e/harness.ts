@@ -72,7 +72,8 @@ export function close(a: { r: number; g: number; b: number; a: number }, b: { r:
 // both sides are compared as eight-digit hex.
 const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
 const COLOR = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
-export const canon = (s: string) => s.replace(/\s+/g, ' ').trim().replace(COLOR, c => {
+// Chromium also drops the leading zero of a unitless decimal (0.58 becomes .58).
+export const canon = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/(^|[\s,(])\.(\d)/g, '$10.$2').replace(COLOR, c => {
   if (c.startsWith('#')) {
     const d = c.slice(1);
     const full = d.length <= 4 ? [...d].map(x => x + x).join('') : d;

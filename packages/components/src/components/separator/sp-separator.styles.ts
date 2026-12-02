@@ -1,16 +1,14 @@
 import { css } from 'lit';
 
-// A non-interactive divider. The line color, thickness, label type, and spacing come from generated
-// --sp-* variables, so Style, density, color scheme, and contrast all apply. The local custom
-// properties below are the proposed component tokens (see the token request), mapped to the nearest
-// existing semantic variable until they exist.
+// A non-interactive divider. The line color, thickness, inset, label gap and label color are Separator
+// Component tokens, so Style, density, color scheme, and contrast all apply.
 // Spacing uses logical properties, so an inherited or nested `dir` mirrors the inset.
 export const separatorStyles = css`
   :host {
-    --_color: var(--sp-color-border-default);
-    --_thickness: var(--sp-border-width-default);
-    --_inset: var(--sp-space-surface-padding);
-    --_gap: var(--sp-space-control-gap);
+    --_color: var(--sp-separator-color);
+    --_thickness: var(--sp-separator-thickness);
+    --_inset: var(--sp-separator-inset);
+    --_gap: var(--sp-separator-label-gap);
 
     display: block;
     box-sizing: border-box;
@@ -74,7 +72,7 @@ export const separatorStyles = css`
   .label {
     flex: none;
     max-inline-size: 100%;
-    color: var(--sp-color-foreground-muted);
+    color: var(--sp-separator-label-foreground);
     font-family: var(--sp-type-caption-family);
     font-size: var(--sp-type-caption-size);
     font-weight: var(--sp-type-caption-weight);

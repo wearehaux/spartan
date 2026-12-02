@@ -1,0 +1,60 @@
+---
+title: Separator
+description: A non-interactive horizontal or vertical divider with an optional centered label and an inset option.
+---
+
+`sp-separator` divides groups of content. It never takes focus. Without a label it renders one ui-sdk separator line in its shadow root; with slotted label text it draws a line on each side of the label, as in an "or" divider.
+
+<StorybookEmbed story="components-separator--playground" title="Separator playground" height={320} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/separator';
+```
+
+```html
+<sp-separator></sp-separator>
+<sp-separator>or</sp-separator>
+<sp-separator inset></sp-separator>
+<div style="display:flex;gap:1rem">
+  <span>Docs</span>
+  <sp-separator orientation="vertical"></sp-separator>
+  <span>API</span>
+</div>
+```
+
+A vertical divider takes the height of its flex row (`align-self: stretch`). Outside a flex row, give it a height of its own. `inset` indents the line from its start edge, or from both ends when vertical, to align it with content such as list text after an icon or avatar.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `orientation` | `orientation` | `horizontal` | `horizontal` or `vertical`; reflected |
+| `decorative` | `decorative` | `false` | Hides an unlabeled line from assistive technology (`role="none"`); reflected |
+| `inset` | `inset` | `false` | Indents the line from its start edge; reflected |
+
+The component has no events or methods.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Optional label centered between two lines |
+
+Parts: `base` (wrapper around the lines and label), `line` (a labeled divider has two) and `label`. Whitespace between tags does not count as a label.
+
+<StorybookEmbed story="components-separator--with-label" title="Separator with a label" height={320} />
+
+## Accessibility
+
+An unlabeled line has `role="separator"` and `aria-orientation`, or `role="none"` when `decorative` is set. With a label, both lines are decorative and the label is read as plain text, because the ARIA separator role cannot expose text of its own. In that case `decorative` has no further effect. Use `decorative` for purely visual lines such as rules between cards, and keep the default when the line separates meaningful groups. Separator is not focusable and has no keyboard behavior.
+
+## Theme ownership
+
+Line color and thickness come from Semantic border roles, so Style, color scheme, contrast and density apply. Layout uses the inherited `dir` for the start edge of `inset`.
+
+<StorybookEmbed story="components-separator--orientation" title="Separator orientation" height={320} />
+
+- <StorybookLink story="components-separator--playground">Separator in Storybook</StorybookLink>

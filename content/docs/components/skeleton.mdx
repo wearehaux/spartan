@@ -1,0 +1,51 @@
+---
+title: Skeleton
+description: A loading placeholder for text lines, circles and blocks that reserves space for content that has not arrived yet.
+---
+
+`sp-skeleton` reserves the space of content that has not arrived. It is purely presentational, with no interaction and no form value. By default it is hidden from assistive technology, because the loading state belongs to the container that owns the content.
+
+<StorybookEmbed story="components-skeleton--playground" title="Skeleton playground" height={320} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/skeleton';
+```
+
+```html
+<div aria-busy="true">
+  <sp-skeleton variant="circle" width="48" height="48"></sp-skeleton>
+  <sp-skeleton variant="text" lines="3"></sp-skeleton>
+  <sp-skeleton variant="rect" width="100%" height="8rem"></sp-skeleton>
+</div>
+```
+
+Set `aria-busy` on the container that owns the content. A standalone skeleton can instead announce itself with `label`, which exposes a polite status region.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `variant` | `variant` | `rect` | `text` draws bars, `circle` a round shape, `rect` a block; reflected |
+| `lines` | `lines` | `1` | Number of text lines, used by `text` only; clamped to 1 through 100; reflected |
+| `width` | `width` | none | CSS width such as `12rem` or `50%`; a bare number means pixels |
+| `height` | `height` | none | CSS height; a bare number means pixels; for `text` it is the height of each line |
+| `label` | `label` | none | When set, exposes the skeleton as `role="status"` with this visually hidden text |
+
+With more than one line the last text line is shorter. Size can also come from the custom properties `--skeleton-width` and `--skeleton-height` on the host or an ancestor; the `width` and `height` properties override them. For `text`, the width is the container width.
+
+The component has no slots, events or methods. Parts: `base` (carries the status role or `aria-hidden`) and `shape` (one per line for `text`, a single one otherwise).
+
+## Accessibility
+
+Without `label` the skeleton is `aria-hidden`. With `label` it becomes `role="status"` with the label as visually hidden text. Prefer `aria-busy` on the owning container for a group of skeletons, and use `label` only for one that stands alone, so a screen reader is not flooded with repeated messages.
+
+## Theme ownership
+
+The shimmer is a soft highlight sweeping from the start side along the fill, following the inherited `dir`. Under `prefers-reduced-motion: reduce` the sweep stops and the placeholder stays a static fill. Radii follow the active style, density scales the line height and spacing, and every color comes from semantic roles, so style, color scheme, contrast, hue and density all apply.
+
+<StorybookEmbed story="components-skeleton--text-lines" title="Skeleton text lines" height={360} />
+
+- <StorybookLink story="components-skeleton--playground">Skeleton in Storybook</StorybookLink>

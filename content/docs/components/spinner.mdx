@@ -1,0 +1,56 @@
+---
+title: Spinner
+description: An indeterminate loading indicator with a rotating ring or a three-dot pulse, announced as a status.
+---
+
+`sp-spinner` indicates that something is loading. The `ring` variant is a rotating arc for waiting on an action or a region. The `dots` variant is a three-dot pulse for a thinking or typing state. It is indeterminate only: the component has no value, progress or percentage.
+
+<StorybookEmbed story="components-spinner--playground" title="Spinner playground" height={320} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/spinner';
+```
+
+```html
+<sp-spinner></sp-spinner>
+<sp-spinner variant="dots" size="lg" label="Assistant is typing"></sp-spinner>
+<button disabled aria-busy="true">
+  <sp-spinner size="sm" label=""></sp-spinner>
+  Saving
+</button>
+```
+
+The spinner draws in `currentColor`, so it takes the color of its container. Its size follows the Density control icon sizes.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `variant` | `variant` | `ring` | `ring` or `dots`; reflected |
+| `size` | `size` | `md` | `sm`, `md`, `lg`; reflected |
+| `label` | `label` | `Loading` | Accessible name; an empty string hides the spinner from assistive technology; reflected |
+
+The component has no events or methods.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Optional accessible label content; overrides the `label` text |
+
+Parts: `base` (the status container), `indicator` (the ring or the dots wrapper), `dot` (each dot in the `dots` variant) and `label` (visually hidden).
+
+## Accessibility
+
+The container has `role="status"` and a visually hidden label, so the label is announced politely when the spinner appears. Set `label=""` to make it purely decorative, for example inside a button that already announces its own busy state; the container is then `aria-hidden`. Localize the label text for non-English interfaces.
+
+## Theme ownership
+
+Size steps scale with Density. Under `prefers-reduced-motion` the motion becomes a slow opacity pulse. Color is inherited from the surrounding text, so color scheme, contrast and hue apply through whatever color the container uses.
+
+<StorybookEmbed story="components-spinner--variants" title="Spinner variants" height={320} />
+
+- <StorybookLink story="components-spinner--playground">Spinner in Storybook</StorybookLink>

@@ -1,0 +1,76 @@
+---
+title: Alert
+description: An inline status message with tone, variant, optional icon, actions and a cancelable dismiss button.
+---
+
+`sp-alert` keeps a status in view with an optional icon, a title, a description, actions and an optional dismiss button. Use it for page or section level notices. It is not a toast: it has no timer, queue or positioning.
+
+<StorybookEmbed story="components-alert--playground" title="Alert playground" height={360} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/alert';
+```
+
+```html
+<sp-alert tone="warning" variant="soft" dismissible>
+  <span slot="title">Storage almost full</span>
+  You have used 92% of your plan.
+  <button slot="actions" type="button">Upgrade</button>
+</sp-alert>
+```
+
+```js
+alert.addEventListener('dismiss', event => {
+  if (hasUnsavedWork) event.preventDefault();
+});
+```
+
+Title, description and actions are all optional, and each hides when empty. Whitespace between tags does not count as content.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `tone` | `tone` | `neutral` | `neutral`, `info`, `success`, `warning`, `danger`; reflected |
+| `variant` | `variant` | `soft` | `soft` tinted, `outline` bordered transparent, `solid` filled; reflected |
+| `dismissible` | `dismissible` | `false` | Shows a dismiss button; reflected |
+| `open` | `open` | `true` | Whether the alert is shown; reflected |
+| `alertRole` | `alert-role` | `auto` | `auto`, `alert`, `status` or `none`; reflected |
+| `noIcon` | `no-icon` | `false` | Hides the default tone glyph; a slotted icon still shows; reflected |
+| `toneLabel` | `tone-label` | tone name | Text name of the default glyph for assistive technology, English by default |
+| `dismissLabel` | `dismiss-label` | `Dismiss` | Accessible name of the dismiss button |
+
+`open` defaults to true, so hide the alert with the property (`alert.open = false` or `.open=${false}`) or by removing the `open` attribute after it connects. An absent attribute at parse time cannot be told apart from the default, and `open="false"` still counts as present. The component hides itself rather than removing itself from the DOM, and has no method to reopen beyond setting `open` again.
+
+Events: `dismiss` fires when the dismiss button is activated. It bubbles, is composed and is cancelable, with an empty `detail`. Call `preventDefault()` to keep the alert open; otherwise `open` becomes false. There is no event after the alert closes.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `icon` | Replaces the default tone glyph; mark a slotted `svg` `aria-hidden` |
+| `title` | Short heading |
+| default | Description |
+| `actions` | Buttons or links at the end of the alert, or below the text when narrow |
+
+Parts: `base` (carries the live-region role), `icon`, `content`, `title`, `description`, `actions` and `dismiss`. Actions sit at the end of the row and wrap below the text when the alert is narrow or the text is long.
+
+<StorybookEmbed story="components-alert--tones" title="Alert tones" height={460} />
+
+## Accessibility
+
+The container gets `role="alert"` for the danger tone and `role="status"` for every other tone, so only urgent notices interrupt a screen reader. Override with `alert-role`; `none` removes the role. Live regions announce content that changes after the element is in the page, so an alert present at load is not announced as new.
+
+The tone is never signalled by color alone: every tone but `neutral` shows a default glyph announced with a text name (for example "Information", "Success", "Warning", "Error"), and the title and description carry the message. The dismiss button is a native button named by `dismiss-label`, reached by Tab and activated by Enter or Space. The component does not move focus after dismissal, so manage focus yourself when the dismissed alert held it.
+
+## Theme ownership
+
+Spacing, type, radius and colors come from generated Spartan tokens, so Style, Appearance, Contrast, Hue, Density and a nested or inherited `dir` all apply. The container radius follows the Surface radius, and the dismiss button follows the Button style radius.
+
+<StorybookEmbed story="components-alert--theme-contract" title="Nested Alert themes and RTL" height={620} />
+
+- <StorybookLink story="components-alert--playground">Alert in Storybook</StorybookLink>
+- [WAI-ARIA APG Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)

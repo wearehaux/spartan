@@ -2,10 +2,10 @@ import { css } from 'lit';
 import { actionStyles } from '../shared/action.styles.js';
 
 // A pressed toggle is a button with a persistent state, so it reuses the shared action recipe for
-// shape, focus, hover, active and disabled, and adds the pressed surface. Heights, paddings, type and
-// icon sizes alias Button and Density variables, so Relaxed and Compact density change them. Sm and
-// Md follow the Button Small and Base tiers. Lg adds one spacing step on Base until a Toggle Density
-// role exists (see the token request). The Style collection owns the radius.
+// shape, focus, hover, active and disabled, and adds the pressed surface. Heights, paddings, type, icon
+// sizes, pressed colors and focus are Toggle Component tokens over Button and Density variables, so
+// Relaxed and Compact density change them. Sm and Md follow the Button Small and Base tiers. Lg adds one
+// spacing step on Md until a Toggle Density role exists. The Style collection owns the radius.
 export const toggleStyles = [
   actionStyles,
   css`
@@ -14,12 +14,16 @@ export const toggleStyles = [
     }
 
     button {
-      --_height: var(--sp-button-height-base);
-      --_pad: var(--sp-density-space-3);
+      --_height: var(--sp-toggle-height-md);
+      --_pad: var(--sp-toggle-padding-x-md);
       --_gap: var(--sp-density-control-gap);
-      --_icon: var(--sp-button-icon-size-base);
-      --_font: var(--sp-button-font-size-base);
-      --_line: var(--sp-button-line-height-base);
+      --_icon: var(--sp-toggle-icon-size-md);
+      --_font: var(--sp-toggle-font-size-md);
+      --_line: var(--sp-toggle-line-height-md);
+      --_focus-color: var(--sp-toggle-focus-color);
+      --_focus-radius: var(--sp-toggle-focus-radius);
+      --_focus-width: var(--sp-toggle-focus-width);
+      --_focus-offset: var(--sp-toggle-focus-offset);
       --_hit: calc((var(--_height) - var(--sp-size-min-target)) / 2);
 
       height: var(--_height);
@@ -31,19 +35,19 @@ export const toggleStyles = [
     }
 
     :host([size='sm']) button {
-      --_height: var(--sp-button-height-sm);
-      --_pad: var(--sp-density-space-2);
-      --_icon: var(--sp-button-icon-size-sm);
-      --_font: var(--sp-button-font-size-sm);
-      --_line: var(--sp-button-line-height-sm);
+      --_height: var(--sp-toggle-height-sm);
+      --_pad: var(--sp-toggle-padding-x-sm);
+      --_icon: var(--sp-toggle-icon-size-sm);
+      --_font: var(--sp-toggle-font-size-sm);
+      --_line: var(--sp-toggle-line-height-sm);
     }
 
     :host([size='lg']) button {
-      --_height: calc(var(--sp-button-height-base) + var(--sp-density-space-2));
-      --_pad: var(--sp-density-space-4);
-      --_icon: var(--sp-density-control-icon-size-large);
-      --_font: var(--sp-density-control-font-size-large);
-      --_line: var(--sp-density-control-line-height-large);
+      --_height: calc(var(--sp-toggle-height-md) + var(--sp-density-space-2));
+      --_pad: var(--sp-toggle-padding-x-lg);
+      --_icon: var(--sp-toggle-icon-size-lg);
+      --_font: var(--sp-toggle-font-size-lg);
+      --_line: var(--sp-toggle-line-height-lg);
     }
 
     /* The painted control can be smaller than the 44 px minimum target; an invisible layer grows the
@@ -100,30 +104,30 @@ export const toggleStyles = [
       --_color: var(--sp-style-button-secondary-foreground-default);
       --_color-hover: var(--sp-style-button-secondary-foreground-hover);
       --_color-active: var(--sp-style-button-secondary-foreground-pressed);
-      --_border: var(--sp-style-surface-border);
-      --_border-hover: var(--sp-color-border-strong);
-      --_border-active: var(--sp-color-border-strong);
+      --_border: var(--sp-toggle-outline-border-default);
+      --_border-hover: var(--sp-toggle-outline-border-hover);
+      --_border-active: var(--sp-toggle-outline-border-hover);
     }
 
     /* Pressed: the secondary active surface stays under hover and press, so the state never flickers
        back to the resting look. A neutral border keeps the state visible in high contrast. */
     :host([variant]) button[aria-pressed='true'] {
-      --_fill: var(--sp-color-secondary-active);
-      --_fill-hover: var(--sp-color-secondary-active);
-      --_fill-active: var(--sp-color-secondary-active);
-      --_color: var(--sp-color-foreground-default);
-      --_color-hover: var(--sp-color-foreground-default);
-      --_color-active: var(--sp-color-foreground-default);
+      --_fill: var(--sp-toggle-pressed-background);
+      --_fill-hover: var(--sp-toggle-pressed-background);
+      --_fill-active: var(--sp-toggle-pressed-background);
+      --_color: var(--sp-toggle-pressed-foreground);
+      --_color-hover: var(--sp-toggle-pressed-foreground);
+      --_color-active: var(--sp-toggle-pressed-foreground);
     }
 
     :host([variant='ghost']) button[aria-pressed='true'] {
-      --_border: var(--sp-color-border-default);
-      --_border-hover: var(--sp-color-border-default);
-      --_border-active: var(--sp-color-border-default);
+      --_border: var(--sp-toggle-pressed-border);
+      --_border-hover: var(--sp-toggle-pressed-border);
+      --_border-active: var(--sp-toggle-pressed-border);
     }
 
     :host([variant='outline']) button[aria-pressed='true'] {
-      --_border: var(--sp-color-border-strong);
+      --_border: var(--sp-toggle-pressed-border-outline);
     }
 
     /* Disabled keeps the pressed state readable: pressed is the disabled surface, resting is flat. */

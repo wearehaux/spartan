@@ -1,18 +1,22 @@
 import { css } from 'lit';
+import { durationOf, motionEasing } from '../shared/motion.js';
+
+const loop = motionEasing('loop');
 
 /*
- * Spinner geometry comes from the Density control icon sizes, so Relaxed and Compact density scale it.
- * Color is currentColor, so the spinner follows its container (button label, muted text, status color)
- * in every Style, color scheme, contrast and hue. Timings are local custom properties until a motion
- * token family exists (see the token request file for the proposed names).
+ * Spinner geometry comes from the Spinner Component tokens, which alias the Density control icon sizes,
+ * so Relaxed and Compact density scale it. Color is currentColor, so the spinner follows its container
+ * (button label, muted text, status color) in every Style, color scheme, contrast and hue. Cycle times
+ * are Spinner Component tokens and the dot and pulse curves use the Motion loop easing. The ring turns
+ * at a constant speed, so it keeps the plain linear keyword.
  */
 export const spinnerStyles = css`
   :host {
-    --_size: var(--sp-density-control-icon-size-base);
-    --_stroke: var(--sp-border-width-emphasis);
-    --_rotate-duration: 800ms;
-    --_dot-duration: 1200ms;
-    --_pulse-duration: 2000ms;
+    --_size: var(--sp-spinner-size-md);
+    --_stroke: var(--sp-spinner-stroke-width);
+    --_rotate-duration: ${durationOf('--sp-spinner-ring-duration')};
+    --_dot-duration: ${durationOf('--sp-spinner-dots-duration')};
+    --_pulse-duration: ${durationOf('--sp-spinner-reduced-motion-duration')};
     display: inline-flex;
     flex: none;
     vertical-align: middle;
@@ -20,8 +24,8 @@ export const spinnerStyles = css`
     line-height: 1;
   }
 
-  :host([size='sm']) { --_size: var(--sp-density-control-icon-size-small); }
-  :host([size='lg']) { --_size: var(--sp-density-control-icon-size-large); }
+  :host([size='sm']) { --_size: var(--sp-spinner-size-sm); }
+  :host([size='lg']) { --_size: var(--sp-spinner-size-lg); }
   :host([hidden]) { display: none; }
 
   * { box-sizing: border-box; }
@@ -63,7 +67,7 @@ export const spinnerStyles = css`
     block-size: calc(var(--_size) / 4);
     border-radius: var(--sp-radius-pill);
     background: currentColor;
-    animation: bounce var(--_dot-duration) ease-in-out infinite;
+    animation: bounce var(--_dot-duration) ${loop} infinite;
   }
 
   .dot:nth-child(2) { animation-delay: calc(var(--_dot-duration) / -6); }
@@ -99,11 +103,11 @@ export const spinnerStyles = css`
   /* Reduced motion: no rotation or movement. A slow opacity pulse keeps the busy signal. */
   @media (prefers-reduced-motion: reduce) {
     .ring {
-      animation: pulse var(--_pulse-duration) ease-in-out infinite;
+      animation: pulse var(--_pulse-duration) ${loop} infinite;
     }
 
     .dot {
-      animation: pulse var(--_pulse-duration) ease-in-out infinite;
+      animation: pulse var(--_pulse-duration) ${loop} infinite;
     }
 
     .dot:nth-child(2) { animation-delay: calc(var(--_pulse-duration) / -6); }

@@ -46,6 +46,18 @@ test('published docs reference only Storybook stories that exist in the stories 
     ['packages/components/src/components/switch/sp-switch.stories.ts', 'components-switch'],
     ['packages/components/src/components/select/sp-select.stories.ts', 'components-select'],
     ['packages/components/src/components/dropdown-menu/sp-dropdown-menu.stories.ts', 'components-dropdown-menu'],
+    ['packages/components/src/components/badge/sp-badge.stories.ts', 'components-badge'],
+    ['packages/components/src/components/avatar/sp-avatar.stories.ts', 'components-avatar'],
+    ['packages/components/src/components/skeleton/sp-skeleton.stories.ts', 'components-skeleton'],
+    ['packages/components/src/components/spinner/sp-spinner.stories.ts', 'components-spinner'],
+    ['packages/components/src/components/kbd/sp-kbd.stories.ts', 'components-kbd'],
+    ['packages/components/src/components/separator/sp-separator.stories.ts', 'components-separator'],
+    ['packages/components/src/components/tabs/sp-tabs.stories.ts', 'components-tabs'],
+    ['packages/components/src/components/segmented-control/sp-segmented-control.stories.ts', 'components-segmented-control'],
+    ['packages/components/src/components/toggle/sp-toggle.stories.ts', 'components-toggle'],
+    ['packages/components/src/components/slider/sp-slider.stories.ts', 'components-slider'],
+    ['packages/components/src/components/accordion/sp-accordion.stories.ts', 'components-accordion'],
+    ['packages/components/src/components/alert/sp-alert.stories.ts', 'components-alert'],
     ['packages/components/src/foundations/theme-contract/theme-contract.stories.ts', 'foundations-theme-contract'],
   ]) {
     for (const [, name] of (await readFile(path.join(root, file), 'utf8')).matchAll(/^export const (\w+): Story/gm)) {

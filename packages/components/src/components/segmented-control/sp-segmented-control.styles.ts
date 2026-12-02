@@ -1,16 +1,17 @@
 import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
+import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // A compact track with a raised indicator that slides behind the checked item.
 // Heights, type, icon sizes and gaps come from the Button size roles, so Relaxed and Compact density
 // scale them with every Button beside the control. The track and indicator corners follow the active
-// Style through the Button radius. The indicator uses the Field elevation recipe, so a Style with no
-// elevation draws a flat indicator that the border still separates from the track. Color uses
-// Semantic roles, so scheme, contrast and hue apply; selection stays brand-independent.
+// Style through the Segmented Control radius role. The indicator uses the shared raised-control
+// elevation, so a Style with no elevation draws a flat indicator that the border still separates from
+// the track. Color uses Semantic roles through Segmented Control Component tokens, so scheme, contrast
+// and hue apply; selection stays brand-independent. The slide uses the Motion base duration and
+// standard easing.
 // Layout uses logical properties and an inherited `dir` mirrors the order. The indicator is placed
 // with ui-sdk's measured `left`, which is a physical offset and stays correct in RTL.
-// The local custom properties below are the proposed component tokens (see the token request),
-// mapped to existing variables until they exist.
 export const segmentedControlStyles = css`
   :host {
     --_height: var(--sp-button-height-base);
@@ -19,17 +20,18 @@ export const segmentedControlStyles = css`
     --_icon-size: var(--sp-button-icon-size-base);
     --_padding-x: var(--sp-button-padding-x-base);
     --_gap: var(--sp-density-control-gap);
-    --_inset: var(--sp-density-space-0-5);
-    --_track-radius: min(var(--sp-style-button-radius), calc(var(--_height) / 2));
+    --_inset: var(--sp-segmented-control-inset);
+    --_track-radius: min(var(--sp-style-segmented-control-radius), calc(var(--_height) / 2));
     --_item-radius: max(0px, calc(var(--_track-radius) - var(--_inset)));
-    --_track-fill: var(--sp-color-surface-muted);
-    --_track-line: var(--sp-color-border-default);
-    --_indicator-fill: var(--sp-color-surface-default);
-    --_indicator-line: var(--sp-color-border-default);
-    --_text: var(--sp-color-foreground-muted);
-    --_text-hover: var(--sp-color-foreground-default);
-    --_text-checked: var(--sp-color-foreground-default);
-    --_motion: 200ms;
+    --_track-fill: var(--sp-segmented-control-track-fill);
+    --_track-line: var(--sp-segmented-control-track-border);
+    --_indicator-fill: var(--sp-segmented-control-indicator-fill);
+    --_indicator-line: var(--sp-segmented-control-indicator-border);
+    --_text: var(--sp-segmented-control-text-default);
+    --_text-hover: var(--sp-segmented-control-text-hover);
+    --_text-checked: var(--sp-segmented-control-text-checked);
+    --_motion: ${motionDuration('base')};
+    --_ease: ${motionEasing('standard')};
 
     display: inline-grid;
     gap: var(--sp-space-control-gap);
@@ -49,7 +51,7 @@ export const segmentedControlStyles = css`
   }
 
   :host([size='lg']) {
-    --_height: var(--sp-button-height-lg);
+    --_height: var(--sp-segmented-control-height-lg);
     --_font-size: var(--sp-density-control-font-size-large);
     --_line-height: var(--sp-density-control-line-height-large);
     --_icon-size: var(--sp-density-control-icon-size-large);
@@ -118,10 +120,10 @@ export const segmentedControlStyles = css`
     border: var(--sp-border-width-default) solid var(--_indicator-line);
     border-radius: var(--_item-radius);
     background: var(--_indicator-fill);
-    box-shadow: ${elevationShadow('field')};
+    box-shadow: ${elevationShadow('raised')};
     transition-property: top, left, width, height;
     transition-duration: var(--_motion);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--_ease);
     pointer-events: none;
   }
 
@@ -154,7 +156,7 @@ export const segmentedControlStyles = css`
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition: color var(--_motion) ease-out;
+    transition: color var(--_motion) var(--_ease);
   }
 
   :host([full-width]) .item {
