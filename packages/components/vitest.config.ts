@@ -13,8 +13,9 @@ const dirname =
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   // Pre-bundle new Lit directives so a cold browser test run does not reload
-  // the test modules midway through Vitest's suite collection.
-  optimizeDeps: { include: ['lit/directives/if-defined.js', 'lit/directives/live.js'] },
+  // the test modules midway through Vitest's suite collection. The ui-sdk
+  // entries are loaded lazily, so list them for the same reason.
+  optimizeDeps: { include: ['lit/directives/if-defined.js', 'lit/directives/live.js', 'lit/static-html.js', '@ui-sdk/web/accordion', '@ui-sdk/web/button', '@ui-sdk/web/checkbox', '@ui-sdk/web/input', '@ui-sdk/web/segmented-control', '@ui-sdk/web/separator', '@ui-sdk/web/slider', '@ui-sdk/web/switch', '@ui-sdk/web/tabs', '@ui-sdk/web/textarea', '@ui-sdk/web/toggle'] },
   test: {
     projects: [
       {
