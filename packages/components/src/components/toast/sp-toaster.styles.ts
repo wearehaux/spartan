@@ -1,8 +1,8 @@
 import { css } from 'lit';
-import { durationOf, motionDuration, motionEasing } from '../shared/motion.js';
+import { durationOf, motionEasing } from '../shared/motion.js';
 import { elevationShadow } from '../shared/elevation.js';
 
-const ease = motionEasing('standard');
+const standard = motionEasing('standard');
 
 // Styling for the `ui-toast-region` tree that `sp-toaster` renders in its own shadow root.
 //
@@ -10,34 +10,47 @@ const ease = motionEasing('standard');
 // reach a shadow root, and the region is a `popover="manual"` element whose UA styles (centered, bordered,
 // opaque) apply instead. This sheet therefore does both jobs: it resets the popover and places the region.
 //
-// Token use: surface, border, radius and the two-layer overlay shadow follow the Style collection (Atlas
+// Token use: width, padding, gaps, stack peek and scale step, the surface (radius, fill, border), the icon,
+// the close control, the action button, the loading ring and the move and fade durations are Toast Component
+// tokens. The surface, border, radius and the two-layer overlay shadow follow the Style collection (Atlas
 // draws a border, Helios adds a shadow). Type uses the label and body-small roles, the action is a small
 // Button recipe from the Style button tokens, and the close control matches Icon Button extra small. Padding,
-// gaps and icon size are Density roles, so Compact density tightens the whole stack. The spinner reuses the
-// Spinner geometry and timing tokens. Missing Component tokens are local `--_` aliases, listed in the token
-// request for sp-toaster.
+// gaps and icon size alias Density roles, so Compact density tightens the whole stack. The spinner ring
+// aliases the Spinner geometry and timing tokens.
 //
 // Layout uses logical properties, so an inherited or nested `dir` mirrors the region, the icon and the
 // buttons. Region placement is the only physical-feeling rule (safe-area insets) and takes the larger side.
 export const toasterStyles = css`
   :host {
-    --_edge: var(--sp-density-space-4);
-    --_peek: var(--sp-density-space-3);
-    --_width: calc(var(--sp-popover-width) + var(--sp-density-space-16));
-    --_pad-x: var(--sp-density-space-4);
-    --_pad-y: var(--sp-density-space-3);
-    --_gap: var(--sp-density-space-3);
-    --_radius: var(--sp-surface-radius);
-    --_icon-size: var(--sp-button-icon-size-sm);
-    --_close-size: var(--sp-icon-button-size-xs);
-    --_close-icon: var(--sp-icon-button-icon-size-xs);
-    --_action-height: var(--sp-button-height-sm);
-    --_action-pad: var(--sp-button-padding-x-sm);
-    --_stroke: var(--sp-spinner-stroke-width);
-    --_spin: ${durationOf('--sp-spinner-ring-duration')};
-    --_pulse: ${durationOf('--sp-spinner-reduced-motion-duration')};
-    --_move: ${motionDuration('slow')};
-    --_fade: ${motionDuration('base')};
+    --_edge: var(--sp-toast-viewport-inset);
+    --_peek: var(--sp-toast-stack-peek);
+    --_scale-step: var(--sp-toast-stack-scale-step);
+    --_width: var(--sp-toast-width);
+    --_pad-x: var(--sp-toast-padding-x);
+    --_pad-y: var(--sp-toast-padding-y);
+    --_gap: var(--sp-toast-gap);
+    --_content-gap: var(--sp-toast-content-gap);
+    --_radius: var(--sp-toast-radius);
+    --_background: var(--sp-toast-background);
+    --_border: var(--sp-toast-border);
+    --_border-width: var(--sp-toast-border-width);
+    --_foreground: var(--sp-toast-foreground);
+    --_muted: var(--sp-toast-description-foreground);
+    --_icon-size: var(--sp-toast-icon-size);
+    --_close-size: var(--sp-toast-close-size);
+    --_close-icon: var(--sp-toast-close-icon-size);
+    --_close-foreground: var(--sp-toast-close-foreground);
+    --_close-hover-foreground: var(--sp-toast-close-hover-foreground);
+    --_action-height: var(--sp-toast-action-height);
+    --_action-pad: var(--sp-toast-action-padding-x);
+    --_stroke: var(--sp-toast-spinner-stroke-width);
+    --_focus-color: var(--sp-toast-focus-color);
+    --_focus-width: var(--sp-toast-focus-width);
+    --_focus-offset: var(--sp-toast-focus-offset);
+    --_spin: ${durationOf('--sp-toast-spinner-duration')};
+    --_pulse: ${durationOf('--sp-toast-spinner-reduced-motion-duration')};
+    --_move: ${durationOf('--sp-toast-move-duration')};
+    --_fade: ${durationOf('--sp-toast-fade-duration')};
     --_title-line: calc(var(--sp-type-label-size) * var(--sp-type-label-line-height));
     --_body-line: calc(var(--sp-type-body-small-size) * var(--sp-type-body-small-line-height));
 
@@ -68,7 +81,7 @@ export const toasterStyles = css`
     overflow: visible;
     background: none;
     color: inherit;
-    transition: block-size var(--_move) ${ease};
+    transition: block-size var(--_move) ${standard};
   }
 
   ui-toast-region[data-side='top'] {
@@ -120,10 +133,10 @@ export const toasterStyles = css`
     padding-block: var(--_pad-y);
     padding-inline: var(--_pad-x);
     overflow: hidden;
-    border: var(--sp-surface-border-width) solid var(--sp-surface-border);
+    border: var(--_border-width) solid var(--_border);
     border-radius: var(--_radius);
-    background: var(--sp-surface-background);
-    color: var(--sp-color-foreground-default);
+    background: var(--_background);
+    color: var(--_foreground);
     box-shadow: ${elevationShadow('popover')};
     font-family: var(--sp-type-body-small-family), system-ui, sans-serif;
     font-size: var(--sp-type-body-small-size);
@@ -131,11 +144,11 @@ export const toasterStyles = css`
     line-height: var(--sp-type-body-small-line-height);
     letter-spacing: var(--sp-type-body-small-letter-spacing);
     translate: var(--toast-swipe-x, 0px) calc(var(--_y) + var(--toast-swipe-y, 0px));
-    scale: calc(1 - var(--toast-index, 0) * 0.05);
+    scale: calc(1 - var(--toast-index, 0) * var(--_scale-step));
     transform-origin: 50% calc(50% - var(--_dir) * 50%);
     transition-property: translate, scale, opacity, block-size;
     transition-duration: var(--_move), var(--_move), var(--_fade), var(--_move);
-    transition-timing-function: ${ease};
+    transition-timing-function: ${standard};
     user-select: none;
     -webkit-user-select: none;
     outline: none;
@@ -150,8 +163,8 @@ export const toasterStyles = css`
   }
 
   ui-toast:focus-visible {
-    outline: var(--sp-button-focus-width) solid var(--sp-button-focus-color);
-    outline-offset: var(--sp-button-focus-offset);
+    outline: var(--_focus-width) solid var(--_focus-color);
+    outline-offset: var(--_focus-offset);
   }
 
   /* A toast without a title starts its text on the description's line. */
@@ -169,7 +182,7 @@ export const toasterStyles = css`
   }
 
   ui-toast > * {
-    transition: opacity var(--_fade) ${ease};
+    transition: opacity var(--_fade) ${standard};
   }
 
   ui-toast[data-expanded] {
@@ -282,7 +295,7 @@ export const toasterStyles = css`
   .content {
     display: grid;
     flex: 1 1 0;
-    gap: var(--sp-density-space-1);
+    gap: var(--_content-gap);
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
@@ -309,7 +322,7 @@ export const toasterStyles = css`
   }
 
   ui-toast-description {
-    color: var(--sp-color-foreground-muted);
+    color: var(--_muted);
   }
 
   ui-toast-title + ui-toast-description {
@@ -387,7 +400,7 @@ export const toasterStyles = css`
     border: 0;
     border-radius: var(--sp-style-button-radius);
     background: transparent;
-    color: var(--sp-color-foreground-muted);
+    color: var(--_close-foreground);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
@@ -401,7 +414,7 @@ export const toasterStyles = css`
   @media (hover: hover) {
     ui-toast-close button:hover {
       background: color-mix(in srgb, currentColor 12%, transparent);
-      color: var(--sp-color-foreground-default);
+      color: var(--_close-hover-foreground);
     }
   }
 
@@ -411,8 +424,8 @@ export const toasterStyles = css`
 
   ui-toast-action button:focus-visible,
   ui-toast-close button:focus-visible {
-    outline: var(--sp-button-focus-width) solid var(--sp-button-focus-color);
-    outline-offset: var(--sp-button-focus-offset);
+    outline: var(--_focus-width) solid var(--_focus-color);
+    outline-offset: var(--_focus-offset);
   }
 
   /* The visible control stays Density sized; its hit area grows to the minimum target. */

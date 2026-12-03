@@ -1,0 +1,148 @@
+---
+title: Popover
+description: A click-triggered panel anchored to its trigger for interactive content, built on ui-sdk Popover with placement, arrow, modal mode and cancelable open events.
+---
+
+`sp-popover` opens a floating panel from a trigger when it is pressed. The panel can hold arbitrary interactive content such as a form, a list of options or a short set of actions. The whole ui-sdk popover tree renders in the element's shadow root, and ui-sdk owns the top layer, placement with flip and shift, focus entry, Tab handling and dismissal.
+
+Use a Popover when a person must act on the content. A passive label belongs in a [Tooltip](/docs/components/tooltip), a hover-opened preview in a [Hover Card](/docs/components/hover-card), a list of commands in a [Dropdown Menu](/docs/components/dropdown-menu), and a task that needs the whole page's attention in a [Dialog](/docs/components/dialog).
+
+<StorybookEmbed story="components-popover--playground" title="Popover playground" height={420} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/popover';
+```
+
+```html
+<sp-popover label="Share this document" placement="bottom-start">
+  <sp-button>Share</sp-button>
+  <div slot="content">
+    <strong>Share this document</strong>
+    <p>Anyone with the link can view it.</p>
+    <sp-button variant="secondary" data-popover-close>Cancel</sp-button>
+    <sp-button data-popover-close>Copy link</sp-button>
+  </div>
+</sp-popover>
+```
+
+The default slot is the trigger, usually an `sp-button` or a native button. The `content` slot is the panel. Open state is uncontrolled: pressing the trigger opens it, and the panel closes on Escape, an outside press, a `data-popover-close` element or focus leaving it.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `open` | `open` | `false` | Whether the panel is showing; reflected; setting it from script fires no event |
+| `placement` | `placement` | `bottom` | A side (`top`, `right`, `bottom`, `left`, `start`, `end`) optionally followed by `-start`, `-center` or `-end`; flips or shifts when it does not fit; reflected |
+| `offset` | `offset` | `8` | Gap between the trigger and the panel in pixels; reflected |
+| `arrow` | `arrow` | `false` | Shows an arrow that points at the trigger from the side the panel landed on; reflected |
+| `modal` | `modal` | `false` | Makes the page inert, locks scrolling and wraps Tab inside the panel; reflected |
+| `ignoreOutsidePress` | `ignore-outside-press` | `false` | An outside press no longer closes it, and `sp-open-change` does not fire for it; reflected |
+| `ignoreEscape` | `ignore-escape` | `false` | Escape no longer closes it, and `sp-open-change` does not fire for it; reflected |
+| `label` | `label` | `''` | Accessible name of the panel; set it, because slotted content gives ui-sdk no title to use; reflected |
+
+Methods: `show()` and `hide()` open and close like setting `open`, with no event. `focus()` moves focus to the trigger's control.
+
+Any slotted element with a `data-popover-close` attribute closes the popover when pressed, with the reason `close-press`.
+
+Events: `sp-open-change` bubbles, is composed and is cancelable. It fires for every person-driven change with `detail` `{ open, reason, event }`, where `reason` is one of `trigger-press`, `escape-key`, `outside-press`, `focus-out`, `close-press`, `back`, `shortcut` or `swipe`, and `event` is the DOM event behind it when there is one. Call `preventDefault()` to veto the change, which is how to control the popover: cancel, validate, then set `open` yourself. Script changes never produce an `imperative` reason because they fire nothing.
+
+```js
+popover.addEventListener('sp-open-change', event => {
+  if (!event.detail.open && formIsDirty(popover)) event.preventDefault();
+});
+```
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | The trigger |
+| `content` | The panel content; keep it in one or more elements that carry `slot="content"` |
+
+Parts: `trigger` (the wrapper that is also the anchor), `panel` (the floating surface), `body` (the scrolling content area) and `arrow`. Long content scrolls inside `body`, so the arrow can sit outside the panel edge.
+
+<StorybookEmbed story="components-popover--arrow" title="Popover arrow" height={420} />
+
+## Recipes
+
+### Popover with a form
+
+Put a short form in the panel for a quick edit that does not deserve a page: renaming a view, setting a due date, adding a tag. Use `sp-input` for fields, and close the panel from your own handler once the change is saved.
+
+```html
+<sp-popover label="Rename view" placement="bottom-start">
+  <sp-button variant="secondary">Rename</sp-button>
+  <form slot="content" id="rename">
+    <sp-input label="View name" name="name" value="Open invoices"></sp-input>
+    <sp-button variant="secondary" data-popover-close>Cancel</sp-button>
+    <sp-button type="submit">Save</sp-button>
+  </form>
+</sp-popover>
+```
+
+```js
+rename.addEventListener('submit', async event => {
+  event.preventDefault();
+  await saveView(new FormData(rename));
+  popover.open = false;
+});
+```
+
+Focus moves into the panel when it opens, and typing or pressing inside never dismisses it. Setting `open = false` from script takes focus back to the trigger only when focus was inside the panel. Add `ignore-outside-press` for a form that would lose work if a stray click closed it, and give the person an explicit Cancel.
+
+<StorybookEmbed story="components-popover--form" title="Popover with a form" height={420} />
+
+### Filter or options panel
+
+A panel of checkboxes or radios that applies a filter works the same way. Listen for the field events inside the panel, apply the filter live, and leave the panel open until the person dismisses it. If closing should discard unapplied choices, cancel the `sp-open-change` for the reasons `outside-press` and `focus-out` and ask first.
+
+## Accessibility and keyboard
+
+The panel has `role="dialog"` and is named by `label`. The trigger's real control (the inner button of an `sp-button`) gets `aria-haspopup="dialog"` and `aria-expanded`, and `aria-controls` points at the slotted content while it is open. The wrapper element ui-sdk writes those attributes on has them removed because they would be invalid there.
+
+| Input | Behavior |
+| --- | --- |
+| Enter, Space on the trigger | Opens the panel and moves focus into it |
+| Escape | Closes it and returns focus to the trigger, unless `ignore-escape` is set |
+| Tab, Shift+Tab inside | Moves through the panel; with `modal` it wraps at the ends |
+| Tab past the last control | Non-modal: focus leaves, the panel closes and focus continues naturally |
+| Shift+Tab from the first control | Closes the panel and returns focus to the trigger |
+| `data-popover-close` element | Closes it and returns focus to the trigger |
+
+Without `modal`, the page stays usable and focus leaving the panel closes it. With `modal`, the rest of the page is inert, page scrolling is locked and Tab wraps.
+
+Known limits:
+
+- ui-sdk only handles Tab for keys whose target sits inside its content element in the DOM, and slotted content does not. A modal popover therefore wraps Tab in the element itself, and Shift+Tab out of the first control is detected from the key press because ui-sdk reports it as a plain `focus-out`.
+- A pointer press on a focusable element outside reaches ui-sdk as `focus-out`, so `ignore-outside-press` also covers that.
+- Always set `label`. Without it the panel has no accessible name.
+- ui-sdk places the panel with CSS anchor positioning where the browser supports it and falls back to script positioning otherwise. Spartan's automated tests run in Chromium only, so other engines are not covered by them.
+
+<StorybookEmbed story="components-popover--focus-management" title="Popover focus management" height={420} />
+
+## Theme ownership
+
+The panel is a Surface: Style owns its radius, fill, border and lift, so Atlas, Selene, Helios and Ares change its shape, fill and shadow weight (only Helios draws an overlay shadow, and Ares uses the strong, thicker border). Density, color scheme, contrast and hue apply through generated tokens. Body type follows the body role, and layout uses logical properties, so an inherited or nested `dir` mirrors the panel and its arrow. Enter and exit use the fast Motion duration with the standard easing, and reduced motion turns the transition off.
+
+<StorybookEmbed story="components-popover--theme-contract" title="Nested Popover themes and RTL" height={560} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-popover-width` | Panel width, 288px |
+| `--sp-popover-padding` | Panel padding, 16px |
+| `--sp-popover-radius` | Surface radius from Style |
+| `--sp-popover-background`, `--sp-popover-border`, `--sp-popover-border-width` | Surface fill, border color and width from Style |
+| `--sp-popover-foreground` | Text color |
+| `--sp-popover-arrow-size` | Arrow, 8px |
+| `--sp-popover-scale-from` | Enter and exit starting scale (0.96), shared with Tooltip, Hover Card and Dialog |
+| `--sp-popover-shadow`, `--sp-popover-shadow-offset-y`, `--sp-popover-shadow-blur` and the `-ambient` companions | Overlay shadow, from Style; this family also lifts Tooltip, Hover Card, Dialog, Drawer and Toast |
+
+The offset (8) is a property default, not a token.
+
+- <StorybookLink story="components-popover--playground">Popover in Storybook</StorybookLink>
+- [WAI-ARIA APG Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)

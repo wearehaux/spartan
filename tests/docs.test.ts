@@ -58,6 +58,12 @@ test('published docs reference only Storybook stories that exist in the stories 
     ['packages/components/src/components/slider/sp-slider.stories.ts', 'components-slider'],
     ['packages/components/src/components/accordion/sp-accordion.stories.ts', 'components-accordion'],
     ['packages/components/src/components/alert/sp-alert.stories.ts', 'components-alert'],
+    ['packages/components/src/components/tooltip/sp-tooltip.stories.ts', 'components-tooltip'],
+    ['packages/components/src/components/popover/sp-popover.stories.ts', 'components-popover'],
+    ['packages/components/src/components/dialog/sp-dialog.stories.ts', 'components-dialog'],
+    ['packages/components/src/components/drawer/sp-drawer.stories.ts', 'components-drawer'],
+    ['packages/components/src/components/toast/sp-toast.stories.ts', 'components-toast'],
+    ['packages/components/src/components/hover-card/sp-hover-card.stories.ts', 'components-hover-card'],
     ['packages/components/src/foundations/theme-contract/theme-contract.stories.ts', 'foundations-theme-contract'],
   ]) {
     for (const [, name] of (await readFile(path.join(root, file), 'utf8')).matchAll(/^export const (\w+): Story/gm)) {

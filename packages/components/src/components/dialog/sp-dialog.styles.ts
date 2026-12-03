@@ -2,10 +2,11 @@ import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
 import { motionDuration, motionEasing } from '../shared/motion.js';
 
-// Dialog. The surface is the Surface family (background, border, radius, content padding, so Style and
-// Density apply) lifted with the overlay elevation recipe through the Popover shadow tokens. The width
-// steps come from the Dialog maximum width, the dim from the Dialog backdrop color, and the sheet corner
-// from the drawer radius. Type is the type roles and colors are Semantic roles, so scheme, contrast and
+// Dialog. The surface is the Dialog Component tokens over the Surface family (background, border, radius,
+// content padding, so Style and Density apply) lifted with the overlay elevation recipe through the Popover
+// shadow tokens. The width steps come from the Dialog maximum width tokens, the dim from the Dialog backdrop
+// color, the sheet corner from the Dialog sheet radius (the drawer radius), and the enter scale from the
+// Dialog enter scale (the Motion overlay scale). Type is the type roles and colors are Semantic roles, so scheme, contrast and
 // hue apply. Layout uses logical properties, so `dir="rtl"` mirrors the close button and footer.
 //
 // ui-sdk puts the content in the browser's top layer and keeps it `display: none` until it opens. Entry
@@ -18,19 +19,23 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 export const dialogStyles = css`
   :host {
     --_width: var(--sp-dialog-max-width-default);
-    --_inset: var(--sp-space-stack-gap);
-    --_padding: var(--sp-surface-content-padding);
-    --_gap: var(--sp-space-stack-gap);
-    --_radius: var(--sp-surface-radius);
-    --_sheet-radius: var(--sp-radius-drawer);
-    --_background: var(--sp-surface-background);
-    --_border: var(--sp-surface-border);
-    --_border-width: var(--sp-surface-border-width);
-    --_color: var(--sp-color-foreground-default);
-    --_muted: var(--sp-color-foreground-muted);
+    --_inset: var(--sp-dialog-inset);
+    --_padding: var(--sp-dialog-padding);
+    --_gap: var(--sp-dialog-gap);
+    --_header-gap: var(--sp-dialog-header-gap);
+    --_footer-gap: var(--sp-dialog-footer-gap);
+    --_close-inset: var(--sp-dialog-close-inset);
+    --_close-size: var(--sp-dialog-close-size);
+    --_radius: var(--sp-dialog-radius);
+    --_sheet-radius: var(--sp-dialog-sheet-radius);
+    --_background: var(--sp-dialog-background);
+    --_border: var(--sp-dialog-border);
+    --_border-width: var(--sp-dialog-border-width);
+    --_color: var(--sp-dialog-foreground);
+    --_muted: var(--sp-dialog-description-foreground);
     --_backdrop: var(--sp-dialog-backdrop-default);
-    --_enter-scale: 0.96;
-    --_enter-offset: var(--sp-space-stack-gap);
+    --_enter-scale: var(--sp-dialog-enter-scale);
+    --_enter-offset: var(--sp-dialog-enter-offset);
     --_duration: ${motionDuration('base')};
     --_duration-exit: ${motionDuration('fast')};
     --_ease: ${motionEasing('standard')};
@@ -39,8 +44,8 @@ export const dialogStyles = css`
   }
 
   :host([hidden]) { display: none; }
-  :host([size='sm']) { --_width: calc(var(--sp-dialog-max-width-default) * 0.75); }
-  :host([size='lg']) { --_width: calc(var(--sp-dialog-max-width-default) * 1.5); }
+  :host([size='sm']) { --_width: var(--sp-dialog-max-width-sm); }
+  :host([size='lg']) { --_width: var(--sp-dialog-max-width-lg); }
 
   * { box-sizing: border-box; }
 
@@ -110,9 +115,9 @@ export const dialogStyles = css`
 
   .header {
     display: grid;
-    gap: var(--sp-space-control-gap);
+    gap: var(--_header-gap);
     /* Leave the corner to the close button so a long title never runs under it. */
-    padding-inline-end: calc(var(--sp-icon-button-size-sm) + var(--sp-space-control-gap));
+    padding-inline-end: calc(var(--_close-size) + var(--_close-inset));
     min-inline-size: 0;
   }
   .header[hidden], .footer[hidden] { display: none; }
@@ -121,7 +126,7 @@ export const dialogStyles = css`
 
   .title {
     margin: 0;
-    color: var(--sp-color-foreground-default);
+    color: var(--_color);
     font-family: var(--sp-type-title-family), system-ui, sans-serif;
     font-size: var(--sp-type-title-size);
     font-weight: var(--sp-type-title-weight);
@@ -154,13 +159,13 @@ export const dialogStyles = css`
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--sp-space-control-gap);
+    gap: var(--_footer-gap);
   }
 
   .close {
     position: absolute;
-    inset-block-start: var(--sp-space-control-gap);
-    inset-inline-end: var(--sp-space-control-gap);
+    inset-block-start: var(--_close-inset);
+    inset-inline-end: var(--_close-inset);
   }
 
   /* Narrow: the component sets data-narrow from matchMedia('(width <= 40em)'). */

@@ -2,9 +2,9 @@ import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
 import { motionDuration, motionEasing } from '../shared/motion.js';
 
-// Popover. The panel is a Surface (Style owns its radius, fill, border and outline) lifted with the
-// popover Elevation role, which is the overlay shadow, so Atlas, Selene, Helios and Ares change its
-// shape and weight. Width and padding are Popover Component tokens. Type follows the body role, colors
+// Popover. The panel is a Surface (Style owns its radius, fill, border and outline through the Popover
+// Component tokens) lifted with the popover Elevation role, which is the overlay shadow, so Atlas, Selene,
+// Helios and Ares change its shape and weight. Width, padding, surface and arrow are Popover Component tokens. Type follows the body role, colors
 // are Semantic roles, and the enter and exit use the Motion fast duration and standard easing, off under
 // reduced motion. ui-sdk writes position, inset and margin; this file never sets them. Layout uses
 // logical properties so an inherited or nested `dir` mirrors the panel and its arrow.
@@ -12,13 +12,13 @@ export const popoverStyles = css`
   :host {
     --_width: var(--sp-popover-width);
     --_padding: var(--sp-popover-padding);
-    --_radius: var(--sp-surface-radius);
-    --_background: var(--sp-surface-background);
-    --_border: var(--sp-surface-border);
-    --_border-width: var(--sp-surface-border-width);
-    --_foreground: var(--sp-color-foreground-default);
-    --_arrow-size: 8px;
-    --_scale-from: 0.96;
+    --_radius: var(--sp-popover-radius);
+    --_background: var(--sp-popover-background);
+    --_border: var(--sp-popover-border);
+    --_border-width: var(--sp-popover-border-width);
+    --_foreground: var(--sp-popover-foreground);
+    --_arrow-size: var(--sp-popover-arrow-size);
+    --_scale-from: var(--sp-popover-scale-from);
     --_duration: ${motionDuration('fast')};
     --_ease: ${motionEasing('standard')};
 

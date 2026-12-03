@@ -5,8 +5,9 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // Drawer. ui-sdk lays its parts out with a document stylesheet that cannot reach this shadow root, so the
 // viewport, backdrop and sheet geometry are written here. ui-sdk still owns the top layer, the translate
 // and the backdrop opacity (spring motion, fading under reduced motion), so none of those are styled.
-// Width comes from the Density drawer width roles, the surface from the Style surface recipe, the dim from
-// the drawer backdrop role, and the lift from the overlay elevation. `data-side` is the physical edge, with
+// Width comes from the Drawer size tokens (the Density drawer width roles), the surface from the Drawer
+// Component tokens over the Style surface recipe, the dim from the Drawer backdrop token (the drawer backdrop
+// role), and the lift from the overlay elevation through the Popover shadow tokens. `data-side` is the physical edge, with
 // start and end already resolved for the writing direction, so corners and margins are physical on purpose
 // and a `dir="rtl"` drawer opens from the right without a second rule. Everything inside the sheet uses
 // logical properties.
@@ -14,26 +15,34 @@ const overlay = elevationShadow('popover');
 
 export const drawerStyles = css`
   :host {
-    --_background: var(--sp-surface-background);
-    --_border-color: var(--sp-surface-border);
-    --_border-width: var(--sp-surface-border-width);
-    --_radius: var(--sp-surface-radius);
-    --_backdrop: var(--sp-color-backdrop-drawer);
-    --_padding: var(--sp-surface-content-padding);
-    --_gap: var(--sp-space-stack-gap);
-    --_title-gap: var(--sp-density-space-1);
-    --_width-small: var(--sp-density-drawer-width-small);
-    --_width-medium: var(--sp-density-drawer-width-medium);
-    --_width-large: var(--sp-density-drawer-width-large);
-    --_edge-gap: var(--sp-density-space-12);
-    --_close-size: var(--sp-density-control-height-small);
-    --_close-icon: var(--sp-density-control-icon-size-base);
-    --_close-radius: var(--sp-style-selection-radius);
-    --_grip-width: var(--sp-density-space-10);
-    --_grip-height: var(--sp-density-space-1);
-    --_focus-color: var(--sp-button-focus-color);
-    --_focus-width: var(--sp-button-focus-width);
-    --_focus-offset: var(--sp-button-focus-offset);
+    --_background: var(--sp-drawer-background);
+    --_border-color: var(--sp-drawer-border);
+    --_border-width: var(--sp-drawer-border-width);
+    --_radius: var(--sp-drawer-radius);
+    --_foreground: var(--sp-drawer-foreground);
+    --_muted: var(--sp-drawer-description-foreground);
+    --_backdrop: var(--sp-drawer-backdrop);
+    --_padding: var(--sp-drawer-padding);
+    --_gap: var(--sp-drawer-gap);
+    --_title-gap: var(--sp-drawer-title-gap);
+    --_footer-gap: var(--sp-drawer-footer-gap);
+    --_width-small: var(--sp-drawer-size-small);
+    --_width-medium: var(--sp-drawer-size-medium);
+    --_width-large: var(--sp-drawer-size-large);
+    --_edge-gap: var(--sp-drawer-edge-gap);
+    --_close-size: var(--sp-drawer-close-size);
+    --_close-icon: var(--sp-drawer-close-icon-size);
+    --_close-radius: var(--sp-drawer-close-radius);
+    --_close-foreground: var(--sp-drawer-close-foreground);
+    --_close-hover-background: var(--sp-drawer-close-hover-background);
+    --_close-hover-foreground: var(--sp-drawer-close-hover-foreground);
+    --_grip-width: var(--sp-drawer-grip-width);
+    --_grip-height: var(--sp-drawer-grip-height);
+    --_grip-radius: var(--sp-drawer-grip-radius);
+    --_grip-color: var(--sp-drawer-grip-color);
+    --_focus-color: var(--sp-drawer-close-focus-color);
+    --_focus-width: var(--sp-drawer-close-focus-width);
+    --_focus-offset: var(--sp-drawer-close-focus-offset);
     --_duration: ${motionDuration('fast')};
     --_ease: ${motionEasing('standard')};
     --_size: var(--_width-small);
@@ -107,7 +116,7 @@ export const drawerStyles = css`
     border: var(--_border-width) solid var(--_border-color);
     background: var(--_background);
     box-shadow: ${overlay};
-    color: var(--sp-color-foreground-default);
+    color: var(--_foreground);
     outline: none;
   }
   .sheet[hidden] { display: none; }
@@ -167,8 +176,8 @@ export const drawerStyles = css`
     inline-size: var(--_grip-width);
     block-size: var(--_grip-height);
     margin-inline: auto;
-    border-radius: var(--sp-radius-pill);
-    background: var(--sp-color-border-strong);
+    border-radius: var(--_grip-radius);
+    background: var(--_grip-color);
   }
   .sheet[data-side='bottom'] .grip,
   .sheet[data-side='top'] .grip { display: block; }
@@ -196,7 +205,7 @@ export const drawerStyles = css`
   ui-drawer-description {
     display: block;
     margin: 0;
-    color: var(--sp-color-foreground-muted);
+    color: var(--_muted);
     font-size: var(--sp-type-body-size);
     line-height: var(--sp-type-body-line-height);
     font-weight: var(--sp-type-body-weight);
@@ -217,12 +226,12 @@ export const drawerStyles = css`
     border: 0;
     border-radius: var(--_close-radius);
     background: transparent;
-    color: var(--sp-color-foreground-muted);
+    color: var(--_close-foreground);
     font: inherit;
     cursor: pointer;
     transition: color var(--_duration) var(--_ease), background-color var(--_duration) var(--_ease);
   }
-  .close:hover { background: var(--sp-color-surface-muted); color: var(--sp-color-foreground-default); }
+  .close:hover { background: var(--_close-hover-background); color: var(--_close-hover-foreground); }
   .close:focus-visible { outline: var(--_focus-width) solid var(--_focus-color); outline-offset: var(--_focus-offset); }
   .close svg { inline-size: var(--_close-icon); block-size: var(--_close-icon); }
   ::slotted([slot='close']) { flex: none; }
@@ -232,7 +241,7 @@ export const drawerStyles = css`
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    color: var(--sp-color-foreground-default);
+    color: var(--_foreground);
     font-size: var(--sp-type-body-size);
     line-height: var(--sp-type-body-line-height);
     font-weight: var(--sp-type-body-weight);
@@ -244,7 +253,7 @@ export const drawerStyles = css`
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--sp-space-control-gap);
+    gap: var(--_footer-gap);
   }
   .footer[hidden] { display: none; }
 

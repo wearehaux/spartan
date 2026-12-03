@@ -1,0 +1,183 @@
+---
+title: Dialog
+description: A modal dialog over the page with title, description, body and footer slots, an alert mode for confirmations, a non-modal mode, and cancelable open events, built on ui-sdk Dialog.
+---
+
+`sp-dialog` is a window over the page that asks for a person's attention. The whole ui-sdk dialog tree renders in the element's shadow root, so ui-sdk owns the top layer, the inert page, the scroll lock, the backdrop, Escape and a press on the backdrop. Triggers, the title, the description, the body, the footer actions and a custom close glyph come from slots.
+
+Use a Dialog for a short task or a decision that should interrupt the page: confirming a destructive action, creating a record, a terms notice. For a longer form that benefits from keeping the page visible beside it, use a [Drawer](/docs/components/drawer). For a small panel anchored to a control, use a [Popover](/docs/components/popover).
+
+<StorybookEmbed story="components-dialog--playground" title="Dialog playground" height={460} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/dialog';
+```
+
+```html
+<sp-dialog>
+  <sp-button slot="trigger" variant="secondary">Invite teammate</sp-button>
+  <span slot="title">Invite a teammate</span>
+  <span slot="description">They will get an email with a link to join your workspace.</span>
+  <sp-input label="Email" type="email" name="email"></sp-input>
+  <sp-button slot="footer" variant="secondary" data-dialog-close>Cancel</sp-button>
+  <sp-button slot="footer" data-dialog-close="invite">Send invite</sp-button>
+</sp-dialog>
+```
+
+A trigger is any button in the `trigger` slot: pressing it opens the dialog and focus returns to it on close. A control in any slot with a `data-dialog-close` attribute closes the dialog, and its value is the `returnValue` (`data-dialog-close="invite"`, or an empty string when the attribute has no value).
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `open` | `open` | `false` | Whether the dialog is open; reflected; setting it from script fires no event |
+| `size` | `size` | `md` | `sm`, `md` or `lg` up to the dialog maximum width, or `fullscreen` at every width; reflected |
+| `narrow` | `narrow` | `bottom` | What it becomes below the narrow breakpoint: a full-width `bottom` sheet or the whole screen with `fullscreen`; reflected |
+| `alert` | `alert` | `false` | Presents as `role="alertdialog"` for a question that needs an answer; always modal; a backdrop press never closes it; hides the close button; set it before opening; reflected |
+| `nonModal` | `non-modal` | `false` | Leaves the page usable: no backdrop, no inert page, no scroll lock, and Tab can leave the dialog; ignored when `alert` is set; reflected |
+| `nonDismissible` | `non-dismissible` | `false` | Escape and a backdrop press cannot close it; the close button, a `data-dialog-close` control and `close()` still can; reflected |
+| `noBackdropClose` | `no-backdrop-close` | `false` | A backdrop press does not close it; Escape still does; reflected |
+| `hideClose` | `hide-close` | `false` | Hides the built-in close button; reflected |
+| `closeLabel` | `close-label` | `Close` | Accessible name of the built-in close button |
+| `label` | `label` | `''` | Accessible name when there is no `title` slot; a title names the dialog instead; reflected |
+| `initialFocus` | `initial-focus` | `auto` | Where focus lands on open: `auto` (first focusable), `content`, `none`, or a CSS selector matched against the dialog's content and slotted elements |
+| `returnValue` | none | `''` | The `data-dialog-close` value of the control that last closed it; property only |
+
+Booleans default to off, so each opt-out has its own name: `non-modal`, `non-dismissible`, `no-backdrop-close` and `hide-close`.
+
+Methods: `show()` opens it, `close(returnValue = '')` closes it and `toggle()` does either. They fire `sp-open-change` with the reason `programmatic` and return `false` when a listener cancelled the change. Setting the `open` property is the silent alternative.
+
+Events:
+
+| Event | When | Detail |
+| --- | --- | --- |
+| `sp-open-change` | Before the dialog opens or closes from a person's action or from `show()` and `close()`; bubbles, composed, cancelable | `{ open, reason, returnValue }`; `reason` is `escape`, `backdrop`, `close-button`, `trigger`, `action`, `parent` or `programmatic` |
+| `sp-open-complete` | After it finished opening or closing, animation included; bubbles, composed | `{ open }` |
+| `sp-dismiss-attempt` | Escape or a backdrop press was refused because of `non-dismissible` or `no-backdrop-close`; bubbles, composed | `{ reason }`, either `escape` or `backdrop` |
+
+Call `preventDefault()` on `sp-open-change` to keep the current state, for every reason and for both opening and closing.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `trigger` | A button that opens the dialog |
+| `title` | The title; plain or inline content, because the part is a heading already |
+| `description` | Supporting text under the title |
+| default | The body; it scrolls when it does not fit |
+| `footer` | Action buttons, aligned to the end |
+| `close` | Replaces the glyph inside the built-in close button |
+
+Parts: `backdrop`, `content` (the surface), `header`, `title`, `description`, `body`, `footer` and `close`.
+
+<StorybookEmbed story="components-dialog--sizes" title="Dialog sizes" height={460} />
+
+## Recipes
+
+### Confirm a destructive action
+
+Set `alert` and `size="sm"`. Put the safe answer first in the footer: focus lands on the first `data-dialog-close` control, and there is no close glyph or backdrop dismissal, so the person must answer. Name the consequence in the description and the action in the button.
+
+```html
+<sp-dialog alert size="sm" id="delete-dialog">
+  <sp-button slot="trigger" variant="danger">Delete project</sp-button>
+  <span slot="title">Delete Acme rebrand?</span>
+  <span slot="description">Its 14 files and comments are removed for everyone. This cannot be undone.</span>
+  <sp-button slot="footer" variant="secondary" data-dialog-close>Cancel</sp-button>
+  <sp-button slot="footer" variant="danger" data-dialog-close="delete">Delete project</sp-button>
+</sp-dialog>
+```
+
+To keep the dialog open while the request runs, veto the close, do the work, then close it yourself:
+
+```js
+const dialog = document.querySelector('#delete-dialog');
+dialog.addEventListener('sp-open-change', async event => {
+  if (event.detail.open || event.detail.returnValue !== 'delete') return;
+  event.preventDefault();
+  await deleteProject();
+  dialog.open = false;
+  toast.success('Project deleted');
+});
+```
+
+<StorybookEmbed story="components-dialog--alert" title="Alert dialog" height={420} />
+
+### Create a record with a form
+
+A native `<form method="dialog">` closes the dialog on a valid submit and reports the submitter's `value` as `returnValue`. An invalid form stays open and shows the browser's validation.
+
+```html
+<sp-dialog>
+  <sp-button slot="trigger">New article</sp-button>
+  <span slot="title">New article</span>
+  <span slot="description">Save it as a draft or publish it now.</span>
+  <form method="dialog">
+    <input name="title" aria-label="Title" required />
+    <button type="submit" value="draft">Save draft</button>
+    <button type="submit" value="published">Publish</button>
+  </form>
+</sp-dialog>
+```
+
+<StorybookLink story="components-dialog--with-form">The With form story</StorybookLink> runs this flow. For longer forms that need several sections, prefer a [Drawer](/docs/components/drawer).
+
+### Terms or a long notice
+
+Long body content scrolls inside the dialog while the title and footer stay put. Use `no-backdrop-close` or `non-dismissible` when losing the dialog by accident would cost work, and listen for `sp-dismiss-attempt` to nudge the person toward the explicit button.
+
+## Accessibility and keyboard
+
+A modal dialog is named by its `title` slot (`aria-labelledby`) and described by its `description` slot (`aria-describedby`) while those slots are present. Without a title, set `label`. The trigger's real control gets `aria-haspopup="dialog"` and `aria-expanded`. In alert mode the surface has `role="alertdialog"`.
+
+| Input | Behavior |
+| --- | --- |
+| Trigger press | Opens it; focus moves to the first focusable element, or to what `initial-focus` names |
+| Tab, Shift+Tab | Wraps inside a modal dialog; leaves a non-modal one |
+| Escape | Closes it unless `non-dismissible` is set; in a nested stack only the innermost closes |
+| Backdrop press | Closes it unless `no-backdrop-close`, `non-dismissible` or `alert` is set |
+| `data-dialog-close` control | Closes it and sets `returnValue` |
+| Close | Focus returns to the control that opened it |
+
+An alert dialog moves initial focus to its first `data-dialog-close` control, then to the content, so the first control should be the safe answer. A dialog opened inside another dialog's body closes with its parent, with the reason `parent`.
+
+Known limits:
+
+- ui-sdk decides what is inside a dialog by DOM containment, which slotted content is not. Escape from slotted content, Shift+Tab wrapping from the first stop, the `initial-focus` selector, focus on an alert dialog and focus return to the opener are therefore handled by the element itself, with focus return retrying for up to a second while ui-sdk lifts the inert state.
+- A non-modal dialog closes on Escape only while focus is inside it. Pressing the page never closes it, and it has no backdrop.
+- The narrow breakpoint is `(width <= 40em)` written in the component, because a media query cannot read a token, and it is mirrored to the `data-narrow` attribute. Below it the dialog becomes a bottom sheet or fills the screen, and footer buttons stretch across the width.
+- The built-in close button is an Icon Button at the Small size, 32px in Relaxed and 28px in Compact. It does not extend its hit area to 44px.
+- Nested dialogs each own a ui-sdk stack, so the element, not ui-sdk, closes children when a parent closes.
+
+<StorybookEmbed story="components-dialog--non-modal" title="Non-modal Dialog" height={420} />
+
+## Theme ownership
+
+The surface is the Dialog tokens over the Surface family, so Style owns the radius, fill, border and lift (Selene uses the muted fill, Helios the elevated fill and a shadow, Ares a square corner and a strong thicker border). Density sets padding and gaps. Color scheme, contrast and hue apply through Semantic roles. The corner radius of the narrow bottom sheet is the Drawer radius token. Layout uses logical properties, so `dir="rtl"` mirrors the close button and footer.
+
+The backdrop color is a fixed Dialog token (a dark neutral at 50% opacity) and does not change with color scheme or contrast. Entry and exit run through ui-sdk's starting and ending styles using the Motion tokens, and reduced motion removes the transitions.
+
+<StorybookEmbed story="components-dialog--themes" title="Dialog themes" height={520} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-dialog-max-width-default`, `--sp-dialog-max-width-sm`, `--sp-dialog-max-width-lg` | Width steps, 512px, 384px and 768px |
+| `--sp-dialog-padding`, `--sp-dialog-gap`, `--sp-dialog-header-gap`, `--sp-dialog-footer-gap` | Spacing from Surface and Density roles |
+| `--sp-dialog-inset` | Space kept from the window edge |
+| `--sp-dialog-radius`, `--sp-dialog-background`, `--sp-dialog-border`, `--sp-dialog-border-width` | Surface recipe from Style |
+| `--sp-dialog-sheet-radius` | Corner of the narrow bottom sheet (the Drawer radius) |
+| `--sp-dialog-foreground`, `--sp-dialog-description-foreground` | Text and description colors |
+| `--sp-dialog-backdrop-default` | Backdrop dim |
+| `--sp-dialog-enter-scale`, `--sp-dialog-enter-offset` | Enter scale (shared Motion overlay scale) and the sheet's slide offset |
+| `--sp-dialog-close-inset`, `--sp-dialog-close-size` | Position and size of the close button |
+
+The lift reuses the shared overlay shadow family `--sp-popover-shadow` and its companions.
+
+- <StorybookLink story="components-dialog--playground">Dialog in Storybook</StorybookLink>
+- [WAI-ARIA APG Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- [WAI-ARIA APG Alert Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)

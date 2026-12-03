@@ -2,10 +2,10 @@ import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
 import { motionDuration, motionEasing } from '../shared/motion.js';
 
-// Tooltip. Padding and the width cap are Tooltip Component tokens; type is the Label small role; the
-// surface is the inverse of the page (foreground fill, inverse text), so it reads in every color scheme and
-// contrast mode, and the Style collection sets the corner radius (selection radius, like Kbd) and the overlay
-// elevation. The ui-sdk web.css layer does not reach into a shadow root, so this file resets the popover
+// Tooltip. Padding, the width cap, the inverse fill and text, the corner radius, type size, the arrow and
+// the window-edge gap are Tooltip Component tokens. The surface is the inverse of the page (foreground fill,
+// inverse text), so it reads in every color scheme and contrast mode, and the Style collection sets the
+// corner radius (selection radius, like Kbd) and the overlay elevation through the Popover shadow tokens. The ui-sdk web.css layer does not reach into a shadow root, so this file resets the popover
 // element itself. Open and close fade and scale from the trigger with the Motion fast duration; a tooltip that
 // opens at once beside another one skips the transition, and reduced motion keeps the fade only.
 export const tooltipStyles = css`
@@ -13,14 +13,15 @@ export const tooltipStyles = css`
     --_padding-x: var(--sp-tooltip-padding-x);
     --_padding-y: var(--sp-tooltip-padding-y);
     --_max-width: var(--sp-tooltip-max-width);
-    --_radius: var(--sp-style-selection-radius);
-    --_background: var(--sp-color-foreground-default);
-    --_foreground: var(--sp-color-foreground-inverse);
-    --_font-size: var(--sp-type-label-small-size);
-    --_line-height: var(--sp-type-label-small-line-height);
-    --_weight: var(--sp-type-label-small-weight);
-    --_arrow-size: 8px;
-    --_edge-gap: 8px;
+    --_radius: var(--sp-tooltip-radius);
+    --_background: var(--sp-tooltip-background);
+    --_foreground: var(--sp-tooltip-foreground);
+    --_font-size: var(--sp-tooltip-font-size);
+    --_line-height: var(--sp-tooltip-line-height);
+    --_weight: var(--sp-tooltip-weight);
+    --_arrow-size: var(--sp-tooltip-arrow-size);
+    --_edge-gap: var(--sp-tooltip-edge-gap);
+    --_scale-from: var(--sp-tooltip-scale-from);
     --_duration: ${motionDuration('fast')};
     --_ease: ${motionEasing('standard')};
 
@@ -64,7 +65,7 @@ export const tooltipStyles = css`
   }
 
   ui-tooltip-content[data-starting-style],
-  ui-tooltip-content[data-ending-style] { opacity: 0; scale: 0.96; }
+  ui-tooltip-content[data-ending-style] { opacity: 0; scale: var(--_scale-from); }
   ui-tooltip-content[data-instant] { transition: none; }
 
   .text { display: block; position: relative; }

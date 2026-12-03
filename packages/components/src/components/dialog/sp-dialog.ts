@@ -222,6 +222,7 @@ export class SpDialog extends LitElement {
   override connectedCallback() {
     super.connectedCallback();
     this.#syncSlots();
+    this.renderRoot.addEventListener('keydown', this.#tabOut as EventListener, true);
     if (typeof matchMedia === 'function') {
       this.#mq = matchMedia(NARROW);
       this.#mq.addEventListener('change', this.#onNarrow);
@@ -249,13 +250,19 @@ export class SpDialog extends LitElement {
     return (slot?.assignedElements({ flatten: true }) ?? []) as HTMLElement[];
   }
 
-  // A native button as trigger advertises the dialog and its state. A custom element host is left alone,
-  // since ARIA on a host does not reach the button inside it.
+  // A trigger advertises the dialog and its state on the control that really takes focus: the native button
+  // or link itself, or the button inside a component such as `sp-button`, since ARIA on a custom element host
+  // does not reach the button inside it. A component renders its button later, so write again once it has.
   #syncTrigger = () => {
     for (const el of this.#triggers()) {
-      if (el.localName !== 'button' && el.localName !== 'a') continue;
-      el.setAttribute('aria-haspopup', 'dialog');
-      el.setAttribute('aria-expanded', String(this.open));
+      const apply = () => {
+        const control = el.localName === 'button' || el.localName === 'a' ? el : el.shadowRoot?.querySelector('button, a[href], [role="button"]');
+        if (!control) return;
+        control.setAttribute('aria-haspopup', 'dialog');
+        control.setAttribute('aria-expanded', String(this.open));
+      };
+      apply();
+      void (el as HTMLElement & { updateComplete?: Promise<unknown> }).updateComplete?.then(apply);
     }
   };
 
@@ -328,6 +335,17 @@ export class SpDialog extends LitElement {
       event.preventDefault();
       stops[event.shiftKey ? stops.length - 1 : 0].focus({ preventScroll: true });
     }
+  };
+
+  // Tab leaves a non-modal dialog. From its last stop ui-sdk would send focus to whatever follows the trigger in
+  // light DOM order, which is the slotted body. This capture listener on the shadow root runs before ui-sdk's
+  // listener on the content, keeps the key from it, and lets the browser move on to the page.
+  #tabOut = (event: KeyboardEvent) => {
+    if (event.key !== 'Tab' || event.shiftKey || !this.open || !this.nonModal || this.alert) return;
+    const content = this.#root?.querySelector<HTMLElement>('.content');
+    if (!content || !event.composedPath().includes(content)) return;
+    const stops = tabStops(content);
+    if (stops.length && deepActive() === stops[stops.length - 1]) event.stopImmediatePropagation();
   };
 
   #onDismissAttempt = (event: Event) => {

@@ -159,6 +159,93 @@ const PREVIOUS: [string, string][] = [
   ['--sp-alert-dismiss-focus-offset', '--sp-density-space-0-5'],
 ];
 
+// Batch 3 overlay components: new Component token -> the variable its component read before the token existed.
+const FG = '--sp-color-foreground-default';
+const SURFACE = (c: string): [string, string][] => [
+  [`--sp-${c}-radius`, '--sp-surface-radius'],
+  [`--sp-${c}-background`, '--sp-surface-background'],
+  [`--sp-${c}-border`, '--sp-surface-border'],
+  [`--sp-${c}-border-width`, '--sp-surface-border-width'],
+];
+const PREVIOUS_OVERLAYS: [string, string][] = [
+  ['--sp-tooltip-background', FG],
+  ['--sp-tooltip-foreground', '--sp-color-foreground-inverse'],
+  ['--sp-tooltip-radius', '--sp-style-selection-radius'],
+  ['--sp-tooltip-font-size', '--sp-type-label-small-size'],
+  ['--sp-tooltip-line-height', '--sp-type-label-small-line-height'],
+  ['--sp-tooltip-weight', '--sp-type-label-small-weight'],
+  ['--sp-tooltip-edge-gap', '--sp-density-space-2'],
+  ...SURFACE('popover'),
+  ['--sp-popover-foreground', FG],
+  ['--sp-dialog-padding', '--sp-surface-content-padding'],
+  ['--sp-dialog-gap', '--sp-space-stack-gap'],
+  ['--sp-dialog-inset', '--sp-space-stack-gap'],
+  ...SURFACE('dialog'),
+  ['--sp-dialog-sheet-radius', '--sp-radius-drawer'],
+  ['--sp-dialog-foreground', FG],
+  ['--sp-dialog-description-foreground', '--sp-color-foreground-muted'],
+  ['--sp-dialog-enter-offset', '--sp-space-stack-gap'],
+  ['--sp-dialog-header-gap', '--sp-space-control-gap'],
+  ['--sp-dialog-footer-gap', '--sp-space-control-gap'],
+  ['--sp-dialog-close-inset', '--sp-space-control-gap'],
+  ['--sp-dialog-close-size', '--sp-icon-button-size-sm'],
+  ...SURFACE('drawer'),
+  ['--sp-drawer-foreground', FG],
+  ['--sp-drawer-description-foreground', '--sp-color-foreground-muted'],
+  ['--sp-drawer-backdrop', '--sp-color-backdrop-drawer'],
+  ['--sp-drawer-padding', '--sp-surface-content-padding'],
+  ['--sp-drawer-gap', '--sp-space-stack-gap'],
+  ['--sp-drawer-title-gap', '--sp-density-space-1'],
+  ['--sp-drawer-footer-gap', '--sp-space-control-gap'],
+  ['--sp-drawer-edge-gap', '--sp-density-space-12'],
+  ['--sp-drawer-size-small', '--sp-density-drawer-width-small'],
+  ['--sp-drawer-size-medium', '--sp-density-drawer-width-medium'],
+  ['--sp-drawer-size-large', '--sp-density-drawer-width-large'],
+  ['--sp-drawer-close-size', '--sp-density-control-height-small'],
+  ['--sp-drawer-close-icon-size', '--sp-density-control-icon-size-base'],
+  ['--sp-drawer-close-radius', '--sp-style-selection-radius'],
+  ['--sp-drawer-close-foreground', '--sp-color-foreground-muted'],
+  ['--sp-drawer-close-hover-background', '--sp-color-surface-muted'],
+  ['--sp-drawer-close-hover-foreground', FG],
+  ['--sp-drawer-close-focus-color', '--sp-button-focus-color'],
+  ['--sp-drawer-close-focus-width', '--sp-button-focus-width'],
+  ['--sp-drawer-close-focus-offset', '--sp-button-focus-offset'],
+  ['--sp-drawer-grip-width', '--sp-density-space-10'],
+  ['--sp-drawer-grip-height', '--sp-density-space-1'],
+  ['--sp-drawer-grip-radius', '--sp-radius-pill'],
+  ['--sp-drawer-grip-color', '--sp-color-border-strong'],
+  ['--sp-toast-padding-x', '--sp-density-space-4'],
+  ['--sp-toast-padding-y', '--sp-density-space-3'],
+  ['--sp-toast-gap', '--sp-density-space-3'],
+  ['--sp-toast-content-gap', '--sp-density-space-1'],
+  ['--sp-toast-stack-peek', '--sp-density-space-3'],
+  ['--sp-toast-viewport-inset', '--sp-density-space-4'],
+  ...SURFACE('toast'),
+  ['--sp-toast-foreground', FG],
+  ['--sp-toast-description-foreground', '--sp-color-foreground-muted'],
+  ['--sp-toast-icon-size', '--sp-button-icon-size-sm'],
+  ['--sp-toast-close-size', '--sp-icon-button-size-xs'],
+  ['--sp-toast-close-icon-size', '--sp-icon-button-icon-size-xs'],
+  ['--sp-toast-close-foreground', '--sp-color-foreground-muted'],
+  ['--sp-toast-close-hover-foreground', FG],
+  ['--sp-toast-action-height', '--sp-button-height-sm'],
+  ['--sp-toast-action-padding-x', '--sp-button-padding-x-sm'],
+  ['--sp-toast-spinner-stroke-width', '--sp-spinner-stroke-width'],
+  ['--sp-toast-spinner-duration', '--sp-spinner-ring-duration'],
+  ['--sp-toast-spinner-reduced-motion-duration', '--sp-spinner-reduced-motion-duration'],
+  ['--sp-toast-move-duration', '--sp-motion-duration-slow'],
+  ['--sp-toast-fade-duration', '--sp-motion-duration-base'],
+  ['--sp-toast-focus-color', '--sp-button-focus-color'],
+  ['--sp-toast-focus-width', '--sp-button-focus-width'],
+  ['--sp-toast-focus-offset', '--sp-button-focus-offset'],
+  ['--sp-hover-card-width', '--sp-popover-width'],
+  ['--sp-hover-card-padding', '--sp-popover-padding'],
+  ...SURFACE('hover-card'),
+  ['--sp-hover-card-foreground', FG],
+  ['--sp-hover-card-gap', '--sp-space-control-gap'],
+  ['--sp-hover-card-viewport-inset', '--sp-density-space-2'],
+];
+
 test('Component tokens added for the batch 1 and 2 components keep the value each component read before', () => {
   for (const [token, previous] of PREVIOUS) for (const assign of matrix) {
     assert.deepEqual(resolve(token, assign), resolve(previous, assign), `${token} versus ${previous} at ${JSON.stringify(assign)}`);
@@ -205,8 +292,8 @@ test('motion helpers expand to calc and cubic-bezier over emitted variables', ()
   for (const name of easing.match(/--sp-[a-z0-9-]+/g)!) assert.ok(byCss.has(name), name);
 });
 
-test('the twelve batch 1 and 2 components carry no literal durations or easing keywords', () => {
-  for (const file of ['badge/sp-badge.styles.ts', 'avatar/sp-avatar.styles.ts', 'skeleton/sp-skeleton.styles.ts', 'spinner/sp-spinner.styles.ts', 'kbd/sp-kbd.styles.ts', 'separator/sp-separator.styles.ts', 'tabs/sp-tabs.styles.ts', 'segmented-control/sp-segmented-control.styles.ts', 'toggle/sp-toggle.styles.ts', 'slider/sp-slider.styles.ts', 'accordion/sp-accordion.styles.ts', 'alert/sp-alert.styles.ts']) {
+test('the eighteen batch 1 to 3 components carry no literal durations or easing keywords', () => {
+  for (const file of ['badge/sp-badge.styles.ts', 'avatar/sp-avatar.styles.ts', 'skeleton/sp-skeleton.styles.ts', 'spinner/sp-spinner.styles.ts', 'kbd/sp-kbd.styles.ts', 'separator/sp-separator.styles.ts', 'tabs/sp-tabs.styles.ts', 'segmented-control/sp-segmented-control.styles.ts', 'toggle/sp-toggle.styles.ts', 'slider/sp-slider.styles.ts', 'accordion/sp-accordion.styles.ts', 'alert/sp-alert.styles.ts', 'tooltip/sp-tooltip.styles.ts', 'popover/sp-popover.styles.ts', 'dialog/sp-dialog.styles.ts', 'drawer/sp-drawer.styles.ts', 'toast/sp-toaster.styles.ts', 'hover-card/sp-hover-card.styles.ts']) {
     const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(css, /\b\d+(\.\d+)?m?s\b/, `${file} has a literal duration`);
     assert.doesNotMatch(css, /\bease(-in|-out|-in-out)?\b|cubic-bezier\(\s*[0-9]/, `${file} has a literal easing`);
@@ -217,4 +304,64 @@ test('raised-control elevation aliases the Field recipe and is consumed by tabs,
   for (const part of ['shadow', 'shadow-offset-y', 'shadow-blur', 'shadow-ambient', 'shadow-ambient-offset-y', 'shadow-ambient-blur'])
     for (const assign of matrix) assert.deepEqual(resolve(`--sp-raised-${part}`, assign), resolve(`--sp-field-${part}`, assign));
   for (const file of ['tabs/sp-tabs.styles.ts', 'segmented-control/sp-segmented-control.styles.ts', 'slider/sp-slider.styles.ts']) assert.match(read(file), /elevationShadow\('raised'\)/, file);
+});
+
+test('Component tokens added for the batch 3 overlay components keep the value each component read before', () => {
+  for (const [token, previous] of PREVIOUS_OVERLAYS) for (const assign of matrix) {
+    assert.deepEqual(resolve(token, assign), resolve(previous, assign), `${token} versus ${previous} at ${JSON.stringify(assign)}`);
+  }
+});
+
+test('overlay arrow sizes and edge gaps keep the 8px literals they replace', () => {
+  for (const name of ['tooltip', 'popover', 'hover-card']) for (const assign of matrix) assert.equal(resolve(`--sp-${name}-arrow-size`, assign), 8, `${name} at ${JSON.stringify(assign)}`);
+  for (const assign of matrix) assert.equal(resolve('--sp-tooltip-edge-gap', assign), 8);
+});
+
+test('the overlay enter scale is one Motion value that Popover, Tooltip, Hover Card and Dialog alias', () => {
+  assert.equal(byCss.get('--sp-motion-overlay-scale-from')?.collection, 'semantic-foundation');
+  assert.equal(resolve('--sp-motion-overlay-scale-from', {}), 0.96);
+  assert.equal(byCss.get('--sp-motion-overlay-scale-from')?.unit, undefined, 'a scale is a bare number, so it works in scale: and scale()');
+  for (const name of ['--sp-tooltip-scale-from', '--sp-popover-scale-from', '--sp-hover-card-scale-from', '--sp-dialog-enter-scale']) for (const assign of matrix) assert.equal(resolve(name, assign), 0.96, name);
+});
+
+test('dialog size steps equal the maximum width times the factors they replace', () => {
+  const base = resolve('--sp-dialog-max-width-default', {}) as number;
+  assert.equal(resolve('--sp-dialog-max-width-sm', {}), base * 0.75);
+  assert.equal(resolve('--sp-dialog-max-width-lg', {}), base * 1.5);
+});
+
+test('toast width and stack step keep the literal and derived values they replace', () => {
+  for (const assign of matrix) {
+    assert.equal(resolve('--sp-toast-width', assign), (resolve('--sp-popover-width', assign) as number) + (resolve('--sp-density-space-16', assign) as number), JSON.stringify(assign));
+    assert.equal(resolve('--sp-toast-stack-scale-step', assign), 0.05);
+  }
+  assert.match(renderCSSV2(s), /--sp-toast-width: 352px;/);
+});
+
+test('toast durations are plain millisecond numbers read through durationOf', () => {
+  for (const key of ['spinner-duration', 'spinner-reduced-motion-duration', 'move-duration', 'fade-duration']) assert.equal(byCss.get(`--sp-toast-${key}`)?.unit, undefined, key);
+  const css = read('toast/sp-toaster.styles.ts');
+  for (const key of ['spinner-duration', 'spinner-reduced-motion-duration', 'move-duration', 'fade-duration']) assert.match(css, new RegExp(`durationOf\\('--sp-toast-${key}'\\)`), key);
+});
+
+test('overlay Component tokens never alias into Style and Style never aliases back to them', () => {
+  assert.doesNotThrow(() => validateTokenOwnership(s));
+  for (const t of s.tokens.filter(x => /^component\.(tooltip|popover|dialog|drawer|toast|hover-card)\./.test(x.key))) assert.equal(t.collection, 'component', t.key);
+});
+
+test('each batch 3 style file reads its own Component tokens and no longer reads the Surface or Density variables directly', () => {
+  const expected: Record<string, RegExp> = {
+    'tooltip/sp-tooltip.styles.ts': /--sp-tooltip-(background|radius|font-size|arrow-size|edge-gap|scale-from)/g,
+    'popover/sp-popover.styles.ts': /--sp-popover-(radius|background|border|border-width|foreground|arrow-size|scale-from)/g,
+    'dialog/sp-dialog.styles.ts': /--sp-dialog-(padding|gap|inset|radius|sheet-radius|background|border|border-width|foreground|enter-scale|enter-offset|max-width-sm|max-width-lg|header-gap|footer-gap|close-inset|close-size)/g,
+    'drawer/sp-drawer.styles.ts': /--sp-drawer-(radius|background|border|border-width|foreground|backdrop|padding|gap|size-small|edge-gap|close-size|grip-width|grip-radius)/g,
+    'toast/sp-toaster.styles.ts': /--sp-toast-(width|padding-x|gap|stack-peek|stack-scale-step|viewport-inset|radius|background|border|border-width|icon-size|close-size|action-height|move-duration|focus-color)/g,
+    'hover-card/sp-hover-card.styles.ts': /--sp-hover-card-(width|padding|radius|background|border|border-width|gap|viewport-inset|arrow-size|scale-from)/g,
+  };
+  for (const [file, pattern] of Object.entries(expected)) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const used = new Set(css.match(pattern));
+    assert.ok(used.size >= 6, `${file} reads only ${[...used].join(', ')}`);
+    assert.doesNotMatch(css, /var\(--sp-(surface-(radius|background|border|border-width|content-padding)|space-(stack-gap)|radius-drawer|density-drawer-width-[a-z]+|color-backdrop-drawer)\)/, `${file} still reads a Surface, Density or drawer variable that a Component token now owns`);
+  }
 });

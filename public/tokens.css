@@ -636,6 +636,7 @@
   --sp-motion-easing-loop-y1: 0;
   --sp-motion-easing-loop-x2: 0.58;
   --sp-motion-easing-loop-y2: 1;
+  --sp-motion-overlay-scale-from: 0.96;
   --sp-badge-radius: var(--sp-radius-pill);
   --sp-badge-padding-x-sm: var(--sp-density-space-1-5);
   --sp-badge-padding-x-lg: var(--sp-density-space-2-5);
@@ -694,6 +695,55 @@
   --sp-alert-dismiss-icon-size: var(--sp-icon-button-icon-size-xs);
   --sp-alert-dismiss-focus-width: var(--sp-icon-button-focus-width);
   --sp-alert-dismiss-focus-offset: var(--sp-density-space-0-5);
+  --sp-tooltip-font-size: var(--sp-type-label-small-size);
+  --sp-tooltip-line-height: var(--sp-type-label-small-line-height);
+  --sp-tooltip-weight: var(--sp-type-label-small-weight);
+  --sp-tooltip-arrow-size: var(--sp-prim-space-2);
+  --sp-tooltip-edge-gap: var(--sp-density-space-2);
+  --sp-tooltip-scale-from: var(--sp-motion-overlay-scale-from);
+  --sp-popover-arrow-size: var(--sp-prim-space-2);
+  --sp-popover-scale-from: var(--sp-motion-overlay-scale-from);
+  --sp-dialog-max-width-sm: 384px;
+  --sp-dialog-max-width-lg: 768px;
+  --sp-dialog-gap: var(--sp-space-stack-gap);
+  --sp-dialog-inset: var(--sp-space-stack-gap);
+  --sp-dialog-sheet-radius: var(--sp-radius-drawer);
+  --sp-dialog-enter-scale: var(--sp-motion-overlay-scale-from);
+  --sp-dialog-enter-offset: var(--sp-space-stack-gap);
+  --sp-drawer-backdrop: var(--sp-color-backdrop-drawer);
+  --sp-drawer-gap: var(--sp-space-stack-gap);
+  --sp-drawer-title-gap: var(--sp-density-space-1);
+  --sp-drawer-edge-gap: var(--sp-density-space-12);
+  --sp-drawer-size-small: var(--sp-density-drawer-width-small);
+  --sp-drawer-size-medium: var(--sp-density-drawer-width-medium);
+  --sp-drawer-size-large: var(--sp-density-drawer-width-large);
+  --sp-drawer-close-focus-width: var(--sp-button-focus-width);
+  --sp-drawer-close-focus-offset: var(--sp-button-focus-offset);
+  --sp-drawer-grip-width: var(--sp-density-space-10);
+  --sp-drawer-grip-height: var(--sp-density-space-1);
+  --sp-drawer-grip-radius: var(--sp-radius-pill);
+  --sp-toast-width: 352px;
+  --sp-toast-padding-x: var(--sp-density-space-4);
+  --sp-toast-padding-y: var(--sp-density-space-3);
+  --sp-toast-gap: var(--sp-density-space-3);
+  --sp-toast-content-gap: var(--sp-density-space-1);
+  --sp-toast-stack-peek: var(--sp-density-space-3);
+  --sp-toast-stack-scale-step: 0.05;
+  --sp-toast-viewport-inset: var(--sp-density-space-4);
+  --sp-toast-icon-size: var(--sp-button-icon-size-sm);
+  --sp-toast-close-size: var(--sp-icon-button-size-xs);
+  --sp-toast-close-icon-size: var(--sp-icon-button-icon-size-xs);
+  --sp-toast-spinner-duration: var(--sp-spinner-ring-duration);
+  --sp-toast-spinner-reduced-motion-duration: var(--sp-spinner-reduced-motion-duration);
+  --sp-toast-move-duration: var(--sp-motion-duration-slow);
+  --sp-toast-fade-duration: var(--sp-motion-duration-base);
+  --sp-toast-focus-width: var(--sp-button-focus-width);
+  --sp-toast-focus-offset: var(--sp-button-focus-offset);
+  --sp-hover-card-width: var(--sp-popover-width);
+  --sp-hover-card-padding: var(--sp-popover-padding);
+  --sp-hover-card-viewport-inset: var(--sp-density-space-2);
+  --sp-hover-card-arrow-size: var(--sp-prim-space-2);
+  --sp-hover-card-scale-from: var(--sp-motion-overlay-scale-from);
 }
 
 :root,
@@ -919,6 +969,25 @@
   --sp-accordion-trigger-hover-background: var(--sp-color-surface-subtle);
   --sp-accordion-focus-color: var(--sp-color-system-focus);
   --sp-alert-dismiss-focus-color: var(--sp-icon-button-focus-color);
+  --sp-tooltip-background: var(--sp-color-foreground-default);
+  --sp-tooltip-foreground: var(--sp-color-foreground-inverse);
+  --sp-popover-foreground: var(--sp-color-foreground-default);
+  --sp-dialog-foreground: var(--sp-color-foreground-default);
+  --sp-dialog-description-foreground: var(--sp-color-foreground-muted);
+  --sp-drawer-foreground: var(--sp-color-foreground-default);
+  --sp-drawer-description-foreground: var(--sp-color-foreground-muted);
+  --sp-drawer-close-foreground: var(--sp-color-foreground-muted);
+  --sp-drawer-close-hover-background: var(--sp-color-surface-muted);
+  --sp-drawer-close-hover-foreground: var(--sp-color-foreground-default);
+  --sp-drawer-close-focus-color: var(--sp-button-focus-color);
+  --sp-drawer-grip-color: var(--sp-color-border-strong);
+  --sp-toast-foreground: var(--sp-color-foreground-default);
+  --sp-toast-description-foreground: var(--sp-color-foreground-muted);
+  --sp-toast-close-foreground: var(--sp-color-foreground-muted);
+  --sp-toast-close-hover-foreground: var(--sp-color-foreground-default);
+  --sp-toast-spinner-stroke-width: var(--sp-spinner-stroke-width);
+  --sp-toast-focus-color: var(--sp-button-focus-color);
+  --sp-hover-card-foreground: var(--sp-color-foreground-default);
 }
 
 :root,
@@ -1088,6 +1157,18 @@
   --sp-accordion-trigger-padding-x: var(--sp-space-control-padding-x);
   --sp-accordion-trigger-padding-y: var(--sp-space-control-padding-y);
   --sp-accordion-item-gap: var(--sp-space-control-gap);
+  --sp-dialog-padding: var(--sp-surface-content-padding);
+  --sp-dialog-header-gap: var(--sp-space-control-gap);
+  --sp-dialog-footer-gap: var(--sp-space-control-gap);
+  --sp-dialog-close-inset: var(--sp-space-control-gap);
+  --sp-dialog-close-size: var(--sp-icon-button-size-sm);
+  --sp-drawer-padding: var(--sp-surface-content-padding);
+  --sp-drawer-footer-gap: var(--sp-space-control-gap);
+  --sp-drawer-close-size: var(--sp-density-control-height-small);
+  --sp-drawer-close-icon-size: var(--sp-density-control-icon-size-base);
+  --sp-toast-action-height: var(--sp-button-height-sm);
+  --sp-toast-action-padding-x: var(--sp-button-padding-x-sm);
+  --sp-hover-card-gap: var(--sp-space-control-gap);
 }
 
 :root,
@@ -1157,6 +1238,13 @@
   --sp-slider-radius: var(--sp-selection-radius);
   --sp-accordion-item-radius: var(--sp-surface-radius);
   --sp-alert-radius: var(--sp-surface-radius);
+  --sp-tooltip-radius: var(--sp-style-selection-radius);
+  --sp-popover-radius: var(--sp-surface-radius);
+  --sp-dialog-radius: var(--sp-surface-radius);
+  --sp-drawer-radius: var(--sp-surface-radius);
+  --sp-drawer-close-radius: var(--sp-style-selection-radius);
+  --sp-toast-radius: var(--sp-surface-radius);
+  --sp-hover-card-radius: var(--sp-surface-radius);
 }
 
 :root,
@@ -1211,4 +1299,19 @@
   --sp-raised-shadow: var(--sp-field-shadow);
   --sp-raised-shadow-ambient: var(--sp-field-shadow-ambient);
   --sp-toggle-outline-border-default: var(--sp-style-surface-border);
+  --sp-popover-background: var(--sp-surface-background);
+  --sp-popover-border: var(--sp-surface-border);
+  --sp-popover-border-width: var(--sp-surface-border-width);
+  --sp-dialog-background: var(--sp-surface-background);
+  --sp-dialog-border: var(--sp-surface-border);
+  --sp-dialog-border-width: var(--sp-surface-border-width);
+  --sp-drawer-background: var(--sp-surface-background);
+  --sp-drawer-border: var(--sp-surface-border);
+  --sp-drawer-border-width: var(--sp-surface-border-width);
+  --sp-toast-background: var(--sp-surface-background);
+  --sp-toast-border: var(--sp-surface-border);
+  --sp-toast-border-width: var(--sp-surface-border-width);
+  --sp-hover-card-background: var(--sp-surface-background);
+  --sp-hover-card-border: var(--sp-surface-border);
+  --sp-hover-card-border-width: var(--sp-surface-border-width);
 }

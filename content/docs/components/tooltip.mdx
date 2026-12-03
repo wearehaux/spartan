@@ -1,0 +1,134 @@
+---
+title: Tooltip
+description: A short, non-interactive label for a control, shown on hover and keyboard focus, built on ui-sdk Tooltip with placement, arrow and a cancelable open event.
+---
+
+`sp-tooltip` wraps a trigger and shows a short text label when a person rests the pointer on it or moves keyboard focus to it. The whole ui-sdk tooltip tree renders in the element's shadow root, so ui-sdk owns hover and focus opening, the open delay, the grouping of neighboring tooltips (a second tooltip opens at once while another is open), Escape, positioning with flip and shift, and the arrow.
+
+A tooltip describes its trigger, it does not name it, and it never takes focus. Nothing essential or interactive belongs in one: use a [Popover](/docs/components/popover) for content a person must act on and a [Hover Card](/docs/components/hover-card) for a richer preview.
+
+<StorybookEmbed story="components-tooltip--playground" title="Tooltip playground" height={280} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/tooltip';
+```
+
+```html
+<sp-tooltip content="Add to library">
+  <sp-icon-button label="Add to library">...</sp-icon-button>
+</sp-tooltip>
+```
+
+The default slot is the trigger. It can be an `sp-button`, an `sp-icon-button`, a native button or a link. The text is the `content` property, or rich inline content in the `content` slot.
+
+```html
+<sp-tooltip placement="bottom" arrow>
+  <sp-button variant="secondary">Save</sp-button>
+  <span slot="content">Save changes <sp-kbd>Ctrl S</sp-kbd></span>
+</sp-tooltip>
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `content` | `content` | `''` | Tooltip text; reflected |
+| `placement` | `placement` | `top` | A side (`top`, `bottom`, `left`, `right`, or the reading-direction `start` and `end`), optionally followed by `-start` or `-end`, for example `bottom-start`; an unknown value falls back to `top`; reflected |
+| `openDelay` | `open-delay` | `600` | Milliseconds the pointer rests on the trigger before it opens; keyboard focus opens it at once; reflected |
+| `closeDelay` | `close-delay` | `0` | Milliseconds it stays after the pointer leaves the trigger and the tooltip; reflected |
+| `offset` | `offset` | `4` | Gap between the trigger and the tooltip in pixels; reflected |
+| `arrow` | `arrow` | `false` | Shows an arrow pointing at the trigger; reflected |
+| `disabled` | `disabled` | `false` | Stops it from opening and removes the description from the trigger; the trigger keeps working; reflected |
+| `open` | `open` | `false` | Whether it is showing; reflected; setting it from script fires no event |
+
+Events: `sp-open-change` bubbles, is composed and is cancelable. It fires before a person's hover, focus, Escape, outside press or a press on the trigger opens or closes the tooltip, with `detail` `{ open, reason }`. The reason is a ui-sdk value such as `trigger-hover`, `trigger-focus`, `trigger-press`, `escape-key`, `outside-press` or `focus-out`. Call `preventDefault()` to keep the current state. Writing `open` fires nothing, and a tooltip that closes because another one opened is a script-level change, so it does not fire the event either.
+
+```js
+tooltip.addEventListener('sp-open-change', event => {
+  if (event.detail.open && !shouldExplain()) event.preventDefault();
+});
+```
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | The trigger |
+| `content` | Rich inline text for the tooltip; overrides the `content` property when present |
+
+Parts: `trigger` (the box around the trigger that the tooltip anchors to), `content` (the surface), `text` and `arrow`.
+
+<StorybookEmbed story="components-tooltip--placements" title="Tooltip placements" height={520} />
+
+## Recipes
+
+### Tooltip on an icon button
+
+An icon-only control needs its own accessible name, so give the button a `label`. The tooltip repeats it visually for sighted pointer users and adds extra detail such as a shortcut.
+
+```html
+<sp-tooltip content="Archive (E)" placement="bottom">
+  <sp-icon-button label="Archive" variant="ghost">...</sp-icon-button>
+</sp-tooltip>
+```
+
+### Explain why an action is unavailable
+
+A native `disabled` button receives no pointer or focus events in some browsers, so the tooltip would never open. Use `aria-disabled="true"` on the control instead and ignore its click in your handler.
+
+```html
+<sp-tooltip content="Only workspace admins can invite people">
+  <sp-button aria-disabled="true" variant="secondary">Invite</sp-button>
+</sp-tooltip>
+```
+
+<StorybookLink story="components-tooltip--disabled-action">The Disabled action story</StorybookLink> shows this pattern.
+
+## Accessibility and keyboard
+
+The trigger gets `aria-describedby` that points at a visually hidden copy of the text kept in the element's light DOM, because an id reference cannot cross into a shadow root. When the trigger is a component with its own shadow root, such as `sp-button`, the inner button is described as well. The description is removed while `disabled` is set.
+
+| Input | Behavior |
+| --- | --- |
+| Pointer rests on trigger | Opens after `open-delay`; moving onto the tooltip keeps it open |
+| Keyboard focus on trigger | Opens at once; mouse-induced focus does not open it |
+| Escape | Closes it and leaves focus on the trigger |
+| Press on trigger | Closes it |
+| Touch | Presses the trigger without showing the tooltip |
+
+Known limits:
+
+- A touch press never shows a tooltip, so anything a touch user needs must also be visible elsewhere.
+- A tooltip describes but does not name. An icon-only trigger still needs `label` on `sp-icon-button` or `aria-label`.
+- The tooltip text is mirrored for assistive technology as plain text, so markup in the `content` slot reads as text only.
+- ui-sdk checks that the trigger contains the focused element. A slotted trigger is not a DOM descendant of its wrapper, so the element handles keyboard focus opening and closing itself.
+- ui-sdk places the tooltip with CSS anchor positioning where the browser supports it and falls back to script positioning otherwise. Spartan's automated tests run in Chromium only, so other engines are not covered by them.
+
+<StorybookEmbed story="components-tooltip--keyboard-focus-on-components" title="Tooltip keyboard focus" height={240} />
+
+## Theme ownership
+
+Style sets the corner radius (the Selection radius, as with Kbd) and the overlay shadow, which only Helios draws. The surface is the inverse of the page: foreground fill with inverse text, so it reads in every color scheme, contrast and hue. Padding and the width cap are fixed Component values, and the type follows the Label small role. Layout uses logical properties, and the arrow stays on the correct edge in right to left. Open and close fade and scale from the trigger over the fast Motion duration, with no transition between neighboring tooltips, and reduced motion keeps the fade only.
+
+<StorybookEmbed story="components-tooltip--theme-contract" title="Nested Tooltip themes and RTL" height={420} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-tooltip-padding-x`, `--sp-tooltip-padding-y` | Padding, 8px and 4px |
+| `--sp-tooltip-max-width` | Width cap, 288px |
+| `--sp-tooltip-background`, `--sp-tooltip-foreground` | Inverse surface (foreground and inverse foreground roles) |
+| `--sp-tooltip-radius` | Selection radius from Style |
+| `--sp-tooltip-font-size`, `--sp-tooltip-line-height`, `--sp-tooltip-weight` | Label small type role |
+| `--sp-tooltip-arrow-size` | Arrow, 8px |
+| `--sp-tooltip-edge-gap` | Gap kept from the window edge, 8px |
+| `--sp-tooltip-scale-from` | Enter and exit starting scale, shared with Popover, Hover Card and Dialog |
+
+The open delay (600), close delay (0), offset (4), the 8px collision padding and the 4px arrow protrusion are properties or constants in code, not tokens. The lift reuses the shared overlay shadow family `--sp-popover-shadow` and its offset, blur and ambient companions.
+
+- <StorybookLink story="components-tooltip--playground">Tooltip in Storybook</StorybookLink>
+- [WAI-ARIA APG Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)

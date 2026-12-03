@@ -236,7 +236,13 @@ export class SpDrawer extends LitElement {
     const origin = event.composedPath()[0];
     // Keys from the shadow tree (the close button) already reach the content, and nested drawers forward their own.
     if (!(origin instanceof Node) || origin.getRootNode() === this.renderRoot) return;
-    if (event.composedPath().some(n => n !== this && n instanceof HTMLElement && n.localName === 'sp-drawer')) return;
+    // Only a drawer between the origin and this one counts. A drawer around this one is on the path too, and is
+    // not the one that owns the key.
+    const path = event.composedPath();
+    if (path.slice(0, path.indexOf(this)).some(n => n instanceof HTMLElement && n.localName === 'sp-drawer')) return;
+    // Tab leaves a non-modal drawer. From its last stop ui-sdk would send focus to whatever follows the trigger in
+    // light DOM order, which is the slotted body, so the browser's own order is left alone.
+    if (event.key === 'Tab' && this.nonModal) return;
     // A non-modal dialog closes on Escape only while focus is inside it, tested by DOM containment, which
     // slotted content never passes. Apply the same rule here, with the same `persistent` refusal.
     if (event.key === 'Escape' && this.nonModal) {

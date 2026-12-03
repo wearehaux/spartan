@@ -2,25 +2,25 @@ import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
 import { motionDuration, motionEasing } from '../shared/motion.js';
 
-// Hover card. The card is a Popover-family surface: width, padding and the overlay shadow are the Popover
-// Component tokens, the Style collection owns radius, border and background (so Atlas, Selene, Helios and
-// Ares change the shape and elevation), color roles follow scheme, contrast and hue, and type and gap come
-// from Density, so Relaxed and Compact change them. Layout uses logical properties, so `dir="rtl"`
-// mirrors the card and ui-sdk resolves `start` and `end` alignment from the reading direction.
-// Missing component roles are local `--_` aliases, proposed in token-requests/hover-card.json.
+// Hover card. The card is a Popover-family surface: width, padding, surface, gap, arrow and window-edge
+// inset are Hover Card Component tokens that start from the Popover and Surface values, and the overlay
+// shadow is the Popover shadow tokens. The Style collection owns radius, border and background (so Atlas,
+// Selene, Helios and Ares change the shape and elevation), color roles follow scheme, contrast and hue, and
+// type and gap come from Density, so Relaxed and Compact change them. Layout uses logical properties, so
+// `dir="rtl"` mirrors the card and ui-sdk resolves `start` and `end` alignment from the reading direction.
 export const hoverCardStyles = css`
   :host {
-    --_width: var(--sp-popover-width);
-    --_padding: var(--sp-popover-padding);
-    --_radius: var(--sp-surface-radius);
-    --_background: var(--sp-surface-background);
-    --_foreground: var(--sp-color-foreground-default);
-    --_border: var(--sp-surface-border);
-    --_border-width: var(--sp-surface-border-width);
-    --_gap: var(--sp-space-control-gap);
-    --_viewport-inset: var(--sp-density-space-2);
-    --_arrow-size: 8px;
-    --_scale-from: 0.96;
+    --_width: var(--sp-hover-card-width);
+    --_padding: var(--sp-hover-card-padding);
+    --_radius: var(--sp-hover-card-radius);
+    --_background: var(--sp-hover-card-background);
+    --_foreground: var(--sp-hover-card-foreground);
+    --_border: var(--sp-hover-card-border);
+    --_border-width: var(--sp-hover-card-border-width);
+    --_gap: var(--sp-hover-card-gap);
+    --_viewport-inset: var(--sp-hover-card-viewport-inset);
+    --_arrow-size: var(--sp-hover-card-arrow-size);
+    --_scale-from: var(--sp-hover-card-scale-from);
     display: inline;
   }
 
