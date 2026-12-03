@@ -35,3 +35,8 @@ export const axNames = async (page: import('playwright-core').Page, role: string
     return nodes.filter(n => n.role?.value === role && !n.ignored).map(n => n.name?.value ?? '');
   } finally { await cdp.detach(); }
 };
+
+// The corner radius a Style gives a button-shaped control (links in a breadcrumb or pagination, stepper
+// indicators) and a field-shaped one (progress and meter tracks, before they clamp to the track height).
+export const buttonRadius = (style: string) => `${resolveToken(source, 'style.style.button.radius', { style })}px`;
+export const fieldRadius = (style: string) => `${resolveToken(source, 'style.style.field.radius', { style })}px`;

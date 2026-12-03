@@ -1,0 +1,221 @@
+---
+title: Card
+description: A surface that groups related content with media, header, body and footer regions, four variants, three sizes and an optional whole-card link or button target.
+---
+
+`sp-card` groups related content on one surface: an optional media area, a header (title, description and an action), a body and a footer. It is a container, not a control. It has no role, no tab stop and no events of its own. When the whole card should be clickable, the slotted title link or button is the one real control and the card stretches its hit area.
+
+Empty regions collapse, so a card with only a title and a body has no blank header or footer space. A region counts as filled when an element or non-blank text is assigned to its slot.
+
+<StorybookEmbed story="components-card--playground" title="Card playground" height={420} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/card';
+```
+
+```html
+<sp-card>
+  <span slot="title">Team workspace</span>
+  <span slot="description">Shared projects and files for the design team.</span>
+  <sp-icon-button slot="action" variant="ghost" size="sm" label="More options">...</sp-icon-button>
+  <p>Seven projects, 24 members.</p>
+  <sp-button slot="footer" size="sm" variant="secondary">Invite</sp-button>
+  <sp-button slot="footer" size="sm">Open</sp-button>
+</sp-card>
+```
+
+The title renders inside a real heading element. Slot plain text or inline content into `title`, not a heading of your own, and pick `heading-level` so the card fits the outline of the page.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `variant` | `variant` | `default` | `default` follows the active Style; `outline`, `filled` and `elevated` override it; reflected |
+| `size` | `size` | `md` | Padding scale: `sm`, `md` or `lg`; reflected |
+| `orientation` | `orientation` | `vertical` | `horizontal` puts the media at the inline-start edge; reflected |
+| `headingLevel` | `heading-level` | `3` | Level of the heading around the title, 1 to 6; anything else falls back to 3; reflected |
+| `interactive` | `interactive` | `false` | Stretches the hit area of the slotted title link or button across the card; reflected |
+| `selected` | `selected` | `false` | Draws the System selection ring; visual only; reflected |
+| `flushContent` | `flush-content` | `false` | Removes the horizontal padding of the default slot, for tables, lists and charts that touch the edges; reflected |
+
+The card fires no events. Listen on the link or button that you slot as the title.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Body content |
+| `media` | Full-bleed media outside the padding: an image, a chart or a skeleton. Top when vertical, inline-start when horizontal |
+| `title` | The card title. For an interactive card, the link or button itself |
+| `description` | Supporting text under the title |
+| `action` | Controls aligned to the end of the header, such as an icon button or a menu |
+| `footer` | Footer content, usually actions |
+
+Parts: `base` (the surface), `media`, `body` (the padded column), `header`, `title` (the heading element), `description`, `action`, `content` and `footer`.
+
+Media is clipped to the rounded corners and sized to fill its region (`object-fit: cover`), so give an image an aspect ratio or a height. The horizontal orientation wraps the media above the body when the card is narrow, with no breakpoint.
+
+<StorybookEmbed story="components-card--orientation" title="Card orientation" height={460} />
+
+## Variants and sizes
+
+| Variant | Surface |
+| --- | --- |
+| `default` | The Style recipe: Atlas and Selene draw a border, Helios a layered shadow, Ares a strong boundary |
+| `outline` | The default surface with a full semantic border and no shadow |
+| `filled` | The muted surface with a subtle border, which becomes visible in high contrast |
+| `elevated` | The elevated surface, a subtle border and the medium shadow; it lifts in every Style |
+
+`size="md"` is the approved Card padding, 16px horizontal and 20px vertical, the same in both densities. `sm` and `lg` use their own padding and gap tokens, and `sm` also uses a smaller title type. `lg` changes padding and gap only.
+
+<StorybookEmbed story="components-card--variants" title="Card variants" height={420} />
+
+## Interactive cards
+
+Set `interactive` and slot the control as the title itself.
+
+```html
+<sp-card interactive>
+  <a slot="title" href="/projects/atlas">Atlas redesign</a>
+  <span slot="description">Design system migration, due 14 March</span>
+  <sp-button slot="footer" size="sm" variant="secondary">Share</sp-button>
+</sp-card>
+
+<sp-card interactive>
+  <button slot="title" type="button">Open project</button>
+  <p>The whole card activates this button.</p>
+</sp-card>
+```
+
+The card stretches the target's hit area over the whole surface with a pseudo-element, so the native behavior is kept: middle click, context menu, Enter and Space, form semantics and one tab stop. The pointer hover and pressed tints and the focus ring are drawn around the whole card, and the target's own outline is turned off so the ring is not drawn twice.
+
+- The target must be the directly slotted `title` element, an `a[href]` or a `button`. A link or button wrapped in another element does not stretch. Without a valid target the card warns once in the console and nothing is clickable.
+- Controls in the `action` and `footer` slots, and interactive elements slotted directly into the default slot, sit above the stretched area and stay independently clickable.
+- A control nested inside a wrapper element in the default slot (for example a button inside a `div`) sits under the stretched area and a click activates the card target. Put such controls in `footer`, `action` or directly in the default slot.
+- Keep the target `position: static`. The card is the containing block of its hit area.
+- A disabled button target keeps the card readable, shows the not-allowed cursor and draws no hover or pressed tint.
+- The card sets no `aria-pressed`, `aria-current` or `aria-selected`. Put them on the target.
+
+<StorybookEmbed story="components-card--interactive-button" title="Interactive card with a button target" height={380} />
+
+## Selected
+
+`selected` paints a System selection ring over the border, so the card does not change size and the color stays blue whatever Brand hue is active. It is visual only. For a toggle card, put `aria-pressed` on the button target; for the current item in a list, put `aria-current` on the link.
+
+```html
+<sp-card interactive selected>
+  <button slot="title" type="button" aria-pressed="true">Team plan</button>
+  <p>Up to 20 seats.</p>
+</sp-card>
+```
+
+## Recipes
+
+### Project summary
+
+A link card with status, people and a secondary action. The link covers the card; the Share button stays clickable because it is in the footer.
+
+```html
+<sp-card interactive>
+  <a slot="title" href="/projects/atlas">Atlas redesign</a>
+  <span slot="description">Design system migration, due 14 March</span>
+  <sp-icon-button slot="action" variant="ghost" size="sm" label="Project options">...</sp-icon-button>
+  <sp-badge tone="success" dot>On track</sp-badge>
+  <sp-avatar slot="footer" size="sm" name="Ada Lovelace"></sp-avatar>
+  <sp-avatar slot="footer" size="sm" name="Grace Hopper"></sp-avatar>
+  <sp-button slot="footer" size="sm" variant="secondary" style="margin-inline-start:auto">Share</sp-button>
+</sp-card>
+```
+
+### Settings section
+
+A static card with a form and its own save row. Use the `outline` variant and a heading level that fits the settings page.
+
+```html
+<sp-card variant="outline" heading-level="2">
+  <span slot="title">Notifications</span>
+  <span slot="description">Choose what reaches your inbox.</span>
+  <sp-switch label="Product updates" checked></sp-switch>
+  <sp-switch label="Weekly digest"></sp-switch>
+  <sp-button slot="footer" size="sm">Save changes</sp-button>
+  <sp-button slot="footer" size="sm" variant="ghost">Cancel</sp-button>
+</sp-card>
+```
+
+### Pricing plan
+
+An elevated, large card. Mark the plan the person is on with `selected` and a badge in the action slot, and describe the state in text as well.
+
+```html
+<sp-card variant="elevated" size="lg" selected>
+  <span slot="title">Pro</span>
+  <span slot="description">For growing teams.</span>
+  <sp-badge slot="action" tone="primary" size="sm">Current plan</sp-badge>
+  <p>$24 per seat, per month</p>
+  <ul>
+    <li>Unlimited projects</li>
+    <li>Priority support</li>
+  </ul>
+  <sp-button slot="footer" style="flex:1 1 100%">Manage plan</sp-button>
+</sp-card>
+```
+
+### Metric card
+
+A small filled card for a number with a trend. The label is the title, so it stays a heading in the outline.
+
+```html
+<sp-card variant="filled" size="sm">
+  <span slot="title">Monthly revenue</span>
+  <p>$48,210 <sp-badge tone="success" size="sm">+12.4%</sp-badge></p>
+  <span slot="footer">Compared with last month</span>
+</sp-card>
+```
+
+<StorybookEmbed story="components-card--composition" title="Card recipes" height={640} />
+
+## Loading
+
+Fill the same slots with `sp-skeleton` elements so the placeholder and the content share regions and padding, and set `aria-busy="true"` on the card while it loads.
+
+<StorybookEmbed story="components-card--skeleton" title="Card skeleton" height={420} />
+
+## Accessibility
+
+The card is a plain container: no role, no focus stop, no live region. Structure comes from the heading, so choose `heading-level` for the page outline and keep one clear title per card. An interactive card has one tab stop, the title target, and its accessible name is the title text, not the whole body. Make the title self-explanatory, because several cards named "Open" are indistinguishable in a list of links.
+
+Decorative media should have an empty `alt`. Convey selection and toggle state on the target, never by the ring alone. In forced colors the boundary is drawn with the system text color and the selection and focus rings use the highlight color.
+
+## Theme ownership
+
+Style owns the default surface: the radius, border, border width and shadow. Atlas and Selene draw a border, Helios a layered shadow and Ares a strong boundary. The variants override the surface in every Style, and the elevated variant lifts everywhere. Density sets the gaps between header, body and footer, and the title type for `sm`; the `md` padding stays 16 by 20 in both densities. Color scheme, contrast and hue apply through Semantic roles, while selection and focus are System roles. Layout uses logical properties, so an inherited or nested `dir` mirrors the card, including the media side of the horizontal orientation.
+
+<StorybookEmbed story="components-card--theme-contract" title="Card themes and RTL" height={620} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-card-radius`, `--sp-card-background`, `--sp-card-border`, `--sp-card-border-width` | Default surface, from Style |
+| `--sp-card-shadow`, `--sp-card-shadow-blur`, `--sp-card-shadow-offset-y`, `--sp-card-shadow-ambient`, `--sp-card-shadow-ambient-blur`, `--sp-card-shadow-ambient-offset-y` | The two-layer shadow of the default surface |
+| `--sp-card-elevated-background`, `--sp-card-elevated-border`, `--sp-card-elevated-shadow`, `--sp-card-elevated-shadow-blur`, `--sp-card-elevated-shadow-offset-y`, `--sp-card-elevated-shadow-ambient`, `--sp-card-elevated-shadow-ambient-blur`, `--sp-card-elevated-shadow-ambient-offset-y` | Elevated variant surface and its shadow family |
+| `--sp-card-outline-background`, `--sp-card-outline-border`, `--sp-card-filled-background`, `--sp-card-filled-border`, `--sp-card-variant-border-width` | Outline and filled variants and the hairline of the variants |
+| `--sp-card-foreground`, `--sp-card-description-foreground` | Text and description colors |
+| `--sp-card-padding-x`, `--sp-card-padding-y`, `--sp-card-gap` | Approved `md` padding and the gap between regions |
+| `--sp-card-padding-x-sm`, `--sp-card-padding-y-sm`, `--sp-card-gap-sm`, `--sp-card-padding-x-lg`, `--sp-card-padding-y-lg`, `--sp-card-gap-lg` | `sm` and `lg` padding and gaps |
+| `--sp-card-title-gap`, `--sp-card-action-gap` | Space between title and description, and between header or footer controls |
+| `--sp-card-title-size`, `--sp-card-title-line-height`, `--sp-card-title-family`, `--sp-card-title-letter-spacing`, `--sp-card-title-weight` | Title type for `md` and `lg` |
+| `--sp-card-title-size-sm`, `--sp-card-title-line-height-sm`, `--sp-card-title-family-sm`, `--sp-card-title-letter-spacing-sm` | Title type for `sm` |
+| `--sp-card-media-size`, `--sp-card-body-min-size` | Flex basis of the media and the body in the horizontal orientation, 192px each |
+| `--sp-card-selected-border`, `--sp-card-selected-border-width` | Selection ring, from System |
+| `--sp-card-hover-tint-opacity`, `--sp-card-pressed-tint-opacity` | Opacity of the foreground tint over an interactive card |
+| `--sp-card-focus-color`, `--sp-card-focus-width`, `--sp-card-focus-offset` | Focus ring |
+| `--sp-card-duration` | Tint transition, which stops under reduced motion |
+
+The default `heading-level` of 3 is a property default, not a token. The card draws both of its shadows from a local helper over its own two shadow families; a shared `card` family in the elevation roles is an open decision in the theme contract.
+
+- <StorybookLink story="components-card--playground">Card in Storybook</StorybookLink>
+- [shadcn Card](https://ui.shadcn.com/docs/components/base/card)

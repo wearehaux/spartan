@@ -258,6 +258,62 @@
     "./hover-card/class": {
       "types": "./dist/components/hover-card/sp-hover-card.d.ts",
       "default": "./dist/components/hover-card/sp-hover-card.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/components/avatar-group/define.d.ts",
+      "default": "./dist/components/avatar-group/define.js"
+    },
+    "./avatar-group/class": {
+      "types": "./dist/components/avatar-group/sp-avatar-group.d.ts",
+      "default": "./dist/components/avatar-group/sp-avatar-group.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb/define.d.ts",
+      "default": "./dist/components/breadcrumb/define.js"
+    },
+    "./breadcrumb/class": {
+      "types": "./dist/components/breadcrumb/sp-breadcrumb.d.ts",
+      "default": "./dist/components/breadcrumb/sp-breadcrumb.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/define.d.ts",
+      "default": "./dist/components/card/define.js"
+    },
+    "./card/class": {
+      "types": "./dist/components/card/sp-card.d.ts",
+      "default": "./dist/components/card/sp-card.js"
+    },
+    "./meter": {
+      "types": "./dist/components/meter/define.d.ts",
+      "default": "./dist/components/meter/define.js"
+    },
+    "./meter/class": {
+      "types": "./dist/components/meter/sp-meter.d.ts",
+      "default": "./dist/components/meter/sp-meter.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/pagination/define.d.ts",
+      "default": "./dist/components/pagination/define.js"
+    },
+    "./pagination/class": {
+      "types": "./dist/components/pagination/sp-pagination.d.ts",
+      "default": "./dist/components/pagination/sp-pagination.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress/define.d.ts",
+      "default": "./dist/components/progress/define.js"
+    },
+    "./progress/class": {
+      "types": "./dist/components/progress/sp-progress.d.ts",
+      "default": "./dist/components/progress/sp-progress.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/stepper/define.d.ts",
+      "default": "./dist/components/stepper/define.js"
+    },
+    "./stepper/class": {
+      "types": "./dist/components/stepper/sp-stepper.d.ts",
+      "default": "./dist/components/stepper/sp-stepper.js"
     }
   },
   "files": [

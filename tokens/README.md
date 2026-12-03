@@ -2,8 +2,8 @@
 
 The shared theme responsibilities, family recipes and Figma mapping are in
 [THEME-CONTRACT.md](THEME-CONTRACT.md), which also defines the semantic type scale
-(`type/<role>/*`) and the elevation scale (`elevation/<role>/*`); the contract now has 1161
-definitions, including the Motion scale and the Batch 1, 2 and 3 Component tokens. An earlier revision had 711 definitions;
+(`type/<role>/*`) and the elevation scale (`elevation/<role>/*`); the contract now has 1391
+definitions, including the Motion scale and the Batch 1, 2, 3 and 4 Component tokens. An earlier revision had 711 definitions;
 the HAUX-152 migration record lists its 138 additions and accepted alias changes,
 and the contract records nine additive Button aliases from HAUX-113 and ten
 Icon Button aliases from HAUX-90.

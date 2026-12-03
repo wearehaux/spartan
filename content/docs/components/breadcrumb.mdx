@@ -1,0 +1,191 @@
+---
+title: Breadcrumb
+description: The page hierarchy of an app as a labelled navigation list, with real links, a routing event, count-based collapse into an overflow menu, icons and custom separators.
+---
+
+`sp-breadcrumb` shows where the current page sits in the app: Workspace, Projects, one project, Settings. It renders a `nav` with an ordered list. Every step with an `href` is a real `<a>`, so middle click, open in a new tab and copy link work. The last step is the current page: it carries `aria-current="page"` and is not a link. The whole trail, including the overflow menu built on ui-sdk Menu, renders in the element's shadow root.
+
+<StorybookEmbed story="components-breadcrumb--playground" title="Breadcrumb playground" height={340} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/breadcrumb';
+```
+
+Provide steps as `sp-breadcrumb-item` children:
+
+```html
+<sp-breadcrumb label="Page hierarchy">
+  <sp-breadcrumb-item value="workspace" label="Workspace" href="/workspace"></sp-breadcrumb-item>
+  <sp-breadcrumb-item value="projects" label="Projects" href="/workspace/projects"></sp-breadcrumb-item>
+  <sp-breadcrumb-item value="aurora" label="Aurora redesign" href="/workspace/projects/aurora"></sp-breadcrumb-item>
+  <sp-breadcrumb-item value="settings" label="Settings"></sp-breadcrumb-item>
+</sp-breadcrumb>
+```
+
+or as data with `items`, which wins when both are present:
+
+```js
+breadcrumb.items = [
+  { label: 'Workspace', href: '/workspace', value: 'workspace' },
+  { label: 'Projects', href: '/workspace/projects', value: 'projects' },
+  { label: 'Settings', value: 'settings' },
+];
+```
+
+An `sp-breadcrumb-item` is a carrier: it renders nothing and is hidden, and the parent draws the trail. Its label is the `label` attribute, or its text content when there is none. The carriers are read live, so changing an attribute updates the trail.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `label` | `label` | `Breadcrumb` | Accessible name of the `nav`; give each breadcrumb on a page a distinct name |
+| `size` | `size` | `md` | `md` or `sm`: type scale, icon size and spacing; reflected |
+| `separator` | `separator` | `chevron` | `chevron`, `slash`, or any text such as `>`; a `slot="separator"` child overrides it; reflected |
+| `maxItems` | `max-items` | `0` | Most steps shown before the middle collapses; `0` never collapses, and a value under 2 does not collapse either; reflected |
+| `itemsBeforeCollapse` | `items-before-collapse` | `1` | Steps kept at the start when collapsed; reflected |
+| `overflowLabel` | `overflow-label` | `Show hidden pages` | Accessible name of the ellipsis button and its menu; set it in the page's language |
+| `items` | none | `undefined` | Steps as data; property only |
+
+An item has `label`, `href`, `current`, `value`, `target` and `rel`. `value` names the `icon-<value>` slot, is reported in events, and defaults to the item's index. The carrier takes the same names as attributes (`current` is a boolean attribute).
+
+### Event
+
+`sp-breadcrumb-navigate` is cancelable, bubbles and is composed. It fires on a plain click or Enter on a link, in the trail or in the overflow menu. `detail` is `{ href, index, item, source, originalEvent }`, where `index` is the position in the full trail including hidden steps and `source` is `link` or `menu`.
+
+```js
+breadcrumb.addEventListener('sp-breadcrumb-navigate', event => {
+  event.preventDefault();
+  router.push(event.detail.href);
+});
+```
+
+Cancel the event to stop the browser from following the link and navigate with your router. A click with Ctrl, Meta, Shift or Alt, a non-primary button, or a link whose `target` is not the page is left to the browser and fires nothing, so new tab and middle click keep working.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `icon-<value>` | Leading icon of the item with that value or index; decorative and hidden from assistive technology |
+| `separator` | A template cloned into every separator; never shown itself |
+
+Parts: `base` (the `nav`), `list`, `item` (including the ellipsis item), `link`, `page` (the current page), `text` (a step without a link that is not current), `icon`, `label`, `separator`, `ellipsis` (the overflow button) and `menu`.
+
+Separators are decorative. They are `aria-hidden`, add no list items, and the chevron and slash mirror in right-to-left text.
+
+<StorybookEmbed story="components-breadcrumb--separators" title="Breadcrumb separators" height={320} />
+
+## Collapse
+
+Collapse is count-based. When `max-items` is set and the trail is longer, `items-before-collapse` steps stay at the start, the rest of the `max-items` budget stays at the end, and the middle steps open in a menu from an ellipsis button. With six steps, `max-items="4"` and the default `items-before-collapse`, the trail shows the first step, the ellipsis, then the last three.
+
+```html
+<sp-breadcrumb label="Participants" max-items="4"></sp-breadcrumb>
+```
+
+- The component does not measure width. It never collapses because a container is narrow, so choose `max-items` for the narrowest layout you support. Labels truncate instead of wrapping, so a long trail never widens its container.
+- A hidden step with an `href` is a real link in the menu and reports `source: 'menu'`. A hidden step without an `href` is shown as a disabled item.
+- A clipped label carries a native `title` with its full text, and only while it is clipped.
+
+<StorybookEmbed story="components-breadcrumb--collapsed" title="Collapsed breadcrumb" height={340} />
+
+## Current page
+
+The current page is the first item marked `current`, otherwise the last item. It never renders as a link even when it has an `href`. Leave `current` off and keep the current page last. Marking an earlier item makes that item the page but does not hide or reorder the steps after it, and a current page that falls into the collapsed middle appears in the menu as an ordinary link (or a disabled item when it has no `href`) without `aria-current`.
+
+## Recipes
+
+### Workspace, project, settings
+
+The standard app trail above a page title and its actions. The current page repeats the heading, so assistive technology hears the full path before the title.
+
+```html
+<header>
+  <sp-breadcrumb label="Page hierarchy">
+    <sp-breadcrumb-item value="workspace" label="Workspace" href="/workspace"></sp-breadcrumb-item>
+    <sp-breadcrumb-item value="projects" label="Projects" href="/workspace/projects"></sp-breadcrumb-item>
+    <sp-breadcrumb-item value="aurora" label="Aurora redesign" href="/workspace/projects/aurora"></sp-breadcrumb-item>
+    <sp-breadcrumb-item value="settings" label="Settings"></sp-breadcrumb-item>
+  </sp-breadcrumb>
+  <h1>Project settings</h1>
+</header>
+```
+
+<StorybookEmbed story="components-breadcrumb--composition" title="Breadcrumb in a page header" height={380} />
+
+### A deep trail that collapses
+
+For records nested several levels down, keep the root and the last three steps and put the rest behind the ellipsis. The menu lists real links, so the hidden steps are still reachable by keyboard and by middle click.
+
+```js
+breadcrumb.maxItems = 4;
+breadcrumb.itemsBeforeCollapse = 1;
+breadcrumb.items = [
+  { label: 'Workspace', href: '/workspace' },
+  { label: 'Projects', href: '/workspace/projects' },
+  { label: 'Customer research', href: '/workspace/projects/research' },
+  { label: 'Interview round 4', href: '/workspace/projects/research/round-4' },
+  { label: 'Participants', href: '/workspace/projects/research/round-4/participants' },
+  { label: 'Settings' },
+];
+```
+
+### Routing in a single page app
+
+Cancel `sp-breadcrumb-navigate` and hand the `href` to your router, as shown above. Keep real `href` values on every step so the same links work without script and in a new tab.
+
+### Leading icons
+
+Give the root and a few levels an icon and leave the rest as text. Icons are decorative, so the label still carries the meaning.
+
+```html
+<sp-breadcrumb label="Project">
+  <svg slot="icon-workspace" aria-hidden="true">...</svg>
+  <sp-breadcrumb-item value="workspace" label="Workspace" href="/workspace"></sp-breadcrumb-item>
+  <sp-breadcrumb-item value="settings" label="Settings"></sp-breadcrumb-item>
+</sp-breadcrumb>
+```
+
+## Accessibility and keyboard
+
+The component renders `nav` with `aria-label`, an ordered list and one `li` per step, so a screen reader announces a navigation landmark and the number of steps. The current page has `aria-current="page"`.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Move across the links and the ellipsis button |
+| Enter | Follows a focused link, or opens the overflow menu from the ellipsis button |
+| Space, Arrow Down | Open the overflow menu from the ellipsis button |
+| Arrow Down, Arrow Up | Move through the hidden steps in the open menu |
+| Enter | Follows the highlighted hidden step; the menu closes |
+| Escape | Closes the menu and returns focus to the ellipsis button |
+
+Every link and the ellipsis button keep the 44px minimum target, through an invisible layer that grows the hit area without changing the layout. Links grow in height only. A real Tab traversal across the shadow boundary is covered by the end-to-end suite.
+
+<StorybookEmbed story="components-breadcrumb--collapsed-keyboard" title="Breadcrumb overflow keyboard" height={340} />
+
+## Theme ownership
+
+Style sets the link radius and the hover surface through the Button radius, so Atlas, Selene, Helios and Ares change the shape. Density sets the type size, icon size and spacing, so Compact shrinks the trail while the hit areas stay 44px. Color scheme, contrast and hue apply through Semantic roles. The chevron and the three dots are masks over the text color, so they follow it in every scheme and contrast, and in forced colors they use system colors. The overflow menu is a Dropdown Menu surface and uses the Dropdown Menu tokens and its elevation. Layout uses logical properties, so an inherited or nested `dir` mirrors the trail and opens the menu from the logical start.
+
+<StorybookEmbed story="components-breadcrumb--theme-contract" title="Breadcrumb themes and RTL" height={420} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-breadcrumb-font-size-md`, `--sp-breadcrumb-line-height-md`, `--sp-breadcrumb-icon-size-md`, `--sp-breadcrumb-gap-md`, `--sp-breadcrumb-ellipsis-size-md` | Medium size type, icon, spacing and overflow button |
+| `--sp-breadcrumb-font-size-sm`, `--sp-breadcrumb-line-height-sm`, `--sp-breadcrumb-icon-size-sm`, `--sp-breadcrumb-gap-sm`, `--sp-breadcrumb-ellipsis-size-sm` | The same for the small size |
+| `--sp-breadcrumb-item-gap`, `--sp-breadcrumb-underline-offset` | Space between a step and its separator, and the link underline offset |
+| `--sp-breadcrumb-radius` | Link and ellipsis corner, from Style |
+| `--sp-breadcrumb-link-color`, `--sp-breadcrumb-link-hover-color`, `--sp-breadcrumb-page-color`, `--sp-breadcrumb-separator-color`, `--sp-breadcrumb-page-weight` | Link, current page and separator colors and the page weight |
+| `--sp-breadcrumb-hover-background`, `--sp-breadcrumb-pressed-background` | Hover and pressed surface |
+| `--sp-breadcrumb-menu-width`, `--sp-breadcrumb-menu-scale-from` | Overflow menu width and enter scale |
+| `--sp-breadcrumb-focus-color`, `--sp-breadcrumb-focus-width`, `--sp-breadcrumb-focus-offset` | Focus ring |
+| `--sp-breadcrumb-duration` | Color transition, which stops under reduced motion |
+
+The menu width aliases the Dropdown Menu width role, and the menu surface itself reads the Dropdown Menu tokens. Independent menu tokens are an open decision in the theme contract. `max-items` (0) and `items-before-collapse` (1) are property defaults, not tokens.
+
+- <StorybookLink story="components-breadcrumb--playground">Breadcrumb in Storybook</StorybookLink>
+- [WAI-ARIA APG Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)

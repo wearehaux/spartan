@@ -246,6 +246,246 @@ const PREVIOUS_OVERLAYS: [string, string][] = [
   ['--sp-hover-card-viewport-inset', '--sp-density-space-2'],
 ];
 
+// Batch 4 components: new Component token -> the variable its component read before the token existed.
+// Card media size, body size, the Avatar group overlap ratios and the Stepper halo offset are authored
+// or primitive numbers and have their own tests below.
+const MUTED = '--sp-color-foreground-muted';
+const AUTHORED = ['--sp-card-media-size', '--sp-card-body-min-size', '--sp-avatar-group-overlap-ratio-tight', '--sp-avatar-group-overlap-ratio-default', '--sp-avatar-group-overlap-ratio-loose'];
+const PREVIOUS_BATCH4: [string, string][] = [
+  // Card
+  ['--sp-card-radius', '--sp-surface-radius'],
+  ['--sp-card-background', '--sp-surface-background'],
+  ['--sp-card-border', '--sp-surface-border'],
+  ['--sp-card-border-width', '--sp-surface-border-width'],
+  ['--sp-card-shadow', '--sp-surface-shadow'],
+  ['--sp-card-shadow-offset-y', '--sp-surface-shadow-offset-y'],
+  ['--sp-card-shadow-blur', '--sp-surface-shadow-blur'],
+  ['--sp-card-shadow-ambient', '--sp-surface-shadow-ambient'],
+  ['--sp-card-shadow-ambient-offset-y', '--sp-surface-shadow-ambient-offset-y'],
+  ['--sp-card-shadow-ambient-blur', '--sp-surface-shadow-ambient-blur'],
+  ['--sp-card-foreground', FG],
+  ['--sp-card-description-foreground', MUTED],
+  ['--sp-card-padding-x-sm', '--sp-density-space-3'],
+  ['--sp-card-padding-y-sm', '--sp-density-space-3'],
+  ['--sp-card-padding-x-lg', '--sp-density-space-6'],
+  ['--sp-card-padding-y-lg', '--sp-density-space-6'],
+  ['--sp-card-gap', '--sp-density-form-group-gap'],
+  ['--sp-card-gap-sm', '--sp-density-space-2'],
+  ['--sp-card-gap-lg', '--sp-space-stack-gap'],
+  ['--sp-card-title-gap', '--sp-density-space-1'],
+  ['--sp-card-action-gap', '--sp-density-control-gap'],
+  ['--sp-card-title-size', '--sp-type-body-large-size'],
+  ['--sp-card-title-line-height', '--sp-type-body-large-line-height'],
+  ['--sp-card-title-family', '--sp-type-body-large-family'],
+  ['--sp-card-title-letter-spacing', '--sp-type-body-large-letter-spacing'],
+  ['--sp-card-title-size-sm', '--sp-type-label-size'],
+  ['--sp-card-title-line-height-sm', '--sp-type-label-line-height'],
+  ['--sp-card-title-family-sm', '--sp-type-label-family'],
+  ['--sp-card-title-letter-spacing-sm', '--sp-type-label-letter-spacing'],
+  ['--sp-card-title-weight', '--sp-type-label-weight'],
+  ['--sp-card-variant-border-width', '--sp-border-width-default'],
+  ['--sp-card-outline-background', '--sp-color-surface-default'],
+  ['--sp-card-outline-border', '--sp-color-border-default'],
+  ['--sp-card-filled-background', '--sp-color-surface-muted'],
+  ['--sp-card-filled-border', '--sp-color-border-subtle'],
+  ['--sp-card-elevated-background', '--sp-color-surface-elevated'],
+  ['--sp-card-elevated-border', '--sp-color-border-subtle'],
+  ['--sp-card-elevated-shadow', '--sp-color-shadow-elevation-contact'],
+  ['--sp-card-elevated-shadow-offset-y', '--sp-elevation-md-contact-offset-y'],
+  ['--sp-card-elevated-shadow-blur', '--sp-elevation-md-contact-blur'],
+  ['--sp-card-elevated-shadow-ambient', '--sp-color-shadow-elevation-ambient'],
+  ['--sp-card-elevated-shadow-ambient-offset-y', '--sp-elevation-md-ambient-offset-y'],
+  ['--sp-card-elevated-shadow-ambient-blur', '--sp-elevation-md-ambient-blur'],
+  ['--sp-card-selected-border', '--sp-color-system-control-default'],
+  ['--sp-card-selected-border-width', '--sp-border-width-emphasis'],
+  ['--sp-card-focus-color', '--sp-color-system-focus'],
+  ['--sp-card-focus-width', '--sp-elevation-focus-width'],
+  ['--sp-card-focus-offset', '--sp-elevation-focus-offset'],
+  ['--sp-card-hover-tint-opacity', '--sp-opacity-5'],
+  ['--sp-card-pressed-tint-opacity', '--sp-opacity-10'],
+  ['--sp-card-duration', '--sp-motion-duration-fast'],
+  // Breadcrumb
+  ['--sp-breadcrumb-font-size-md', '--sp-density-control-font-size-small'],
+  ['--sp-breadcrumb-line-height-md', '--sp-density-control-line-height-small'],
+  ['--sp-breadcrumb-icon-size-md', '--sp-density-control-icon-size-small'],
+  ['--sp-breadcrumb-gap-md', '--sp-density-control-gap'],
+  ['--sp-breadcrumb-ellipsis-size-md', '--sp-button-height-xs'],
+  ['--sp-breadcrumb-font-size-sm', '--sp-type-label-small-size'],
+  ['--sp-breadcrumb-line-height-sm', '--sp-type-label-small-line-height'],
+  ['--sp-breadcrumb-icon-size-sm', '--sp-density-space-3'],
+  ['--sp-breadcrumb-gap-sm', '--sp-density-space-1-5'],
+  ['--sp-breadcrumb-ellipsis-size-sm', '--sp-density-space-5'],
+  ['--sp-breadcrumb-item-gap', '--sp-density-space-1'],
+  ['--sp-breadcrumb-underline-offset', '--sp-density-space-0-5'],
+  ['--sp-breadcrumb-radius', '--sp-style-button-radius'],
+  ['--sp-breadcrumb-link-color', MUTED],
+  ['--sp-breadcrumb-link-hover-color', FG],
+  ['--sp-breadcrumb-page-color', FG],
+  ['--sp-breadcrumb-page-weight', '--sp-type-label-weight'],
+  ['--sp-breadcrumb-separator-color', MUTED],
+  ['--sp-breadcrumb-hover-background', '--sp-style-button-ghost-background-hover'],
+  ['--sp-breadcrumb-pressed-background', '--sp-style-button-ghost-background-pressed'],
+  ['--sp-breadcrumb-focus-color', '--sp-button-focus-color'],
+  ['--sp-breadcrumb-focus-width', '--sp-button-focus-width'],
+  ['--sp-breadcrumb-focus-offset', '--sp-button-focus-offset'],
+  ['--sp-breadcrumb-menu-width', '--sp-dropdown-menu-width-small'],
+  ['--sp-breadcrumb-menu-scale-from', '--sp-motion-overlay-scale-from'],
+  ['--sp-breadcrumb-duration', '--sp-motion-duration-fast'],
+  // Pagination
+  ['--sp-pagination-height-base', '--sp-button-height-base'],
+  ['--sp-pagination-height-sm', '--sp-button-height-sm'],
+  ['--sp-pagination-padding-x', '--sp-button-padding-x-sm'],
+  ['--sp-pagination-step-padding-x', '--sp-button-padding-x-base'],
+  ['--sp-pagination-font-size-base', '--sp-button-font-size-base'],
+  ['--sp-pagination-font-size-sm', '--sp-button-font-size-sm'],
+  ['--sp-pagination-line-height-base', '--sp-button-line-height-base'],
+  ['--sp-pagination-line-height-sm', '--sp-button-line-height-sm'],
+  ['--sp-pagination-icon-size-base', '--sp-button-icon-size-base'],
+  ['--sp-pagination-icon-size-sm', '--sp-button-icon-size-sm'],
+  ['--sp-pagination-gap', '--sp-density-space-1'],
+  ['--sp-pagination-inner-gap', '--sp-density-control-gap'],
+  ['--sp-pagination-row-gap', '--sp-space-stack-gap'],
+  ['--sp-pagination-radius', '--sp-style-button-radius'],
+  ['--sp-pagination-border-width', '--sp-style-button-border-width'],
+  ['--sp-pagination-focus-color', '--sp-button-focus-color'],
+  ['--sp-pagination-focus-width', '--sp-button-focus-width'],
+  ['--sp-pagination-focus-offset', '--sp-button-focus-offset'],
+  ['--sp-pagination-focus-radius', '--sp-button-focus-radius'],
+  ['--sp-pagination-foreground', FG],
+  ['--sp-pagination-muted-foreground', MUTED],
+  ['--sp-pagination-disabled-foreground', '--sp-color-foreground-disabled'],
+  ['--sp-pagination-disabled-background', '--sp-color-surface-disabled'],
+  ['--sp-pagination-disabled-border', '--sp-color-border-subtle'],
+  ['--sp-pagination-current-background', '--sp-toggle-pressed-background'],
+  ['--sp-pagination-current-foreground', '--sp-toggle-pressed-foreground'],
+  ['--sp-pagination-current-border', '--sp-toggle-pressed-border-outline'],
+  // Progress
+  ['--sp-progress-track-size-sm', '--sp-density-space-1'],
+  ['--sp-progress-track-size-base', '--sp-density-space-2'],
+  ['--sp-progress-track-size-lg', '--sp-density-space-3'],
+  ['--sp-progress-radius', '--sp-field-radius'],
+  ['--sp-progress-gap', '--sp-space-control-gap'],
+  ['--sp-progress-rail', '--sp-color-surface-muted'],
+  ['--sp-progress-rail-border', '--sp-color-border-default'],
+  ['--sp-progress-stripe-size', '--sp-density-space-4'],
+  ['--sp-progress-stripe-color', '--sp-color-surface-default'],
+  ['--sp-progress-stripe-opacity', '--sp-opacity-30'],
+  ['--sp-progress-fill-duration', '--sp-motion-duration-base'],
+  ['--sp-progress-foreground', FG],
+  ['--sp-progress-muted-foreground', MUTED],
+  ['--sp-progress-ring-size-sm', '--sp-density-control-icon-size-base'],
+  ['--sp-progress-ring-size-base', '--sp-density-space-12'],
+  ['--sp-progress-ring-size-lg', '--sp-density-space-16'],
+  ['--sp-progress-ring-stroke-sm', '--sp-border-width-emphasis'],
+  ['--sp-progress-ring-stroke-base', '--sp-density-space-1'],
+  ['--sp-progress-ring-stroke-lg', '--sp-density-space-1-5'],
+  ['--sp-progress-ring-rail', '--sp-color-border-default'],
+  ['--sp-progress-fill-primary', '--sp-color-primary-default'],
+  ['--sp-progress-fill-neutral', MUTED],
+  ['--sp-progress-fill-success', '--sp-color-success-default'],
+  ['--sp-progress-fill-warning', '--sp-color-warning-default'],
+  ['--sp-progress-fill-danger', '--sp-color-danger-default'],
+  ['--sp-progress-fill-edge-primary', '--sp-color-primary-default'],
+  ['--sp-progress-fill-edge-neutral', MUTED],
+  ['--sp-progress-fill-edge-success', '--sp-color-success-border'],
+  ['--sp-progress-fill-edge-warning', '--sp-color-warning-border'],
+  ['--sp-progress-fill-edge-danger', '--sp-color-danger-border'],
+  ['--sp-progress-current-rail-opacity', '--sp-opacity-25'],
+  ['--sp-progress-indeterminate-duration', '--sp-skeleton-duration'],
+  ['--sp-progress-ring-duration', '--sp-spinner-ring-duration'],
+  ['--sp-progress-stripe-duration', '--sp-motion-duration-slow'],
+  // Meter
+  ['--sp-meter-track-size-sm', '--sp-density-space-1'],
+  ['--sp-meter-track-size-base', '--sp-density-space-2'],
+  ['--sp-meter-track-size-lg', '--sp-density-space-3'],
+  ['--sp-meter-radius', '--sp-field-radius'],
+  ['--sp-meter-gap', '--sp-space-control-gap'],
+  ['--sp-meter-rail', '--sp-color-surface-muted'],
+  ['--sp-meter-rail-border', '--sp-color-border-default'],
+  ['--sp-meter-stripe-size', '--sp-density-space-4'],
+  ['--sp-meter-stripe-color', '--sp-color-surface-default'],
+  ['--sp-meter-stripe-opacity', '--sp-opacity-30'],
+  ['--sp-meter-fill-duration', '--sp-motion-duration-base'],
+  ['--sp-meter-foreground', FG],
+  ['--sp-meter-muted-foreground', MUTED],
+  ['--sp-meter-fill-optimal', '--sp-color-success-default'],
+  ['--sp-meter-fill-suboptimal', '--sp-color-warning-default'],
+  ['--sp-meter-fill-critical', '--sp-color-danger-default'],
+  ['--sp-meter-fill-edge-optimal', '--sp-color-success-border'],
+  ['--sp-meter-fill-edge-suboptimal', '--sp-color-warning-border'],
+  ['--sp-meter-fill-edge-critical', '--sp-color-danger-border'],
+  // Stepper
+  ['--sp-stepper-indicator-size-md', '--sp-density-control-height-small'],
+  ['--sp-stepper-indicator-size-sm', '--sp-density-control-height-extra-small'],
+  ['--sp-stepper-indicator-radius', '--sp-style-button-radius'],
+  ['--sp-stepper-indicator-border-width', '--sp-border-width-default'],
+  ['--sp-stepper-focus-radius', '--sp-style-field-focus-radius'],
+  ['--sp-stepper-font-size-md', '--sp-type-label-size'],
+  ['--sp-stepper-line-height-md', '--sp-type-label-line-height'],
+  ['--sp-stepper-weight-md', '--sp-type-label-weight'],
+  ['--sp-stepper-font-size-sm', '--sp-type-label-small-size'],
+  ['--sp-stepper-line-height-sm', '--sp-type-label-small-line-height'],
+  ['--sp-stepper-weight-sm', '--sp-type-label-small-weight'],
+  ['--sp-stepper-meta-font-size', '--sp-type-caption-size'],
+  ['--sp-stepper-meta-line-height', '--sp-type-caption-line-height'],
+  ['--sp-stepper-description-font-size-md', '--sp-type-body-small-size'],
+  ['--sp-stepper-description-line-height-md', '--sp-type-body-small-line-height'],
+  ['--sp-stepper-description-font-size-sm', '--sp-type-caption-size'],
+  ['--sp-stepper-description-line-height-sm', '--sp-type-caption-line-height'],
+  ['--sp-stepper-gap', '--sp-density-control-gap'],
+  ['--sp-stepper-text-gap', '--sp-density-space-0-5'],
+  ['--sp-stepper-padding-x', '--sp-density-space-2'],
+  ['--sp-stepper-padding-y', '--sp-density-space-1'],
+  ['--sp-stepper-step-gap', '--sp-density-space-6'],
+  ['--sp-stepper-nav-gap', '--sp-density-space-3'],
+  ['--sp-stepper-summary-gap', '--sp-density-space-1'],
+  ['--sp-stepper-connector-width', '--sp-border-width-emphasis'],
+  ['--sp-stepper-connector-gap', '--sp-density-space-1'],
+  ['--sp-stepper-connector-min-length', '--sp-density-space-6'],
+  ['--sp-stepper-connector-color', '--sp-color-border-default'],
+  ['--sp-stepper-connector-color-complete', '--sp-color-success-default'],
+  ['--sp-stepper-hover-background', '--sp-style-button-ghost-background-hover'],
+  ['--sp-stepper-pressed-background', '--sp-style-button-ghost-background-pressed'],
+  ['--sp-stepper-foreground', FG],
+  ['--sp-stepper-muted-foreground', MUTED],
+  ['--sp-stepper-disabled-foreground', '--sp-color-foreground-disabled'],
+  ['--sp-stepper-upcoming-border', '--sp-color-border-strong'],
+  ['--sp-stepper-current-background', '--sp-color-system-control-default'],
+  ['--sp-stepper-current-foreground', '--sp-color-system-control-foreground'],
+  ['--sp-stepper-complete-background', '--sp-color-success-default'],
+  ['--sp-stepper-complete-foreground', '--sp-color-success-foreground'],
+  ['--sp-stepper-error-background', '--sp-color-danger-default'],
+  ['--sp-stepper-error-foreground', '--sp-color-danger-foreground'],
+  ['--sp-stepper-error-border', '--sp-color-danger-border'],
+  ['--sp-stepper-error-text', '--sp-color-danger-text'],
+  ['--sp-stepper-locked-background', '--sp-color-surface-disabled'],
+  ['--sp-stepper-locked-border', '--sp-color-border-default'],
+  ['--sp-stepper-focus-color', '--sp-color-system-focus'],
+  ['--sp-stepper-focus-width', '--sp-elevation-focus-width'],
+  ['--sp-stepper-focus-offset', '--sp-elevation-focus-offset'],
+  ['--sp-stepper-halo-width', '--sp-border-width-default'],
+  ['--sp-stepper-halo-offset', '--sp-prim-space-0-5'],
+  ['--sp-stepper-duration', '--sp-motion-duration-fast'],
+  // Avatar group
+  ['--sp-avatar-group-ring-width', '--sp-border-width-emphasis'],
+  ['--sp-avatar-group-ring-color', '--sp-color-surface-default'],
+  ['--sp-avatar-group-radius', '--sp-radius-pill'],
+  ['--sp-avatar-group-square-radius', '--sp-style-field-radius'],
+  ['--sp-avatar-group-foreground', FG],
+  ['--sp-avatar-group-overflow-hover-background', '--sp-color-border-default'],
+  ['--sp-avatar-group-focus-color', '--sp-color-focus-ring-default'],
+  ['--sp-avatar-group-focus-width', '--sp-button-focus-width'],
+  ['--sp-avatar-group-focus-offset', '--sp-button-focus-offset'],
+  ['--sp-avatar-group-overflow-font-size-32', '--sp-avatar-initials-font-size-32'],
+  ['--sp-avatar-group-overflow-line-height-32', '--sp-avatar-initials-line-height-32'],
+  ['--sp-avatar-group-overflow-font-size-40', '--sp-avatar-initials-font-size-40'],
+  ['--sp-avatar-group-overflow-line-height-40', '--sp-avatar-initials-line-height-40'],
+  ['--sp-avatar-group-overflow-font-size-48', '--sp-avatar-initials-font-size-48'],
+  ['--sp-avatar-group-overflow-line-height-48', '--sp-avatar-initials-line-height-48'],
+  ['--sp-avatar-group-overflow-font-size-64', '--sp-avatar-initials-font-size-64'],
+  ['--sp-avatar-group-overflow-line-height-64', '--sp-avatar-initials-line-height-64'],
+];
+
 test('Component tokens added for the batch 1 and 2 components keep the value each component read before', () => {
   for (const [token, previous] of PREVIOUS) for (const assign of matrix) {
     assert.deepEqual(resolve(token, assign), resolve(previous, assign), `${token} versus ${previous} at ${JSON.stringify(assign)}`);
@@ -292,8 +532,8 @@ test('motion helpers expand to calc and cubic-bezier over emitted variables', ()
   for (const name of easing.match(/--sp-[a-z0-9-]+/g)!) assert.ok(byCss.has(name), name);
 });
 
-test('the eighteen batch 1 to 3 components carry no literal durations or easing keywords', () => {
-  for (const file of ['badge/sp-badge.styles.ts', 'avatar/sp-avatar.styles.ts', 'skeleton/sp-skeleton.styles.ts', 'spinner/sp-spinner.styles.ts', 'kbd/sp-kbd.styles.ts', 'separator/sp-separator.styles.ts', 'tabs/sp-tabs.styles.ts', 'segmented-control/sp-segmented-control.styles.ts', 'toggle/sp-toggle.styles.ts', 'slider/sp-slider.styles.ts', 'accordion/sp-accordion.styles.ts', 'alert/sp-alert.styles.ts', 'tooltip/sp-tooltip.styles.ts', 'popover/sp-popover.styles.ts', 'dialog/sp-dialog.styles.ts', 'drawer/sp-drawer.styles.ts', 'toast/sp-toaster.styles.ts', 'hover-card/sp-hover-card.styles.ts']) {
+test('the twenty-five batch 1 to 4 components carry no literal durations or easing keywords', () => {
+  for (const file of ['badge/sp-badge.styles.ts', 'avatar/sp-avatar.styles.ts', 'skeleton/sp-skeleton.styles.ts', 'spinner/sp-spinner.styles.ts', 'kbd/sp-kbd.styles.ts', 'separator/sp-separator.styles.ts', 'tabs/sp-tabs.styles.ts', 'segmented-control/sp-segmented-control.styles.ts', 'toggle/sp-toggle.styles.ts', 'slider/sp-slider.styles.ts', 'accordion/sp-accordion.styles.ts', 'alert/sp-alert.styles.ts', 'tooltip/sp-tooltip.styles.ts', 'popover/sp-popover.styles.ts', 'dialog/sp-dialog.styles.ts', 'drawer/sp-drawer.styles.ts', 'toast/sp-toaster.styles.ts', 'hover-card/sp-hover-card.styles.ts', 'card/sp-card.styles.ts', 'breadcrumb/sp-breadcrumb.styles.ts', 'pagination/sp-pagination.styles.ts', 'progress/sp-progress.styles.ts', 'meter/sp-meter.styles.ts', 'stepper/sp-stepper.styles.ts', 'avatar-group/sp-avatar-group.styles.ts']) {
     const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(css, /\b\d+(\.\d+)?m?s\b/, `${file} has a literal duration`);
     assert.doesNotMatch(css, /\bease(-in|-out|-in-out)?\b|cubic-bezier\(\s*[0-9]/, `${file} has a literal easing`);
@@ -364,4 +604,122 @@ test('each batch 3 style file reads its own Component tokens and no longer reads
     assert.ok(used.size >= 6, `${file} reads only ${[...used].join(', ')}`);
     assert.doesNotMatch(css, /var\(--sp-(surface-(radius|background|border|border-width|content-padding)|space-(stack-gap)|radius-drawer|density-drawer-width-[a-z]+|color-backdrop-drawer)\)/, `${file} still reads a Surface, Density or drawer variable that a Component token now owns`);
   }
+});
+
+test('Component tokens added for the batch 4 components keep the value each component read before', () => {
+  for (const [token, previous] of PREVIOUS_BATCH4) for (const assign of matrix) {
+    assert.deepEqual(resolve(token, assign), resolve(previous, assign), `${token} versus ${previous} at ${JSON.stringify(assign)}`);
+  }
+});
+
+test('Card media and body sizes keep the 192px they derived from space 16 times 3', () => {
+  for (const name of ['--sp-card-media-size', '--sp-card-body-min-size']) for (const assign of matrix) {
+    assert.equal(resolve(name, assign), (resolve('--sp-density-space-16', assign) as number) * 3, `${name} at ${JSON.stringify(assign)}`);
+  }
+  assert.match(renderCSSV2(s), /--sp-card-media-size: 192px;/);
+  assert.match(renderCSSV2(s), /--sp-card-body-min-size: 192px;/);
+});
+
+test('Avatar group overlap ratios are bare numbers equal to the local ratios they replace', () => {
+  const css = renderCSSV2(s);
+  for (const [name, value] of [['tight', 0.4], ['default', 0.25], ['loose', 0.1]] as const) {
+    assert.equal(byCss.get(`--sp-avatar-group-overlap-ratio-${name}`)?.unit, undefined, 'a ratio is a bare number, so it multiplies a length in calc()');
+    assert.equal(resolve(`--sp-avatar-group-overlap-ratio-${name}`, {}), value);
+    assert.match(css, new RegExp(`--sp-avatar-group-overlap-ratio-${name}: ${value};`));
+  }
+});
+
+test('Stepper halo offset is the 2px literal it replaces, as a primitive space alias', () => {
+  for (const assign of matrix) assert.equal(resolve('--sp-stepper-halo-offset', assign), 2, JSON.stringify(assign));
+  assert.doesNotMatch(read('stepper/sp-stepper.styles.ts'), /--_halo-offset:\s*2px/);
+});
+
+test('the 44px minimum target is one shared role that Breadcrumb, Stepper, Avatar group and Pagination read instead of the Checkbox token', () => {
+  assert.equal(byCss.get('--sp-size-min-target')?.collection, 'semantic-foundation');
+  for (const assign of matrix) {
+    assert.equal(resolve('--sp-size-min-target', assign), 44, JSON.stringify(assign));
+    assert.deepEqual(resolve('--sp-size-min-target', assign), resolve('--sp-checkbox-target-size', assign), JSON.stringify(assign));
+  }
+  for (const file of ['breadcrumb/sp-breadcrumb.styles.ts', 'stepper/sp-stepper.styles.ts', 'avatar-group/sp-avatar-group.styles.ts', 'pagination/sp-pagination.styles.ts']) {
+    const css = read(file);
+    assert.match(css, /--sp-size-min-target/, file);
+    assert.doesNotMatch(css, /--sp-checkbox-target-size/, `${file} still borrows the Checkbox target`);
+  }
+});
+
+test('Progress and Meter own their tokens and still draw the same geometry', () => {
+  for (const size of ['sm', 'base', 'lg']) for (const assign of matrix) {
+    assert.equal(resolve(`--sp-meter-track-size-${size}`, assign), resolve(`--sp-progress-track-size-${size}`, assign), `${size} at ${JSON.stringify(assign)}`);
+  }
+  for (const key of ['radius', 'rail', 'rail-border', 'stripe-size', 'stripe-color', 'stripe-opacity']) for (const assign of matrix) {
+    assert.deepEqual(resolve(`--sp-meter-${key}`, assign), resolve(`--sp-progress-${key}`, assign), `${key} at ${JSON.stringify(assign)}`);
+  }
+  for (const [track, px] of [['sm', 4], ['base', 8], ['lg', 12]] as const) assert.equal(resolve(`--sp-progress-track-size-${track}`, {}), px);
+});
+
+test('Progress durations are plain millisecond numbers that keep the Skeleton, Spinner and Motion values they borrowed', () => {
+  for (const key of ['indeterminate-duration', 'ring-duration', 'stripe-duration', 'fill-duration']) {
+    assert.equal(byCss.get(`--sp-progress-${key}`)?.unit, undefined, key);
+    assert.match(read('progress/sp-progress.styles.ts'), new RegExp(`durationOf\\('--sp-progress-${key}'\\)`), key);
+  }
+  assert.equal(resolve('--sp-progress-indeterminate-duration', {}), 1600);
+  assert.equal(resolve('--sp-progress-ring-duration', {}), 800);
+  assert.equal(resolve('--sp-progress-stripe-duration', {}), 400);
+  assert.equal(resolve('--sp-progress-fill-duration', {}), 200);
+  for (const name of ['card', 'breadcrumb', 'stepper', 'meter']) {
+    const token = name === 'meter' ? '--sp-meter-fill-duration' : `--sp-${name}-duration`;
+    assert.equal(byCss.get(token)?.unit, undefined, token);
+    assert.match(read(`${name}/sp-${name}.styles.ts`), new RegExp(`durationOf\\('${token}'\\)`), token);
+  }
+});
+
+test('Pagination current page aliases the Toggle pressed surface it borrowed', () => {
+  for (const [token, previous] of [['background', 'background'], ['foreground', 'foreground'], ['border', 'border-outline']] as const) for (const assign of matrix) {
+    assert.deepEqual(resolve(`--sp-pagination-current-${token}`, assign), resolve(`--sp-toggle-pressed-${previous}`, assign), `${token} at ${JSON.stringify(assign)}`);
+  }
+});
+
+test('Card elevated shadow keeps the md Elevation role in every Style and the default shadow keeps the Surface recipe', () => {
+  const css = read('card/sp-card.styles.ts');
+  assert.doesNotMatch(css, /--sp-elevation-md|--sp-color-shadow-elevation|elevationShadow/, 'Card no longer reads the Elevation scale or the Surface shadow directly');
+  for (const assign of matrix) {
+    assert.equal(resolve('--sp-card-elevated-shadow-blur', assign), 8, JSON.stringify(assign));
+    assert.equal(resolve('--sp-card-elevated-shadow-ambient-blur', assign), 24, JSON.stringify(assign));
+    assert.deepEqual(resolve('--sp-card-shadow', assign), resolve('--sp-surface-shadow', assign), JSON.stringify(assign));
+  }
+});
+
+test('Avatar group keeps the public ring color hook and falls back to its own ring color token', () => {
+  assert.match(read('avatar-group/sp-avatar-group.styles.ts'), /--_ring-color:\s*var\(--avatar-group-ring-color,\s*var\(--sp-avatar-group-ring-color\)\)/);
+});
+
+test('batch 4 Component tokens stay in Component and never alias into Style, and Style never aliases back to them', () => {
+  assert.doesNotThrow(() => validateTokenOwnership(s));
+  const batch4 = /^component\.(card|breadcrumb|pagination|progress|meter|stepper|avatar-group)\./;
+  assert.equal(s.tokens.filter(x => batch4.test(x.key)).length, PREVIOUS_BATCH4.length + AUTHORED.length + 2, 'two Card padding tokens existed before batch 4');
+  for (const t of s.tokens.filter(x => batch4.test(x.key))) assert.equal(t.collection, 'component', t.key);
+});
+
+test('each batch 4 style file reads every Component token of its component and none of the variables a token now owns', () => {
+  const files: Record<string, [string, RegExp]> = {
+    card: ['card/sp-card.styles.ts', /^--sp-card-/],
+    breadcrumb: ['breadcrumb/sp-breadcrumb.styles.ts', /^--sp-breadcrumb-/],
+    pagination: ['pagination/sp-pagination.styles.ts', /^--sp-pagination-/],
+    progress: ['progress/sp-progress.styles.ts', /^--sp-progress-/],
+    meter: ['meter/sp-meter.styles.ts', /^--sp-meter-/],
+    stepper: ['stepper/sp-stepper.styles.ts', /^--sp-stepper-/],
+    'avatar-group': ['avatar-group/sp-avatar-group.styles.ts', /^--sp-avatar-group-/],
+  };
+  for (const [name, [file, prefix]] of Object.entries(files)) {
+    const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    const owned = [...byCss.keys()].filter(n => prefix.test(n));
+    assert.ok(owned.length >= 15, `${name} has only ${owned.length} Component tokens`);
+    for (const token of owned) {
+      // Card builds its two shadow families from one helper, so those names are not written out.
+      const viaFamily = name === 'card' && /^--sp-card-(elevated-)?shadow(-[a-z-]+)?$/.test(token);
+      assert.ok(viaFamily || css.includes(token), `${file} never reads ${token}`);
+    }
+    assert.doesNotMatch(css, /var\(--sp-(checkbox-target-size|toggle-pressed-[a-z-]+|skeleton-duration|spinner-ring-duration|dropdown-menu-width-small|button-(height|padding-x|font-size|line-height|icon-size)-[a-z]+|button-focus-(color|width|offset|radius))\)/, `${file} still borrows a token of another component`);
+  }
+  assert.doesNotMatch(read('card/sp-card.styles.ts'), /var\(--sp-(surface-(radius|background|border|border-width|shadow[a-z-]*)|density-space-(1|2|3|6|16)|density-(form-group-gap|control-gap)|space-stack-gap|color-(surface|border|foreground)-[a-z]+|color-system-[a-z-]+|elevation-focus-[a-z]+)\)/, 'Card reads a Surface, Density, Semantic or Elevation variable that a Card token now owns');
 });

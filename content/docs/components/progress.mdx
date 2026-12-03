@@ -1,0 +1,171 @@
+---
+title: Progress
+description: How far a task has come, as a linear bar or a ring, with an indeterminate state, five status tones plus a current-color tone, striped and animated fills, formatted values and a required accessible name, built on ui-sdk Progress.
+---
+
+`sp-progress` shows how far a task has come, or that it is under way when how far is unknown. It is the `progressbar` role: an upload, an export, an onboarding checklist. For a measurement inside a known range that is not a task, such as storage used or a seat count, use [Meter](/docs/components/meter). For a spinner with no amount at all, see [Spinner](/docs/components/spinner).
+
+The whole `ui-progress` tree renders in the element's shadow root. ui-sdk owns the role, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`; the host owns the layout, the ring shape and the slots. Progress shows a reading and fires no events.
+
+<StorybookEmbed story="components-progress--playground" title="Progress playground" height={320} />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/progress';
+```
+
+```html
+<sp-progress label="Uploading photos" value="64" show-value></sp-progress>
+<sp-progress label="Connecting to server" indeterminate></sp-progress>
+<sp-progress shape="circular" size="lg" label="Profile complete" value="64" show-value></sp-progress>
+```
+
+An accessible name is required. Set `label`, fill the `label` slot, or set `aria-label` when no visible label is wanted, for example a ring inside a button. A bar with no label and no value draws no header row.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `value` | `undefined` | Progress between `min` and `max`; absent, null or not a number means unknown; reflected |
+| `min` | `min` | `0` | Start of the range; reflected |
+| `max` | `max` | `100` | End of the range; reflected |
+| `indeterminate` | `indeterminate` | `false` | Forces the unknown state whatever `value` holds; reflected |
+| `shape` | `shape` | `linear` | `linear` or `circular`; reflected |
+| `size` | `size` | `md` | `sm`, `md` or `lg`; reflected |
+| `tone` | `tone` | `primary` | `neutral`, `primary`, `success`, `warning`, `danger` or `current`; reflected |
+| `striped` | `striped` | `false` | Diagonal stripes on the fill, a cue that does not depend on color; reflected |
+| `animated` | `animated` | `false` | Moves the stripes while the task is under way; implies `striped`; reflected |
+| `status` | `status` | derived | `indeterminate`, `progressing`, or `complete` once `value` reaches `max`; set by the component; reflected |
+| `label` | `label` | `''` | Text name, shown above a bar or beside a ring |
+| `description` | `description` | `''` | Helper text under the bar or beside the ring; it describes the progressbar |
+| `showValue` | `show-value` | `false` | Shows the formatted value |
+| `format` | none | `undefined` | `Intl.NumberFormat` options or a function from value to text; property only |
+| `locale` | `locale` | `''` | Locale of the number format |
+| `getValueLabel` | none | `undefined` | Text screen readers announce instead of the formatted value; property only |
+| `ariaLabel` | `aria-label` | `null` | Accessible name when there is no label |
+
+Without `format` the visible value is a percent of the range, such as `64%`. A value above `max` is clamped to `max`, so the bar is full and the status is `complete`. The visible value is hidden from assistive technology so it is not read twice. `status` is derived on every update, so writing it has no lasting effect.
+
+| Slot | Purpose |
+| --- | --- |
+| `label` | Rich label content; the `label` property is its text alternative |
+| `value` | Replaces the visible value text, for example "3 of 12 files". Pair it with `getValueLabel` |
+| `description` | Helper text |
+
+Parts: `root` (the `ui-progress` element with the progressbar role), `header` (linear only, the label and value row), `label`, `value`, `track`, `indicator`, `description` and `ring` (circular only, the box that holds the track and the centered value).
+
+The circular diameter can be overridden with the `--progress-size` custom property. A circular ring shows its value in the center for `md` and `lg`; a small ring shows no value text.
+
+## Tones
+
+| Tone | Fill |
+| --- | --- |
+| `primary` | The Brand fill; it follows the hue |
+| `neutral` | A neutral fill, for progress that carries no judgment |
+| `success`, `warning`, `danger` | Semantic status roles |
+| `current` | The surrounding text color, for a ring inside a button |
+
+A `primary` bar that reaches `max` turns to the success fill. Other tones keep their meaning at 100%, so a danger bar at 100% stays danger. The warning fill is a light yellow, so it carries a darker edge to hold its contrast against the rail.
+
+Color alone must not carry the meaning. The label or description says what a warning or danger tone means, and `striped` adds a non-color cue.
+
+<StorybookEmbed story="components-progress--tones" title="Progress tones" height={520} />
+
+## Unknown progress
+
+Leave `value` out, or set `indeterminate`, when the amount of work is unknown. There is no `aria-valuenow`, the named progressbar stays, and the bar sweeps a highlight a third of the track wide (a ring turns). Under `prefers-reduced-motion` nothing moves: the bar becomes a still diagonal-stripe track and the ring a still dashed ring, so unknown progress is never mistaken for a measured value.
+
+The animated stripes also stop under reduced motion. The linear fill eases when the value changes and that easing stops under reduced motion; value changes on a circular ring are not animated at all.
+
+<StorybookEmbed story="components-progress--indeterminate" title="Indeterminate progress" height={320} />
+
+## Formatting the value
+
+```js
+progress.format = { style: 'unit', unit: 'gigabyte' };
+progress.format = value => `${60 - value} min left`;
+progress.getValueLabel = (value, details) => `${value} of ${details.max} files, ${details.formatted}`;
+```
+
+`details` is `{ formatted, percent, min, max }`, with `percent` null while the progress is unknown. A percent style reads the position within the range. Use `getValueLabel` together with the `value` slot when the visible text and the spoken text should differ.
+
+<StorybookEmbed story="components-progress--with-label-and-value" title="Label and value" height={520} />
+
+## Recipes
+
+### Upload row
+
+A small bar with the file name as its label, the byte counts as its description, and a Cancel button that names the file.
+
+```html
+<div style="display:flex;align-items:center;gap:12px">
+  <sp-progress label="quarterly-report-final.pdf" description="Uploading, 3.2 MB of 5 MB" value="64" show-value size="sm" style="flex:1 1 0"></sp-progress>
+  <sp-button variant="ghost" size="sm" aria-label="Cancel upload of quarterly-report-final.pdf">Cancel</sp-button>
+</div>
+```
+
+When the upload finishes, set `value` to `max`: the bar turns to the success fill and the description can read "Ready to share". If it fails, switch the `tone` to `danger` and say why in the description.
+
+### Onboarding completion
+
+A ring with the step count as its value and a spoken label. The visible text is aria-hidden, so the accessible name carries the count.
+
+```html
+<sp-progress shape="circular" size="sm" aria-label="Onboarding, 3 of 5 steps" value="3" max="5"></sp-progress>
+<span aria-hidden="true">Onboarding</span>
+```
+
+For a labelled bar, set `label="Setup progress"`, `value="3"`, `max="5"`, `show-value` and a `getValueLabel` that returns "3 of 5 steps".
+
+### A ring inside a button
+
+Use `tone="current"` so the ring takes the button's text color, and give the ring its own name.
+
+```html
+<sp-button>
+  <sp-progress slot="start" shape="circular" size="sm" tone="current" aria-label="Uploading" value="40"></sp-progress>
+  Uploading
+</sp-button>
+<sp-button variant="secondary">
+  <sp-progress slot="start" shape="circular" size="sm" tone="current" aria-label="Working" indeterminate></sp-progress>
+  Working
+</sp-button>
+```
+
+The button label must say what is happening on its own, since the ring is a reinforcement inside a control, not the control's name.
+
+<StorybookEmbed story="components-progress--composition" title="Progress recipes" height={640} />
+
+## Accessibility
+
+Each progress is a named `progressbar` with `aria-valuemin`, `aria-valuemax` and, while the amount is known, `aria-valuenow` and `aria-valuetext`. The description is connected with `aria-describedby`. There is no keyboard interaction because it is not a control. A progressbar is not a live region, so for a long task also announce completion or failure where the person is looking, for example in a [Toast](/docs/components/toast) or in the description text.
+
+In forced colors the fill uses the highlight color against a canvas rail, the ring rail uses gray text, and `tone="current"` uses the current text color.
+
+## Theme ownership
+
+Style sets the corner of the track and fill: the Field radius (8, 12, pill or 0), capped at half the thickness so a pill never over-rounds. Density sets the label and value type. Color scheme, contrast and hue apply through Semantic and Brand roles, so only `primary` follows the hue. Motion uses the Skeleton cycle time with the loop easing for the bar sweep, the Spinner ring speed for the ring, and a standard ease for the fill. Layout uses logical properties: the fill grows from the inline start and the ring mirrors in right-to-left text.
+
+<StorybookEmbed story="components-progress--theme-contract" title="Progress themes and RTL" height={520} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-progress-track-size-sm`, `--sp-progress-track-size-base`, `--sp-progress-track-size-lg` | Linear track thickness |
+| `--sp-progress-ring-size-sm`, `--sp-progress-ring-size-base`, `--sp-progress-ring-size-lg` | Ring diameter |
+| `--sp-progress-ring-stroke-sm`, `--sp-progress-ring-stroke-base`, `--sp-progress-ring-stroke-lg` | Ring stroke |
+| `--sp-progress-radius`, `--sp-progress-gap` | Track corner, from Style, and the gap between header, bar and description |
+| `--sp-progress-rail`, `--sp-progress-rail-border`, `--sp-progress-ring-rail` | The unfilled rail and its hairline, and the ring rail |
+| `--sp-progress-fill-primary`, `--sp-progress-fill-neutral`, `--sp-progress-fill-success`, `--sp-progress-fill-warning`, `--sp-progress-fill-danger` | One fill per tone |
+| `--sp-progress-fill-edge-primary`, `--sp-progress-fill-edge-neutral`, `--sp-progress-fill-edge-success`, `--sp-progress-fill-edge-warning`, `--sp-progress-fill-edge-danger` | One edge per tone |
+| `--sp-progress-current-rail-opacity` | Rail opacity for `tone="current"` |
+| `--sp-progress-stripe-size`, `--sp-progress-stripe-color`, `--sp-progress-stripe-opacity` | Stripes |
+| `--sp-progress-indeterminate-duration`, `--sp-progress-ring-duration`, `--sp-progress-stripe-duration`, `--sp-progress-fill-duration` | Bar sweep, ring turn, stripe movement and fill ease |
+| `--sp-progress-foreground`, `--sp-progress-muted-foreground` | Label and value text, and the description |
+
+The neutral fill reuses the muted foreground today; a dedicated neutral solid status role is an open decision in the theme contract. Progress and Meter keep separate tokens that alias the same roles, and a test fails if their geometry drifts apart. The sweep width of a third of the track stays in code because the keyframes travel a multiple of it.
+
+- <StorybookLink story="components-progress--playground">Progress in Storybook</StorybookLink>
