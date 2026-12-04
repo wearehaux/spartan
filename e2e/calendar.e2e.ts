@@ -137,6 +137,19 @@ test('hover is instant, a picked day fills with the fast duration, and forced co
   // Let the resize lay out before measuring. It resolves as soon as it fits, so the long limit only matters on a loaded
   // machine, where the browsers of the other test files compete for the same cores and a two-second window is too short.
   const fits = await p.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, { timeout: 10000 }).then(() => true, () => false);
-  assert.equal(fits, true, 'no horizontal scroll at 320 px');
+  // When it does not fit, say what overflows: another machine's fonts or scrollbars show up only as this message.
+  const why = fits ? '' : JSON.stringify(await p.evaluate(() => {
+    const root = document.documentElement;
+    const limit = root.clientWidth;
+    const wide: string[] = [];
+    const walk = (scope: ParentNode) => scope.querySelectorAll('*').forEach(el => {
+      const box = el.getBoundingClientRect();
+      if (box.right > limit + 0.5) wide.push(`${el.localName}.${(el as HTMLElement).className} right=${Math.round(box.right)} width=${Math.round(box.width)}`);
+      if ((el as HTMLElement).shadowRoot) walk((el as HTMLElement).shadowRoot!);
+    });
+    walk(document);
+    return { scrollWidth: root.scrollWidth, clientWidth: limit, innerWidth, scrollbar: innerWidth - limit, font: getComputedStyle(document.querySelector('sp-calendar')!).fontFamily, wide: wide.slice(0, 8) };
+  }));
+  assert.equal(fits, true, `no horizontal scroll at 320 px ${why}`);
   await p.close();
 });
