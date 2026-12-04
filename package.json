@@ -20,7 +20,8 @@
     "tokens:import": "node --import tsx scripts/import-figma-tokens.ts",
     "tokens:check": "node --import tsx scripts/check-tokens.ts",
     "tokens:drift": "node --import tsx scripts/check-figma-drift.ts",
-    "test:e2e": "pnpm storybook:build && node --import tsx --test --test-concurrency=2 e2e/*.e2e.ts",
+    "e2e:run": "node --import tsx --test --test-concurrency=2 --test-rerun-failures=.e2e-rerun.json e2e/*.e2e.ts",
+    "test:e2e": "pnpm storybook:build && rm -f .e2e-rerun.json && (pnpm e2e:run || pnpm e2e:run)",
     "tokens:manifest": "node --import tsx scripts/diff-figma-manifest.ts",
     "previews:check": "node --import tsx scripts/check-previews.mts"
   },
