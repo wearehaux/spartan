@@ -142,12 +142,15 @@ test('hover is instant, a picked day fills with the fast duration, and forced co
     const root = document.documentElement;
     const limit = root.clientWidth;
     const wide: string[] = [];
-    const walk = (scope: ParentNode) => scope.querySelectorAll('*').forEach(el => {
-      const box = el.getBoundingClientRect();
-      if (box.right > limit + 0.5) wide.push(`${el.localName}.${(el as HTMLElement).className} right=${Math.round(box.right)} width=${Math.round(box.width)}`);
-      if ((el as HTMLElement).shadowRoot) walk((el as HTMLElement).shadowRoot!);
-    });
-    walk(document);
+    // Iterative on purpose: a named function here would get tsx's __name helper, which does not exist in the page.
+    const scopes: ParentNode[] = [document];
+    for (let i = 0; i < scopes.length; i++) {
+      for (const el of Array.from(scopes[i].querySelectorAll('*'))) {
+        const box = el.getBoundingClientRect();
+        if (box.right > limit + 0.5) wide.push(`${el.localName}.${(el as HTMLElement).className} right=${Math.round(box.right)} width=${Math.round(box.width)}`);
+        if ((el as HTMLElement).shadowRoot) scopes.push((el as HTMLElement).shadowRoot!);
+      }
+    }
     return { scrollWidth: root.scrollWidth, clientWidth: limit, innerWidth, scrollbar: innerWidth - limit, font: getComputedStyle(document.querySelector('sp-calendar')!).fontFamily, wide: wide.slice(0, 8) };
   }));
   assert.equal(fits, true, `no horizontal scroll at 320 px ${why}`);
