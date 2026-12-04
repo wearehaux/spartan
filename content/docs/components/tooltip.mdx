@@ -7,7 +7,7 @@ description: A short, non-interactive label for a control, shown on hover and ke
 
 A tooltip describes its trigger, it does not name it, and it never takes focus. Nothing essential or interactive belongs in one: use a [Popover](/docs/components/popover) for content a person must act on and a [Hover Card](/docs/components/hover-card) for a richer preview.
 
-<StorybookEmbed story="components-tooltip--playground" title="Tooltip playground" height={280} />
+<ComponentPreview component="tooltip" story="components-tooltip--playground" />
 
 ## Usage
 
@@ -61,7 +61,23 @@ tooltip.addEventListener('sp-open-change', event => {
 
 Parts: `trigger` (the box around the trigger that the tooltip anchors to), `content` (the surface), `text` and `arrow`.
 
-<StorybookEmbed story="components-tooltip--placements" title="Tooltip placements" height={520} />
+### Placement
+
+`placement` picks a side and an optional alignment. The tooltip flips or shifts when it does not fit.
+
+<ComponentPreview example="tooltip/placements" story="components-tooltip--placements" />
+
+### Arrow
+
+`arrow` draws a pointer from the tooltip to the middle of the trigger, on whichever side the tooltip landed.
+
+<ComponentPreview example="tooltip/arrow" story="components-tooltip--arrow" />
+
+### Rich content
+
+Put inline markup in the `content` slot for a label with a shortcut. The text is mirrored for assistive technology as plain text.
+
+<ComponentPreview example="tooltip/rich-content" story="components-tooltip--rich-content" />
 
 ## Recipes
 
@@ -85,7 +101,7 @@ A native `disabled` button receives no pointer or focus events in some browsers,
 </sp-tooltip>
 ```
 
-<StorybookLink story="components-tooltip--disabled-action">The Disabled action story</StorybookLink> shows this pattern.
+<ComponentPreview example="tooltip/disabled-action" story="components-tooltip--disabled-action" />
 
 ## Accessibility and keyboard
 
@@ -107,13 +123,17 @@ Known limits:
 - ui-sdk checks that the trigger contains the focused element. A slotted trigger is not a DOM descendant of its wrapper, so the element handles keyboard focus opening and closing itself.
 - ui-sdk places the tooltip with CSS anchor positioning where the browser supports it and falls back to script positioning otherwise. Spartan's automated tests run in Chromium only, so other engines are not covered by them.
 
-<StorybookEmbed story="components-tooltip--keyboard-focus-on-components" title="Tooltip keyboard focus" height={240} />
+Neighboring tooltips open one at a time: moving to the next trigger, by pointer or by keyboard, closes the first tooltip and opens the next at once.
+
+<ComponentPreview example="tooltip/toolbar" story="components-tooltip--keyboard-focus-on-components" />
 
 ## Theme ownership
 
 Style sets the corner radius (the Selection radius, as with Kbd) and the overlay shadow, which only Helios draws. The surface is the inverse of the page: foreground fill with inverse text, so it reads in every color scheme, contrast and hue. Padding and the width cap are fixed Component values, and the type follows the Label small role. Layout uses logical properties, and the arrow stays on the correct edge in right to left. Open and close fade and scale from the trigger over the fast Motion duration, with no transition between neighboring tooltips, and reduced motion keeps the fade only.
 
-<StorybookEmbed story="components-tooltip--theme-contract" title="Nested Tooltip themes and RTL" height={420} />
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the tooltip for its subtree, so each tooltip reads in its own scheme and direction.
+
+<ComponentPreview example="tooltip/themes" story="components-tooltip--theme-contract" title="Nested themes and RTL" />
 
 ## Component tokens
 

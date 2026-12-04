@@ -1,0 +1,17 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-toggle:nth-of-type(1) >>> button
+beat 1
+tap sp-toggle:nth-of-type(2) >>> button
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <sp-toggle name="bold" value="yes"><svg slot="start" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>Bold</sp-toggle>
+    <sp-toggle name="italic" value="yes" pressed><svg slot="start" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5h8M6 19h8M14 5l-4 14" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>Italic</sp-toggle>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

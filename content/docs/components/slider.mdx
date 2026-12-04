@@ -5,7 +5,7 @@ description: A single or range slider with marks, formatted values, native form 
 
 `sp-slider` picks one number, or two in range mode, on a numeric scale. The whole ui-sdk slider tree renders in the element's shadow root. ui-sdk owns pointer, keyboard, orientation, right to left and ARIA, and the host owns form participation, the label and the events.
 
-<StorybookEmbed story="components-slider--playground" title="Slider playground" height={360} />
+<ComponentPreview component="slider" story="components-slider--playground" />
 
 ## Usage
 
@@ -24,6 +24,16 @@ const slider = document.querySelector('sp-slider');
 slider.format = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 };
 slider.addEventListener('change', () => save(slider.value));
 ```
+
+`format` is a property, so the previews show the raw numbers; set it from script as above.
+
+<ComponentPreview example="slider/marks" story="components-slider--marks" title="Marks, labelled marks and a large step" />
+
+<ComponentPreview example="slider/sizes" story="components-slider--sizes" title="Small, Base and Large" />
+
+<ComponentPreview example="slider/vertical" story="components-slider--vertical" title="Vertical" />
+
+<ComponentPreview example="slider/states" story="components-slider--states" title="Default, disabled, read only and invalid" />
 
 ## API
 
@@ -64,7 +74,11 @@ Events, like a native range input: `input` fires on every step of a drag or key 
 
 Parts: `root`, `header`, `label`, `value`, `body`, `control`, `track`, `range`, `thumb`, `mark`, `mark-label`, `description` and `error`.
 
-<StorybookEmbed story="components-slider--range" title="Range Slider" height={380} />
+<ComponentPreview example="slider/range" story="components-slider--range" title="Range Slider" />
+
+<ComponentPreview example="slider/composition" story="components-slider--composition" title="Rich label and edge content" />
+
+<ComponentPreview example="slider/in-form" story="components-slider--in-form" title="Slider in a form" />
 
 ## Accessibility and keyboard
 
@@ -76,7 +90,9 @@ ui-sdk owns the key map for the focused thumb. Page Up, Page Down and Shift with
 
 Track and thumb dimensions stay fixed across Density, and the press target stays at 44 px; Density changes the surrounding type and gaps. The track and thumb radius follow the Switch style radius token. Selection and focus colors come from System roles, so color scheme and contrast apply independent of the Brand hue.
 
-<StorybookEmbed story="components-slider--theme-contract" title="Nested Slider themes and RTL" height={560} />
+<ComponentPreview example="slider/styles" story="components-slider--styles" title="Slider in each Style" />
+
+<ComponentPreview example="slider/theme-contract" story="components-slider--theme-contract" title="Nested Slider themes and RTL" />
 
 - <StorybookLink story="components-slider--playground">Slider in Storybook</StorybookLink>
 - [WAI-ARIA APG Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)

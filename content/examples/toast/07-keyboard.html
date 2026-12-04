@@ -1,0 +1,17 @@
+<!-- demo
+tap sp-button >>> [part=button]
+until sp-toaster >>> ui-toast
+beat 2
+key :: F6
+beat 3
+key :: Escape
+beat 3
+call sp-toaster :: queue.dismiss()
+beat 1
+-->
+<sp-toaster></sp-toaster>
+<sp-button variant="secondary" onclick="
+  const q = this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue;
+  q.info('Export ready', { description: 'Your report is ready to download.', action: { label: 'Open' }, duration: Infinity });
+  q.success('Invoice paid', { description: 'Acme Inc. paid INV-1042.', duration: Infinity })
+">Show notifications</sp-button>

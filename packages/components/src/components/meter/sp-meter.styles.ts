@@ -107,8 +107,13 @@ export const meterStyles = css`
     border-radius: inherit;
     background-color: var(--_fill);
     box-shadow: inset 0 0 0 var(--sp-border-width-default) var(--_edge);
-    transition: width var(--_fill-duration) ${standard};
+    /* The fill spans the track and slides with translate by --meter-value (written by ui-sdk), so a value
+       change runs on the compositor and the rounded end keeps its shape. */
+    inline-size: 100% !important;
+    translate: calc(var(--meter-value, 0%) - 100%) 0;
+    transition: translate var(--_fill-duration) ${standard};
   }
+  ui-meter-indicator:dir(rtl) { translate: calc(100% - var(--meter-value, 0%)) 0; }
   :host([band='critical']) ui-meter-indicator {
     background-image: linear-gradient(45deg, var(--_stripe) 25%, transparent 25%, transparent 50%, var(--_stripe) 50%, var(--_stripe) 75%, transparent 75%, transparent);
     background-size: var(--_stripe-size) var(--_stripe-size);

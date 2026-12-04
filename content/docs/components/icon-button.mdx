@@ -5,7 +5,7 @@ description: A square, icon-only button that requires an accessible label.
 
 `sp-icon-button` is a square button that shows only an icon. An icon has no text, so `label` is required to give the control an accessible name. It shares its behavior with [Button](/docs/components/button): a native `<button>` in the shadow root, form association, and the same states.
 
-<StorybookEmbed story="components-icon-button--playground" title="Icon Button playground" height={160} />
+<ComponentPreview component="icon-button" story="components-icon-button--playground" />
 
 Design reference: [Icon Button set in Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=326-63).
 
@@ -22,13 +22,23 @@ import '@spartan/components/tokens.css';
 </sp-icon-button>
 ```
 
+## Variants
+
+`primary` (default), `secondary`, `danger`, `ghost` and `dashed`. The `danger-subtle` and `warning` variants of [Button](/docs/components/button) are not available here.
+
+<ComponentPreview example="icon-button/variants" story="components-icon-button--variants" />
+
+An icon alone does not say what the control does. Wrap it in an [`sp-tooltip`](/docs/components/tooltip) so sighted visitors see the action name on hover and focus. The tooltip describes the control; `label` still names it.
+
 ## Sizes
 
 `xs` is Extra small (24px), `sm` is Small (32px), and `base` is Base (40px) in Relaxed density.
 
 Compact keeps Extra small at 24px, changes Small to 28px and Base to 32px. Glyphs are 16px for Extra small/Small, and 20px/18px for Base in Relaxed/Compact. The frame stays square and centered when the glyph is replaced. Arrange toolbars with wrapping or scrolling when the controls cannot fit; do not squeeze targets below their chosen size.
 
-<StorybookEmbed story="components-icon-button--sizes" title="Sizes" height={140} />
+<ComponentPreview example="icon-button/sizes" story="components-icon-button--sizes" />
+
+<ComponentPreview example="icon-button/density" story="components-icon-button--density" />
 
 ## Properties
 
@@ -52,14 +62,15 @@ Compact keeps Extra small at 24px, changes Small to 28px and Base to 32px. Glyph
 
 Default, hover, pressed, focus and disabled use the shared [Button](/docs/components/button) Style recipe. The component has no loading or selected/toggle property; a persistent on/off control belongs to its own component. Disabled actions leave the tab order and suppress pointer, keyboard and form activation. `updateComplete` includes form-associated disabled updates, so code can safely focus immediately after re-enabling.
 
-<StorybookEmbed story="components-icon-button--disabled" title="Disabled variants" height={140} />
+<ComponentPreview example="icon-button/disabled" story="components-icon-button--disabled" />
 
 ## Theme contract
 
 Style owns the radius (Atlas 8px, Selene 12px, Helios pill, Ares square), neutral treatment and state recipes. Actions have no shadow. Brand owns Primary fills; System owns the keyboard focus indicator independently. Density supplies the size and glyph metrics. Icon Button has no local field Appearance or Shape property; `variant` selects action emphasis.
 
-<StorybookEmbed story="components-icon-button--styles" title="Icon Button styles" height={280} />
-<StorybookEmbed story="components-icon-button--theme-contract" title="Nested Icon Button theme contract" height={360} />
+<ComponentPreview example="icon-button/styles" story="components-icon-button--styles" />
+
+<ComponentPreview example="icon-button/theme-contract" story="components-icon-button--theme-contract" />
 
 Component aliases reuse shared roles rather than duplicating values:
 
@@ -75,7 +86,7 @@ Local alias overrides apply to Icon Button only. Keep its square target, visible
 
 Native `dir` inherits through the shadow root and supports nested overrides. The icon stays centered in both directions. The component does not mirror artwork; the consumer owns direction-sensitive glyph selection. Default slot content is decorative, hidden from the accessibility tree and must not contain interactive elements. The required `label` owns the action name independently of icon swaps.
 
-<StorybookEmbed story="components-icon-button--directions" title="LTR and RTL icon artwork" height={200} />
+<ComponentPreview example="icon-button/direction" story="components-icon-button--directions" />
 
 ## Forms
 
@@ -90,13 +101,13 @@ Native `dir` inherits through the shadow root and supports nested overrides. The
 
 `type="submit"` respects native form validation and includes the control's name/value. `type="reset"` restores the form's fields. The read-only `form` getter returns the associated form or `null`.
 
-<StorybookEmbed story="components-icon-button--in-form" title="Icon actions inside a form" height={180} />
+<ComponentPreview example="icon-button/in-form" story="components-icon-button--in-form" />
 
 ## Accessibility
 
 - `label` is trimmed and becomes `aria-label` on the native button. A missing or whitespace-only label, including one that becomes blank after an update, logs a warning and leaves no empty `aria-label`. Supply an action name; the glyph cannot provide it.
 - Keyboard behavior is that of a native button: Tab to focus, Enter or Space to activate.
-- Use a label that describes the action, such as "Add item", not the icon, such as "Plus".
+- Use a label that describes the action, such as "Add item", not the icon, such as "Plus". Pair it with a tooltip that shows the same text.
 - Extra small's 24px target meets the minimum geometry used here; prefer a larger density/size when touch use needs it. Keep spacing between controls.
 
 ## Figma handoff

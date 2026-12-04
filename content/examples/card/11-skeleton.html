@@ -1,0 +1,17 @@
+<!-- layout: block -->
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;width:100%">
+  <sp-card aria-busy="true">
+    <sp-skeleton slot="media" variant="rect" height="140px"></sp-skeleton>
+    <sp-skeleton slot="title" variant="text" width="60%"></sp-skeleton>
+    <sp-skeleton slot="description" variant="text" width="85%"></sp-skeleton>
+    <sp-skeleton variant="text" lines="3"></sp-skeleton>
+    <sp-skeleton slot="footer" variant="rect" width="96px" height="32px"></sp-skeleton>
+  </sp-card>
+  <sp-card>
+    <div slot="media" style="block-size:140px;background:linear-gradient(135deg,#7c8cf8,#2dd4bf)"></div>
+    <span slot="title">Loaded card</span>
+    <span slot="description">Same slots, same padding.</span>
+    <p style="margin:0">Three lines of body copy replace the placeholder lines when the data arrives.</p>
+    <sp-button slot="footer" size="sm">Open</sp-button>
+  </sp-card>
+</div>

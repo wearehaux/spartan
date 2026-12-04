@@ -1,0 +1,18 @@
+<!-- demo
+tap sp-popover > sp-button >>> [part=button]
+until sp-popover [data-popover-close]
+beat 3
+tap sp-popover sp-button[data-popover-close]:nth-of-type(2)
+beat 2
+-->
+<sp-popover label="Share this document" placement="bottom-start">
+  <sp-button>Share</sp-button>
+  <div slot="content" style="display:grid;gap:12px">
+    <strong>Share this document</strong>
+    <span>Anyone with the link can view it.</span>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <sp-button variant="secondary" data-popover-close>Cancel</sp-button>
+      <sp-button data-popover-close>Copy link</sp-button>
+    </div>
+  </div>
+</sp-popover>

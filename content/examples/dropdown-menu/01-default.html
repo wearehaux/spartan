@@ -1,0 +1,40 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> [value=billing]
+beat 1
+point sp-dropdown-menu >>> ui-menu-sub-trigger
+until sp-dropdown-menu >>> [value=message]
+beat 2
+tap sp-dropdown-menu >>> [value=message]
+beat 2
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>Open menu</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content size="small">
+    <sp-dropdown-menu-group>
+      <sp-dropdown-menu-label>My account</sp-dropdown-menu-label>
+      <sp-dropdown-menu-item value="profile">
+        Profile
+        <sp-dropdown-menu-shortcut slot="shortcut">⇧⌘P</sp-dropdown-menu-shortcut>
+      </sp-dropdown-menu-item>
+      <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+      <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+    </sp-dropdown-menu-group>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-sub>
+      <sp-dropdown-menu-sub-trigger value="invite">Invite users</sp-dropdown-menu-sub-trigger>
+      <sp-dropdown-menu-sub-content>
+        <sp-dropdown-menu-item value="email">Email</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="message">Message</sp-dropdown-menu-item>
+        <sp-dropdown-menu-sub>
+          <sp-dropdown-menu-sub-trigger>More</sp-dropdown-menu-sub-trigger>
+          <sp-dropdown-menu-sub-content>
+            <sp-dropdown-menu-item value="link">Copy invite link</sp-dropdown-menu-item>
+          </sp-dropdown-menu-sub-content>
+        </sp-dropdown-menu-sub>
+      </sp-dropdown-menu-sub-content>
+    </sp-dropdown-menu-sub>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-item variant="destructive" value="delete">Delete account</sp-dropdown-menu-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

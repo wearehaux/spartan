@@ -13,7 +13,9 @@ const loop = motionEasing('loop');
  * danger are Semantic status roles. Warning is a light yellow, so its fill carries a darker edge
  * to keep 3:1 against the rail. Text uses the Density type roles, so Relaxed and Compact scale it.
  *
- * Motion. Indeterminate linear sweeps a highlight along the track at the Skeleton cycle time with
+ * Motion. A determinate linear fill spans the track and slides with translate (by --progress-value,
+ * which ui-sdk writes), so a value change runs on the compositor and the rounded end keeps its shape. It
+ * moves over the Progress fill duration on the standard curve. Indeterminate linear sweeps a highlight along the track at the Skeleton cycle time with
  * the Motion loop easing; circular turns at the Spinner ring speed. Under reduced motion both stop:
  * linear becomes a still diagonal-stripe track and circular a still dashed ring, so an unknown amount
  * of work never looks like a measured value.
@@ -127,7 +129,8 @@ export const progressStyles = css`
     overflow-wrap: anywhere;
   }
 
-  /* Linear. ui-sdk gives the indicator an inline width and inset-inline-start of 0. */
+  /* Linear. ui-sdk gives the indicator an inline width; a determinate fill overrides it with the full track
+     and is translated back by the part that is not done, so the value animates as a transform. */
   ui-progress-track {
     position: relative;
     display: block;
@@ -147,8 +150,13 @@ export const progressStyles = css`
     border-radius: inherit;
     background-color: var(--_fill);
     box-shadow: inset 0 0 0 var(--sp-border-width-default) var(--_edge);
-    transition: width var(--_fill-duration) ${standard};
   }
+  :host(:not([shape='circular'])) ui-progress-indicator:not([data-indeterminate]) {
+    inline-size: 100% !important;
+    translate: calc(var(--progress-value, 0%) - 100%) 0;
+    transition: translate var(--_fill-duration) ${standard};
+  }
+  :host(:not([shape='circular'])) ui-progress-indicator:not([data-indeterminate]):dir(rtl) { translate: calc(100% - var(--progress-value, 0%)) 0; }
   :host([striped]) ui-progress-indicator,
   :host([animated]) ui-progress-indicator {
     background-image: linear-gradient(45deg, var(--_stripe) 25%, transparent 25%, transparent 50%, var(--_stripe) 50%, var(--_stripe) 75%, transparent 75%, transparent);
@@ -193,6 +201,7 @@ export const progressStyles = css`
     background-color: transparent;
     background-image: conic-gradient(from 0deg, var(--_fill) var(--progress-value, 0%), transparent 0);
     box-shadow: none;
+    translate: none;
     transition: none;
   }
   .ring ui-progress-track[data-indeterminate] { animation: spin var(--_spin-duration) linear infinite; }
@@ -227,7 +236,8 @@ export const progressStyles = css`
 
   /* Reduced motion: nothing moves. Unknown progress is a still stripe track or a still dashed ring. */
   @media (prefers-reduced-motion: reduce) {
-    ui-progress-indicator { transition: none; }
+    ui-progress-indicator,
+    :host(:not([shape='circular'])) ui-progress-indicator:not([data-indeterminate]) { transition: none; }
     :host([animated]) ui-progress-indicator:not([data-indeterminate]):not([data-complete]) { animation: none; }
     ui-progress-indicator[data-indeterminate],
     ui-progress-indicator[data-indeterminate]:dir(rtl) {

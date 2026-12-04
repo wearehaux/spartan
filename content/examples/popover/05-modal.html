@@ -1,0 +1,18 @@
+<!-- demo
+tap sp-popover > sp-button >>> [part=button]
+until sp-popover [data-popover-close]
+beat 3
+tap sp-popover sp-button[data-popover-close]:nth-of-type(2)
+beat 2
+-->
+<sp-popover label="Confirm changes" modal placement="bottom-start">
+  <sp-button variant="secondary">Review changes</sp-button>
+  <div slot="content" style="display:grid;gap:12px">
+    <strong>Publish 3 changes?</strong>
+    <span>The rest of the page is inert while this panel is open, and Tab stays inside it.</span>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <sp-button variant="secondary" data-popover-close>Not yet</sp-button>
+      <sp-button data-popover-close>Publish</sp-button>
+    </div>
+  </div>
+</sp-popover>

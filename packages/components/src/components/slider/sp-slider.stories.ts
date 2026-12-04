@@ -213,3 +213,16 @@ export const RightToLeft: Story = {
   },
 };
 export const ThemeContract: Story = { render: () => html`<section data-sp-mode-style="Helios" data-sp-mode-primary="Purple" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" dir="rtl" style="display:grid;gap:var(--sp-form-group-gap);padding:var(--sp-surface-content-padding);background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default);max-inline-size:100%;box-sizing:border-box"><p dir="ltr" style="margin:0">Helios · Compact · Dark · High contrast · RTL</p><sp-slider label="Selection uses System despite Purple Brand" value="60" show-value marks step="20"></sp-slider><sp-slider label="Range" range value="20/60" show-value description="Danger boundary and independent System focus"></sp-slider><div data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" dir="ltr"><sp-slider label="Nested Ares, Relaxed, LTR" value="30" show-value></sp-slider></div></section>` };
+
+/** Hover the thumb with a mouse to grow it, and grab it to press it. The thumb position and the range fill never animate. */
+export const Motion: Story = {
+  render: () => html`<div style=${stack}><sp-slider label="Volume" value="40" show-value></sp-slider><sp-slider label="Disabled" value="60" disabled></sp-slider></div>`,
+  play: async ({ canvasElement }) => {
+    const slider = canvasElement.querySelector<SpSlider>('sp-slider')!;
+    await waitFor(() => expect(slider.shadowRoot!.querySelector('ui-slider-thumb')).not.toBeNull());
+    const thumb = slider.shadowRoot!.querySelector<HTMLElement>('ui-slider-thumb')!;
+    const fill = slider.shadowRoot!.querySelector<HTMLElement>('ui-slider-indicator')!;
+    await expect(getComputedStyle(thumb).transitionProperty).toBe('scale');
+    await expect(getComputedStyle(fill).transitionDuration).toBe('0s');
+  },
+};

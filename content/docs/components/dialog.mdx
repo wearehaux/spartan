@@ -7,7 +7,7 @@ description: A modal dialog over the page with title, description, body and foot
 
 Use a Dialog for a short task or a decision that should interrupt the page: confirming a destructive action, creating a record, a terms notice. For a longer form that benefits from keeping the page visible beside it, use a [Drawer](/docs/components/drawer). For a small panel anchored to a control, use a [Popover](/docs/components/popover).
 
-<StorybookEmbed story="components-dialog--playground" title="Dialog playground" height={460} />
+<ComponentPreview component="dialog" story="components-dialog--playground" />
 
 ## Usage
 
@@ -73,7 +73,11 @@ Call `preventDefault()` on `sp-open-change` to keep the current state, for every
 
 Parts: `backdrop`, `content` (the surface), `header`, `title`, `description`, `body`, `footer` and `close`.
 
-<StorybookEmbed story="components-dialog--sizes" title="Dialog sizes" height={460} />
+### Sizes
+
+`size` caps the width at 384, 512 or 768px, or fills the window with `fullscreen`.
+
+<ComponentPreview example="dialog/sizes" story="components-dialog--sizes" />
 
 ## Recipes
 
@@ -104,7 +108,7 @@ dialog.addEventListener('sp-open-change', async event => {
 });
 ```
 
-<StorybookEmbed story="components-dialog--alert" title="Alert dialog" height={420} />
+<ComponentPreview example="dialog/alert" story="components-dialog--alert" />
 
 ### Create a record with a form
 
@@ -123,7 +127,9 @@ A native `<form method="dialog">` closes the dialog on a valid submit and report
 </sp-dialog>
 ```
 
-<StorybookLink story="components-dialog--with-form">The With form story</StorybookLink> runs this flow. For longer forms that need several sections, prefer a [Drawer](/docs/components/drawer).
+<ComponentPreview example="dialog/form" story="components-dialog--with-form" />
+
+For longer forms that need several sections, prefer a [Drawer](/docs/components/drawer).
 
 ### Terms or a long notice
 
@@ -152,15 +158,19 @@ Known limits:
 - The built-in close button is an Icon Button at the Small size, 32px in Relaxed and 28px in Compact. It does not extend its hit area to 44px.
 - Nested dialogs each own a ui-sdk stack, so the element, not ui-sdk, closes children when a parent closes.
 
-<StorybookEmbed story="components-dialog--non-modal" title="Non-modal Dialog" height={420} />
+A non-modal dialog leaves the page usable beside it:
+
+<ComponentPreview example="dialog/non-modal" story="components-dialog--non-modal" />
 
 ## Theme ownership
 
 The surface is the Dialog tokens over the Surface family, so Style owns the radius, fill, border and lift (Selene uses the muted fill, Helios the elevated fill and a shadow, Ares a square corner and a strong thicker border). Density sets padding and gaps. Color scheme, contrast and hue apply through Semantic roles. The corner radius of the narrow bottom sheet is the Drawer radius token. Layout uses logical properties, so `dir="rtl"` mirrors the close button and footer.
 
-The backdrop color is a fixed Dialog token (a dark neutral at 50% opacity) and does not change with color scheme or contrast. Entry and exit run through ui-sdk's starting and ending styles using the Motion tokens, and reduced motion removes the transitions.
+The backdrop color is a fixed Dialog token (a dark neutral at 50% opacity) and does not change with color scheme or contrast. Entry and exit run through ui-sdk's starting and ending styles: the panel and backdrop enter together over 200 ms with the emphasized easing and leave over 150 ms with the standard easing. Reduced motion keeps the fade and drops the scale and the mobile slide-up.
 
-<StorybookEmbed story="components-dialog--themes" title="Dialog themes" height={520} />
+The dialog sits in the top layer but inherits the color scheme and density of the element it is in:
+
+<ComponentPreview example="dialog/themes" story="components-dialog--themes" />
 
 ## Component tokens
 

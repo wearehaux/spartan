@@ -10,8 +10,10 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // hue apply. Layout uses logical properties, so `dir="rtl"` mirrors the close button and footer.
 //
 // ui-sdk puts the content in the browser's top layer and keeps it `display: none` until it opens. Entry
-// and exit run through `data-starting-style` and `data-ending-style` with the Motion tokens. Reduced
-// motion removes the transitions, so the dialog and its backdrop appear and disappear at once.
+// and exit run through `data-starting-style` and `data-ending-style`: the panel fades and scales in over the
+// Motion base duration on the emphasized curve and leaves over the fast duration on the standard curve. The
+// backdrop is paired with the panel, so it uses the same duration and curve in both directions. Reduced
+// motion keeps the fade and drops the scale and the sheet slide.
 //
 // Breakpoint: at 40em and below the dialog becomes a full-width sheet at the bottom (or the whole screen
 // with `narrow="fullscreen"`). The component reads `(width <= 40em)` once with matchMedia and sets
@@ -38,7 +40,8 @@ export const dialogStyles = css`
     --_enter-offset: var(--sp-dialog-enter-offset);
     --_duration: ${motionDuration('base')};
     --_duration-exit: ${motionDuration('fast')};
-    --_ease: ${motionEasing('standard')};
+    --_ease: ${motionEasing('emphasized')};
+    --_ease-exit: ${motionEasing('standard')};
 
     display: contents;
   }
@@ -69,6 +72,7 @@ export const dialogStyles = css`
   }
   .backdrop[hidden] { display: none; }
   .backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+  .backdrop[data-ending-style] { transition-duration: var(--_duration-exit); transition-timing-function: var(--_ease-exit); }
 
   .content {
     position: fixed;
@@ -103,7 +107,7 @@ export const dialogStyles = css`
     opacity: 0;
     scale: var(--_enter-scale);
   }
-  .content[data-ending-style] { transition-duration: var(--_duration-exit); }
+  .content[data-ending-style] { transition-duration: var(--_duration-exit); transition-timing-function: var(--_ease-exit); }
 
   :host([size='fullscreen']) .content {
     inline-size: 100%;
@@ -203,8 +207,10 @@ export const dialogStyles = css`
   :host([data-narrow]) .footer ::slotted(*) { flex: 1 1 auto; }
 
   @media (prefers-reduced-motion: reduce) {
-    .backdrop,
-    .content { transition: none; }
+    .content { transition-property: opacity; }
+    .content:is([data-starting-style], [data-ending-style]),
+    :host([data-narrow]:not([size='fullscreen'])[narrow='bottom']) .content:is([data-starting-style], [data-ending-style]),
+    :host([data-narrow][narrow='fullscreen']) .content:is([data-starting-style], [data-ending-style]) { scale: 1; translate: 0 0; }
   }
 
   /* Backgrounds and shadows are replaced in forced-colors mode, so draw the surface with system colors. */

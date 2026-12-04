@@ -637,6 +637,12 @@
   --sp-motion-easing-loop-x2: 0.58;
   --sp-motion-easing-loop-y2: 1;
   --sp-motion-overlay-scale-from: 0.96;
+  --sp-motion-duration-instant: 100;
+  --sp-motion-easing-emphasized-x1: 0.32;
+  --sp-motion-easing-emphasized-y1: 0.72;
+  --sp-motion-easing-emphasized-x2: 0;
+  --sp-motion-easing-emphasized-y2: 1;
+  --sp-motion-press-scale: 0.97;
   --sp-badge-radius: var(--sp-radius-pill);
   --sp-badge-padding-x-sm: var(--sp-density-space-1-5);
   --sp-badge-padding-x-lg: var(--sp-density-space-2-5);
@@ -850,6 +856,36 @@
   --sp-avatar-group-overflow-line-height-48: var(--sp-avatar-initials-line-height-48);
   --sp-avatar-group-overflow-font-size-64: var(--sp-avatar-initials-font-size-64);
   --sp-avatar-group-overflow-line-height-64: var(--sp-avatar-initials-line-height-64);
+  --sp-calendar-turn-distance: var(--sp-prim-space-2);
+  --sp-date-picker-popup-padding: var(--sp-density-space-3);
+  --sp-combobox-chip-gap: var(--sp-badge-gap);
+  --sp-combobox-chip-scale-from: var(--sp-motion-overlay-scale-from);
+  --sp-combobox-target-size: var(--sp-size-min-target);
+  --sp-combobox-popup-padding: var(--sp-select-popup-padding);
+  --sp-combobox-icon-size: var(--sp-select-icon-size);
+  --sp-form-field-message-gap: var(--sp-density-space-1);
+  --sp-form-field-column-gap: var(--sp-density-space-6);
+  --sp-form-field-label-weight: var(--sp-font-weight-emphasis);
+  --sp-form-field-message-font-size: var(--sp-font-size-body-small);
+  --sp-form-layout-section-gap: var(--sp-space-section-gap);
+  --sp-form-layout-column-gap: var(--sp-density-space-8);
+  --sp-form-layout-field-gap: var(--sp-density-space-6);
+  --sp-form-layout-header-gap: var(--sp-density-space-1);
+  --sp-form-layout-heading-font-size: var(--sp-font-size-heading-small);
+  --sp-form-layout-heading-line-height: var(--sp-type-subheading-line-height);
+  --sp-form-layout-heading-weight: var(--sp-font-weight-heading);
+  --sp-form-layout-description-font-size: var(--sp-font-size-body-small);
+  --sp-form-layout-description-line-height: var(--sp-type-body-small-line-height);
+  --sp-form-layout-radius: var(--sp-radius-surface);
+  --sp-file-upload-zone-padding-x: var(--sp-card-padding-x);
+  --sp-file-upload-zone-padding-y: var(--sp-card-padding-y-lg);
+  --sp-file-upload-zone-gap: var(--sp-card-gap-sm);
+  --sp-file-upload-zone-icon-radius: var(--sp-radius-control);
+  --sp-file-upload-list-gap: var(--sp-space-stack-gap);
+  --sp-file-upload-target: var(--sp-size-min-target);
+  --sp-file-upload-action-icon: var(--sp-icon-button-icon-size-sm);
+  --sp-file-upload-focus-width: var(--sp-field-focus-width);
+  --sp-file-upload-focus-offset: var(--sp-field-focus-offset);
 }
 
 :root,
@@ -1178,6 +1214,44 @@
   --sp-avatar-group-foreground: var(--sp-color-foreground-default);
   --sp-avatar-group-overflow-hover-background: var(--sp-color-border-default);
   --sp-avatar-group-focus-color: var(--sp-color-focus-ring-default);
+  --sp-calendar-day-selected-background: var(--sp-selection-background-checked);
+  --sp-calendar-day-selected-foreground: var(--sp-selection-foreground-checked);
+  --sp-calendar-day-selected-hover: var(--sp-selection-background-hover);
+  --sp-calendar-range-background: var(--sp-color-surface-muted);
+  --sp-calendar-range-foreground: var(--sp-color-system-text);
+  --sp-calendar-day-hover-background: var(--sp-style-button-ghost-background-hover);
+  --sp-calendar-day-hover-foreground: var(--sp-style-button-ghost-foreground-hover);
+  --sp-calendar-today-indicator: var(--sp-color-system-text);
+  --sp-calendar-focus-color: var(--sp-selection-focus-color);
+  --sp-date-picker-preset-selected-background: var(--sp-color-surface-muted);
+  --sp-date-picker-preset-selected-foreground: var(--sp-color-system-text);
+  --sp-combobox-chip-background: var(--sp-color-surface-muted);
+  --sp-combobox-chip-border: var(--sp-color-border-subtle);
+  --sp-form-field-message-color: var(--sp-color-foreground-muted);
+  --sp-form-field-error-color: var(--sp-color-danger-text);
+  --sp-form-field-counter-warning-color: var(--sp-color-warning-text);
+  --sp-form-field-disabled-color: var(--sp-color-foreground-disabled);
+  --sp-form-layout-description-color: var(--sp-color-foreground-muted);
+  --sp-form-layout-divider-color: var(--sp-color-border-subtle);
+  --sp-form-layout-divider-width: var(--sp-border-width-default);
+  --sp-form-layout-danger-border: var(--sp-color-danger-border);
+  --sp-form-layout-danger-heading: var(--sp-color-danger-text);
+  --sp-form-layout-footer-background: var(--sp-color-surface-elevated);
+  --sp-form-layout-footer-border: var(--sp-color-border-default);
+  --sp-file-upload-zone-border-width: var(--sp-border-width-emphasis);
+  --sp-file-upload-zone-border: var(--sp-color-border-strong);
+  --sp-file-upload-zone-background: var(--sp-color-surface-faint);
+  --sp-file-upload-zone-background-hover: var(--sp-color-surface-subtle);
+  --sp-file-upload-zone-drag-border: var(--sp-color-system-control-default);
+  --sp-file-upload-zone-reject-border: var(--sp-color-danger-border);
+  --sp-file-upload-zone-reject-background: var(--sp-color-danger-surface);
+  --sp-file-upload-zone-icon-background: var(--sp-color-surface-muted);
+  --sp-file-upload-row-error-border: var(--sp-color-danger-border);
+  --sp-file-upload-error-text: var(--sp-color-danger-text);
+  --sp-file-upload-success-text: var(--sp-color-success-text);
+  --sp-file-upload-action-hover: var(--sp-style-button-ghost-background-hover);
+  --sp-file-upload-action-pressed: var(--sp-style-button-ghost-background-pressed);
+  --sp-file-upload-focus-color: var(--sp-field-focus-color);
 }
 
 :root,
@@ -1207,6 +1281,7 @@
   --sp-tabs-bar-color: var(--sp-color-primary-default);
   --sp-progress-fill-primary: var(--sp-color-primary-default);
   --sp-progress-fill-edge-primary: var(--sp-color-primary-default);
+  --sp-file-upload-zone-drag-background: var(--sp-color-surface-selected);
 }
 
 :root,
@@ -1381,6 +1456,26 @@
   --sp-meter-gap: var(--sp-space-control-gap);
   --sp-stepper-indicator-size-md: var(--sp-density-control-height-small);
   --sp-stepper-gap: var(--sp-density-control-gap);
+  --sp-calendar-day-size: var(--sp-density-assistive-row-height);
+  --sp-date-picker-preset-height: var(--sp-density-assistive-row-height);
+  --sp-combobox-chip-height: var(--sp-density-select-tag-height);
+  --sp-combobox-chip-padding-x: var(--sp-density-chip-padding-x);
+  --sp-combobox-chip-font-size: var(--sp-density-chip-font-size);
+  --sp-combobox-chip-line-height: var(--sp-density-chip-line-height);
+  --sp-combobox-item-min-height: var(--sp-select-item-min-height);
+  --sp-form-field-label-gap: var(--sp-density-control-gap);
+  --sp-form-field-label-font-size: var(--sp-density-control-font-size-small);
+  --sp-form-field-label-line-height: var(--sp-density-control-line-height-small);
+  --sp-form-field-message-line-height: var(--sp-density-control-line-height-small);
+  --sp-form-layout-padding: var(--sp-density-surface-padding);
+  --sp-form-layout-footer-gap: var(--sp-density-control-gap);
+  --sp-file-upload-zone-icon-box: var(--sp-field-height-base);
+  --sp-file-upload-zone-icon: var(--sp-density-control-icon-size-large);
+  --sp-file-upload-row-padding-x: var(--sp-field-padding-x-default);
+  --sp-file-upload-row-padding-y: var(--sp-field-padding-y);
+  --sp-file-upload-row-gap: var(--sp-field-gap);
+  --sp-file-upload-row-icon: var(--sp-field-icon-size);
+  --sp-file-upload-action-box: var(--sp-icon-button-size-sm);
 }
 
 :root,
@@ -1470,6 +1565,10 @@
   --sp-stepper-indicator-radius: var(--sp-style-button-radius);
   --sp-stepper-focus-radius: var(--sp-style-field-focus-radius);
   --sp-avatar-group-square-radius: var(--sp-style-field-radius);
+  --sp-calendar-day-radius: var(--sp-style-button-radius);
+  --sp-combobox-chip-radius: var(--sp-select-item-radius);
+  --sp-file-upload-zone-radius: var(--sp-card-radius);
+  --sp-file-upload-row-radius: var(--sp-card-radius);
 }
 
 :root,
@@ -1544,4 +1643,9 @@
   --sp-card-border-width: var(--sp-surface-border-width);
   --sp-card-shadow: var(--sp-surface-shadow);
   --sp-card-shadow-ambient: var(--sp-surface-shadow-ambient);
+  --sp-combobox-border-width: var(--sp-select-border-width);
+  --sp-file-upload-zone-border-hover: var(--sp-field-border-hover);
+  --sp-file-upload-row-background: var(--sp-card-background);
+  --sp-file-upload-row-border: var(--sp-card-border);
+  --sp-file-upload-row-border-width: var(--sp-card-border-width);
 }

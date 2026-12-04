@@ -5,7 +5,7 @@ description: A keyboard key cap or key combination with platform-aware modifier 
 
 `sp-kbd` shows a keyboard key or a key combination. It renders native `<kbd>` elements in its shadow root. It is not interactive and not focusable: it documents a shortcut, it does not register one.
 
-<StorybookEmbed story="components-kbd--playground" title="Kbd playground" height={320} />
+<ComponentPreview component="kbd" story="components-kbd--playground" />
 
 ## Usage
 
@@ -45,7 +45,7 @@ Without `keys`, the default slot holds one custom key. The component does not tr
 
 Parts: `group` (the wrapping `<kbd>` of a `keys` combination) and `key` (each key cap).
 
-<StorybookEmbed story="components-kbd--platforms" title="Kbd platforms" height={360} />
+<ComponentPreview example="kbd/platforms" story="components-kbd--platforms" />
 
 ## Accessibility
 
@@ -57,6 +57,6 @@ Kbd takes no focus and handles no keys. It does not bind the shortcut it display
 
 Height, type, padding and corner radius come from the Density and Style collections, so the toolbar changes them. The cap radius follows the Selection style radius, capped to half the cap height. Color scheme, contrast and hue apply through generated tokens, and layout follows the inherited `dir`.
 
-<StorybookEmbed story="components-kbd--theme-contract" title="Nested Kbd themes and RTL" height={420} />
+<ComponentPreview example="kbd/styles" story="components-kbd--theme-contract" title="Kbd in each style" />
 
 - <StorybookLink story="components-kbd--playground">Kbd in Storybook</StorybookLink>

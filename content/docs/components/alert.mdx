@@ -5,7 +5,7 @@ description: An inline status message with tone, variant, optional icon, actions
 
 `sp-alert` keeps a status in view with an optional icon, a title, a description, actions and an optional dismiss button. Use it for page or section level notices. It is not a toast: it has no timer, queue or positioning.
 
-<StorybookEmbed story="components-alert--playground" title="Alert playground" height={360} />
+<ComponentPreview component="alert" story="components-alert--playground" />
 
 ## Usage
 
@@ -58,7 +58,7 @@ Events: `dismiss` fires when the dismiss button is activated. It bubbles, is com
 
 Parts: `base` (carries the live-region role), `icon`, `content`, `title`, `description`, `actions` and `dismiss`. Actions sit at the end of the row and wrap below the text when the alert is narrow or the text is long.
 
-<StorybookEmbed story="components-alert--tones" title="Alert tones" height={460} />
+<ComponentPreview example="alert/tones" story="components-alert--tones" />
 
 ## Accessibility
 
@@ -70,7 +70,7 @@ The tone is never signalled by color alone: every tone but `neutral` shows a def
 
 Spacing, type, radius and colors come from generated Spartan tokens, so Style, Appearance, Contrast, Hue, Density and a nested or inherited `dir` all apply. The container radius follows the Surface radius, and the dismiss button follows the Button style radius.
 
-<StorybookEmbed story="components-alert--theme-contract" title="Nested Alert themes and RTL" height={620} />
+<ComponentPreview example="alert/styles" story="components-alert--theme-contract" title="Alert in each style" />
 
 - <StorybookLink story="components-alert--playground">Alert in Storybook</StorybookLink>
 - [WAI-ARIA APG Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)

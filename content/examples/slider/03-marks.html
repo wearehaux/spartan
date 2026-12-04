@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+point sp-slider:nth-of-type(2) >>> ui-slider-thumb
+focus sp-slider:nth-of-type(2) >>> ui-slider-thumb input
+key sp-slider:nth-of-type(2) >>> ui-slider-thumb input :: ArrowRight
+key sp-slider:nth-of-type(2) >>> ui-slider-thumb input :: ArrowRight
+beat 2
+-->
+<div style="display:grid;gap:32px">
+  <sp-slider label="Every step" value="3" min="0" max="10" marks></sp-slider>
+  <sp-slider label="Labelled marks" value="50" step="25" marks='[{"value":0,"label":"Slow"},25,{"value":50,"label":"Normal"},75,{"value":100,"label":"Fast"}]'></sp-slider>
+  <sp-slider label="Marks on a range" range value="25/75" step="25" marks></sp-slider>
+  <sp-slider label="Large step" description="Page Up and Page Down move 25" value="100" min="25" max="400" large-step="25"></sp-slider>
+</div>

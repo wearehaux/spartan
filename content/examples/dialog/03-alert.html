@@ -1,0 +1,14 @@
+<!-- demo
+tap sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog sp-button[data-dialog-close]
+beat 4
+tap sp-dialog sp-button[data-dialog-close]:not([variant=danger])
+beat 2
+-->
+<sp-dialog alert size="sm">
+  <sp-button slot="trigger" variant="danger">Delete project</sp-button>
+  <span slot="title">Delete Acme rebrand?</span>
+  <span slot="description">Its 14 files and comments are removed for everyone. This cannot be undone.</span>
+  <sp-button slot="footer" variant="secondary" data-dialog-close>Cancel</sp-button>
+  <sp-button slot="footer" variant="danger" data-dialog-close="delete">Delete project</sp-button>
+</sp-dialog>

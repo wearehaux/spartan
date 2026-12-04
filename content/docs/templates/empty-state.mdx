@@ -1,0 +1,51 @@
+---
+title: Empty State
+description: A centered empty state with a token-colored illustration, actions, a learn-more link and a staggered entrance.
+---
+
+<ComponentPreview component="empty-state" story="templates-empty-state--default" />
+
+`sp-empty-state` fills a page, a panel or a card that has nothing to show yet: no projects, no search results, or a load that failed. It has an illustration, a title, a description, a primary and a secondary action and an optional "Learn more" link.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/empty-state';
+```
+
+```html
+<sp-empty-state heading="No projects yet"
+  description="Projects group tasks, files and reports for one goal."
+  primary-action="New project" secondary-action="Import" learn-more-href="/docs/projects"></sp-empty-state>
+```
+
+`kind="search"` shows a search illustration for no results, `kind="error"` a warning illustration in the Danger roles. `size="sm"` fits inside a card or a table, `lg` a whole page. Replace the illustration with the `illustration` slot.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `heading`, `description` | same | `''` | Title and description |
+| `kind` | `kind` | `default` | `default`, `search` or `error` illustration and tone |
+| `size` | `size` | `md` | `sm`, `md`, `lg` |
+| `primaryAction`, `secondaryAction` | `primary-action`, `secondary-action` | `''` | Button labels; empty shows none |
+| `learnMoreHref`, `learnMoreLabel` | `learn-more-href`, `learn-more-label` | `''`, `'Learn more'` | Optional link |
+| `headingLevel` | `heading-level` | `2` | Heading level |
+| `animated` | `animate` | `false` | Staggered entrance on connect; `play()` replays it |
+
+| Event | Detail |
+| --- | --- |
+| `sp-empty-state-action` | `{ action: 'primary' \| 'secondary' }` |
+
+Slots: default (description), `heading`, `illustration`, `actions`. Parts: `base`, `illustration`, `heading`, `description`, `actions`, `primary`, `secondary`, `learn-more`.
+
+## Accessibility
+
+The title is a heading at `heading-level`. The illustration is decorative and hidden from assistive technology. Actions are real buttons and the link is a real link with a 44 px target. In a narrow container the buttons stack to full width.
+
+## Motion
+
+- With `animate`, the illustration, heading, copy and actions enter split and staggered, 80 ms apart, each rising and fading over the fast duration: 390 ms in total. The ghost cards fan out from behind the tile.
+- The "Learn more" arrow nudges toward the reading direction on hover.
+- Reduced motion fades the pieces in together and drops the fan and nudge.

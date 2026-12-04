@@ -11,7 +11,9 @@ let browser: Browser, server: Server, base: string;
 before(async () => { ({ server, base } = await startServer()); browser = await launch(); });
 after(async () => { await browser?.close(); server?.close(); });
 const open = async () => { const page = await openCanvas(browser, base); assert.ok(await page.evaluate(() => !!customElements.get('sp-textarea')), 'production package must register Textarea'); return page; };
-const read = (page: Page) => page.locator('#b').evaluate(el => {
+const read = (page: Page) => page.locator('#b').evaluate(async el => {
+  // Field colors and the focus ring transition briefly; read the settled values.
+  await Promise.all(el.shadowRoot!.querySelector('.field')!.getAnimations({ subtree: true }).map(a => a.finished.catch(() => {})));
   const field = el.shadowRoot!.querySelector('.field')!, input = el.shadowRoot!.querySelector('textarea')!, cs = getComputedStyle(field), ring = getComputedStyle(field, '::after');
   return { height: field.getBoundingClientRect().height, nativeHeight: input.getBoundingClientRect().height, font: getComputedStyle(input).fontSize, line: getComputedStyle(input).lineHeight, weight: getComputedStyle(input).fontWeight, fill: cs.backgroundColor, border: cs.borderBottomColor, bottom: cs.borderBottomWidth, radius: cs.borderRadius, shadow: cs.boxShadow, ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringRadius: ring.borderRadius, invalid: input.getAttribute('aria-invalid'), value: input.value, disabled: input.disabled, readonly: input.readOnly, resize: getComputedStyle(input).resize, scrollHeight: input.scrollHeight, clientHeight: input.clientHeight, focus: input.matches(':focus-visible') };
 });

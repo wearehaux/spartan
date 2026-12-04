@@ -1,0 +1,15 @@
+<!-- demo
+point sp-hover-card:nth-of-type(1) a
+beat 4
+away
+point sp-hover-card:nth-of-type(3) a
+beat 4
+away
+beat 1
+-->
+<div style="display:grid;grid-template-columns:repeat(4,max-content);gap:32px 48px;padding:16px 24px">
+  <sp-hover-card arrow placement="bottom"><a href="#bottom">bottom</a><span slot="content">The arrow points up at the link.</span></sp-hover-card>
+  <sp-hover-card arrow placement="top"><a href="#top">top</a><span slot="content">The arrow points down at the link.</span></sp-hover-card>
+  <sp-hover-card arrow placement="right"><a href="#right">right</a><span slot="content">The arrow points left at the link.</span></sp-hover-card>
+  <sp-hover-card arrow placement="left"><a href="#left">left</a><span slot="content">The arrow points right at the link.</span></sp-hover-card>
+</div>

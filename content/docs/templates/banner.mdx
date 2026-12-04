@@ -1,0 +1,55 @@
+---
+title: Banner
+description: An announcement banner with tones, actions, dismissal and a decorative line drawing that draws in.
+---
+
+<ComponentPreview component="banner" story="templates-banner--default" />
+
+`sp-banner` announces something at the top of a page or a card: a product update, maintenance, a verified account, a trial ending, a failed payment. It has a title, body text, a primary and a secondary action, a dismiss control and a line drawing at its end edge. `variant="compact"` keeps it on one line.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/banner';
+```
+
+```html
+<sp-banner tone="warning" heading="Your trial ends in 3 days"
+  description="Add a billing method to keep projects and history."
+  primary-action="Upgrade plan" secondary-action="Compare plans" dismissible></sp-banner>
+```
+
+```ts
+banner.addEventListener('sp-banner-action', e => e.detail.action === 'primary' && openBilling());
+banner.addEventListener('sp-banner-dismiss', () => rememberDismissed('trial-banner'));
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `tone` | `tone` | `accent` | `accent` (Primary roles), `info`, `success`, `warning`, `danger` |
+| `variant` | `variant` | `default` | `default` or `compact` (one line) |
+| `heading`, `description` | same | `''` | Title and body text |
+| `primaryAction`, `secondaryAction` | `primary-action`, `secondary-action` | `''` | Button labels; empty shows none |
+| `dismissible`, `dismissed` | same | `false` | Dismiss control and the dismissed state; `show()` brings it back |
+| `animated` | `animate` | `false` | Draws the line art in on connect; `play()` replays it |
+| `ariaLabel` | `aria-label` | none | Names the region when there is no heading |
+
+| Event | Detail |
+| --- | --- |
+| `sp-banner-action` | `{ action: 'primary' \| 'secondary' }` |
+| `sp-banner-dismiss` | none; cancelable, the banner stays when canceled |
+
+Slots: default (body), `heading`, `icon`, `actions`. Parts: `base`, `art`, `icon`, `heading`, `body`, `actions`, `primary`, `secondary`, `dismiss`.
+
+## Accessibility
+
+The banner is a region named by its heading (or `aria-label`). The tone icon and the line drawing are hidden from assistive technology, so the text must say what the tone means. The primary action follows the tone: a Danger banner uses a Danger button, a Warning banner a Warning button. The dismiss button is named "Dismiss" and has a 44 px hit area. A dismissed banner is inert and hidden from the accessibility tree; move focus somewhere useful when you handle the dismiss event.
+
+## Motion
+
+- With `animate`, each stroke of the line drawing draws in (slow duration, emphasized curve, 60 ms apart). Without it the drawing is at rest.
+- Dismissal collapses the banner's space with grid rows (base duration) while it fades (fast), then it leaves the accessibility tree. A dismissal from the keyboard is instant.
+- Reduced motion shows the drawing at rest and keeps only the fade.

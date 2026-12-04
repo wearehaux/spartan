@@ -7,7 +7,7 @@ description: How far a task has come, as a linear bar or a ring, with an indeter
 
 The whole `ui-progress` tree renders in the element's shadow root. ui-sdk owns the role, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`; the host owns the layout, the ring shape and the slots. Progress shows a reading and fires no events.
 
-<StorybookEmbed story="components-progress--playground" title="Progress playground" height={320} />
+<ComponentPreview component="progress" story="components-progress--playground" />
 
 ## Usage
 
@@ -58,6 +58,14 @@ Parts: `root` (the `ui-progress` element with the progressbar role), `header` (l
 
 The circular diameter can be overridden with the `--progress-size` custom property. A circular ring shows its value in the center for `md` and `lg`; a small ring shows no value text.
 
+## Shapes and sizes
+
+`shape="circular"` draws a ring, and `size` is `sm`, `md` or `lg` for both shapes. A ring shows its value in the center for `md` and `lg`, and a small ring shows none, so give it an `aria-label`.
+
+<ComponentPreview example="progress/circular" story="components-progress--circular" />
+
+<ComponentPreview example="progress/sizes" story="components-progress--sizes" />
+
 ## Tones
 
 | Tone | Fill |
@@ -71,7 +79,15 @@ A `primary` bar that reaches `max` turns to the success fill. Other tones keep t
 
 Color alone must not carry the meaning. The label or description says what a warning or danger tone means, and `striped` adds a non-color cue.
 
-<StorybookEmbed story="components-progress--tones" title="Progress tones" height={520} />
+<ComponentPreview example="progress/tones" story="components-progress--tones" />
+
+## Complete and striped
+
+A bar at `max` has `status="complete"`: a `primary` bar turns to the success fill, and a ring closes. `striped` and `animated` draw diagonal stripes on the fill, a cue that does not depend on color. The animation stops under reduced motion.
+
+<ComponentPreview example="progress/complete" story="components-progress--complete" />
+
+<ComponentPreview example="progress/striped" story="components-progress--striped" />
 
 ## Unknown progress
 
@@ -79,7 +95,7 @@ Leave `value` out, or set `indeterminate`, when the amount of work is unknown. T
 
 The animated stripes also stop under reduced motion. The linear fill eases when the value changes and that easing stops under reduced motion; value changes on a circular ring are not animated at all.
 
-<StorybookEmbed story="components-progress--indeterminate" title="Indeterminate progress" height={320} />
+<ComponentPreview example="progress/indeterminate" story="components-progress--indeterminate" />
 
 ## Formatting the value
 
@@ -91,7 +107,7 @@ progress.getValueLabel = (value, details) => `${value} of ${details.max} files, 
 
 `details` is `{ formatted, percent, min, max }`, with `percent` null while the progress is unknown. A percent style reads the position within the range. Use `getValueLabel` together with the `value` slot when the visible text and the spoken text should differ.
 
-<StorybookEmbed story="components-progress--with-label-and-value" title="Label and value" height={520} />
+<ComponentPreview example="progress/label-and-value" story="components-progress--with-label-and-value" />
 
 ## Recipes
 
@@ -136,7 +152,7 @@ Use `tone="current"` so the ring takes the button's text color, and give the rin
 
 The button label must say what is happening on its own, since the ring is a reinforcement inside a control, not the control's name.
 
-<StorybookEmbed story="components-progress--composition" title="Progress recipes" height={640} />
+<ComponentPreview example="progress/recipes" story="components-progress--composition" title="Upload row, quota and rings in buttons" />
 
 ## Accessibility
 
@@ -148,7 +164,7 @@ In forced colors the fill uses the highlight color against a canvas rail, the ri
 
 Style sets the corner of the track and fill: the Field radius (8, 12, pill or 0), capped at half the thickness so a pill never over-rounds. Density sets the label and value type. Color scheme, contrast and hue apply through Semantic and Brand roles, so only `primary` follows the hue. Motion uses the Skeleton cycle time with the loop easing for the bar sweep, the Spinner ring speed for the ring, and a standard ease for the fill. Layout uses logical properties: the fill grows from the inline start and the ring mirrors in right-to-left text.
 
-<StorybookEmbed story="components-progress--theme-contract" title="Progress themes and RTL" height={520} />
+<ComponentPreview example="progress/styles" story="components-progress--styles" title="Progress in each style" />
 
 ## Component tokens
 

@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 // Avatar group. The group is a layout component: it overlaps avatars, draws a ring around each one in
 // the surface color so overlaps read cleanly, and keeps the shared minimum target (44px) hit area on the
@@ -13,6 +14,10 @@ import { css } from 'lit';
 //
 // Slotted avatars are styled with ::slotted, which loses to document styles for the same property. Set the
 // ring color on a surface that is not the page surface with `--avatar-group-ring-color`.
+//
+// Motion: the overflow button fills on hover over the Motion instant duration (fine pointers only) and
+// presses down to the shared press scale over the fast duration, both on the standard curve. Reduced motion
+// keeps the fill change and drops the press scale.
 export const avatarGroupStyles = css`
   :host {
     --_avatar-size: var(--sp-avatar-size-40);
@@ -148,6 +153,7 @@ export const avatarGroupStyles = css`
     font: inherit;
     cursor: pointer;
     appearance: none;
+    transition: scale ${motionDuration('fast')} ${motionEasing('standard')};
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -162,8 +168,24 @@ export const avatarGroupStyles = css`
     inset: min(0px, calc((var(--_avatar-size) - var(--_target)) / 2));
   }
 
-  .overflow-button:hover .avatar::part(frame) {
-    background: var(--_hover);
+  .overflow-button .avatar::part(frame) {
+    transition: background-color ${motionDuration('instant')} ${motionEasing('standard')};
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .overflow-button:hover .avatar::part(frame) {
+      background: var(--_hover);
+    }
+  }
+
+  .overflow-button:active {
+    scale: ${pressScale};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .overflow-button:active {
+      scale: none;
+    }
   }
 
   .overflow-button:focus-visible {

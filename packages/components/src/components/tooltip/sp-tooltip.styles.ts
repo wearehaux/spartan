@@ -6,8 +6,10 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // the window-edge gap are Tooltip Component tokens. The surface is the inverse of the page (foreground fill,
 // inverse text), so it reads in every color scheme and contrast mode, and the Style collection sets the
 // corner radius (selection radius, like Kbd) and the overlay elevation through the Popover shadow tokens. The ui-sdk web.css layer does not reach into a shadow root, so this file resets the popover
-// element itself. Open and close fade and scale from the trigger with the Motion fast duration; a tooltip that
-// opens at once beside another one skips the transition, and reduced motion keeps the fade only.
+// element itself. Motion: the tooltip fades and scales in from its trigger (`--transform-origin`) over the
+// Motion fast duration on the emphasized curve, and leaves over the instant duration on the standard curve,
+// so the exit is a third faster. Moving to the next trigger of a group opens it at once: ui-sdk marks that
+// tooltip `data-instant`, and it skips the transition. Reduced motion keeps the fade and drops the scale.
 export const tooltipStyles = css`
   :host {
     --_padding-x: var(--sp-tooltip-padding-x);
@@ -23,7 +25,9 @@ export const tooltipStyles = css`
     --_edge-gap: var(--sp-tooltip-edge-gap);
     --_scale-from: var(--sp-tooltip-scale-from);
     --_duration: ${motionDuration('fast')};
-    --_ease: ${motionEasing('standard')};
+    --_ease: ${motionEasing('emphasized')};
+    --_exit-duration: ${motionDuration('instant')};
+    --_ease-exit: ${motionEasing('standard')};
 
     display: inline-block;
     max-inline-size: 100%;
@@ -66,6 +70,7 @@ export const tooltipStyles = css`
 
   ui-tooltip-content[data-starting-style],
   ui-tooltip-content[data-ending-style] { opacity: 0; scale: var(--_scale-from); }
+  ui-tooltip-content[data-ending-style] { transition-duration: var(--_exit-duration); transition-timing-function: var(--_ease-exit); }
   ui-tooltip-content[data-instant] { transition: none; }
 
   .text { display: block; position: relative; }

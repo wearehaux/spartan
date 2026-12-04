@@ -1,0 +1,115 @@
+---
+title: Form Layout
+description: Settings-style form sections, field groups and a sticky save bar that responds to the space it gets.
+---
+
+Form Layout is three elements for settings pages:
+
+- `sp-form-layout` holds the sections and a footer action bar. With `save-bar` the footer becomes a sticky bar that appears once the form is edited.
+- `sp-form-section` puts a heading and description beside its fields on a wide container and stacks them on a narrow one.
+- `sp-fieldset` groups related controls, such as a set of notification switches, under a legend.
+
+Fields inside use [Field](/docs/components/field). Set `orientation="horizontal"` on a field for a label-left, control-right row.
+
+<ComponentPreview component="form-layout" story="components-form-layout--settings-page" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/form-layout';
+import '@spartan/components/field';
+```
+
+```html
+<form>
+  <sp-form-layout save-bar>
+    <sp-form-section heading="Profile" description="How teammates see you.">
+      <sp-field label="Display name" required><sp-input name="name"></sp-input></sp-field>
+    </sp-form-section>
+    <sp-form-section heading="Notifications">
+      <sp-fieldset legend="Email me about">
+        <sp-field label="Product updates" orientation="horizontal"><sp-switch name="updates"></sp-switch></sp-field>
+      </sp-fieldset>
+    </sp-form-section>
+    <sp-form-section heading="Danger zone" tone="danger">
+      <sp-field label="Delete workspace" orientation="horizontal">
+        <sp-button type="button" variant="danger">Delete workspace</sp-button>
+      </sp-field>
+    </sp-form-section>
+    <span slot="status">You have unsaved changes</span>
+    <sp-button slot="actions" type="reset" variant="secondary">Discard</sp-button>
+    <sp-button slot="actions" type="submit">Save changes</sp-button>
+  </sp-form-layout>
+</form>
+```
+
+## Responsive layout
+
+Sections and horizontal fields use container queries, so they follow the width they get, not the viewport. A section shows two columns (heading and description, then fields at twice the width) from 48rem of section width. A horizontal field puts its label beside the control from 36rem of field width. Below those widths everything stacks. Layout uses logical properties, so it mirrors in right-to-left pages.
+
+<ComponentPreview example="form-layout/stacked" story="components-form-layout--stacked" title="Stacked" description="The same page at 380 px wide." />
+
+## Save bar
+
+`sp-form-layout` tracks edits through the composed `input` and `change` events every Spartan control dispatches. The first edit sets `dirty` and fires `sp-dirty-change`. A form `reset` (on a form inside or around the layout) clears it. After a successful save, set `dirty` to `false` yourself; submitting does not clear it, because a save can fail.
+
+With `save-bar`, the bar stays in the flow (so showing it never moves the sections) but is hidden, inert and out of the tab order while the form is clean. It slides up and fades in at Base with the emphasized curve and leaves at Fast with the standard curve. With reduced motion it only fades. If the bar hides while focus is inside it, focus moves to the layout instead of the page body. Nothing animates on the first render.
+
+<ComponentPreview example="form-layout/save-bar" story="components-form-layout--save-bar" title="Save bar" />
+
+## API
+
+### sp-form-layout
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `saveBar` | `save-bar` | `false` | Sticky footer that appears only while dirty |
+| `dirty` | `dirty` | `false` | Edited since load, reset or the last save; reflected |
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-dirty-change` | `{ dirty: boolean }` | An edit or a reset changes `dirty` |
+
+| Slot | Purpose |
+| --- | --- |
+| default | Sections |
+| `status` | Footer message, in a polite status region |
+| `actions` | Footer buttons |
+
+Parts: `root`, `sections`, `footer`, `status`, `actions`.
+
+### sp-form-section
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `heading` | `heading` | `''` | Heading text; names the section group |
+| `description` | `description` | `''` | Describes the section group |
+| `tone` | `tone` | `default` | `danger` frames the section with the Danger border |
+| `headingLevel` | `heading-level` | `2` | The heading's `aria-level` |
+
+Slots: default (fields), `heading`, `description`, `actions`. Parts: `root`, `header`, `heading`, `description`, `content`, `actions`.
+
+### sp-fieldset
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `legend` | `legend` | `''` | Names the group |
+| `description` | `description` | `''` | Describes the group |
+| `disabled` | `disabled` | `false` | Disables each child with a `disabled` property and restores it afterwards |
+
+Slots: default (fields), `legend`, `description`. Parts: `root`, `legend`, `description`, `content`.
+
+`sp-fieldset` renders a native `fieldset`, and the accessibility tree follows slots, so the slotted controls are announced inside the named group. A native fieldset does not disable slotted controls on its own, which is why `disabled` sets it on each child.
+
+## Accessibility notes
+
+- Each section is a group named by its heading. Keep headings short; they are announced when focus enters the section.
+- Put the layout inside a form, or a form inside the layout, so Enter submits and reset works.
+- Screen reader, Safari and Firefox checks are manual QA.
+
+## Styles
+
+The Style owns the surface, field and button geometry inside the layout.
+
+<ComponentPreview example="form-layout/styles" story="components-form-layout--styles" title="Form Layout in each Style" />

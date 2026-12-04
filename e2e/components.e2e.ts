@@ -19,7 +19,12 @@ before(async () => { ({ server, base } = await startServer()); browser = await l
 after(async () => { await browser.close(); server.close(); });
 
 const inner = (sel: string) => `${sel} >> css=button`;
-const style = (page: Page, sel: string, prop: string) => page.locator(sel).evaluate((el, p) => getComputedStyle(el.shadowRoot!.querySelector('button')!).getPropertyValue(p), prop);
+// Hover and press ease the button colors, so read the settled value once any running transition ends.
+const style = (page: Page, sel: string, prop: string) => page.locator(sel).evaluate(async (el, p) => {
+  const button = el.shadowRoot!.querySelector('button')!;
+  await Promise.all(button.getAnimations().map(a => a.finished.catch(() => undefined)));
+  return getComputedStyle(button).getPropertyValue(p);
+}, prop);
 // The focus ring is the ::after of the inner button, drawn 4 px outside the border edge.
 const ring = (page: Page, sel: string) => page.locator(sel).evaluate(el => {
   const btn = el.shadowRoot!.querySelector('button')!, after = getComputedStyle(btn, '::after'), box = btn.getBoundingClientRect();

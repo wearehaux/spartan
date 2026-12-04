@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 // Pagination. Control height, padding, type and icon size are Pagination Component tokens that alias the
 // Button roles, so Relaxed and Compact density change them and a page number looks like the rest of the
@@ -6,7 +7,9 @@ import { css } from 'lit';
 // radius and border width (Button), so Atlas, Selene, Helios and Ares change the shape. A resting page is
 // the Ghost button (the Style recipe, read directly); the current page takes the Pagination current tokens,
 // which alias the Toggle pressed surface, the same neutral selected look as Toggle and Segmented Control. Layout uses logical properties and the arrows mirror with `:dir(rtl)`.
-// There is no motion, so nothing depends on prefers-reduced-motion.
+// Motion: a control changes its fill, border and text color over the Motion instant duration on hover (fine
+// pointers only) and press, and presses down to the shared press scale over the fast duration. A disabled
+// end does not press. Reduced motion keeps the color changes and drops the press scale.
 //
 // Targets: a control is as tall as a Button, which is below 44 px in Compact density (and 40 px in
 // Relaxed). A transparent ::before layer grows the hit area to the 44 px minimum height without changing
@@ -109,6 +112,11 @@ export const paginationStyles = css`
     white-space: nowrap;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color ${motionDuration('instant')} ${motionEasing('standard')},
+      border-color ${motionDuration('instant')} ${motionEasing('standard')},
+      color ${motionDuration('instant')} ${motionEasing('standard')},
+      scale ${motionDuration('fast')} ${motionEasing('standard')};
 
     --_fill: var(--sp-style-button-ghost-background-default);
     --_fill-hover: var(--sp-style-button-ghost-background-hover);
@@ -155,7 +163,7 @@ export const paginationStyles = css`
     white-space: nowrap;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .control:hover:not([aria-disabled='true']) {
       border-color: var(--_border-hover);
       background: var(--_fill-hover);
@@ -166,6 +174,11 @@ export const paginationStyles = css`
     border-color: var(--_border-active);
     background: var(--_fill-active);
     color: var(--_color-active);
+    scale: ${pressScale};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .control:active:not([aria-disabled='true']) { scale: none; }
   }
 
   /* The current page keeps its pressed surface under hover and press, so the state never flickers back. */

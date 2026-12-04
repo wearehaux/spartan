@@ -156,6 +156,25 @@ test('a neighbor opens at once while another tooltip is open, and only one is op
   await page.close();
 });
 
+test('motion: the first tip scales in from its trigger, a neighbor opens instantly with no transition, and the exit is faster', async () => {
+  const page = await tooltip();
+  const motion = (id: string) => page.locator('#' + id).evaluate(el => { const c = el.shadowRoot!.querySelector('ui-tooltip-content') as HTMLElement; const s = getComputedStyle(c); return { instant: c.hasAttribute('data-instant'), property: s.transitionProperty, duration: s.transitionDuration, origin: s.transformOrigin }; });
+  await hover(page, '#trig'); await waitShown(page);
+  const first = await motion('t');
+  assert.equal(first.instant, false);
+  assert.match(first.property, /opacity/); assert.match(first.property, /scale/);
+  assert.equal(first.duration.split(', ')[0], '0.15s', 'enters over the fast duration');
+  // Close the first through the group: the second opens at once, marked instant, with no transition.
+  await hover(page, '#trig2'); await waitShown(page, 't2');
+  const second = await motion('t2');
+  assert.equal(second.instant, true, 'ui-sdk marks the grouped tip instant');
+  assert.equal(second.property, 'none'); assert.equal(second.duration, '0s', 'and it skips the transition');
+  // The exit timing is read while the tip carries data-ending-style.
+  const exit = await page.locator('#t2').evaluate(el => { const c = el.shadowRoot!.querySelector('ui-tooltip-content') as HTMLElement; c.removeAttribute('data-instant'); c.setAttribute('data-ending-style', ''); const d = getComputedStyle(c).transitionDuration; c.removeAttribute('data-ending-style'); return d; });
+  assert.equal(exit.split(', ')[0], '0.1s', 'leaves over the instant duration');
+  await page.close();
+});
+
 test('placement: above by default, flips below at the top edge, and stays inside the window', async () => {
   let page = await tooltip();
   await hover(page, '#trig'); await waitShown(page);

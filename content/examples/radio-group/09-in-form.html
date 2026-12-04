@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-radio-group >>> ui-radio[value=pro]
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-radio-group label="Required plan" name="plan" value="basic" required>
+    <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+    <sp-radio-group-item value="enterprise" label="Enterprise" disabled></sp-radio-group-item>
+  </sp-radio-group>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Continue</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

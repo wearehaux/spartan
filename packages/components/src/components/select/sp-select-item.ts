@@ -1,39 +1,66 @@
-import { LitElement, html, css, unsafeCSS } from 'lit';
+import { LitElement, css, html } from 'lit';
 import { accessibleLabelText } from '../shared/accessible-label.js';
-const check = unsafeCSS(`url("${new URL('../checkbox/assets/check.svg', import.meta.url).href}")`);
-/** A reusable option. Selection and active state belong to its closest Select. */
-export class SpSelectItem extends LitElement {
-    static override properties = { value: { reflect: true }, label: {}, description: {}, disabled: { type: Boolean, reflect: true }, selected: { attribute: false }, active: { attribute: false }, unavailable: { attribute: false } };
-    declare value: string;
-    declare label: string;
-    declare description: string;
-    declare disabled: boolean;
-    declare selected: boolean;
-    declare active: boolean;
-    declare unavailable: boolean;
-    #internals: ElementInternals;
-    constructor() { super(); this.value = ''; this.label = ''; this.description = ''; this.disabled = false; this.selected = false; this.active = false; this.unavailable = false; this.#internals = this.attachInternals(); this.#internals.role = 'option'; }
-    get textValue() { return this.label?.trim() || [...this.childNodes].filter(n => !(n instanceof Element) || !n.hasAttribute('slot')).map(n => n instanceof Element ? accessibleLabelText(n) : n.textContent).join(' ').replace(/\s+/g, ' ').trim(); }
-    refreshLabel() { this.#internals.ariaLabel = this.textValue; this.#internals.ariaDescription=this.description?.trim()||[...this.querySelectorAll('[slot=description]')].map(accessibleLabelText).join(' ').trim(); }
-    protected override updated(changed: Map<PropertyKey, unknown>) { this.#internals.ariaSelected = String(this.selected); this.#internals.ariaDisabled = String(this.disabled || this.unavailable); this.#internals.ariaLabel = this.textValue; this.#internals.ariaDescription=this.description?.trim()||[...this.querySelectorAll('[slot=description]')].map(accessibleLabelText).join(' ').trim(); this.toggleAttribute('data-selected', this.selected); this.toggleAttribute('data-active', this.active); this.toggleAttribute('data-disabled', this.disabled || this.unavailable); if (changed.has('label'))
-        (this.closest('sp-select') as (HTMLElement & {
-            requestUpdate(): void;
-        }) | null)?.requestUpdate(); }
-    override render() { return html `<span class="icon" part="start" aria-hidden="true"><slot name="start"></slot></span><span class="copy" part="content"><span part="label"><slot>${this.label}</slot></span><span class="description" part="description"><slot name="description">${this.description}</slot></span></span><span class="check" part="indicator" aria-hidden="true" ?data-selected=${this.selected}></span>`; }
-    static override styles = css `
-    :host { display:flex; align-items:center; gap:var(--sp-select-item-gap); min-block-size:var(--sp-select-item-min-height); padding:var(--sp-select-item-padding-y) var(--sp-select-item-padding-x); border-radius:var(--sp-select-item-radius); color:var(--sp-color-foreground-default); font:inherit; cursor:default; box-sizing:border-box; }
-    :host([hidden]) { display:none; } *{box-sizing:border-box} .copy{flex:1;min-inline-size:0;overflow-wrap:anywhere} .description{display:block;font-size:var(--sp-font-size-body-small);color:var(--sp-color-foreground-muted)}
-    .icon{display:flex;flex:none} ::slotted([slot=start]){inline-size:var(--sp-select-icon-size);block-size:var(--sp-select-icon-size)}
-    .check{flex:none;inline-size:var(--sp-select-icon-size);block-size:var(--sp-select-icon-size);background:currentColor;mask-image:${check};mask-size:contain;mask-position:center;mask-repeat:no-repeat;visibility:hidden} .check[data-selected]{visibility:visible}
-    :host([data-active]) { background:var(--sp-select-item-active-background);color:var(--sp-select-item-active-foreground);outline:var(--sp-select-border-width) solid var(--sp-field-focus-color);outline-offset:calc(-1 * var(--sp-select-border-width)); }
-    :host([data-active]) .description{color:inherit}
-    :host([data-selected]:not([data-active])){color:var(--sp-color-system-text)}
-    :host([data-disabled]) {color:var(--sp-color-foreground-disabled)} :host([data-disabled]) .description{color:inherit}
-    @media(forced-colors:active){:host{color:CanvasText}:host([data-active]){forced-color-adjust:none;background:Highlight;color:HighlightText;outline-color:Highlight}:host([data-selected]:not([data-active])){color:CanvasText}:host([data-disabled]){color:GrayText}.check{forced-color-adjust:none;background:currentColor}}
-  `;
+
+/** The plain text of an option or label: its `label` attribute, else its text, skipping `slot` children. */
+export function carrierText(el: Element, skipSlotted = true): string {
+  const label = el.getAttribute('label')?.trim();
+  if (label) return label;
+  // Text and elements only: Lit leaves comment markers between the nodes it renders.
+  return [...el.childNodes]
+    .filter(node => node instanceof Element ? !(skipSlotted && node.hasAttribute('slot')) : node.nodeType === Node.TEXT_NODE)
+    .map(node => (node instanceof Element ? accessibleLabelText(node) : node.textContent))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
+
+/**
+ * Describes one option and carries no visuals. `sp-select` reads `value`, `label`, `description` and
+ * `disabled`, plus the text and a `slot="start"` / `slot="description"` child, then renders the option in
+ * its own shadow root. The carrier itself is hidden, so it never appears outside its parent.
+ *
+ * ```html
+ * <sp-select-item value="home" description="Saved address"><span slot="start">⌂</span>Home</sp-select-item>
+ * ```
+ *
+ * `label` is the explicit trigger, typeahead and accessible name. Without it the default text is used.
+ * A `slot="start"` child is a decorative icon: the select clones it into the option. A
+ * `slot="description"` child supplies the option's description in place of the `description` attribute.
+ *
+ * @attr value - Unique, non-empty value.
+ * @attr label - Explicit label.
+ * @attr description - Secondary text.
+ * @attr disabled - The option cannot be chosen.
+ * @slot - The label text.
+ * @slot start - A decorative icon, cloned into the option.
+ * @slot description - Secondary text, read as plain text.
+ */
+export class SpSelectItem extends LitElement {
+  // `!important` wins over page rules such as `sp-select-item { display: block }`, so a carrier never shows.
+  static override styles = css`
+    :host { display: none !important; }
+  `;
+
+  protected override render() { return html`<slot></slot>`; }
+
+  get value() { return this.getAttribute('value') ?? ''; }
+  set value(next: string) { this.setAttribute('value', String(next ?? '')); }
+  get label() { return this.getAttribute('label') ?? ''; }
+  set label(next: string) { this.setAttribute('label', String(next ?? '')); }
+  get description() { return this.getAttribute('description') ?? ''; }
+  set description(next: string) { this.setAttribute('description', String(next ?? '')); }
+  get disabled() { return this.hasAttribute('disabled'); }
+  set disabled(next: boolean) { this.toggleAttribute('disabled', Boolean(next)); }
+  /** The text the trigger shows and typeahead matches. */
+  get textValue() { return carrierText(this); }
+  /** The plain-text description. */
+  get descriptionText() {
+    return this.description.trim() || [...this.querySelectorAll(':scope > [slot="description"]')].map(accessibleLabelText).join(' ').trim();
+  }
+}
+
 declare global {
-    interface HTMLElementTagNameMap {
-        'sp-select-item': SpSelectItem;
-    }
+  interface HTMLElementTagNameMap {
+    'sp-select-item': SpSelectItem;
+  }
 }

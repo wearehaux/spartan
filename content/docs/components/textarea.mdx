@@ -5,7 +5,7 @@ description: Native multiline editing with shared Field styles, density, form va
 
 `sp-textarea` provides a native textarea in Lit. Enter inserts a newline. It shares the Field recipe and text-entry mechanics with [Input](/docs/components/input), while owning multiline sizing and resizing. Default, Outlined and Filled appearances use Spartan Style, Density and semantic roles.
 
-<StorybookEmbed story="components-textarea--playground" title="Textarea playground" height={260} />
+<ComponentPreview component="textarea" story="components-textarea--playground" />
 
 Design reference: [Textarea set in Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=32-173).
 
@@ -49,11 +49,17 @@ import '@spartan/components/tokens.css';
 
 Await `updateComplete` after changing constraints, rows, size or disabled state before using native methods or measuring the result. Current value assignment and reset synchronize FormData immediately once rendered. A native textarea normalizes its current line endings; the reset default remains the supplied string.
 
+## Content and rows
+
+The field shows its placeholder while empty and the entered text once it has a value. Set `rows` for a taller starting size.
+
+<ComponentPreview example="textarea/content" story="components-textarea--content" />
+
 ## Slots and parts
 
 Slots `label`, `description` and `error` override the corresponding visible fallback. Error-slot text supplies custom validity. Parts: `label`, `field`, `textarea`, `description`, `error`. The Field frame owns visuals; the native textarea owns editing and its resize grip. Place actions next to the component so their state and accessible names remain independently owned.
 
-<StorybookEmbed story="components-textarea--composition" title="Textarea composition" height={400} />
+<ComponentPreview example="textarea/composition" story="components-textarea--composition" />
 
 ## Style and density
 
@@ -62,15 +68,23 @@ Slots `label`, `description` and `error` override the corresponding visible fall
 | Relaxed | 14px / 20px line, 12px padding | 15px / 22px line, 16px padding | 12px |
 | Compact | 13px / 18px line, 10px padding | 14px / 20px line, 12px padding | 10px |
 
+<ComponentPreview example="textarea/sizes" story="components-textarea--sizes" />
+
+<ComponentPreview example="textarea/density" story="components-textarea--density" />
+
 The Field minimum remains 72px in both sizes and densities. More rows, taller content and thicker boundaries can grow it. With default rows, Helios High Contrast in Relaxed Base Default needs 74px: two 22px lines, 12px top/bottom padding and 3px sides. The text is not clipped to force 72px.
 
 Default follows Atlas outlined, Selene muted fill, Helios raised surface and Ares underline. Multiline corners are 8/12/16/0px, keeping Helios bounded. Outlined/Filled change surface/border treatment while retaining radius and elevation. High contrast restores boundaries. Error remains Danger during hover/focus; a separate System keyboard ring stays independent of Brand. Disabled styles override the error border; read-only remains focusable and selectable.
 
 Textarea reuses existing `--sp-field-*` aliases without new tokens or identities. The multiline radius and minimum use `--sp-field-multiline-radius` and `--sp-field-textarea-min-height-default`. Vertical padding reuses the Small padding role. Focus radius is capped at the multiline radius plus the shared offset, preserving the existing smaller Style focus geometry; Helios uses 20px. Forced-colors focus uses Highlight.
 
-<StorybookEmbed story="components-textarea--styles" title="Textarea styles" height={520} />
-<StorybookEmbed story="components-textarea--density" title="Textarea density" height={520} />
-<StorybookEmbed story="components-textarea--theme-contract" title="Nested Textarea themes and RTL" height={400} />
+<ComponentPreview example="textarea/appearances" story="components-textarea--appearances" />
+
+<ComponentPreview example="textarea/states" story="components-textarea--states" />
+
+<ComponentPreview example="textarea/styles" story="components-textarea--styles" />
+
+<ComponentPreview example="textarea/theme-contract" story="components-textarea--theme-contract" />
 
 ## Resize and autogrow
 
@@ -88,7 +102,7 @@ To cap an autogrowing field, set a product maximum on its native part. Overflow 
 sp-textarea::part(textarea) { max-block-size: 12rem; }
 ```
 
-<StorybookEmbed story="components-textarea--auto-grow" title="Autogrow and native resizing" height={440} />
+<ComponentPreview example="textarea/auto-grow" story="components-textarea--auto-grow" />
 
 ## Forms, events and selection
 
@@ -100,7 +114,7 @@ Methods: `checkValidity`, `reportValidity`, `setCustomValidity`, `select`, `setS
 
 Reset restores `defaultValue` immediately. The string-restoration callback is implemented and tested, while actual browser history, autofill and password-manager integration remain manual verification.
 
-<StorybookEmbed story="components-textarea--in-form" title="Textarea in a form" height={300} />
+<ComponentPreview example="textarea/in-form" story="components-textarea--in-form" />
 
 ## Accessibility and direction
 

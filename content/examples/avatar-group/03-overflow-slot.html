@@ -1,0 +1,21 @@
+<div style="display:grid;gap:20px;justify-items:center">
+  <div style="display:grid;gap:8px;justify-items:center">
+    <span style="font-size:13px">Five people, three shown</span>
+    <sp-avatar-group label="Team" max="3">
+      <sp-avatar name="Ada Lovelace"></sp-avatar>
+      <sp-avatar name="Grace Hopper"></sp-avatar>
+      <sp-avatar name="Alan Turing"></sp-avatar>
+      <sp-avatar name="Katherine Johnson"></sp-avatar>
+      <sp-avatar name="Edsger Dijkstra"></sp-avatar>
+      <sp-avatar slot="overflow" alt="Show all 5 people"><span style="font-size:12px">All</span></sp-avatar>
+    </sp-avatar-group>
+  </div>
+  <div style="display:grid;gap:8px;justify-items:center">
+    <span style="font-size:13px">Two people, nothing hidden</span>
+    <sp-avatar-group label="Team, everyone shown" max="3">
+      <sp-avatar name="Ada Lovelace"></sp-avatar>
+      <sp-avatar name="Grace Hopper"></sp-avatar>
+      <sp-avatar slot="overflow" alt="Show all 2 people"><span style="font-size:12px">All</span></sp-avatar>
+    </sp-avatar-group>
+  </div>
+</div>

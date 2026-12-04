@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-card > button[slot=title]
+beat 2
+tap sp-card > button[slot=title]
+beat 2
+-->
+<sp-card interactive>
+  <button slot="title" type="button">Open project</button>
+  <span slot="description">The whole card activates this button.</span>
+  <sp-icon-button slot="action" variant="ghost" size="sm" label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></sp-icon-button>
+  <p style="margin:0">Roadmap for the next quarter, with milestones and owners.</p>
+  <sp-button slot="footer" size="sm" variant="secondary">Share</sp-button>
+</sp-card>

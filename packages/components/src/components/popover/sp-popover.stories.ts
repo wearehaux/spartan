@@ -493,18 +493,20 @@ export const Animation: Story = {
     await ready(host);
     const panel = panelOf(host);
     await userEvent.click(controlOf(host));
-    // It fades and scales in from the trigger with the Motion fast duration, then rests fully opaque and unscaled.
+    // It fades and scales in from the trigger with the Motion base duration, then rests fully opaque and unscaled.
     await expect(getComputedStyle(panel).transitionProperty).toContain('opacity');
     await expect(getComputedStyle(panel).transitionDuration).not.toBe('0s');
     await waitFor(() => expect(panelShown(host)).toBe(true));
-    await waitFor(() => expect(getComputedStyle(panel).transform).toBe('none'));
+    await waitFor(() => expect(getComputedStyle(panel).scale).toMatch(/^(none|1)$/));
     await userEvent.keyboard('{Escape}');
     // It stays mounted until the exit finishes.
     await closed(host);
-    // Reduced motion removes the transition and the scale.
+    // Reduced motion keeps the fade and removes the scale.
     const reduce = [...host.shadowRoot!.adoptedStyleSheets].flatMap(sheet => [...sheet.cssRules]).find(rule => rule instanceof CSSMediaRule && rule.conditionText.includes('prefers-reduced-motion')) as CSSMediaRule | undefined;
     await expect(reduce).toBeTruthy();
-    await expect([...reduce!.cssRules].map(rule => rule.cssText).join(' ')).toContain('transition: none');
+    const reduced = [...reduce!.cssRules].map(rule => rule.cssText).join(' ');
+    await expect(reduced).toContain('transition-property: opacity');
+    await expect(reduced).toContain('scale: 1');
   },
 };
 

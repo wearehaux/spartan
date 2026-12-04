@@ -1,0 +1,73 @@
+---
+title: Plan Picker
+description: Pricing tiers as radio cards with a Monthly and Annual switch, rolling prices and a savings badge.
+---
+
+<ComponentPreview component="plan-picker" story="templates-plan-picker--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/templates/plan-picker';
+```
+
+```html
+<sp-plan-picker current="starter" plans='[
+  {"id":"starter","name":"Starter","monthly":0,"annual":0,"features":["Up to 3 projects"]},
+  {"id":"team","name":"Team","monthly":25,"annual":20,"recommended":true,"features":["Unlimited projects","Priority support"]},
+  {"id":"business","name":"Business","monthly":60,"annual":48,"features":["SAML single sign-on","Audit log"]}
+]'></sp-plan-picker>
+```
+
+```js
+picker.addEventListener('sp-plan-picker-select', e => {
+  const { plan, cycle, price } = e.detail;
+  openCheckout(plan, cycle);
+});
+```
+
+Prices are per month. `annual` is the monthly price when billed yearly; the card shows the yearly total under it. The savings badge reads the best annual saving across the tiers, for example "Save 20%", unless you set `savings`. The element never charges or navigates: it reports the choice and you act on it.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `plans` | `plans` (JSON) | `[]` | Tiers: `id`, `name`, `description`, `monthly`, `annual`, `features`, `recommended`, `cta` |
+| `value` | `value` | recommended tier | Id of the checked tier. Setting it fires nothing |
+| `current` | `current` | `''` | Tier the account is on. It gets a badge and a disabled action |
+| `cycle` | `cycle` | `monthly` | `monthly` or `annual` |
+| `layout` | `layout` | `cards` | `cards`, or `list` for compact rows without feature lists |
+| `currency`, `locale` | same | `USD`, document language | `Intl.NumberFormat` options for prices |
+| `label` | `label` | `Plans` | Accessible name of the tier group |
+| `savings` | `savings` | computed | Text of the savings badge |
+| `animated` | `animate` | `false` | Plays the entrance once connected |
+
+`play()` replays the entrance. `selectedPlan` returns the checked tier.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-plan-picker-change` | `{ plan, cycle }` | A person checked another tier |
+| `sp-plan-picker-cycle-change` | `{ cycle }` | A person switched Monthly or Annual |
+| `sp-plan-picker-select` | `{ plan, cycle, price }` | A person pressed a tier's action |
+
+| Slot | Purpose |
+| --- | --- |
+| `heading` | Content beside the cycle switch, such as a title |
+| `footer` | Content under the tiers, such as a tax note |
+
+Parts: `toolbar`, `cycle`, `savings`, `plans`, `plan`, `price`, `features`, `action`.
+
+## Accessibility
+
+The tiers are native radio inputs in one `radiogroup`. Tab stops once on the checked tier, and the arrow keys move and check, like any radio group. Each radio is named by the tier and described by its price and description, so a screen reader hears "Team, $20 per month. Billed $240 yearly." The whole card is the pointer target. Each action is a real `sp-button` whose name includes the cycle; the current tier's action is disabled. The cycle switch is an `sp-segmented-control` named "Billing cycle". Selection and focus rings use System roles, so they stay blue with any Brand hue, and the recommended tier is emphasized with the elevated Card shadow and a Primary action, never with the selection color.
+
+## Motion
+
+| What | Trigger | Duration and curve |
+| --- | --- | --- |
+| Each price digit rolls to the new value | Cycle change | `slow` (400 ms), `loop`, a transition that retargets if the cycle flips back |
+| Savings badge fades, settles from 0.95 and slides in | Switching to Annual | `base` (200 ms), `emphasized` |
+| Tiers rise in, 40 ms apart, prices roll up from zero | `animate` or `play()` | `base`, `emphasized` |
+| Selection ring and radio dot | Checking a tier | `fast` (150 ms), `standard` |
+
+A cycle or tier change made with the keyboard is instant. Under reduced motion the digits change in place, the badge only fades and the entrance is a fade.

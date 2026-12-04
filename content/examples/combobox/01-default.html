@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+type sp-combobox >>> input :: tur
+until sp-combobox >>> ui-combobox-item[value=alan]
+beat 1
+tap sp-combobox >>> ui-combobox-item[value=alan]
+beat 3
+-->
+<sp-combobox label="Assignee" name="assignee" placeholder="Search people" clearable>
+  <sp-combobox-item value="ada">Ada Lovelace</sp-combobox-item>
+  <sp-combobox-item value="grace">Grace Hopper</sp-combobox-item>
+  <sp-combobox-item value="alan" keywords="turing">Alan Turing</sp-combobox-item>
+  <sp-combobox-item value="linus" disabled>Linus Torvalds</sp-combobox-item>
+</sp-combobox>

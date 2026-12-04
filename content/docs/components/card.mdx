@@ -7,7 +7,7 @@ description: A surface that groups related content with media, header, body and 
 
 Empty regions collapse, so a card with only a title and a body has no blank header or footer space. A region counts as filled when an element or non-blank text is assigned to its slot.
 
-<StorybookEmbed story="components-card--playground" title="Card playground" height={420} />
+<ComponentPreview component="card" story="components-card--playground" />
 
 ## Usage
 
@@ -58,7 +58,7 @@ Parts: `base` (the surface), `media`, `body` (the padded column), `header`, `tit
 
 Media is clipped to the rounded corners and sized to fill its region (`object-fit: cover`), so give an image an aspect ratio or a height. The horizontal orientation wraps the media above the body when the card is narrow, with no breakpoint.
 
-<StorybookEmbed story="components-card--orientation" title="Card orientation" height={460} />
+<ComponentPreview example="card/orientation" story="components-card--orientation" />
 
 ## Variants and sizes
 
@@ -71,7 +71,7 @@ Media is clipped to the rounded corners and sized to fill its region (`object-fi
 
 `size="md"` is the approved Card padding, 16px horizontal and 20px vertical, the same in both densities. `sm` and `lg` use their own padding and gap tokens, and `sm` also uses a smaller title type. `lg` changes padding and gap only.
 
-<StorybookEmbed story="components-card--variants" title="Card variants" height={420} />
+<ComponentPreview example="card/variants" story="components-card--variants" />
 
 ## Interactive cards
 
@@ -99,7 +99,7 @@ The card stretches the target's hit area over the whole surface with a pseudo-el
 - A disabled button target keeps the card readable, shows the not-allowed cursor and draws no hover or pressed tint.
 - The card sets no `aria-pressed`, `aria-current` or `aria-selected`. Put them on the target.
 
-<StorybookEmbed story="components-card--interactive-button" title="Interactive card with a button target" height={380} />
+<ComponentPreview example="card/interactive" story="components-card--interactive-button" title="Interactive card with a button target" />
 
 ## Selected
 
@@ -111,6 +111,8 @@ The card stretches the target's hit area over the whole surface with a pseudo-el
   <p>Up to 20 seats.</p>
 </sp-card>
 ```
+
+<ComponentPreview example="card/states" story="components-card--states" title="Card states" />
 
 ## Recipes
 
@@ -175,13 +177,13 @@ A small filled card for a number with a trend. The label is the title, so it sta
 </sp-card>
 ```
 
-<StorybookEmbed story="components-card--composition" title="Card recipes" height={640} />
+<ComponentPreview example="card/composition" story="components-card--composition" title="Card recipes" />
 
 ## Loading
 
 Fill the same slots with `sp-skeleton` elements so the placeholder and the content share regions and padding, and set `aria-busy="true"` on the card while it loads.
 
-<StorybookEmbed story="components-card--skeleton" title="Card skeleton" height={420} />
+<ComponentPreview example="card/skeleton" story="components-card--skeleton" title="Card skeleton" />
 
 ## Accessibility
 
@@ -193,7 +195,7 @@ Decorative media should have an empty `alt`. Convey selection and toggle state o
 
 Style owns the default surface: the radius, border, border width and shadow. Atlas and Selene draw a border, Helios a layered shadow and Ares a strong boundary. The variants override the surface in every Style, and the elevated variant lifts everywhere. Density sets the gaps between header, body and footer, and the title type for `sm`; the `md` padding stays 16 by 20 in both densities. Color scheme, contrast and hue apply through Semantic roles, while selection and focus are System roles. Layout uses logical properties, so an inherited or nested `dir` mirrors the card, including the media side of the horizontal orientation.
 
-<StorybookEmbed story="components-card--theme-contract" title="Card themes and RTL" height={620} />
+<ComponentPreview example="card/styles" story="components-card--styles" title="Card in each style" />
 
 ## Component tokens
 

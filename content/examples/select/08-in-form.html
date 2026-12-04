@@ -1,0 +1,20 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-select >>> [part=trigger]
+until sp-select >>> ui-select-item[value=lk]
+beat 1
+tap sp-select >>> ui-select-item[value=lk]
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-select label="Country" name="country" placeholder="Choose a country" required clearable>
+    <sp-select-item value="au">Australia</sp-select-item>
+    <sp-select-item value="ca">Canada</sp-select-item>
+    <sp-select-item value="de">Germany</sp-select-item>
+    <sp-select-item value="lk">Sri Lanka</sp-select-item>
+  </sp-select>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save billing details</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

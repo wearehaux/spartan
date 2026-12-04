@@ -39,3 +39,4 @@ doc/audits/*.json
 
 # Generated Figma migration candidate; never a build input
 tokens/figma/import-candidate.json
+.previews-check/

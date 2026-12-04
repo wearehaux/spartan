@@ -1,0 +1,171 @@
+---
+title: Combobox
+description: Searchable single or multiple selection with filtering, match highlighting, removable chips, async loading and owned form state, built on ui-sdk Combobox.
+---
+
+`sp-combobox` chooses one value, or several with `multiple`, by typing to filter a list. It owns the field, the text input, the chips, the popup and native form association. The whole ui-sdk combobox tree renders in the element's own shadow root, so ui-sdk owns filtering, keyboard, pointer, focus, positioning and the ARIA roles. Provide the options as data with the `items` property, or as `sp-combobox-item`, `sp-combobox-group` and `sp-combobox-separator` children, which only describe the options and draw nothing.
+
+Use [Select](./select) when the list is short and people pick by scanning. Use Combobox when the list is long enough that people search it, such as countries, people, labels or tags.
+
+<ComponentPreview component="combobox" story="components-combobox--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/combobox';
+```
+
+```html
+<sp-combobox label="Framework" name="framework" placeholder="Search frameworks" clearable required>
+  <sp-combobox-item value="next">Next.js</sp-combobox-item>
+  <sp-combobox-item value="sveltekit">SvelteKit</sp-combobox-item>
+  <sp-combobox-item value="nuxt" keywords="vue">Nuxt</sp-combobox-item>
+  <sp-combobox-item value="remix" disabled>Remix</sp-combobox-item>
+</sp-combobox>
+```
+
+The same options as data. `items` wins when both are present:
+
+```js
+combobox.items = [
+  { type: 'group', label: 'Engineering', items: [
+    { value: 'hollis', label: 'Hollis Grant', description: 'Owner', keywords: ['hgrant'] },
+    { value: 'ines', label: 'Inès Moreau', description: 'Admin' },
+  ] },
+  { type: 'separator' },
+  { value: 'kofi', label: 'Kofi Mensah' },
+];
+```
+
+Typing filters by the label and the `keywords`, ignoring case and accents, and marks the matched text in each option. The first match is highlighted as you type, so Enter chooses it; set `auto-highlight="false"` to require an arrow key first. A group whose options all filter out disappears with them.
+
+The preview declares groups, descriptions and keywords with carrier children, because `items` is a property and cannot be set from markup.
+
+<ComponentPreview example="combobox/with-descriptions" story="components-combobox--items" title="Grouped options with descriptions and keywords" />
+
+When nothing matches, the `empty` slot shows. Put your own message there.
+
+<ComponentPreview example="combobox/empty" story="components-combobox--empty" title="Empty state" />
+
+## Multiple values
+
+`multiple` turns each chosen option into a chip inside the field. Choosing an option toggles it, keeps the list open and empties the input so the next search starts fresh. Each chip has a remove button named after the option, such as "Remove Bug", Backspace in the empty input removes the last chip, and the arrow keys move between chips. `max-selected` caps the selection: the other options disable once it is reached.
+
+```html
+<sp-combobox label="Labels" name="labels" multiple max-selected="3" value="bug,design">
+  <sp-combobox-item value="bug">Bug</sp-combobox-item>
+  <sp-combobox-item value="feature">Feature</sp-combobox-item>
+  <sp-combobox-item value="design">Design</sp-combobox-item>
+</sp-combobox>
+```
+
+Read the selection with `values` (an array, in the order chosen) or `value` (the same values joined with commas). The `value` attribute takes that comma-separated list as the default. The form receives one entry per chip under `name`.
+
+<ComponentPreview example="combobox/multiple" story="components-combobox--multiple" title="Combobox with chips" />
+
+## Server results and loading
+
+Set `filter="none"` when a server already filtered the results. Listen for `sp-search`, whose `detail.query` is the typed text, set `loading` while the request runs, then assign the results to `items`. While loading, the list shows a status row with a spinner and the `loading` slot text (default "Loading"), is marked busy, and hides the empty message. When nothing matches, the `empty` slot shows (default "No results").
+
+```js
+let request = 0;
+combobox.addEventListener('sp-search', async event => {
+  const id = ++request;
+  combobox.loading = true;
+  const results = await searchMovies(event.detail.query);
+  if (id !== request) return; // a newer query won
+  combobox.items = results;
+  combobox.loading = false;
+});
+```
+
+Debounce the request in your own code when the server needs it. Without a loading row, ui-sdk announces the result count once typing pauses.
+
+The preview plays the request for you: it sets `loading`, then assigns `items` when the results arrive.
+
+<ComponentPreview example="combobox/loading" story="components-combobox--loading" title="Combobox loading server results" />
+
+## Carriers and the hidden rule
+
+`sp-combobox-item`, `sp-combobox-group` and `sp-combobox-separator` are non-rendering carriers, like the Select carriers. They are always `display: none`. The combobox reads their attributes (`value`, `label`, `description`, `keywords`, `disabled`), text and `slot="start"` or `slot="description"` children, watches them for changes, and renders every option in its shadow root. A carrier, group or wrapper with the `hidden` or `inert` attribute leaves the list. For options from `items`, give the combobox a child with `slot="start-<value>"` or `slot="description-<value>"`.
+
+Reach the rendered parts through the shadow root: `host.input` is the native input, options are `ui-combobox-item[value="…"]` and chips are `ui-combobox-chip[data-value="…"]`.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | none | `''` | Current value; with `multiple`, the values joined with commas |
+| `values` | none | `[]` | Current values as an array |
+| `defaultValue` | `value` | `''` | Initial and reset value; comma-separated with `multiple` |
+| `items` | none | `undefined` | Options as data: `{ value, label?, description?, keywords?, disabled? }`, `{ type: 'group', label, items }` or `{ type: 'separator' }` |
+| `multiple` | `multiple` | `false` | Several values, shown as chips |
+| `maxSelected` | `max-selected` | none | With `multiple`, the most options that can be chosen |
+| `filter` | `filter` | `contains` | `contains`, `startsWith`, or `none` for server results |
+| `loading` | `loading` | `false` | Shows the loading row and marks the list busy |
+| `autoHighlight` | `auto-highlight` | `true` | Highlights the first match while typing; `"false"` turns it off |
+| `clearable` | `clearable` | `false` | A Clear button while there is a value or text |
+| `name` | `name` | `''` | Form entry name |
+| `size` | `size` | `base` | `sm` or `base` |
+| `appearance` | `appearance` | `default` | `default`, `outlined`, `filled` |
+| `label`, `description`, `error`, `placeholder` | same | `Search` placeholder | Field text and validity assistance |
+| `disabled`, `readOnly` | `disabled`, `readonly` | `false` | Disabled, or focusable but unchangeable |
+| `required`, `invalid` | same | `false` | Selection constraint and visual invalid state |
+| `open` | `open` | `false` | Current popup visibility |
+| `side`, `align` | same | `bottom`, `start` | Preferred popup edge and alignment; collision handling may flip |
+| `ariaLabel` | `aria-label` | none | Name without a visible label |
+| `labelledBy`, `describedBy` | `labelled-by`, `described-by` | `''` | External IDs in the host root |
+
+| Event | When |
+| --- | --- |
+| `input`, `change` | A user choice, chip removal or clear changed the value. Once each per action. Programmatic changes are silent |
+| `sp-search` | The typed text changed. `detail.query` holds it. Typing never fires `input` on the host |
+
+| Slots | Parts |
+| --- | --- |
+| default carriers, `label`, `description`, `error`, decorative `start`, `empty`, `loading`, `start-<value>`, `description-<value>` | `label`, `field`, `start`, `chips`, `chip`, `chip-remove`, `input`, `clear`, `toggle`, `description`, `error`, `content`, `viewport`, `list`, `status`, `empty`, `group`, `group-label`, `separator`, `item`, `item-start`, `item-content`, `item-label`, `item-description`, `item-indicator` |
+
+`show()`, `hide()` and `focus()` expose opening and focus. Readonly and disabled controls never open. The form contract matches Select: `form`, `validity`, `checkValidity()`, `reportValidity()` and `setCustomValidity()`; reset restores `defaultValue` and its label in the input; disabled fieldsets omit the value. The submitted value is always the chosen option, never the typed text.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| Typing | Filters the options and opens the list |
+| Arrow Down, Arrow Up | Open the list, then move the highlight. Focus stays in the input |
+| Enter | Chooses the highlighted option. With `multiple`, toggles it and keeps the list open |
+| Escape | Closes the list, then brings back the chosen label |
+| Tab | Closes the list and moves on |
+| Backspace | With `multiple` and an empty input, removes the last chip |
+| Arrow Left, Arrow Right | With `multiple`, move between chips, reversed in right-to-left text |
+
+Deleting all the text in a single combobox and leaving clears the value. Escape before leaving brings it back.
+
+## Motion
+
+The popup enters from the field with a fade, the shared overlay scale and a short nudge away from the input (base duration, emphasized curve), and leaves faster and quieter (fast, standard). A new chip fades and scales in from 0.96 over the fast duration; a removed chip leaves at once so focus and the caret never wait. Option highlight and filtering never animate: each keystroke and arrow press shows its result immediately. The chevron turns when the list opens, and the clear, toggle and chip remove buttons use the shared press scale. With reduced motion, only the popup and chip fades remain.
+
+<ComponentPreview example="combobox/motion" story="components-combobox--motion" title="Combobox motion" />
+
+## Theming and accessibility
+
+The field reuses the shared Field recipe, so it follows Style radius, density height and the `default`, `outlined` and `filled` appearances. The popup uses the Select Surface and row aliases. Chips use the Select tag height, the Density chip type and the Style row radius. System owns the highlighted option and the selected check, independent of Brand. Forced colors draw the field, chips and highlight with system colors.
+
+The input is a `combobox` with list autocomplete, named by the label and described by the description and error. Options are named by their label; the description becomes the option description. Each chip is a named group with a remove button named after the option. The toggle, clear and chip remove buttons each reach a 44 px target through a transparent hit layer, without growing the field.
+
+<ComponentPreview example="combobox/sizes" story="components-combobox--sizes" title="Small and Base, single and multiple" />
+
+<ComponentPreview example="combobox/appearances" story="components-combobox--appearances" title="Default, outlined and filled" />
+
+<ComponentPreview example="combobox/states" story="components-combobox--disabled" title="Disabled, read only and invalid" />
+
+<ComponentPreview example="combobox/styles" story="components-combobox--styles" title="Combobox in each Style" />
+
+<ComponentPreview example="combobox/theme-contract" story="components-combobox--theme-contract" title="Combobox theme contract" />
+
+## In a form
+
+The form receives the chosen option, never the typed text, and one entry per chip when `multiple` is set.
+
+<ComponentPreview example="combobox/in-form" story="components-combobox--in-form" title="Combobox in a form" />

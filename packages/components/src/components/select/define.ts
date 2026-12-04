@@ -5,4 +5,4 @@ for (const [name, element] of [['sp-select', SpSelect], ['sp-select-item', SpSel
     if (!customElements.get(name))
         customElements.define(name, element);
 export { SpSelect, SpSelectItem, SpSelectGroup, SpSelectLabel, SpSelectSeparator };
-export type { SelectSize, SelectAppearance } from './sp-select.js';
+export type { SelectSize, SelectAppearance, SelectItem, SelectGroup, SelectSeparator, SelectEntry } from './sp-select.js';

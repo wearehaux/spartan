@@ -1,6 +1,11 @@
 import { css } from 'lit';
+import { motionDuration, motionEasing } from '../shared/motion.js';
+
+// Motion: a loaded image fades in over the initials or glyph across the Motion fast duration on the standard
+// curve, and the fallback stays visible underneath until the fade ends, so the frame never flashes empty.
+// Opacity only, so reduced motion keeps it.
 export const avatarStyles = css`
-  :host { --_size: var(--sp-avatar-size-40); --_icon-size: var(--sp-avatar-icon-size-40); --_font-size: var(--sp-avatar-initials-font-size-40); --_line-height: var(--sp-avatar-initials-line-height-40); --_radius: var(--sp-radius-pill); display: inline-block; flex: none; vertical-align: middle; color: var(--sp-color-foreground-default); font-family: var(--sp-font-family-body), sans-serif; }
+  :host { --_fade-duration: ${motionDuration('fast')}; --_ease-fade: ${motionEasing('standard')}; --_size: var(--sp-avatar-size-40); --_icon-size: var(--sp-avatar-icon-size-40); --_font-size: var(--sp-avatar-initials-font-size-40); --_line-height: var(--sp-avatar-initials-line-height-40); --_radius: var(--sp-radius-pill); display: inline-block; flex: none; vertical-align: middle; color: var(--sp-color-foreground-default); font-family: var(--sp-font-family-body), sans-serif; }
   :host([size=sm]) { --_size: var(--sp-avatar-size-32); --_icon-size: var(--sp-avatar-icon-size-32); --_font-size: var(--sp-avatar-initials-font-size-32); --_line-height: var(--sp-avatar-initials-line-height-32); }
   :host([size=lg]) { --_size: var(--sp-avatar-size-48); --_icon-size: var(--sp-avatar-icon-size-48); --_font-size: var(--sp-avatar-initials-font-size-48); --_line-height: var(--sp-avatar-initials-line-height-48); }
   :host([size=xl]) { --_size: var(--sp-avatar-size-64); --_icon-size: var(--sp-avatar-icon-size-64); --_font-size: var(--sp-avatar-initials-font-size-64); --_line-height: var(--sp-avatar-initials-line-height-64); }
@@ -13,7 +18,8 @@ export const avatarStyles = css`
   .icon { display: grid; place-items: center; inline-size: var(--_icon-size); block-size: var(--_icon-size); color: var(--sp-color-foreground-muted); }
   .icon svg, ::slotted(*) { max-inline-size: 100%; max-block-size: 100%; }
   .icon svg { inline-size: 100%; block-size: 100%; fill: currentColor; }
-  .image { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; }
+  .image { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity var(--_fade-duration) var(--_ease-fade); }
+  .fallback { transition: visibility var(--_fade-duration); }
   .root[data-state=loaded] .image { opacity: 1; }
   .root[data-state=loaded] .fallback { visibility: hidden; }
   .status { position: absolute; inset-block-end: 0; inset-inline-end: 0; inline-size: calc(var(--_size) * 0.3); block-size: calc(var(--_size) * 0.3); border-radius: var(--sp-radius-pill); border: var(--sp-border-width-emphasis) solid var(--sp-color-surface-default); background: var(--_status-color); }

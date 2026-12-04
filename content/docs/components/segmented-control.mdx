@@ -5,7 +5,7 @@ description: A compact single-choice radio group with a sliding indicator, nativ
 
 `sp-segmented-control` is a compact single-choice group. It follows the radio group pattern: one Tab stop on the checked option, arrow keys move and check, Space checks the focused option. ui-sdk owns pointer, keyboard, roving focus and ARIA inside the shadow root, and the host owns the form value, validity, reset and state restore.
 
-<StorybookEmbed story="components-segmented-control--playground" title="Segmented control playground" height={380} />
+<ComponentPreview component="segmented-control" story="components-segmented-control--playground" />
 
 ## Usage
 
@@ -23,6 +23,12 @@ import '@spartan/components/segmented-control';
 ```
 
 Provide options as `sp-segmented-control-option` children or as the `items` property (`value`, `label`, `disabled`, `icon`, `iconOnly`). When `items` has entries it replaces the children. Option values must be unique and non-empty; options with an empty or repeated value are skipped as configuration errors. Setting `value` from script fires no event, as for a native input.
+
+<ComponentPreview example="segmented-control/sizes" story="components-segmented-control--sizes" title="Small, Base and Large" />
+
+<ComponentPreview example="segmented-control/states" story="components-segmented-control--states" title="Unchecked, checked, partly disabled, disabled and invalid" />
+
+<ComponentPreview example="segmented-control/full-width" story="components-segmented-control--full-width" title="Full width" />
 
 ## API
 
@@ -65,7 +71,11 @@ Parts: `label`, `base` (the track), `indicator`, `item`, `icon`, `text`, `descri
 </sp-segmented-control>
 ```
 
-<StorybookEmbed story="components-segmented-control--with-icons" title="Segmented control with icons" height={380} />
+<ComponentPreview example="segmented-control/with-icons" story="components-segmented-control--with-icons" title="Segmented control with icons" />
+
+It sits well next to other toolbar controls.
+
+<ComponentPreview example="segmented-control/in-a-toolbar" story="components-segmented-control--composition" title="In a toolbar" />
 
 ## Accessibility and keyboard
 
@@ -83,6 +93,12 @@ Disabled options are skipped by arrow keys and cannot be checked. The indicator 
 
 Size sets height, type and icon size, and Density modes scale each. The track radius follows the Button style radius, capped to half the control height. Color scheme, contrast and hue apply through generated tokens, and layout follows the inherited `dir`.
 
-<StorybookEmbed story="components-segmented-control--in-form" title="Segmented control in a form" height={420} />
+<ComponentPreview example="segmented-control/styles" story="components-segmented-control--styles" title="Segmented control in each Style" />
+
+<ComponentPreview example="segmented-control/theme-contract" story="components-segmented-control--theme-contract" title="Nested Segmented control themes and RTL" />
+
+## In a form
+
+<ComponentPreview example="segmented-control/in-form" story="components-segmented-control--in-form" title="Segmented control in a form" />
 
 - <StorybookLink story="components-segmented-control--playground">Segmented control in Storybook</StorybookLink>

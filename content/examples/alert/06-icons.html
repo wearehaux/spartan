@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<sp-alert tone="info" no-icon>
+  <span slot="title">No icon</span>
+  The default glyph is hidden.
+</sp-alert>
+<sp-alert tone="neutral">
+  <svg slot="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+  <span slot="title">Custom icon</span>
+  A slotted icon replaces the default glyph.
+</sp-alert>
+<sp-alert tone="success" tone-label="Saved">
+  <span slot="title">Named glyph</span>
+  The default glyph is announced as Saved.
+</sp-alert>

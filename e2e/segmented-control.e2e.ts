@@ -184,3 +184,22 @@ test('rich icon-only options keep an accessible name and the same keyboard model
   assert.equal(await page.getByRole('radio', { name: 'Grid view', checked: true }).count(), 1);
   await page.close();
 });
+
+test('a real click slides the indicator with a transform; an arrow key and reduced motion move it at once', async () => {
+  const page = await control('value="day"');
+  const indicator = () => page.locator('#s').evaluate(el => { const i = el.shadowRoot!.querySelector('.indicator') as HTMLElement, cs = getComputedStyle(i); return { property: cs.transitionProperty, duration: cs.transitionDuration, running: i.getAnimations().length, left: cs.left, translate: cs.translate }; });
+  let v = await indicator();
+  assert.equal(v.duration, '0s', 'the first placement does not slide'); assert.equal(v.left, '0px'); assert.notEqual(v.translate, 'none');
+  await page.getByRole('radio', { name: 'Month' }).click();
+  v = await indicator();
+  assert.equal(v.property, 'translate, width, height'); assert.notEqual(v.duration, '0s'); assert.ok(v.running > 0, 'a pointer selection slides');
+  await page.keyboard.press('ArrowRight');
+  v = await indicator();
+  assert.deepEqual([v.duration, v.running], ['0s', 0], 'a keyboard selection jumps');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.click(0, 0);
+  await page.getByRole('radio', { name: 'Day' }).click();
+  v = await indicator();
+  assert.deepEqual([v.duration, v.running], ['0s', 0], 'reduced motion drops the slide');
+  await page.close();
+});

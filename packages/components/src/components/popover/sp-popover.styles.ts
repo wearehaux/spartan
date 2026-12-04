@@ -5,8 +5,10 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // Popover. The panel is a Surface (Style owns its radius, fill, border and outline through the Popover
 // Component tokens) lifted with the popover Elevation role, which is the overlay shadow, so Atlas, Selene,
 // Helios and Ares change its shape and weight. Width, padding, surface and arrow are Popover Component tokens. Type follows the body role, colors
-// are Semantic roles, and the enter and exit use the Motion fast duration and standard easing, off under
-// reduced motion. ui-sdk writes position, inset and margin; this file never sets them. Layout uses
+// are Semantic roles. Motion: the panel fades and scales in from its trigger (`--transform-origin`) over the
+// Motion base duration on the emphasized curve and leaves over the fast duration on the standard curve, so
+// the exit is a quarter faster. The arrow is part of the panel, so it shares that timing. Reduced motion
+// keeps the fade and drops the scale. ui-sdk writes position, inset and margin; this file never sets them. Layout uses
 // logical properties so an inherited or nested `dir` mirrors the panel and its arrow.
 export const popoverStyles = css`
   :host {
@@ -19,8 +21,10 @@ export const popoverStyles = css`
     --_foreground: var(--sp-popover-foreground);
     --_arrow-size: var(--sp-popover-arrow-size);
     --_scale-from: var(--sp-popover-scale-from);
-    --_duration: ${motionDuration('fast')};
-    --_ease: ${motionEasing('standard')};
+    --_duration: ${motionDuration('base')};
+    --_ease: ${motionEasing('emphasized')};
+    --_exit-duration: ${motionDuration('fast')};
+    --_ease-exit: ${motionEasing('standard')};
 
     display: inline-block;
     max-inline-size: 100%;
@@ -50,7 +54,7 @@ export const popoverStyles = css`
     overflow: visible;
     transform-origin: var(--transform-origin);
     opacity: 1;
-    transition: opacity var(--_duration) var(--_ease), transform var(--_duration) var(--_ease);
+    transition: opacity var(--_duration) var(--_ease), scale var(--_duration) var(--_ease);
   }
 
   ui-popover-content:focus { outline: none; }
@@ -58,8 +62,9 @@ export const popoverStyles = css`
   ui-popover-content[data-starting-style],
   ui-popover-content[data-ending-style] {
     opacity: 0;
-    transform: scale(var(--_scale-from));
+    scale: var(--_scale-from);
   }
+  ui-popover-content[data-ending-style] { transition-duration: var(--_exit-duration); transition-timing-function: var(--_ease-exit); }
 
   /* Rich content scrolls inside the panel so the arrow can sit outside its edge. */
   .body {
@@ -95,9 +100,9 @@ export const popoverStyles = css`
   ui-popover-arrow[data-side='left'] { right: var(--_edge); border-top-width: var(--_border-width); border-right-width: var(--_border-width); }
 
   @media (prefers-reduced-motion: reduce) {
-    ui-popover-content { transition: none; }
+    ui-popover-content { transition-property: opacity; }
     ui-popover-content[data-starting-style],
-    ui-popover-content[data-ending-style] { transform: none; }
+    ui-popover-content[data-ending-style] { scale: 1; }
   }
 
   @media (forced-colors: active) {

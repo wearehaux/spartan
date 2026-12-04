@@ -1,0 +1,22 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> [value=status]
+beat 1
+tap sp-dropdown-menu >>> [value=status]
+beat 1
+tap sp-dropdown-menu >>> [value=compact]
+beat 2
+tap sp-dropdown-menu >>> [value=status]
+beat 2
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>View</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-checkbox-item checked stay-open value="status">Status bar</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-radio-group label="Density" value="comfortable">
+      <sp-dropdown-menu-radio-item value="comfortable" stay-open>Comfortable</sp-dropdown-menu-radio-item>
+      <sp-dropdown-menu-radio-item value="compact" stay-open>Compact</sp-dropdown-menu-radio-item>
+    </sp-dropdown-menu-radio-group>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

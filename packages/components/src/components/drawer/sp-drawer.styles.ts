@@ -4,7 +4,8 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // Drawer. ui-sdk lays its parts out with a document stylesheet that cannot reach this shadow root, so the
 // viewport, backdrop and sheet geometry are written here. ui-sdk still owns the top layer, the translate
-// and the backdrop opacity (spring motion, fading under reduced motion), so none of those are styled.
+// and the backdrop opacity (spring motion, fading under reduced motion), so none of those are styled: the
+// sheet and its backdrop already share one spring. The close control changes color over the instant duration.
 // Width comes from the Drawer size tokens (the Density drawer width roles), the surface from the Drawer
 // Component tokens over the Style surface recipe, the dim from the Drawer backdrop token (the drawer backdrop
 // role), and the lift from the overlay elevation through the Popover shadow tokens. `data-side` is the physical edge, with
@@ -43,7 +44,7 @@ export const drawerStyles = css`
     --_focus-color: var(--sp-drawer-close-focus-color);
     --_focus-width: var(--sp-drawer-close-focus-width);
     --_focus-offset: var(--sp-drawer-close-focus-offset);
-    --_duration: ${motionDuration('fast')};
+    --_duration: ${motionDuration('instant')};
     --_ease: ${motionEasing('standard')};
     --_size: var(--_width-small);
 
@@ -231,7 +232,9 @@ export const drawerStyles = css`
     cursor: pointer;
     transition: color var(--_duration) var(--_ease), background-color var(--_duration) var(--_ease);
   }
-  .close:hover { background: var(--_close-hover-background); color: var(--_close-hover-foreground); }
+  @media (hover: hover) and (pointer: fine) {
+    .close:hover { background: var(--_close-hover-background); color: var(--_close-hover-foreground); }
+  }
   .close:focus-visible { outline: var(--_focus-width) solid var(--_focus-color); outline-offset: var(--_focus-offset); }
   .close svg { inline-size: var(--_close-icon); block-size: var(--_close-icon); }
   ::slotted([slot='close']) { flex: none; }

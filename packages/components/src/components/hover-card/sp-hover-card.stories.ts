@@ -31,7 +31,7 @@ const meta: Meta<Args> = {
     </div>`,
   parameters: {
     layout: 'padded',
-    docs: { description: { component: 'A rich preview that opens when a person rests the pointer on the trigger or moves keyboard focus to it, built on ui-sdk Hover Card. The whole ui-hover-card tree renders in the shadow root, so ui-sdk owns the top layer, anchor positioning (it flips and shifts at the window edge), the delays, pointer travel from the trigger into the card, Escape, outside press and focus leaving. Put the trigger (usually a link) in the default slot and the card in `slot="content"`; the card may hold interactive content, and Tab from the trigger moves into it. Props: `open`, `placement` (a side, with `-start` or `-end`; left and right are physical), `offset`, `open-delay` (default 600 ms), `close-delay` (default 300 ms), `arrow`, `disabled`. Events: `sp-open-change` (cancelable, bubbles, detail `{ open, reason }` with reason `trigger-hover`, `trigger-focus`, `focus-out`, `escape-key`, `outside-press` or `window-blur`) and `sp-open-complete` (after the transition, detail `{ open }`). Setting `open` from script fires nothing. Accessibility: the card is supplementary. It never opens on touch and screen reader users may not reach it, so the trigger must work fully without it (give it an `href` and a name) and everything in the card must be reachable from where the trigger goes. Do not put a block element inside a `p`: the HTML parser closes the paragraph, so use a `span` for the card content there. Use a tooltip to name an icon button and a popover for content that opens on a press. Style, color scheme, contrast, hue, density and direction apply through generated tokens, and the transition stops under reduced motion.' } },
+    docs: { description: { component: 'A rich preview that opens when a person rests the pointer on the trigger or moves keyboard focus to it, built on ui-sdk Hover Card. The whole ui-hover-card tree renders in the shadow root, so ui-sdk owns the top layer, anchor positioning (it flips and shifts at the window edge), the delays, pointer travel from the trigger into the card, Escape, outside press and focus leaving. Put the trigger (usually a link) in the default slot and the card in `slot="content"`; the card may hold interactive content, and Tab from the trigger moves into it. Props: `open`, `placement` (a side, with `-start` or `-end`; left and right are physical), `offset`, `open-delay` (default 600 ms), `close-delay` (default 300 ms), `arrow`, `disabled`. Events: `sp-open-change` (cancelable, bubbles, detail `{ open, reason }` with reason `trigger-hover`, `trigger-focus`, `focus-out`, `escape-key`, `outside-press` or `window-blur`) and `sp-open-complete` (after the transition, detail `{ open }`). Setting `open` from script fires nothing. Accessibility: the card is supplementary. It never opens on touch and screen reader users may not reach it, so the trigger must work fully without it (give it an `href` and a name) and everything in the card must be reachable from where the trigger goes. Do not put a block element inside a `p`: the HTML parser closes the paragraph, so use a `span` for the card content there. Use a tooltip to name an icon button and a popover for content that opens on a press. Style, color scheme, contrast, hue, density and direction apply through generated tokens, and reduced motion keeps the fade and drops the scale.' } },
   },
 };
 export default meta;
@@ -503,10 +503,11 @@ export const Motion: Story = {
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector<SpHoverCard>('sp-hover-card')!;
     await ready(host);
-    // The card fades and scales in with the Motion tokens, and the transition stops under reduced motion.
-    const duration = getComputedStyle(contentOf(host)).transitionDuration;
-    if (reduced()) await expect(parseFloat(duration)).toBe(0);
-    else await expect(parseFloat(duration)).toBeGreaterThan(0);
+    // The card fades and scales in with the Motion tokens. Reduced motion keeps the fade and drops the scale.
+    const style = getComputedStyle(contentOf(host));
+    await expect(parseFloat(style.transitionDuration)).toBeGreaterThan(0);
+    if (reduced()) await expect(style.transitionProperty).toBe('opacity');
+    else await expect(style.transitionProperty).toContain('scale');
     await userEvent.hover(boxOf(host));
     await waitFor(() => expect(host.open).toBe(true));
     await settled(host);

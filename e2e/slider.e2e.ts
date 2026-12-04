@@ -206,3 +206,23 @@ test('show-value renders the formatted value and follows the keyboard', async ()
   assert.match(await page.locator('#s').evaluate(el => el.shadowRoot!.querySelector('.value')!.textContent!), /31/);
   await page.close();
 });
+
+test('a fine pointer grows the thumb on hover and presses it while grabbed; keys and reduced motion never scale it', async () => {
+  const page = await slider('value="50"');
+  const state = () => page.locator('#s').evaluate(async el => { const t = el.shadowRoot!.querySelector('ui-slider-thumb') as HTMLElement, fill = el.shadowRoot!.querySelector('ui-slider-indicator') as HTMLElement; await Promise.all(t.getAnimations().map(a => a.finished.catch(() => undefined))); return { scale: getComputedStyle(t).scale, thumbMoves: getComputedStyle(t).transitionProperty, fill: getComputedStyle(fill).transitionDuration }; });
+  let v = await state();
+  assert.deepEqual(v, { scale: 'none', thumbMoves: 'scale', fill: '0s' }, 'only the thumb scale transitions; position and fill are direct');
+  await thumb(page).focus(); await page.keyboard.press('ArrowRight');
+  assert.equal((await state()).scale, 'none', 'a keyboard change does not scale the thumb');
+  const box = await page.locator('#s').evaluate(el => { const r = el.shadowRoot!.querySelector('ui-slider-thumb')!.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+  await page.mouse.move(box.x, box.y);
+  assert.equal((await state()).scale, '1.1');
+  await page.mouse.down();
+  const pressed = Number((await state()).scale);
+  assert.ok(pressed > 1 && pressed < 1.1, `grabbing presses the hovered size: ${pressed}`);
+  await page.mouse.up();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(box.x + 1, box.y);
+  assert.equal((await state()).scale, 'none', 'reduced motion removes the scale');
+  await page.close();
+});

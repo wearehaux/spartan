@@ -308,3 +308,34 @@ Authored numbers: Card `media-size` and `body-min-size` are 192 px (they were `s
 Left unchanged on purpose: the JavaScript defaults (Pagination `page-size` 10, `siblings` 1, `boundaries` 1, Breadcrumb `items-before-collapse` 1, `max-items` 0, Avatar group `max` 0, Progress and Meter `min` 0 and `max` 100, Card `heading-level` 3) because they are public API and no component reads a token from JavaScript. The Progress indeterminate sweep stays `calc(100% / 3)` because its keyframes travel 300 percent of that third, so a token for the width alone would break the animation. The remaining CSS literals are the allowed geometry (0, 100%, 1 px and 2 px hit and clip boxes, the `70%` Stepper glyph, the `/ 4` square clamp of the Avatar group). Type roles (Body, Label, Caption, Code) and the Ghost button Style recipe that Pagination reads for resting controls are shared roles and stay read directly, as in Batch 3. The Avatar group reads the Avatar size tokens directly so the group cannot drift from the avatars it holds.
 
 Open decisions, none applied: a `card` family in `elevationShadow` instead of the local helper; owning the nine Ghost button Style roles in Pagination, Stepper and Breadcrumb; independent Breadcrumb menu surface tokens instead of the shared Dropdown Menu roles; one shared `gauge` family for Progress and Meter instead of two; whether the `size/min-target` role should gain a Stepper or Breadcrumb override; a circle indicator in every Style for Stepper (today it follows the Button radius) and a larger Compact indicator (28 px relying on the 44 px hit area); snapping the Avatar group overlap to space steps per size (8, 10, 12, 16 px) instead of ratios; a real hover role for the Avatar group overflow avatar (it uses `border/default` as a fill because no hover role differs from `surface/muted`); and a neutral solid status role for Progress `fill-neutral`, which reuses muted foreground.
+
+## Motion foundation for micro-interactions
+
+Six additive Semantic Foundation definitions bring 1391 to 1397, with no change to any existing token, value, alias, mode or identity.
+
+| Role | Count | Value |
+| --- | --- | --- |
+| `motion/duration/instant` | 1 | 100 ms, for hover color and press feedback |
+| `motion/easing/emphasized/{x1,y1,x2,y2}` | 4 | 0.32, 0.72, 0, 1: the strong ease-out for elements entering the screen |
+| `motion/press/scale` | 1 | 0.97, the pressed scale of buttons and pressable surfaces |
+
+`shared/motion.ts` exposes them as `motionDuration('instant')`, `motionEasing('emphasized')` and `pressScale`. The rules every component follows: popups, menus and panels enter over `base` with `emphasized` from `var(--transform-origin)` and exit faster over `fast` with `standard`; elements already on screen that move (Switch thumb, Tabs and Segmented Control indicators) use `loop`; hover and press colors use `instant`; keyboard-driven changes (menu highlight, arrow keys in Tabs, Radio, Calendar and Segmented Control) never animate; nothing animates on first render; and every motion has a reduced-motion path that drops movement and keeps opacity and color at 200 ms or less. Theme, Style and scheme switches repaint at once in the controls, whose color transitions apply only under the pointer.
+
+## Batch 5 Component tokens
+
+Ninety-eight additive Component definitions bring 1397 to 1495, with no change to any existing token, value, alias, mode or identity. Every new token aliases the variable its component read before (three of them one alias hop closer to the Density role), so resolved values are unchanged.
+
+| Component | Count | Groups |
+| --- | --- | --- |
+| Combobox | 14 | chip height, padding, gap, radius, type, background, border and enter scale; 44 px target size, item minimum height, popup padding, border width and icon size |
+| Calendar and Date Picker | 16 | day size and radius, selected day background, foreground and hover (System selection, never Brand), range band, day hover, today indicator, focus color, the month turn distance, popup padding and the preset row height and selected colors |
+| File Upload | 37 | drop zone radius, padding, gap, border and fills for rest, hover, drag and reject, the zone icon box, the file list gap, row radius, padding, gap, surface and borders, row icon, error and success text, the 44 px target, the row action box, icon and hover and pressed fills, and focus |
+| Field and Form Layout | 31 | field label, message and column gaps, label and message type, message, error, counter warning and disabled colors; form layout section, column, field and header gaps, heading and description type and color, divider, danger zone border and heading, radius, padding and the footer save bar surface, border and gap |
+
+Compact Calendar day cells are 36 px, below the 44 px target, the same density trade as Compact rows.
+
+## Templates
+
+Templates in `packages/components/src/templates` (stat cards, chart card, usage limit, plan picker, profile menu, invoice list, notifications, comments, activity feed, onboarding checklist, search input, banner, empty state) are a composition layer over the components. They add no tokens of their own: they read existing Component, Semantic and motion roles, so every Style, color scheme, contrast, hue and density applies to them unchanged. A template that needs a value no role provides asks for a new component role through a reviewed change rather than adding a template token.
+
+Entrance motion plays only when the element has the `animate` attribute (property `animated`, because `animate` is the built-in `Element.animate()` method) or when `play()` is called. Live arrivals such as a pushed notification or a new comment always animate, since the user or the data caused them after load.

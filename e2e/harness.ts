@@ -4,7 +4,7 @@ import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright-core';
 import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
 
-const ROOT = join(process.cwd(), 'packages/components/storybook-static');
+const ROOT = process.env.SB_STATIC ?? join(process.cwd(), 'packages/components/storybook-static');
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 export async function startServer(): Promise<{ server: Server; base: string }> {

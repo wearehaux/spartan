@@ -1,0 +1,104 @@
+---
+title: Calendar
+description: Month grid on ui-sdk Calendar for one date or a range, with min and max, unavailable dates, locale-aware names, a chosen first weekday, two months side by side and a short directional month turn.
+---
+
+`sp-calendar` shows a month as a grid of days and lets people pick one date or a range. Use it where the dates should stay visible, such as a booking panel or a schedule. For a field that opens a calendar, use [Date Picker](/docs/components/date-picker).
+
+The whole `ui-calendar` tree renders in the element's shadow root, so ui-sdk owns the APG date grid: one Tab stop, keyboard movement by day, week, month and year, the grid and gridcell roles, `aria-selected`, `aria-disabled` and `aria-current="date"`.
+
+<ComponentPreview component="calendar" story="components-calendar--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/calendar';
+```
+
+```html
+<sp-calendar value="2026-10-16"></sp-calendar>
+<sp-calendar mode="range" months="2" value="2026-10-12,2026-10-16"></sp-calendar>
+```
+
+Values are plain ISO dates with no time or time zone. In `single` mode `value` is one date. In `range` mode it is `start,end`, and it changes once both ends are picked. An empty string is no selection. Setting `value` or `month` from script fires no event, like a native input.
+
+<ComponentPreview example="calendar/range" story="components-calendar--range" title="Range" />
+
+<ComponentPreview example="calendar/two-months" story="components-calendar--two-months" title="Two months" />
+
+### Properties
+
+| Property | Attribute | Purpose |
+| --- | --- | --- |
+| `mode` | `mode` | `single` (default) or `range` |
+| `value` | `value` | The selected date, or `start,end` |
+| `month` | `month` | The first month shown, like `2026-10`. Defaults to the selected month, else today's |
+| `min`, `max` | `min`, `max` | The earliest and latest dates that can be picked or focused |
+| `unavailable` | `unavailable` | Dates that stay focusable but cannot be picked. The attribute takes comma-separated dates; the property takes any matcher, such as `{ weekday: [0, 6] }` or `{ from, to }` |
+| `locale` | `locale` | Language of month, weekday and day names. Defaults to the page `lang` |
+| `weekStartsOn` | `week-starts-on` | First column, 0 for Sunday. Defaults to the locale's first day |
+| `weekdayFormat` | `weekday-format` | `narrow`, `short` (default) or `long` headers. Screen readers always hear full names |
+| `months` | `months` | 1 or 2 months side by side |
+| `today` | `today` | Today's date for the marker and the starting month. Pin it in tests and stories |
+| `fixedWeeks` | `fixed-weeks` | Always six weeks, so the height never changes |
+| `disabled`, `readOnly` | `disabled`, `readonly` | Nothing can be focused or picked; or dates can be explored but not picked |
+| `previousLabel`, `nextLabel` | `previous-label`, `next-label` | Names of the month buttons, for translation |
+
+### Events
+
+| Event | When |
+| --- | --- |
+| `change` | A person picked a date or finished a range. Read `value` |
+| `sp-month-change` | The visible month changed through the person. `detail` is `{ month, reason }`. Cancelable |
+
+`focusDate(date)` moves focus to a date and turns the months to show it.
+
+### Limits and locale
+
+`min` and `max` stop days outside them from being picked. Unavailable dates stay focusable so their state can be heard, but cannot be picked. The attribute takes comma-separated dates; the `unavailable` property also takes weekday and range matchers.
+
+<ComponentPreview example="calendar/min-max" story="components-calendar--min-max" title="Min and max" />
+
+<ComponentPreview example="calendar/unavailable-dates" story="components-calendar--disabled-dates" title="Unavailable dates" />
+
+<ComponentPreview example="calendar/locale" story="components-calendar--locale" title="Locale, first weekday and translated labels" />
+
+<ComponentPreview example="calendar/disabled" story="components-calendar--disabled" title="Disabled and read only" />
+
+## Accessibility and keyboard
+
+Each month is a `grid` named by its month and year. The heading above it is a live level 2 heading, so a turned month is announced. Unavailable dates stay focusable so their state can be heard.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Previous, Next, then one stop in the grid: the selected date, else today, else the first available date |
+| Left, Right | One day, following the page direction |
+| Up, Down | One week |
+| Home, End | First or last day of the week |
+| Page Up, Page Down | One month, keeping the day where possible |
+| Shift+Page Up, Shift+Page Down | One year |
+| Enter, Space | Pick the focused date |
+| Escape | Drop an unfinished range |
+
+In `dir="rtl"` the grid mirrors, the arrows swap, and the later month of a two-month view sits on the left.
+
+## Motion
+
+A month turned by pressing Previous or Next with a pointer slides a few pixels in from the side it comes from and fades in, with the fast duration and the standard curve. Keys never animate: Page Up, Page Down and arrows that cross a month turn instantly. Hover color is instant. A day that becomes the selected date or a range end fills with the fast duration; the range band and the preview under the pointer never animate. Under reduced motion the turn is a fade only and the buttons do not scale when pressed.
+
+## Size and targets
+
+A day is a square of the Density assistive row height: 44 px in Relaxed, which meets the 44 px target, and 36 px in Compact, which trades the target for a denser grid as Compact rows do. When the container is narrower than seven cells, the columns shrink and the row height stays.
+
+## Theme ownership
+
+The selected day and the range ends use the System selection roles, so they stay blue when the Primary hue is Purple. The range band is the muted Surface with System text. Hover follows the Style ghost button hover, the corner follows the Style button radius (a range squares its inner corners), focus is the System focus color, and the today marker is a System text dot. In forced colors the selected days use Highlight and the band an outlined Canvas.
+
+<ComponentPreview example="calendar/styles" story="components-calendar--styles" title="Calendar in each Style" />
+
+<ComponentPreview example="calendar/schemes" story="components-calendar--schemes" title="Light, dark and high contrast with a Purple Brand" />
+
+## Component tokens
+
+The calendar reads existing roles through local custom properties until the Calendar Component aliases are added. The requested aliases are `calendar/day-size`, `calendar/day-radius`, `calendar/day-selected-background`, `calendar/day-selected-foreground`, `calendar/day-selected-hover`, `calendar/range-background`, `calendar/range-foreground`, `calendar/day-hover-background`, `calendar/day-hover-foreground`, `calendar/today-indicator` and `calendar/turn-distance`.

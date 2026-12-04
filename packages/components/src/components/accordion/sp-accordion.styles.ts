@@ -4,9 +4,14 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // Items are a disclosure list. Colors, type, radii, spacing and focus come from generated --sp-*
 // variables, so Style, color scheme, contrast, hue, density and direction all apply. The local
-// custom properties on :host read the Accordion Component tokens, and the height and chevron
-// transitions use the Motion base duration and standard easing. Spacing uses logical properties,
+// custom properties on :host read the Accordion Component tokens. Spacing uses logical properties,
 // so an inherited or nested `dir` mirrors the layout.
+//
+// Motion: a panel opens through ui-sdk's measured height over the Motion base duration on the emphasized
+// curve and closes over the fast duration on the standard curve. The chevron turns with its panel on the
+// same timing, and the content fades with the height so text never pops in at full strength. The trigger
+// hover fill changes over the instant duration. A panel that starts open appears at once. Reduced motion
+// keeps the content fade and drops the height change and the turn.
 export const accordionStyles = css`
   :host {
     --_foreground: var(--sp-color-foreground-default);
@@ -29,7 +34,10 @@ export const accordionStyles = css`
     --_focus-color: var(--sp-accordion-focus-color);
     --_focus-width: var(--sp-accordion-focus-width);
     --_duration: ${motionDuration('base')};
-    --_ease: ${motionEasing('standard')};
+    --_ease: ${motionEasing('emphasized')};
+    --_exit-duration: ${motionDuration('fast')};
+    --_ease-exit: ${motionEasing('standard')};
+    --_hover-duration: ${motionDuration('instant')};
 
     display: block;
     box-sizing: border-box;
@@ -92,6 +100,7 @@ export const accordionStyles = css`
     text-align: start;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--_hover-duration) var(--_ease-exit);
   }
 
   .title {
@@ -105,11 +114,13 @@ export const accordionStyles = css`
     inline-size: var(--_icon-size);
     block-size: var(--_icon-size);
     color: var(--_muted);
-    transition: rotate var(--_duration) var(--_ease);
+    transition: rotate var(--_exit-duration) var(--_ease-exit);
   }
 
   ui-accordion-trigger[data-open] .chevron {
     rotate: 180deg;
+    transition-duration: var(--_duration);
+    transition-timing-function: var(--_ease);
   }
 
   @media (hover: hover) {
@@ -147,6 +158,24 @@ export const accordionStyles = css`
 
   .panel:is([data-starting-style], [data-ending-style]) {
     block-size: 0;
+  }
+
+  .panel[data-ending-style] {
+    transition-duration: var(--_exit-duration);
+    transition-timing-function: var(--_ease-exit);
+  }
+
+  .content {
+    transition: opacity var(--_duration) var(--_ease);
+  }
+
+  .panel:is([data-starting-style], [data-ending-style]) .content {
+    opacity: 0;
+  }
+
+  .panel[data-ending-style] .content {
+    transition-duration: var(--_exit-duration);
+    transition-timing-function: var(--_ease-exit);
   }
 
   .panel[hidden]:not([hidden='until-found']) {
@@ -207,7 +236,8 @@ export const accordionStyles = css`
 
   @media (prefers-reduced-motion: reduce) {
     .panel,
-    .chevron {
+    .chevron,
+    ui-accordion-trigger[data-open] .chevron {
       transition: none;
     }
   }

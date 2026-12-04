@@ -330,9 +330,13 @@ export const ReducedMotion: Story = {
     const reduce = rules.find(rule => rule instanceof CSSMediaRule && rule.conditionText.includes('prefers-reduced-motion')) as CSSMediaRule | undefined;
     await expect(reduce).toBeDefined();
     await expect([...reduce!.cssRules].some(rule => rule.cssText.includes('transition: none'))).toBe(true);
-    // The first placement never slides in, and normal motion animates the indicator.
+    // The first placement never slides in, and normal motion animates the indicator. A keyboard-focused
+    // item suppresses the slide; the simulated click here focuses the item without real pointer input,
+    // which the browser reports as keyboard focus, so drop that focus before reading the slide.
+    // e2e/segmented-control.e2e.ts proves a real mouse click slides and an arrow key does not.
     await expect(getComputedStyle(indicatorOf(host)).transitionDuration).toBe('0s');
     await clickItem(host, 'board');
+    (host.shadowRoot!.activeElement as HTMLElement | null)?.blur();
     await expect(getComputedStyle(indicatorOf(host)).transitionDuration).not.toBe('0s');
   },
 };

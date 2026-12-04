@@ -5,7 +5,7 @@ description: A tablist with one panel per tab, built on ui-sdk Tabs with underli
 
 `sp-tabs` is a tablist with one panel per tab. The whole ui-sdk tabs tree renders in the element's shadow root, so ui-sdk owns the ARIA roles (`tablist`, `tab`, `tabpanel`, `aria-selected`, `aria-controls`), the roving tab stop, the Arrow, Home and End keys and activation. Selection is uncontrolled by default.
 
-<StorybookEmbed story="components-tabs--playground" title="Tabs playground" height={380} />
+<ComponentPreview component="tabs" story="components-tabs--playground" />
 
 ## Usage
 
@@ -64,11 +64,29 @@ Events: `sp-change` bubbles, is composed and is cancelable. `detail` is `{ value
 
 Parts: `base`, `frame` (wrapper around the list that draws the baseline), `list` (the scrolling tablist), `tab`, `indicator` (sliding underline or pill) and `panel`.
 
-<StorybookEmbed story="components-tabs--variants" title="Tabs variants" height={440} />
+### Variants
+
+`underline` draws a sliding bar under the selected tab. `pill` raises the selected tab in a muted track.
+
+<ComponentPreview example="tabs/variants" story="components-tabs--variants" />
+
+### Vertical
+
+`orientation="vertical"` stacks the tabs beside the panel, and Arrow Up and Arrow Down move between them.
+
+<ComponentPreview example="tabs/vertical" story="components-tabs--vertical" />
+
+### Sizes
+
+`size` follows the Button sizes.
+
+<ComponentPreview example="tabs/sizes" story="components-tabs--sizes" />
 
 ## Accessibility and keyboard
 
 Tab visits the tablist's single tab stop. Arrow keys, Home and End move between tabs, wrapping at the ends unless `loop="false"`; with `activation="manual"` Enter or Space selects the focused tab.
+
+<ComponentPreview example="tabs/manual-activation" story="components-tabs--manual-activation" />
 
 Known limit: ui-sdk makes a panel a tab stop unless its own children hold a focusable element, and slotted content is not its child. A panel that contains a field therefore has one extra Tab stop before it.
 
@@ -78,7 +96,9 @@ A tab list wider than its container (or taller, when vertical) scrolls inside th
 
 Style sets the tab shape: the tab radius follows the Button style radius, and the pill selection follows the Selection style radius. Density sets the size and type. Color roles follow color scheme, contrast and hue, and layout follows the inherited `dir`.
 
-<StorybookEmbed story="components-tabs--theme-contract" title="Nested Tabs themes and RTL" height={620} />
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the tabs for its subtree. In right to left text the tabs run from the right and the arrow keys mirror.
+
+<ComponentPreview example="tabs/themes" story="components-tabs--theme-contract" title="Nested themes and RTL" />
 
 - <StorybookLink story="components-tabs--playground">Tabs in Storybook</StorybookLink>
 - [WAI-ARIA APG Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)

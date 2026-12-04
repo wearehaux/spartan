@@ -5,7 +5,7 @@ description: A loading placeholder for text lines, circles and blocks that reser
 
 `sp-skeleton` reserves the space of content that has not arrived. It is purely presentational, with no interaction and no form value. By default it is hidden from assistive technology, because the loading state belongs to the container that owns the content.
 
-<StorybookEmbed story="components-skeleton--playground" title="Skeleton playground" height={320} />
+<ComponentPreview component="skeleton" story="components-skeleton--playground" />
 
 ## Usage
 
@@ -46,6 +46,8 @@ Without `label` the skeleton is `aria-hidden`. With `label` it becomes `role="st
 
 The shimmer is a soft highlight sweeping from the start side along the fill, following the inherited `dir`. Under `prefers-reduced-motion: reduce` the sweep stops and the placeholder stays a static fill. Radii follow the active style, density scales the line height and spacing, and every color comes from semantic roles, so style, color scheme, contrast, hue and density all apply.
 
-<StorybookEmbed story="components-skeleton--text-lines" title="Skeleton text lines" height={360} />
+<ComponentPreview example="skeleton/text-lines" story="components-skeleton--text-lines" />
+
+<ComponentPreview example="skeleton/styles" story="components-skeleton--styles" title="Skeleton in each style" />
 
 - <StorybookLink story="components-skeleton--playground">Skeleton in Storybook</StorybookLink>

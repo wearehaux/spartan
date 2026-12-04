@@ -5,9 +5,16 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // Tabs. Sizes, type and spacing are Tabs Component tokens over the Button and Density variables, so
 // Relaxed and Compact change them. The Style collection owns the tab and track radius (Button radius), so
 // Atlas, Selene, Helios and Ares change the shape. Colors are Semantic roles, so scheme, contrast and hue
-// apply. The selected pill lifts with the shared raised-control elevation and the indicator slides with the
-// Motion fast duration. Layout uses logical properties and the indicator is positioned from ui-sdk's
-// measured box, so `dir="rtl"` mirrors the list and the arrow keys.
+// apply. The selected pill lifts with the shared raised-control elevation. Layout uses logical properties and
+// the indicator is positioned from ui-sdk's measured box, so `dir="rtl"` mirrors the list and the arrow keys.
+//
+// Motion. A tab chosen with a pointer slides the indicator to it with `translate` (its size follows with
+// width and height, because a scale would stretch the pill radius and shadow) over the Motion base
+// duration and the symmetric loop curve, since the indicator is already on screen and moves. The new panel
+// fades in over the fast duration. A tab chosen with the keyboard moves the indicator and shows the panel
+// at once, so arrow-key navigation never lags behind the key. The first placement never animates. Tab
+// text and hover fill change color over the instant duration. Reduced motion keeps the panel fade and the
+// color changes and drops the slide.
 const raised = elevationShadow('raised');
 
 export const tabsStyles = css`
@@ -32,8 +39,11 @@ export const tabsStyles = css`
     --_text: var(--sp-tabs-text);
     --_text-hover: var(--sp-tabs-text-hover);
     --_text-selected: var(--sp-tabs-text-selected);
-    --_duration: ${motionDuration('fast')};
-    --_ease: ${motionEasing('standard')};
+    --_duration: ${motionDuration('base')};
+    --_ease: ${motionEasing('loop')};
+    --_panel-duration: ${motionDuration('fast')};
+    --_color-duration: ${motionDuration('instant')};
+    --_ease-color: ${motionEasing('standard')};
 
     display: block;
     min-inline-size: 0;
@@ -110,6 +120,9 @@ export const tabsStyles = css`
     white-space: nowrap;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color;
+    transition-duration: var(--_color-duration);
+    transition-timing-function: var(--_ease-color);
   }
   :host([orientation='vertical']) button { justify-content: flex-start; inline-size: 100%; }
 
@@ -147,42 +160,51 @@ export const tabsStyles = css`
   }
   :host(:not([variant='pill'])) button:active:not([data-disabled]) { background: var(--sp-style-button-ghost-background-pressed); }
 
-  ui-tabs-indicator { position: absolute; pointer-events: none; z-index: 0; }
+  /* The indicator sits at the list origin and moves with translate, which the compositor animates. The
+     measured offsets are physical, so the origin and the translate are physical too. */
+  ui-tabs-indicator { position: absolute; pointer-events: none; z-index: 0; left: 0; top: 0; }
   :host(:not([variant='pill'])) ui-tabs-indicator {
-    inset-block-start: auto;
-    left: var(--active-tab-left);
-    inline-size: var(--active-tab-width);
-    inset-block-end: 0;
-    block-size: var(--_bar-width);
+    top: auto;
+    bottom: 0;
+    translate: var(--active-tab-left) 0;
+    width: var(--active-tab-width);
+    height: var(--_bar-width);
     background: var(--_bar-color);
   }
   :host(:not([variant='pill'])[orientation='vertical']) ui-tabs-indicator {
     left: auto;
-    inset-inline-end: 0;
-    top: var(--active-tab-top);
-    block-size: var(--active-tab-height);
-    inline-size: var(--_bar-width);
-    inset-block-end: auto;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    translate: 0 var(--active-tab-top);
+    width: var(--_bar-width);
+    height: var(--active-tab-height);
   }
+  :host(:not([variant='pill'])[orientation='vertical']:dir(rtl)) ui-tabs-indicator { left: 0; right: auto; }
 
   /* Pill: a muted track with a raised pill behind the selected tab. */
   :host([variant='pill']) .frame { border-radius: var(--_radius); background: var(--_track-background); }
   :host([variant='pill']) .list { padding: var(--_track-padding); border-radius: var(--_radius); }
   :host([variant='pill'][orientation='vertical']) .frame { inline-size: max-content; }
   :host([variant='pill']) ui-tabs-indicator {
-    left: var(--active-tab-left);
-    top: var(--active-tab-top);
-    inline-size: var(--active-tab-width);
-    block-size: var(--active-tab-height);
+    translate: var(--active-tab-left) var(--active-tab-top);
+    width: var(--active-tab-width);
+    height: var(--active-tab-height);
     border-radius: var(--_radius);
     background: var(--_pill-background);
     box-shadow: ${raised};
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    ui-tabs-indicator { transition-property: left, top, width, height; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
-    ui-tabs-indicator[data-activation-direction='none'] { transition: none; }
+    ui-tabs-indicator { transition-property: translate, width, height; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
+    ui-tabs-indicator[data-activation-direction='none'],
+    .tabs[data-input='keyboard'] ui-tabs-indicator { transition: none; }
   }
+
+  /* Only a pointer choice fades the new panel in. The leaving panel hides at once, so the two never stack. */
+  .tabs[data-input='pointer'] ui-tabs-panel { transition: opacity var(--_panel-duration) var(--_ease-color); }
+  .tabs[data-input='pointer'] ui-tabs-panel[data-starting-style] { opacity: 0; }
+  .tabs ui-tabs-panel[data-ending-style] { transition: none; }
 
   ui-tabs-panel { display: block; min-inline-size: 0; flex: 1 1 auto; color: var(--sp-color-foreground-default); font-size: var(--sp-type-body-size); line-height: var(--sp-type-body-line-height); }
   ui-tabs-panel[hidden] { display: none; }
@@ -198,7 +220,7 @@ export const tabsStyles = css`
     :host(:not([variant='pill'])) ui-tabs-indicator { background: Highlight; }
     :host([variant='pill']) ui-tabs-indicator { background: Canvas; outline: var(--_bar-width) solid Highlight; box-shadow: none; }
     :host([variant='pill']) .frame { outline: var(--_baseline-width) solid CanvasText; }
-    button { forced-color-adjust: none; color: ButtonText; }
+    button { forced-color-adjust: none; color: ButtonText; transition: none; }
     button[data-disabled] { color: GrayText; }
     button:focus-visible { outline-color: Highlight; }
   }

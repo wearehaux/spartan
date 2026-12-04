@@ -37,7 +37,8 @@ export const Image: Story = {
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector<SpAvatar>('sp-avatar')!;
     await waitFor(() => expect(host.imageState).toBe('loaded'));
-    await expect(getComputedStyle(root(host).querySelector('.fallback')!).visibility).toBe('hidden');
+    // The fallback stays under the image until its fade ends, then hides.
+    await waitFor(() => expect(getComputedStyle(root(host).querySelector('.fallback')!).visibility).toBe('hidden'));
   },
 };
 export const ImageErrorFallsBackToInitials: Story = {

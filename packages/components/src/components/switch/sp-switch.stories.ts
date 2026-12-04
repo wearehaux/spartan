@@ -28,3 +28,19 @@ export const InForm: Story = {
   play: async ({ canvasElement }) => { const host = canvasElement.querySelector<SpSwitch>('sp-switch')!; await userEvent.click(host.shadowRoot!.querySelector<HTMLElement>('.control')!); await userEvent.click(canvasElement.querySelector('[type=submit]')!.shadowRoot!.querySelector('button')!); await expect(canvasElement.querySelector('output')!.value).toBe('enabled'); await userEvent.click(canvasElement.querySelector('[type=reset]')!.shadowRoot!.querySelector('button')!); await expect(host.checked).toBe(false); },
 };
 export const ThemeContract: Story = { render: () => html`<section data-sp-mode-style="Helios" data-sp-mode-primary="Purple" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" dir="rtl" style="display:grid;gap:var(--sp-form-group-gap);padding:var(--sp-surface-content-padding);background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default);max-inline-size:100%;box-sizing:border-box"><p dir="ltr" style="margin:0">Helios · Compact · Dark · High contrast · RTL</p><sp-switch label="Selection uses System despite Purple Brand" checked></sp-switch><sp-switch label="Review sharing permissions" checked error="Danger boundary and independent System focus" appearance="boxed" placement="end"></sp-switch><div data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" dir="ltr"><sp-switch label="Nested Ares, Relaxed, LTR" checked description="Scheme, contrast and hue inherit"></sp-switch></div></section>` };
+
+/** The thumb slides with a transform on every toggle; track colors ease only under the pointer. */
+export const Motion: Story = {
+  render: () => html`<div style=${stack}><sp-switch label="Wi-Fi"></sp-switch><sp-switch label="Bluetooth" checked></sp-switch><div dir="rtl"><sp-switch label="RTL" checked></sp-switch></div></div>`,
+  play: async ({ canvasElement }) => {
+    const [off, on, rtl] = [...canvasElement.querySelectorAll<SpSwitch>('sp-switch')];
+    const thumb = (host: SpSwitch) => host.shadowRoot!.querySelector<HTMLElement>('.thumb')!;
+    await expect(getComputedStyle(thumb(off)).translate).toBe('none');
+    await expect(getComputedStyle(thumb(on)).translate).not.toBe('none');
+    await expect(parseFloat(getComputedStyle(thumb(rtl)).translate)).toBeLessThan(0);
+    await userEvent.click(off.shadowRoot!.querySelector<HTMLElement>('.control')!);
+    await expect(off.checked).toBe(true);
+    await Promise.all(thumb(off).getAnimations().map(a => a.finished));
+    await expect(getComputedStyle(thumb(off)).translate).toBe(getComputedStyle(thumb(on)).translate);
+  },
+};

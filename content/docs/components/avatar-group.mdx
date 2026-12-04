@@ -7,7 +7,7 @@ description: A row of overlapping avatars for collaborators, assignees and viewe
 
 Avatars are images, so the group renders a visually hidden summary ("Ada Lovelace, Grace Hopper and 3 more") and hides the visual stack from assistive technology.
 
-<StorybookEmbed story="components-avatar-group--playground" title="Avatar group playground" height={320} />
+<ComponentPreview component="avatar-group" story="components-avatar-group--playground" />
 
 ## Usage
 
@@ -77,7 +77,7 @@ The group hides the extras with the `hidden` attribute on the slotted element, a
 
 The default overflow avatar is named "and N more". Replace it with the `overflow` slot when a different control fits, such as an "All" avatar; the slotted overflow content is not counted as a person and shows only while someone is hidden.
 
-<StorybookEmbed story="components-avatar-group--overflow" title="Avatar group overflow" height={360} />
+<ComponentPreview example="avatar-group/overflow" story="components-avatar-group--overflow" />
 
 ## Sizes
 
@@ -87,7 +87,7 @@ The group sets `size` on slotted `sp-avatar` children that have no size, the def
 - Only direct `sp-avatar` children receive the size. An avatar wrapped in a link or another element keeps its own size.
 - `shape` applies to items and the overflow avatar. Slotted avatars keep their own `shape`.
 
-<StorybookEmbed story="components-avatar-group--sizes" title="Avatar group sizes" height={320} />
+<ComponentPreview example="avatar-group/sizes" story="components-avatar-group--sizes" />
 
 ## Ring color
 
@@ -101,7 +101,7 @@ Each avatar has a ring in the default surface color, drawn with the Emphasis bor
 
 The ring and the layout of slotted avatars are applied with `::slotted`, which loses to a document style for the same property. A page rule that sets `border-radius` or `box-shadow` on `sp-avatar` overrides the ring.
 
-<StorybookEmbed story="components-avatar-group--ring-color" title="Ring color on a muted surface" height={280} />
+<ComponentPreview example="avatar-group/ring-color" story="components-avatar-group--ring-color" title="Ring color on a muted surface" />
 
 ## Recipes
 
@@ -128,7 +128,7 @@ group.addEventListener('sp-avatar-group-overflow', event => {
 
 Status is part of the summary, so a screen reader hears "Ada Lovelace (Online), Grace Hopper (Away)" and the hidden count.
 
-<StorybookEmbed story="components-avatar-group--composition" title="Collaborators and task assignees" height={420} />
+<ComponentPreview example="avatar-group/collaborators-and-tasks" story="components-avatar-group--composition" title="Collaborators and task assignees" />
 
 ### Task assignees
 
@@ -156,7 +156,7 @@ An avatar can sit inside a link to a profile page. The group then keeps the stac
 </sp-avatar-group>
 ```
 
-<StorybookEmbed story="components-avatar-group--wrapped-avatars" title="Avatars inside links" height={280} />
+<ComponentPreview example="avatar-group/linked-profiles" story="components-avatar-group--wrapped-avatars" title="Avatars inside links" />
 
 ## Accessibility and keyboard
 
@@ -175,7 +175,7 @@ In forced colors the ring becomes a Canvas-colored outline, because shadows are 
 
 Avatar sizes come straight from the Avatar tokens, so the group cannot drift from the avatars it holds. The ring, overlap, radius, focus and overflow type are Avatar group tokens. Style does not change round avatars, which stay round in every Style; square avatars keep the Style field radius clamped to a quarter of the size, so Atlas, Selene and Ares follow. The ring uses the Emphasis border width and the default surface color, so color scheme and contrast apply. Overlap is a share of the avatar size, which keeps the proportion constant across sizes and densities. Layout uses logical properties, so `dir="rtl"` mirrors the stack and the overflow avatar.
 
-<StorybookEmbed story="components-avatar-group--theme-contract" title="Avatar group themes and RTL" height={420} />
+<ComponentPreview example="avatar-group/styles" story="components-avatar-group--theme-contract" title="Avatar group in each style" />
 
 ## Component tokens
 

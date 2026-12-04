@@ -1,0 +1,12 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-date-picker >>> [part=trigger]
+until sp-date-picker >>> [part=preset]
+beat 1
+tap sp-date-picker >>> [part=preset]
+beat 3
+-->
+<sp-date-picker label="Created" mode="range" months="2" start-name="from" end-name="to" today="2026-10-16" locale="en-US">
+  <sp-date-picker-preset value="2026-10-10,2026-10-16">Last 7 days</sp-date-picker-preset>
+  <sp-date-picker-preset value="2026-09-17,2026-10-16">Last 30 days</sp-date-picker-preset>
+</sp-date-picker>

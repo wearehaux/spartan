@@ -1,5 +1,5 @@
 import { css } from 'lit';
-import { durationOf, motionEasing } from '../shared/motion.js';
+import { durationOf, motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 // Stepper. A progress indicator and navigator: an ordered list of steps joined by connectors. Sizes, type,
 // colors, focus and duration are Stepper Component tokens over the Density, Semantic and System roles, so
@@ -9,7 +9,10 @@ import { durationOf, motionEasing } from '../shared/motion.js';
 // when the Brand hue changes; complete and error are Semantic status roles; everything else is Semantic
 // foreground, border and surface. Layout uses logical properties, so `dir="rtl"` mirrors the connectors
 // and the order of steps. The step hit area is enlarged to the shared minimum target (44px) with a pseudo-element, so the
-// visible step stays compact. Motion is limited to a color change and respects reduced motion.
+// visible step stays compact. Motion: a status change recolors the indicator, label and connector over the
+// Stepper duration on the standard curve. A pressable step tints over the Motion instant duration on hover
+// (fine pointers only) and press, and its indicator presses down to the shared press scale. Reduced motion
+// drops the press scale and the color transitions; the colors still change.
 export const stepperStyles = css`
   :host {
     --_indicator: var(--sp-stepper-indicator-size-md);
@@ -104,7 +107,7 @@ export const stepperStyles = css`
   }
 
   button.step:focus-visible, div.step:focus-visible { outline: var(--_focus-width) solid var(--_focus-color); outline-offset: var(--_focus-offset); border-radius: var(--_focus-radius); }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     button.step:hover:not([aria-disabled='true']) { background: var(--_hover); }
   }
   button.step:active:not([aria-disabled='true']) { background: var(--_pressed); }
@@ -226,7 +229,10 @@ export const stepperStyles = css`
   .summary .name { font-weight: var(--sp-font-weight-emphasis); overflow-wrap: anywhere; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .indicator, .label { transition-property: background-color, border-color, color; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
+    button.step { transition: background-color ${motionDuration('instant')} var(--_ease); }
+    .indicator { transition-property: background-color, border-color, color, scale; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
+    .label { transition-property: color; transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
+    button.step:active:not([aria-disabled='true']) .indicator { scale: ${pressScale}; }
     .connector { transition-duration: var(--_duration); transition-timing-function: var(--_ease); }
   }
 

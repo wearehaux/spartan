@@ -38,6 +38,19 @@ test('published docs reference only Storybook stories that exist in the stories 
   const stories = new Set<string>();
   for (const [file, title] of [
     ['packages/components/src/components/button/sp-button.stories.ts', 'components-button'],
+    ['packages/components/src/templates/plan-picker/sp-plan-picker.stories.ts', 'templates-plan-picker'],
+    ['packages/components/src/templates/profile-menu/sp-profile-menu.stories.ts', 'templates-profile-menu'],
+    ['packages/components/src/templates/invoice-list/sp-invoice-list.stories.ts', 'templates-invoice-list'],
+    ['packages/components/src/templates/stat-cards/sp-stat-cards.stories.ts', 'templates-stat-cards'],
+    ['packages/components/src/templates/chart-card/sp-chart-card.stories.ts', 'templates-chart-card'],
+    ['packages/components/src/templates/usage-limit/sp-usage-limit.stories.ts', 'templates-usage-limit'],
+    ['packages/components/src/templates/notifications/sp-notifications.stories.ts', 'templates-notifications'],
+    ['packages/components/src/templates/comments/sp-comments.stories.ts', 'templates-comments'],
+    ['packages/components/src/templates/activity-feed/sp-activity-feed.stories.ts', 'templates-activity-feed'],
+    ['packages/components/src/templates/onboarding-checklist/sp-onboarding-checklist.stories.ts', 'templates-onboarding-checklist'],
+    ['packages/components/src/templates/search-input/sp-search-input.stories.ts', 'templates-search-input'],
+    ['packages/components/src/templates/banner/sp-banner.stories.ts', 'templates-banner'],
+    ['packages/components/src/templates/empty-state/sp-empty-state.stories.ts', 'templates-empty-state'],
     ['packages/components/src/components/icon-button/sp-icon-button.stories.ts', 'components-icon-button'],
     ['packages/components/src/components/input/sp-input.stories.ts', 'components-input'],
     ['packages/components/src/components/textarea/sp-textarea.stories.ts', 'components-textarea'],
@@ -70,6 +83,12 @@ test('published docs reference only Storybook stories that exist in the stories 
     ['packages/components/src/components/progress/sp-progress.stories.ts', 'components-progress'],
     ['packages/components/src/components/meter/sp-meter.stories.ts', 'components-meter'],
     ['packages/components/src/components/stepper/sp-stepper.stories.ts', 'components-stepper'],
+    ['packages/components/src/components/combobox/sp-combobox.stories.ts', 'components-combobox'],
+    ['packages/components/src/components/calendar/sp-calendar.stories.ts', 'components-calendar'],
+    ['packages/components/src/components/date-picker/sp-date-picker.stories.ts', 'components-date-picker'],
+    ['packages/components/src/components/file-upload/sp-file-upload.stories.ts', 'components-file-upload'],
+    ['packages/components/src/components/field/sp-field.stories.ts', 'components-field'],
+    ['packages/components/src/components/form-layout/sp-form-layout.stories.ts', 'components-form-layout'],
     ['packages/components/src/components/avatar-group/sp-avatar-group.stories.ts', 'components-avatar-group'],
     ['packages/components/src/foundations/theme-contract/theme-contract.stories.ts', 'foundations-theme-contract'],
   ]) {
@@ -87,5 +106,34 @@ test('published docs reference only Storybook stories that exist in the stories 
 test('docs do not use em dashes', async () => {
   for (const file of await mdxFiles(path.join(root, 'content/docs'))) {
     assert.ok(!(await readFile(file, 'utf8')).includes(String.fromCharCode(0x2014)), `${file} contains an em dash`);
+  }
+});
+
+test('component previews: generated examples are current, use only defined elements, and every preview has examples', async () => {
+  const { renderExamples, collectExamples } = await import('../scripts/generate-examples.ts');
+  assert.equal(await readFile(path.join(root, 'lib/examples.generated.json'), 'utf8'), renderExamples(), 'run pnpm examples:build');
+  const componentsDir = path.join(root, 'packages/components/src/components');
+  const defined = new Set<string>();
+  const templatesDir = path.join(root, 'packages/components/src/templates');
+  for (const dir of [...(await readdir(componentsDir)).map(d => path.join(componentsDir, d)), ...(await readdir(templatesDir)).map(d => path.join(templatesDir, d))]) {
+    const define = await readFile(path.join(dir, 'define.ts'), 'utf8').catch(() => '');
+    for (const m of define.matchAll(/(?:define\(|\[)'(sp-[a-z-]+)'/g)) defined.add(m[1]);
+  }
+  const examples = collectExamples();
+  for (const e of examples) {
+    for (const [, tag] of e.code.matchAll(/<(sp-[a-z-]+)/g)) assert.ok(defined.has(tag), `${e.id} uses <${tag}>, which no define.ts registers`);
+    assert.doesNotMatch(e.code, /—/, `${e.id} has an em dash`);
+  }
+  const ids = new Set(examples.map(e => e.id));
+  const components = new Set(examples.map(e => e.component));
+  for (const file of await mdxFiles(path.join(root, 'content/docs'))) {
+    const mdx = await readFile(file, 'utf8');
+    for (const m of mdx.matchAll(/<ComponentPreview\b([^>]*)\/>/g)) {
+      const component = m[1].match(/component="([^"]+)"/)?.[1];
+      const example = m[1].match(/example="([^"]+)"/)?.[1];
+      assert.ok(component || example, `${file}: ComponentPreview needs component or example`);
+      if (component) assert.ok(components.has(component), `${file}: no examples for ${component}`);
+      if (example) assert.ok(ids.has(example), `${file}: no example ${example}`);
+    }
   }
 });

@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1 --port 4310",
-    "build": "pnpm tokens:build && pnpm plugin:build && pnpm components:build && next build --webpack",
+    "dev": "pnpm examples:build && next dev --hostname 127.0.0.1 --port 4310",
+    "build": "pnpm tokens:build && pnpm examples:build && pnpm plugin:build && pnpm components:build && next build --webpack",
     "docs:storybook": "pnpm storybook:build && node scripts/copy-storybook.mjs",
     "docs:build": "pnpm docs:storybook && pnpm build",
     "start": "next start --hostname 127.0.0.1 --port 4310",
     "typecheck": "pnpm components:build && tsc --noEmit && tsc -p plugin/tsconfig.json && pnpm --filter @spartan/components typecheck",
     "test": "pnpm components:build && node --import tsx --test tests/*.test.ts",
+    "examples:build": "node --import tsx scripts/generate-examples.ts",
     "tokens:build": "node --import tsx scripts/build-tokens.ts",
     "plugin:build": "node scripts/build-plugin.mjs",
     "components:build": "pnpm --filter @spartan/components build",
@@ -20,14 +21,15 @@
     "tokens:check": "node --import tsx scripts/check-tokens.ts",
     "tokens:drift": "node --import tsx scripts/check-figma-drift.ts",
     "test:e2e": "pnpm storybook:build && node --import tsx --test e2e/*.e2e.ts",
-    "tokens:manifest": "node --import tsx scripts/diff-figma-manifest.ts"
+    "tokens:manifest": "node --import tsx scripts/diff-figma-manifest.ts",
+    "previews:check": "node --import tsx scripts/check-previews.mts"
   },
   "dependencies": {
     "fumadocs-core": "^16.16.2",
     "fumadocs-mdx": "15.4.6",
     "fumadocs-ui": "^16.16.2",
     "lucide-react": "^0.468.0",
-    "next": "^16.0.0",
+    "next": "^16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

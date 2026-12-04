@@ -1,0 +1,19 @@
+<!-- demo
+tap sp-popover > sp-button >>> [part=button]
+until sp-popover sp-input
+beat 1
+type sp-popover sp-input >>> input :: Casey Lin
+beat 2
+tap sp-popover sp-button[data-popover-close]:nth-of-type(2)
+beat 2
+-->
+<sp-popover label="Edit profile" placement="bottom-start">
+  <sp-button variant="secondary">Edit profile</sp-button>
+  <form slot="content" style="display:grid;gap:12px">
+    <sp-input label="Display name" placeholder="Hollis Grant"></sp-input>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <sp-button type="button" variant="secondary" data-popover-close>Cancel</sp-button>
+      <sp-button type="button" data-popover-close>Save</sp-button>
+    </div>
+  </form>
+</sp-popover>

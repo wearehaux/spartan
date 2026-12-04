@@ -7,7 +7,7 @@ description: Page navigation for lists and tables on ui-sdk Pagination, with but
 
 It navigates; it does not fetch. Your code loads the page that was chosen and shows it. A rows-per-page control is not part of it and belongs to the future data table.
 
-<StorybookEmbed story="components-pagination--playground" title="Pagination playground" height={300} />
+<ComponentPreview component="pagination" story="components-pagination--playground" />
 
 ## Usage
 
@@ -57,6 +57,14 @@ Getters and methods: `pageCount` is the count, at least 1; `currentPage` is the 
 
 Setting `page` from script fires nothing, like a native input. Calling `preventDefault()` keeps the current page and stops a link from navigating. That is how to control the page from outside: cancel, load, then set `page`.
 
+## Sizes and page range
+
+`size="sm"` follows the small Button. `step-labels` adds the Previous and Next text beside the arrows. `siblings` and `boundaries` decide how many pages show around the current one and at each end. The list has the same length wherever the current page is, so nothing shifts under the pointer.
+
+<ComponentPreview example="pagination/sizes" story="components-pagination--sizes" />
+
+<ComponentPreview example="pagination/siblings-and-boundaries" story="components-pagination--siblings-and-boundaries" />
+
 ## Composition
 
 | Slot | Purpose |
@@ -67,7 +75,7 @@ Parts: `base` (wraps the summary and the navigation), `summary`, `nav` (the navi
 
 The component does not write the summary. Your code updates the slotted text when the page changes.
 
-<StorybookEmbed story="components-pagination--first-last" title="Pagination with First and Last" height={320} />
+<ComponentPreview example="pagination/first-last" story="components-pagination--first-last" title="Pagination with First and Last" />
 
 ## Full and compact
 
@@ -75,7 +83,7 @@ With `variant="auto"` the component shows the full list, compares the width it n
 
 The compact view is Previous, "Page 3 of 20" and Next, with First and Last when `first-last` is set. The page entries leave the layout and the accessibility tree. The status is a polite live region, so a screen reader hears the new page while focus stays on Next. Use `variant="compact"` to always show it and `variant="full"` to never collapse.
 
-<StorybookEmbed story="components-pagination--compact" title="Compact pagination" height={300} />
+<ComponentPreview example="pagination/compact" story="components-pagination--compact" />
 
 ## Links
 
@@ -99,7 +107,7 @@ pagination.addEventListener('sp-page-change', event => {
 });
 ```
 
-<StorybookEmbed story="components-pagination--links" title="Pagination links" height={300} />
+<ComponentPreview example="pagination/links" story="components-pagination--links" title="Pagination as links" />
 
 ## Recipes
 
@@ -125,7 +133,7 @@ pagination.addEventListener('sp-page-change', async event => {
 
 The summary sits at the start of the row and the controls at the end. Name each pagination on a page with `label` when there is more than one list.
 
-<StorybookEmbed story="components-pagination--composition" title="Pagination under a table" height={620} />
+<ComponentPreview example="pagination/summary" story="components-pagination--composition" title="Pagination under a table" />
 
 ### Load, then move
 
@@ -140,6 +148,8 @@ pagination.addEventListener('sp-page-change', async event => {
   pagination.disabled = false;
 });
 ```
+
+This one cancels the event and sets the page in script, so it stays a live Storybook embed.
 
 <StorybookEmbed story="components-pagination--controlled" title="Controlled pagination" height={320} />
 
@@ -163,13 +173,13 @@ Known limits:
 - There is no rows-per-page control and no jump-to-page input.
 - The summary text is yours to update and is not announced by the component.
 
-<StorybookEmbed story="components-pagination--disabled" title="Disabled pagination" height={300} />
+<ComponentPreview example="pagination/disabled" story="components-pagination--disabled" />
 
 ## Theme ownership
 
 A resting page uses the Ghost button recipe from Style, and the current page uses the neutral pressed surface of Toggle and Segmented Control. Style owns the radius and border width through the Button, so Atlas has an 8px radius, Selene 12px, Helios a pill and Ares a square corner. Density sets the control height, padding, type and icon size, so Compact is shorter than Relaxed. Color scheme, contrast and hue apply through Semantic roles. There is no motion. Layout uses logical properties, and the arrows mirror in right-to-left text.
 
-<StorybookEmbed story="components-pagination--theme-contract" title="Pagination themes and RTL" height={420} />
+<ComponentPreview example="pagination/styles" story="components-pagination--styles" title="Pagination in each style" />
 
 ## Component tokens
 

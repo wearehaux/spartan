@@ -1,0 +1,36 @@
+<!-- demo
+tap sp-dialog:nth-of-type(1) > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog:nth-of-type(1) sp-button[data-dialog-close]
+beat 3
+tap sp-dialog:nth-of-type(1) sp-button[data-dialog-close]
+beat 1
+tap sp-dialog:nth-of-type(3) > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog:nth-of-type(3) sp-button[data-dialog-close]
+beat 3
+tap sp-dialog:nth-of-type(3) sp-button[data-dialog-close]
+beat 1
+-->
+<sp-dialog size="sm">
+  <sp-button slot="trigger" variant="secondary">Small</sp-button>
+  <span slot="title">Small dialog</span>
+  <span slot="description">Up to 384px wide, for a single question or a short notice.</span>
+  <sp-button slot="footer" data-dialog-close>Done</sp-button>
+</sp-dialog>
+<sp-dialog size="md">
+  <sp-button slot="trigger" variant="secondary">Medium</sp-button>
+  <span slot="title">Medium dialog</span>
+  <span slot="description">Up to 512px wide, the default for a short form.</span>
+  <sp-button slot="footer" data-dialog-close>Done</sp-button>
+</sp-dialog>
+<sp-dialog size="lg">
+  <sp-button slot="trigger" variant="secondary">Large</sp-button>
+  <span slot="title">Large dialog</span>
+  <span slot="description">Up to 768px wide, for content that needs room, such as a preview or a table.</span>
+  <sp-button slot="footer" data-dialog-close>Done</sp-button>
+</sp-dialog>
+<sp-dialog size="fullscreen">
+  <sp-button slot="trigger" variant="secondary">Fullscreen</sp-button>
+  <span slot="title">Fullscreen dialog</span>
+  <span slot="description">Fills the window at every width.</span>
+  <sp-button slot="footer" data-dialog-close>Done</sp-button>
+</sp-dialog>

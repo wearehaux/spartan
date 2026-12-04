@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-onboarding-checklist >>> li.step:nth-of-type(3) .check
+beat 1
+tap sp-onboarding-checklist >>> li.step:nth-of-type(4) .check
+beat 1
+tap sp-onboarding-checklist >>> li.step:nth-of-type(5) .check
+beat 3
+-->
+<sp-onboarding-checklist animate dismissible heading="Get started" description="Finish setup to get the most out of your workspace." style="max-inline-size: 32rem; inline-size: 100%" steps='[
+  {"id":"workspace","title":"Create your workspace","description":"Name the workspace and choose its default region.","action":"Open settings","estimate":"1 min","done":true},
+  {"id":"invite","title":"Invite your team","description":"Teammates get access to every shared project once they accept.","action":"Invite people","estimate":"2 min","done":true},
+  {"id":"project","title":"Start your first project","description":"Projects group tasks, files and reports for one goal.","action":"New project","estimate":"3 min"},
+  {"id":"integrations","title":"Connect an integration","description":"Sync issues and calendars from the tools you already use.","action":"Browse integrations","estimate":"2 min"},
+  {"id":"billing","title":"Add a billing method","description":"Keep projects running after the trial ends.","action":"Add card","estimate":"1 min"}
+]'></sp-onboarding-checklist>

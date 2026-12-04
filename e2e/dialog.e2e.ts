@@ -220,12 +220,20 @@ test('at narrow widths it becomes a bottom sheet pinned to the viewport edge; na
   await page.close();
 });
 
-test('reduced motion removes the open and close transitions', async () => {
+test('the panel and backdrop share their timing, and reduced motion keeps only the fade', async () => {
   const page = await dialog();
-  const duration = () => page.locator('#d').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('.content')!).transitionDuration);
-  assert.notEqual(await duration(), '0s', 'motion is on by default');
+  const motion = () => page.locator('#d').evaluate(el => {
+    const pick = (sel: string) => { const s = getComputedStyle(el.shadowRoot!.querySelector(sel)!); return { property: s.transitionProperty, duration: s.transitionDuration.split(', ')[0], easing: s.transitionTimingFunction.split(', ')[0] }; };
+    return { content: pick('.content'), backdrop: pick('.backdrop') };
+  });
+  const on = await motion();
+  assert.notEqual(on.content.duration, '0s', 'motion is on by default');
+  assert.match(on.content.property, /scale/);
+  assert.deepEqual([on.backdrop.duration, on.backdrop.easing], [on.content.duration, on.content.easing], 'the backdrop moves with the panel');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await duration(), '0s');
+  const reduced = await motion();
+  assert.equal(reduced.content.property, 'opacity', 'reduced motion drops the scale and the slide');
+  assert.notEqual(reduced.content.duration, '0s', 'and keeps the fade');
   await page.close();
 });
 

@@ -1,0 +1,115 @@
+---
+title: File Upload
+description: A drop zone and file list for settings and import flows, with click, keyboard, drag and drop and paste, accept, size and count checks with per-file messages, app-driven progress and status, Remove and Retry, a compact button variant and form submission, built on ui-sdk File Input.
+---
+
+`sp-file-upload` collects files for an import, an avatar, attachments or a document request. People browse with a click or the keyboard, drop files on the zone, or paste them while focus is inside it. Each file shows as a row with its name, size, type icon, progress and status.
+
+The element never uploads. It fires events when files are added, removed or rejected, and your app reports each upload back with `setFileProgress()` and `setFileStatus()`. The whole `ui-file-input` tree renders in the element's shadow root: ui-sdk owns the system picker, the drag state, paste and the checks, and the host owns the list, the status rows and the form value.
+
+<ComponentPreview component="file-upload" story="components-file-upload--default" />
+
+The previews cannot receive files, so they show the empty states. Drop files on the zone in Storybook to see rows, progress and errors.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/file-upload';
+```
+
+```html
+<sp-file-upload name="attachments" label="Attachments" multiple accept="image/*,.pdf" max-size="5000000" max-files="5"></sp-file-upload>
+<sp-file-upload variant="compact" label="Resume" accept=".pdf,.docx"></sp-file-upload>
+```
+
+```ts
+const upload = document.querySelector('sp-file-upload')!;
+upload.addEventListener('sp-file-add', async ({ detail }) => {
+  for (const file of detail.files) {
+    try {
+      await send(file, percent => upload.setFileProgress(file, percent));
+      upload.setFileStatus(file, 'success');
+    } catch {
+      upload.setFileStatus(file, 'error', 'The server did not respond.');
+    }
+  }
+});
+upload.addEventListener('sp-file-retry', ({ detail }) => send(detail.file));
+upload.addEventListener('sp-file-remove', ({ detail }) => detail.files.forEach(cancel));
+```
+
+Name it with `label`, the `label` slot or `aria-label`. The Browse button reads the label and its own text, and the rules line describes it. Without `hint`, the rules line is built from `accept`, `max-size` and `max-files`, for example "Images or PDF up to 5 MB, 5 files at most".
+
+<ComponentPreview example="file-upload/multiple" story="components-file-upload--multiple" title="Multiple files with a limit" />
+
+<ComponentPreview example="file-upload/compact" story="components-file-upload--compact" title="Compact variant" />
+
+<ComponentPreview example="file-upload/error" story="components-file-upload--errors" title="Error message" />
+
+<ComponentPreview example="file-upload/disabled" story="components-file-upload--disabled" title="Disabled" />
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `name` | `name` | `''` | Form field name; each file is appended under it |
+| `accept` | `accept` | `''` | MIME types, wildcards and extensions, comma separated |
+| `multiple` | `multiple` | `false` | Holds more than one file; without it a new file replaces the current one |
+| `maxFiles` | `max-files` | none | Most files held at once, counting the ones in the list |
+| `maxSize` | `max-size` | none | Largest file in bytes |
+| `minSize` | `min-size` | none | Smallest file in bytes |
+| `variant` | `variant` | `dropzone` | `dropzone`, or `compact`: one Upload button above the list |
+| `disabled` | `disabled` | `false` | No picker, drops or pastes, and nothing submits |
+| `required` | `required` | `false` | Blocks submission until a file is held |
+| `label`, `description`, `error` | same | `''` | Field text; `error` marks the control invalid |
+| `hint` | `hint` | derived | The rules line |
+| `browseLabel`, `dropLabel`, `listLabel` | `browse-label`, `drop-label`, `list-label` | derived | Button, zone and list text |
+| `locale` | `locale` | `''` | Locale for file sizes |
+| `value` | none | `[]` | The accepted files. Setting it is quiet: no checks, events or motion |
+| `entries` | none | read only | Every row with `file`, `status`, `progress`, `message` and `reasons` |
+| `validate` | none | `undefined` | `(file, { accepted }) => message` to reject a file |
+| `rejectionMessage` | none | `undefined` | Replaces the built-in rejection text |
+| `fileIcon` | none | `undefined` | `(file) => Node or template` for a row's type icon |
+
+Methods: `open()` opens the picker (during a user action only), `addFiles(files)` runs files through the checks, `removeFile(file)`, `clear()`, `setFileProgress(file, percent | null)` (null is indeterminate; an `idle` file becomes `uploading`) and `setFileStatus(file, 'idle' | 'uploading' | 'success' | 'error', message?)`. It also has the form members: `form`, `validity`, `checkValidity()`, `reportValidity()` and `setCustomValidity()`.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-file-add` | `{ files, reason }` | Files joined the value from the picker, a drop or a paste |
+| `sp-file-remove` | `{ files, reason }` | Files left the value, by Remove or a replacement |
+| `sp-file-reject` | `{ rejections: { file, reasons, message }[], reason }` | Files failed `accept`, size, count or `validate` |
+| `sp-file-retry` | `{ file }` | Retry was pressed on an `error` row. Cancelable; otherwise the row returns to `idle` |
+| `input`, `change` | none | Once each per user change |
+
+Rejected files stay in the list with their reason ("Larger than 5 MB.", "Use images or PDF.", "Up to 5 files.") until they are dismissed or the next batch arrives. They never join `value` and never submit.
+
+| Slot | Purpose |
+| --- | --- |
+| `label`, `description`, `error` | Rich field text |
+| `icon` | Replaces the drop zone icon |
+| `file-icon` | Type icons. Each child is cloned into the rows whose file matches its `data-accept`; a child without it matches every file |
+
+Parts: `label`, `description`, `error`, `dropzone`, `dropzone-icon`, `dropzone-title`, `hint`, `trigger`, `list`, `item`, `item-icon`, `item-name`, `item-detail`, `item-progress`, `item-status`, `retry` and `remove`.
+
+## Keyboard and screen readers
+
+- Tab reaches the Browse button; Enter or Space opens the picker. A click anywhere on the zone opens it too.
+- Every row's Retry and Remove buttons are in the Tab order and named for their file. ui-sdk's own list is one tab stop with arrow keys; this list keeps the actions on Tab so they are found without learning a pattern.
+- After Remove, focus moves to the next row's Remove, then the previous one, then the Browse button.
+- A polite live region announces added, removed, rejected, uploaded and failed files.
+- Every target, including the row actions, is at least 44 by 44 pixels.
+
+## Motion
+
+Drag over changes the zone's border and fill with the fast duration and lifts its icon a little. Added rows rise in with the base duration and emphasized curve, 40 ms apart when several arrive together, settling within 400 ms. A removed row fades and nudges up faster than it came in while the list closes the gap through `grid-template-rows`, so nothing jumps. A finished upload swaps in its check from half scale with a fade and a 2px blur. Files present at first render or set from script never animate. Under `prefers-reduced-motion` only the fades remain. Forced colors draws the zone, rows and buttons with system colors.
+
+## Forms
+
+With `name`, the files submit through `FormData` like a native file input. A form reset empties the list, and a disabled `<fieldset>` disables the control. Validate uploads on your server too.
+
+<ComponentPreview example="file-upload/in-form" story="components-file-upload--in-form" title="File upload in a form" />
+
+## Styles
+
+<ComponentPreview example="file-upload/styles" story="components-file-upload--styles" title="File upload in each Style" />

@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-accordion:nth-of-type(1) >>> ui-accordion-item[value=premium] button
+beat 2
+tap sp-accordion:nth-of-type(1) >>> ui-accordion-item[value=returns] button
+beat 2
+-->
+<sp-accordion variant="bordered">
+  <sp-accordion-item id="shipping" heading="What are the shipping options?" default-open>Standard takes five to seven days.</sp-accordion-item>
+  <sp-accordion-item id="premium" heading="Premium feature information" disabled>Available on the Business plan.</sp-accordion-item>
+  <sp-accordion-item id="returns" heading="What is the return policy?">Return any unused item within 30 days.</sp-accordion-item>
+</sp-accordion>
+<sp-accordion variant="bordered" disabled>
+  <sp-accordion-item id="a" heading="Every item is disabled">Nothing opens while the accordion is disabled.</sp-accordion-item>
+  <sp-accordion-item id="b" heading="Triggers stay focusable">So people can still discover them.</sp-accordion-item>
+</sp-accordion>

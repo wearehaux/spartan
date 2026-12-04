@@ -7,7 +7,7 @@ description: A measurement inside a known range, such as storage used or seats i
 
 A meter never moves on its own and has no indeterminate state. The whole `ui-meter` tree renders in the element's shadow root. ui-sdk owns the role, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. It fires no events.
 
-<StorybookEmbed story="components-meter--playground" title="Meter playground" height={300} />
+<ComponentPreview component="meter" story="components-meter--playground" />
 
 ## Usage
 
@@ -71,7 +71,7 @@ Without `low`, `high` and `optimum`, the regions collapse and every value is opt
 
 The bands draw as the success, warning and danger roles. The warning fill is a light yellow, so it carries a darker edge, and the critical band is also striped so it does not depend on color. Name each band with `bandLabels` so the state is also text.
 
-<StorybookEmbed story="components-meter--bands" title="Meter bands" height={520} />
+<ComponentPreview example="meter/bands" story="components-meter--bands" />
 
 ## Band labels
 
@@ -82,7 +82,19 @@ meter.format = { style: 'unit', unit: 'gigabyte' };
 meter.getValueLabel = (value, details) => `${details.formatted} of ${details.max} GB`;
 ```
 
-<StorybookEmbed story="components-meter--with-label-and-value" title="Label, value and band text" height={440} />
+The Plan usage recipe below shows the band text beside the value.
+
+## Label, value and description
+
+Without `format` the visible value is a percent of the range, so `max` and `min` change what the bar means. `locale` changes the digits, and the `label` and `description` slots take rich content.
+
+<ComponentPreview example="meter/label-and-value" story="components-meter--with-label-and-value" />
+
+## Sizes
+
+`size` is `sm`, `md` or `lg`.
+
+<ComponentPreview example="meter/sizes" story="components-meter--sizes" />
 
 ## Recipes
 
@@ -117,6 +129,8 @@ seats.bandLabels = { optimal: 'Available', suboptimal: 'Nearly full', critical: 
 
 Group several meters in one surface under a plan heading, and give each its own `label` so each is a distinct `meter`.
 
+The example below sets `bandLabels` and `format` in script, because neither has an attribute, so it stays a live Storybook embed. It shows the band words beside the value.
+
 <StorybookEmbed story="components-meter--composition" title="Quota and plan usage" height={460} />
 
 ### More is better
@@ -135,7 +149,7 @@ Each meter is a named `meter` with `aria-valuemin`, `aria-valuemax`, `aria-value
 
 Style sets the corner of the track and fill: the Field radius (8, 12, pill or 0), capped at half the thickness. Density sets the label and value type. Color scheme and contrast apply through the Semantic status roles. A meter has no ambient animation: the only motion is the fill easing when the value changes, and it stops under reduced motion. The fill grows from the inline start in both directions.
 
-<StorybookEmbed story="components-meter--theme-contract" title="Meter themes and RTL" height={460} />
+<ComponentPreview example="meter/styles" story="components-meter--styles" title="Meter in each style" />
 
 ## Component tokens
 

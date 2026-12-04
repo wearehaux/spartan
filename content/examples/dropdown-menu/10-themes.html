@@ -1,0 +1,28 @@
+<!-- demo
+tap section sp-dropdown-menu-trigger >>> [part=button]
+until section sp-dropdown-menu >>> [value=billing]
+beat 3
+tap section sp-dropdown-menu >>> [value=billing]
+beat 2
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;justify-items:start;padding:24px 48px 24px 24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-dropdown-menu>
+    <sp-dropdown-menu-trigger>الإجراءات</sp-dropdown-menu-trigger>
+    <sp-dropdown-menu-content>
+      <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+      <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+      <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+      <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+      <sp-dropdown-menu-sub>
+        <sp-dropdown-menu-sub-trigger>Invite users</sp-dropdown-menu-sub-trigger>
+        <sp-dropdown-menu-sub-content>
+          <sp-dropdown-menu-item value="email">Email</sp-dropdown-menu-item>
+          <sp-dropdown-menu-item value="message">Message</sp-dropdown-menu-item>
+        </sp-dropdown-menu-sub-content>
+      </sp-dropdown-menu-sub>
+      <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+      <sp-dropdown-menu-item value="delete" variant="destructive">Delete account</sp-dropdown-menu-item>
+    </sp-dropdown-menu-content>
+  </sp-dropdown-menu>
+</section>

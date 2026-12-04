@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+type sp-textarea >>> textarea ::  Thanks!
+beat 1
+tap sp-button[type=reset] >>> button
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-textarea label="Message" name="message" value="Draft" required></sp-textarea>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Send</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

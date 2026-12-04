@@ -4,6 +4,11 @@ import '@ui-sdk/core/web.css';
 import '../src/index.js';
 import { COLOR_SCHEMES, DENSITIES, HUES, STYLES, applyTheme, fromLegacyTheme, type ThemeConfig } from '../src/theme.js';
 import './preview.css';
+import { configure } from 'storybook/test';
+
+// ui-sdk parts load lazily, so the first story in a file can take longer than one second to settle when the
+// whole suite runs in parallel. A longer waitFor timeout keeps those stories from failing on load time alone.
+configure({ asyncUtilTimeout: 4000 });
 
 // Six independent globals, each one a Storybook URL parameter (for example
 // ?globals=style:Helios;theme:Dark;highContrast:!true;hue:Purple;density:Compact;direction:rtl), so a
@@ -21,7 +26,44 @@ const DIRECTIONS = ['ltr', 'rtl'] as const;
 const DEFAULTS = { style: 'Atlas', theme: 'Light', highContrast: false, hue: 'Blue', density: 'Relaxed', direction: 'ltr' } as const;
 const pick = <T extends string>(allowed: readonly T[], value: unknown, fallback: T): T => (allowed.includes(value as T) ? (value as T) : fallback);
 
+// Components load their ui-sdk parts lazily, so a story can render before those parts register. Waiting for them
+// once before the first story means a play function never clicks an element whose behavior is not wired yet.
+let uiSdkReady: Promise<unknown> | undefined;
+const loadUiSdk = () =>
+  (uiSdkReady ??= Promise.all([
+    import('@ui-sdk/web/accordion'),
+    import('@ui-sdk/web/alert-dialog'),
+    import('@ui-sdk/web/autocomplete'),
+    import('@ui-sdk/web/button'),
+    import('@ui-sdk/web/calendar'),
+    import('@ui-sdk/web/checkbox'),
+    import('@ui-sdk/web/combobox'),
+    import('@ui-sdk/web/date-picker'),
+    import('@ui-sdk/web/dialog'),
+    import('@ui-sdk/web/drawer'),
+    import('@ui-sdk/web/file-input'),
+    import('@ui-sdk/web/hover-card'),
+    import('@ui-sdk/web/input'),
+    import('@ui-sdk/web/menu'),
+    import('@ui-sdk/web/meter'),
+    import('@ui-sdk/web/pagination'),
+    import('@ui-sdk/web/popover'),
+    import('@ui-sdk/web/progress'),
+    import('@ui-sdk/web/radio'),
+    import('@ui-sdk/web/segmented-control'),
+    import('@ui-sdk/web/select'),
+    import('@ui-sdk/web/separator'),
+    import('@ui-sdk/web/slider'),
+    import('@ui-sdk/web/switch'),
+    import('@ui-sdk/web/tabs'),
+    import('@ui-sdk/web/textarea'),
+    import('@ui-sdk/web/toast'),
+    import('@ui-sdk/web/toggle'),
+    import('@ui-sdk/web/tooltip')
+  ]));
+
 const preview: Preview = {
+  loaders: [async () => { await loadUiSdk(); return {}; }],
   globalTypes: {
     style: dropdown('Style', 'Visual style', STYLES),
     theme: dropdown('Theme', 'Color scheme', COLOR_SCHEMES),

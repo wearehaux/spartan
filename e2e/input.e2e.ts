@@ -15,7 +15,9 @@ const open = async () => {
   assert.ok(await page.evaluate(() => !!customElements.get('sp-input')), 'package must register the production Input');
   return page;
 };
-const read = (page: Page, id = '#b') => page.locator(id).evaluate(el => {
+const read = (page: Page, id = '#b') => page.locator(id).evaluate(async el => {
+  // Field colors and the focus ring transition briefly; read the settled values.
+  await Promise.all(el.shadowRoot!.querySelector('.field')!.getAnimations({ subtree: true }).map(a => a.finished.catch(() => {})));
   const field = el.shadowRoot!.querySelector('.field')!, input = el.shadowRoot!.querySelector('input')!, cs = getComputedStyle(field), ring = getComputedStyle(field, '::after');
   return { height: field.getBoundingClientRect().height, fill: cs.backgroundColor, border: cs.borderBottomColor, side: cs.borderLeftWidth, bottom: cs.borderBottomWidth, radius: cs.borderRadius, shadow: cs.boxShadow, font: getComputedStyle(input).fontSize, line: getComputedStyle(input).lineHeight, focus: input.matches(':focus-visible'), ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringContent: ring.content, value: input.value, disabled: input.disabled, readonly: input.readOnly, invalid: input.getAttribute('aria-invalid') };
 });

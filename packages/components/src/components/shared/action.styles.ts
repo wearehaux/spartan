@@ -1,10 +1,16 @@
 import { css } from 'lit';
+import { motionDuration, motionEasing, pressScale } from './motion.js';
 
 // Color, state, and shape rules shared by sp-button and sp-icon-button.
 // Every value is a generated --sp-* variable. Fill, foreground, and border per variant and state
 // come from the Style collection (the style button tokens), so Atlas, Selene, Helios, and Ares change
 // them, the corner radius, and the Secondary treatment. Buttons carry no shadow.
 // Spacing and alignment use logical properties, so an inherited or nested `dir` mirrors the layout.
+// Motion: a press scales the button to the Motion press scale over the fast duration, and fill, border
+// and text colors ease over the instant duration, but only while the pointer engages the button (hover
+// or press), so a theme, Style or programmatic state change repaints at once. Both use the standard
+// curve and are transitions, so releasing mid-press glides back. Reduced motion keeps the color fade
+// and drops the scale.
 export const actionStyles = css`
   :host {
     display: inline-flex;
@@ -49,6 +55,11 @@ export const actionStyles = css`
     white-space: nowrap;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    --_press-scale: ${pressScale};
+    --_press-duration: ${motionDuration('fast')};
+    --_color-duration: ${motionDuration('instant')};
+    --_ease: ${motionEasing('standard')};
+    transition: scale var(--_press-duration) var(--_ease);
   }
 
   :host([variant='secondary']) button {
@@ -136,6 +147,17 @@ export const actionStyles = css`
     border-color: var(--_border-active);
     background: var(--_fill-active);
     color: var(--_color-active);
+  }
+
+  button:is(:hover, :active):not(:disabled):not([aria-busy='true']) {
+    transition-property: scale, background-color, border-color, color;
+    transition-duration: var(--_press-duration), var(--_color-duration), var(--_color-duration), var(--_color-duration);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button:active:not(:disabled):not([aria-busy='true']) {
+      scale: var(--_press-scale);
+    }
   }
 
   button:focus-visible {

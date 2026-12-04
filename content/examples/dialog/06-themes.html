@@ -1,0 +1,18 @@
+<!-- demo
+tap .sp-preview-canvas [data-sp-mode-color-scheme=Dark][data-sp-mode-density=Relaxed] sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until .sp-preview-canvas [data-sp-mode-color-scheme=Dark][data-sp-mode-density=Relaxed] sp-dialog sp-button[data-dialog-close]
+beat 3
+tap .sp-preview-canvas [data-sp-mode-color-scheme=Dark][data-sp-mode-density=Relaxed] sp-dialog sp-button[data-dialog-close]
+beat 1
+tap .sp-preview-canvas [data-sp-mode-color-scheme=Light][data-sp-mode-density=Compact] sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until .sp-preview-canvas [data-sp-mode-color-scheme=Light][data-sp-mode-density=Compact] sp-dialog sp-button[data-dialog-close]
+beat 3
+tap .sp-preview-canvas [data-sp-mode-color-scheme=Light][data-sp-mode-density=Compact] sp-dialog sp-button[data-dialog-close]
+beat 1
+-->
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+  <div data-sp-mode-color-scheme="Light" data-sp-mode-density="Relaxed"><sp-dialog size="sm"><sp-button slot="trigger" variant="secondary">Light, Relaxed</sp-button><span slot="title">Light, Relaxed</span><span slot="description">Surface, border, type and padding follow the theme.</span><sp-button slot="footer" data-dialog-close>Done</sp-button></sp-dialog></div>
+  <div data-sp-mode-color-scheme="Light" data-sp-mode-density="Compact"><sp-dialog size="sm"><sp-button slot="trigger" variant="secondary">Light, Compact</sp-button><span slot="title">Light, Compact</span><span slot="description">Surface, border, type and padding follow the theme.</span><sp-button slot="footer" data-dialog-close>Done</sp-button></sp-dialog></div>
+  <div data-sp-mode-color-scheme="Dark" data-sp-mode-density="Relaxed"><sp-dialog size="sm"><sp-button slot="trigger" variant="secondary">Dark, Relaxed</sp-button><span slot="title">Dark, Relaxed</span><span slot="description">Surface, border, type and padding follow the theme.</span><sp-button slot="footer" data-dialog-close>Done</sp-button></sp-dialog></div>
+  <div data-sp-mode-color-scheme="Dark" data-sp-mode-density="Compact"><sp-dialog size="sm"><sp-button slot="trigger" variant="secondary">Dark, Compact</sp-button><span slot="title">Dark, Compact</span><span slot="description">Surface, border, type and padding follow the theme.</span><sp-button slot="footer" data-dialog-close>Done</sp-button></sp-dialog></div>
+</div>

@@ -1,0 +1,10 @@
+<!-- layout: column -->
+<sp-card><p style="margin:0">Only body content.</p></sp-card>
+<sp-card>
+  <span slot="title">Title and body</span>
+  <p style="margin:0">No description, action or footer, so none of them take space.</p>
+</sp-card>
+<sp-card>
+  <sp-icon-button slot="action" variant="ghost" size="sm" label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></sp-icon-button>
+  <p style="margin:0">A card with only an action still shows the header.</p>
+</sp-card>

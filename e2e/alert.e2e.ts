@@ -124,3 +124,21 @@ test('the dismiss label is customizable and the dismiss button has a visible foc
   assert.ok(ring.outline || ring.after, JSON.stringify(ring));
   await page.close();
 });
+
+test('motion: an alert added after page load fades in once, a reopened alert plays it again, and reduced motion keeps only the fade', async () => {
+  const page = await alert();
+  const state = () => page.locator('#a').evaluate(el => { const b = el.shadowRoot!.querySelector('.base')!; return { entering: b.hasAttribute('data-entering'), name: getComputedStyle(b).animationName }; });
+  const rest = () => page.waitForFunction(() => !document.querySelector('#a')!.shadowRoot!.querySelector('.base')!.hasAttribute('data-entering'));
+  // Added after load: it enters, then the marker clears so it rests with no animation.
+  await rest();
+  assert.deepEqual(await state(), { entering: false, name: 'none' });
+  // Reopened: the enter plays again.
+  await page.locator('#a').evaluate(async el => { (el as any).open = false; await (el as any).updateComplete; (el as any).open = true; await (el as any).updateComplete; });
+  assert.deepEqual(await state(), { entering: true, name: 'alert-enter' });
+  await rest();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#a').evaluate(async el => { (el as any).open = false; await (el as any).updateComplete; (el as any).open = true; await (el as any).updateComplete; });
+  assert.deepEqual(await state(), { entering: true, name: 'alert-fade' });
+  await rest();
+  await page.close();
+});

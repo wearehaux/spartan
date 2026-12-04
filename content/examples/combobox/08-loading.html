@@ -1,0 +1,12 @@
+<!-- layout: column -->
+<!-- demo
+type sp-combobox:nth-of-type(1) >>> input :: ac
+beat 2
+set sp-combobox:nth-of-type(1) :: items = [{"value":"acme","label":"Acme Corp","description":"214 seats, Business plan"},{"value":"acme-labs","label":"Acme Labs","description":"38 seats, Pro plan"},{"value":"acorn","label":"Acorn Studio","description":"12 seats, Pro plan"}]
+set sp-combobox:nth-of-type(1) :: loading = false
+beat 3
+-->
+<sp-combobox label="Customer" placeholder="Search customers" filter="none" loading description="Results arrive after a short delay"></sp-combobox>
+<sp-combobox label="Always loading" loading filter="none">
+  <span slot="loading">Searching customers</span>
+</sp-combobox>

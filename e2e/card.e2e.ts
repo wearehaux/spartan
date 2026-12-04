@@ -168,3 +168,28 @@ test('the surface follows the Style (radius, border or shadow) and the color sch
   assert.notEqual((await look(page.locator('#c'), '.base')).background, light, 'dark scheme changes the surface');
   await page.close();
 });
+
+test('motion: pressing the title of an interactive card presses the whole card; an action or footer press does not', async () => {
+  const page = await card('interactive');
+  const scale = () => page.locator('#c').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('.base')!).scale);
+  const settle = (value: string) => page.waitForFunction(v => getComputedStyle(document.querySelector('#c')!.shadowRoot!.querySelector('.base')!).scale === v, value);
+  assert.equal(await scale(), 'none');
+  const body = await box(page, '#body');
+  await page.mouse.move(body.x + body.w / 2, body.y + body.h / 2);
+  await page.mouse.down();
+  await settle('0.97');
+  await page.mouse.up();
+  await settle('none');
+  const foot = await box(page, '#foot');
+  await page.mouse.move(foot.x + foot.w / 2, foot.y + foot.h / 2);
+  await page.mouse.down();
+  assert.equal(await scale(), 'none', 'a footer control keeps the card still');
+  await page.mouse.up();
+  // A static card never presses, and reduced motion drops the press scale.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(body.x + body.w / 2, body.y + body.h / 2);
+  await page.mouse.down();
+  assert.equal(await scale(), 'none');
+  await page.mouse.up();
+  await page.close();
+});

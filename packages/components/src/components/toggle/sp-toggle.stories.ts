@@ -218,3 +218,15 @@ export const ThemeContract: Story = {
     await expect(host.pressed).toBe(false);
   },
 };
+
+/** Toggles share the button press scale; the pressed surface eases in while the pointer is on the toggle. */
+export const Motion: Story = {
+  render: () => html`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><sp-toggle>Bold</sp-toggle><sp-toggle variant="outline" pressed>Italic</sp-toggle><sp-toggle disabled>Disabled</sp-toggle></div>`,
+  play: async ({ canvasElement }) => {
+    const toggle = canvasElement.querySelector<SpToggle>('sp-toggle')!;
+    const button = toggle.shadowRoot!.querySelector('button')!;
+    await expect(getComputedStyle(button).transitionProperty).toBe('scale');
+    await userEvent.click(button);
+    await waitFor(() => expect(toggle.pressed).toBe(true));
+  },
+};

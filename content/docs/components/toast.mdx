@@ -7,7 +7,9 @@ A toast is a short message that confirms something happened and then leaves on i
 
 The whole ui-sdk toast region renders in the `sp-toaster` shadow root, so a page needs no ui-sdk overlay host. Use a toast for brief feedback the person does not have to act on. Anything that must stay visible belongs in an [Alert](/docs/components/alert), and a decision belongs in a [Dialog](/docs/components/dialog).
 
-<StorybookEmbed story="components-toast--playground" title="Toast playground" height={460} />
+<ComponentPreview component="toast" story="components-toast--playground" />
+
+The buttons in these previews fire real toasts: press one yourself, or press Replay to watch the demo do it. In your own page, call `toast` from the button's click handler. A toast appears at the edge of the window, not inside the preview.
 
 ## Usage
 
@@ -74,7 +76,7 @@ The constants `TOAST_DEFAULT_DURATION` (5000) and `TOAST_ACTION_MIN_DURATION` (1
 
 The dismiss reasons are `timeout`, `close-press`, `swipe`, `escape-key`, `action` and `imperative`.
 
-<StorybookEmbed story="components-toast--tones" title="Toast tones" height={460} />
+<ComponentPreview example="toast/tones" story="components-toast--tones" />
 
 ## The region
 
@@ -90,6 +92,7 @@ The dismiss reasons are `timeout`, `close-press`, `swipe`, `escape-key`, `action
 | `pendingLabel` | `pending-label` | `Loading` | What screen readers hear once an action or close button has been pending for a second |
 | `toneLabels` | none | English names | Text names of the tone icons for assistive technology, merged over the defaults; property only |
 | `toaster` | none | shared `toast` | The queue to show; pass a `createToaster()` queue for a separate stack; property only |
+| `queue` | none | the queue shown | Read-only: the queue the region shows, which is `toaster` when set and the shared `toast` otherwise; property only |
 
 Method: `focusToasts()` moves focus to the newest toast, or back to where it was, and returns `false` when there are no toasts.
 
@@ -117,7 +120,7 @@ async function archive(id) {
 }
 ```
 
-<StorybookEmbed story="components-toast--with-action" title="Toast with an action" height={420} />
+<ComponentPreview example="toast/with-action" story="components-toast--with-action" />
 
 ### Save with progress and a result
 
@@ -137,7 +140,9 @@ toast.promise(saveInvoice(draft), {
 
 For a long upload, create a loading toast with a fixed `id` and call `toast.update('upload', { title: 'Uploading 60%' })`, then update it to `tone: 'success'` with a short `duration` when it finishes.
 
-<StorybookLink story="components-toast--update-and-dismiss">The Update and dismiss story</StorybookLink> runs that flow.
+The preview below runs that flow.
+
+<ComponentPreview example="toast/progress" story="components-toast--update-and-dismiss" />
 
 ### Errors and things that must stay
 
@@ -146,6 +151,8 @@ A failure the person has to act on should not vanish after five seconds. Use `du
 ```js
 toast.danger({ title: 'Payment failed', description: 'Your card was declined.', duration: Infinity });
 ```
+
+<ComponentPreview example="toast/persistent" story="components-toast--persistent" />
 
 Do not use a toast for form validation or for state the page needs to show permanently. Show those inline next to the field or in an Alert.
 
@@ -156,7 +163,7 @@ Do not use a toast for form validation or for state the page needs to show perma
 - Timers pause while the pointer or focus is in the stack, while the window has lost focus, and while the page is hidden. They resume afterwards.
 - Swipe toward the edge the stack sits on dismisses a toast, and so does Escape on the focused toast.
 
-<StorybookEmbed story="components-toast--stacking" title="Toast stacking" height={460} />
+<ComponentPreview example="toast/stacking" story="components-toast--stacking" />
 
 ## Accessibility and keyboard
 
@@ -178,11 +185,13 @@ Known limits:
 - `closeButton` on the region applies to toasts shown afterwards.
 - Timers pause while the pointer or focus is in the stack, so a toast stays on screen for as long as the pointer rests on it.
 
-<StorybookEmbed story="components-toast--keyboard" title="Toast keyboard" height={420} />
+<ComponentPreview example="toast/keyboard" story="components-toast--keyboard" />
 
 ## Theme ownership
 
 Style owns the surface radius, fill, border and lift: only Helios draws an overlay shadow, and Ares uses a square corner and a strong, thicker border. Density tightens padding, gaps and the icon, so Compact shrinks the whole stack. Color scheme, contrast and hue apply through Semantic roles, and tone colors the icon through the status text roles. Layout uses logical properties, so an inherited or nested `dir` mirrors the region and the buttons; the physical insets take the larger safe-area value. Movement uses the slow Motion duration and the fade the base duration, and reduced motion drops the movement and keeps a fade.
+
+A themed stack needs its own queue, which is a script setting (`.toaster = createToaster()`), so this story runs in Storybook:
 
 <StorybookEmbed story="components-toast--theme-contract" title="Toast themes and RTL" height={520} />
 

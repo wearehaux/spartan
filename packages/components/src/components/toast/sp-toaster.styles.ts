@@ -3,6 +3,7 @@ import { durationOf, motionEasing } from '../shared/motion.js';
 import { elevationShadow } from '../shared/elevation.js';
 
 const standard = motionEasing('standard');
+const emphasized = motionEasing('emphasized');
 
 // Styling for the `ui-toast-region` tree that `sp-toaster` renders in its own shadow root.
 //
@@ -17,6 +18,12 @@ const standard = motionEasing('standard');
 // Button recipe from the Style button tokens, and the close control matches Icon Button extra small. Padding,
 // gaps and icon size alias Density roles, so Compact density tightens the whole stack. The spinner ring
 // aliases the Spinner geometry and timing tokens.
+//
+// Motion: the newest toast slides in from its screen edge and fades in, and the stack moves and resizes with
+// it, all over the Toast move duration on the emphasized curve, so every toast in the stack travels as one.
+// The strong ease-out puts most of that travel in the first frames. A leaving toast fades and slides toward
+// its edge over the shorter Toast fade duration on the standard curve. Reduced motion keeps the fades and
+// holds every toast in place.
 //
 // Layout uses logical properties, so an inherited or nested `dir` mirrors the region, the icon and the
 // buttons. Region placement is the only physical-feeling rule (safe-area insets) and takes the larger side.
@@ -69,6 +76,9 @@ export const toasterStyles = css`
   /* ---- Region: a popover reset, then placement ---- */
   ui-toast-region {
     --_dir: -1;
+    /* The region carries an HTML align attribute for its placement, which browsers map to text-align. ui-sdk resets
+       that for its part elements but not for this root element, so toast text would sit at the end edge. */
+    text-align: start;
     position: fixed;
     inset: auto;
     display: block;
@@ -81,7 +91,7 @@ export const toasterStyles = css`
     overflow: visible;
     background: none;
     color: inherit;
-    transition: block-size var(--_move) ${standard};
+    transition: block-size var(--_move) ${emphasized};
   }
 
   ui-toast-region[data-side='top'] {
@@ -148,7 +158,7 @@ export const toasterStyles = css`
     transform-origin: 50% calc(50% - var(--_dir) * 50%);
     transition-property: translate, scale, opacity, block-size;
     transition-duration: var(--_move), var(--_move), var(--_fade), var(--_move);
-    transition-timing-function: ${standard};
+    transition-timing-function: ${emphasized}, ${emphasized}, ${standard}, ${emphasized};
     user-select: none;
     -webkit-user-select: none;
     outline: none;
@@ -196,6 +206,7 @@ export const toasterStyles = css`
 
   ui-toast[data-starting-style][data-front] {
     --_y: calc(var(--_dir) * -1 * 100%);
+    opacity: 0;
   }
 
   ui-toast[data-starting-style]:not([data-front]) {
@@ -205,6 +216,8 @@ export const toasterStyles = css`
   ui-toast[data-ending-style] {
     opacity: 0;
     translate: var(--toast-swipe-x, 0px) calc(var(--_y) - var(--_dir) * 100%);
+    transition-duration: var(--_fade);
+    transition-timing-function: ${standard};
   }
 
   ui-toast[data-ending-style][data-swipe-direction='left'] {
@@ -441,6 +454,12 @@ export const toasterStyles = css`
     ui-toast {
       transition-property: opacity;
       transition-duration: var(--_fade);
+    }
+
+    /* A leaving toast fades where it is instead of jumping to its exit position first. */
+    ui-toast[data-ending-style],
+    ui-toast[data-ending-style][data-swipe-direction] {
+      translate: var(--toast-swipe-x, 0px) calc(var(--_y) + var(--toast-swipe-y, 0px));
     }
 
     ui-toast-region {

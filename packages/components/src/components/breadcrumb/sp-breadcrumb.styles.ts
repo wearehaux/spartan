@@ -1,6 +1,6 @@
 import { css, unsafeCSS } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
-import { durationOf, motionEasing } from '../shared/motion.js';
+import { durationOf, motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 // Breadcrumb. One shadow root holds the whole trail: the list, the separators and the overflow menu, so
 // ui-sdk Menu binds its parts. Sizes, colors, focus and duration are Breadcrumb Component tokens that alias
@@ -41,7 +41,10 @@ export const breadcrumbStyles = css`
     --_menu-width: var(--sp-breadcrumb-menu-width);
     --_scale-from: var(--sp-breadcrumb-menu-scale-from);
     --_duration: ${durationOf('--sp-breadcrumb-duration')};
-    --_ease: ${motionEasing('standard')};
+    --_ease: ${motionEasing('emphasized')};
+    --_exit-duration: ${motionDuration('instant')};
+    --_hover-duration: ${motionDuration('instant')};
+    --_standard: ${motionEasing('standard')};
 
     display: block;
     min-inline-size: 0;
@@ -129,7 +132,7 @@ export const breadcrumbStyles = css`
   .icon[data-filled] { display: inline-flex; }
   .icon ::slotted(*) { inline-size: var(--_icon); block-size: var(--_icon); flex: none; }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .link:hover { color: var(--_link-hover); text-decoration: underline; text-underline-offset: var(--_underline-offset); }
   }
   .link:active { color: var(--_link-hover); }
@@ -187,7 +190,7 @@ export const breadcrumbStyles = css`
     background: currentColor;
     mask: ${dots} center / contain no-repeat;
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .ellipsis:hover { background: var(--_hover-surface); color: var(--_link-hover); }
   }
   .ellipsis:active, .ellipsis[aria-expanded='true'] { background: var(--_pressed-surface); color: var(--_link-hover); }
@@ -240,11 +243,22 @@ export const breadcrumbStyles = css`
   }
   ui-menu-item[data-disabled], ui-menu-item[data-disabled] > a { color: var(--sp-color-foreground-disabled); }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .link, .ellipsis { transition: color var(--_duration) var(--_ease), background-color var(--_duration) var(--_ease); }
-    ui-menu-content { transition: opacity var(--_duration) var(--_ease), transform var(--_duration) var(--_ease); }
+  /* Motion. Links and the ellipsis change color over the instant duration and the ellipsis presses to the
+     shared press scale. The menu fades and scales in from the ellipsis (--transform-origin) over the
+     Breadcrumb duration on the emphasized curve and leaves over the instant duration on the standard curve.
+     Reduced motion keeps the color changes and the menu fade and drops the press and the scale. */
+  .link, .ellipsis { transition: color var(--_hover-duration) var(--_standard), background-color var(--_hover-duration) var(--_standard), scale var(--_duration) var(--_standard); }
+  .ellipsis:active { scale: ${pressScale}; }
+  ui-menu-content { transition: opacity var(--_duration) var(--_ease), scale var(--_duration) var(--_ease); }
+  ui-menu-content[data-starting-style],
+  ui-menu-content[data-ending-style] { opacity: 0; scale: var(--_scale-from); }
+  ui-menu-content[data-ending-style] { transition-duration: var(--_exit-duration); transition-timing-function: var(--_standard); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ellipsis:active { scale: none; }
+    ui-menu-content { transition-property: opacity; }
     ui-menu-content[data-starting-style],
-    ui-menu-content[data-ending-style] { opacity: 0; transform: scale(var(--_scale-from)); }
+    ui-menu-content[data-ending-style] { scale: 1; }
   }
 
   /* Backgrounds are replaced in forced-colors mode, so keep the masks visible and use system colors. */

@@ -1,5 +1,5 @@
 import { css, unsafeCSS } from 'lit';
-import { durationOf, motionEasing } from '../shared/motion.js';
+import { durationOf, motionEasing, pressScale } from '../shared/motion.js';
 
 // The two-layer shadow of a Card family. `card` is the default surface shadow (flat in Atlas, Selene and
 // Ares, lifted in Helios) and `card-elevated` is the md Elevation role, which lifts the elevated variant in
@@ -20,6 +20,12 @@ const cardShadow = (family: 'card' | 'card-elevated') =>
 // header, content and footer follows Density. Every value below is a Card Component token (radius,
 // surface, shadow, padding, gaps, title type, variants, selection, focus, tints and duration). Selection
 // is a System role, never Brand. All spacing is logical.
+//
+// Motion: only an interactive card moves. Its hover and pressed tints change over the Card duration, and
+// while its title link or button is pressed the whole card settles to the shared press scale on the same
+// timing, so a release mid-press glides back (the component marks the press with `data-pressed`). Pressing
+// an action or footer control does not press the card.
+// Reduced motion keeps the tints and drops the press scale.
 export const cardStyles = css`
   :host {
     --_radius: var(--sp-card-radius);
@@ -276,6 +282,14 @@ export const cardStyles = css`
     transition: background-color var(--_duration) var(--_ease);
   }
 
+  :host([interactive]) .base {
+    transition: scale var(--_duration) var(--_ease);
+  }
+
+  :host([interactive]) .base[data-pressed] {
+    scale: ${pressScale};
+  }
+
   :host([interactive]) .action,
   :host([interactive]) .footer {
     position: relative;
@@ -310,6 +324,10 @@ export const cardStyles = css`
   @media (prefers-reduced-motion: reduce) {
     :host([interactive]) ::slotted(:is(a, button)[slot='title'])::after {
       transition: none;
+    }
+
+    :host([interactive]) .base[data-pressed] {
+      scale: none;
     }
   }
 

@@ -15,6 +15,15 @@ const glyphs = {
 
 const toneNames = { info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' } as const;
 
+// True once the page has loaded and painted. Alerts that are part of the first page render rest in place;
+// an alert added or reopened after that plays a short enter so the change is noticed.
+let pageSettled = false;
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => { pageSettled = true; }));
+  if (document.readyState === 'complete') settle();
+  else window.addEventListener('load', settle, { once: true });
+}
+
 /**
  * An inline message that keeps a status in view: an optional icon, a title, a description, actions,
  * and an optional dismiss button. Use it for page or section level notices; it is not a toast.
@@ -26,6 +35,10 @@ const toneNames = { info: 'Information', success: 'Success', warning: 'Warning',
  * Announcement: the inner container gets `role="alert"` for the danger tone and `role="status"`
  * for the others, so only urgent notices interrupt a screen reader. Override with `alertRole`.
  * Live regions announce content that changes after the element is in the page.
+ *
+ * Motion: an alert that is part of the first page render appears at rest. One added to the page after it
+ * loaded, or reopened by setting `open`, fades in with a short downward settle. Reduced motion keeps the
+ * fade only. Dismissing hides it at once.
  *
  * Layout adapts to content: the actions sit at the end of the row, and wrap below the text when the
  * alert is narrow or the text is long. Spacing, type, radius and colors come from generated Spartan
@@ -84,6 +97,8 @@ export class SpAlert extends LitElement {
   declare _hasDescription: boolean;
   declare _hasActions: boolean;
 
+  #enter = false;
+
   constructor() {
     super();
     this.tone = 'neutral';
@@ -98,6 +113,27 @@ export class SpAlert extends LitElement {
     this._hasTitle = false;
     this._hasDescription = false;
     this._hasActions = false;
+  }
+
+  override connectedCallback() {
+    super.connectedCallback();
+    if (pageSettled && this.open) this.#enter = true;
+  }
+
+  protected override willUpdate(changed: Map<PropertyKey, unknown>) {
+    // Reopened after the first render: play the enter again.
+    if (changed.has('open') && this.open && changed.get('open') === false && this.hasUpdated) this.#enter = true;
+  }
+
+  protected override updated() {
+    if (!this.#enter) return;
+    this.#enter = false;
+    const base = this.renderRoot.querySelector<HTMLElement>('.base');
+    if (!base) return;
+    base.toggleAttribute('data-entering', true);
+    const done = () => base.removeAttribute('data-entering');
+    base.addEventListener('animationend', done, { once: true });
+    base.addEventListener('animationcancel', done, { once: true });
   }
 
   get #role(): string | typeof nothing {

@@ -1,0 +1,21 @@
+<!-- demo
+tap sp-drawer > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer sp-input
+beat 1
+type sp-drawer sp-input >>> input :: Casey Lin
+beat 1
+key sp-drawer sp-input :: Escape
+beat 3
+tap sp-drawer sp-button[data-sp-drawer-close]:nth-of-type(2)
+beat 2
+-->
+<sp-drawer persistent>
+  <sp-button slot="trigger" variant="secondary">Edit customer</sp-button>
+  <span slot="title">Edit customer</span>
+  <span slot="description">Escape, an outside press and a swipe are refused. Use Save or Discard.</span>
+  <div slot="body" style="display:grid;gap:16px">
+    <sp-input label="Contact name" placeholder="Hollis Grant"></sp-input>
+  </div>
+  <sp-button slot="footer" variant="secondary" data-sp-drawer-close>Discard</sp-button>
+  <sp-button slot="footer" data-sp-drawer-close>Save changes</sp-button>
+</sp-drawer>

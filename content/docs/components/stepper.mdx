@@ -7,7 +7,7 @@ description: A progress indicator and navigator for ordered flows such as checko
 
 It renders a `nav` that holds an ordered list, one `li` per step, with `aria-current="step"` on the current one. ui-sdk has no stepper, so this is plain Lit following the same contract ui-sdk's guidance describes: a list of buttons with `aria-current`.
 
-<StorybookEmbed story="components-stepper--playground" title="Stepper playground" height={320} />
+<ComponentPreview component="stepper" story="components-stepper--playground" />
 
 ## Usage
 
@@ -75,13 +75,13 @@ stepper.addEventListener('sp-step-change', event => {
 });
 ```
 
-<StorybookEmbed story="components-stepper--statuses" title="Stepper statuses" height={560} />
+<ComponentPreview example="stepper/statuses" story="components-stepper--statuses" title="Statuses" />
 
 ## Composition
 
 Parts: `base` (the `nav`), `list`, `item` (a step's list item), `step` (the pressable button, or the plain block of a step that is not pressable), `indicator` (the number, check or error glyph), `label`, `description`, `connector` (the line to the next step) and `summary` (the compact "Step 2 of 4" line). There are no named slots: steps come from `steps` or `sp-step` children.
 
-<StorybookEmbed story="components-stepper--orientations" title="Stepper orientations" height={560} />
+<ComponentPreview example="stepper/orientations" story="components-stepper--orientations" />
 
 ## Clickable and linear
 
@@ -91,7 +91,7 @@ A stepper is read only until `clickable` is set. Then every step other than the 
 
 Because statuses derive from `current`, going back with a press marks the later steps upcoming, and in a `linear` stepper that makes them unreachable. To keep them reachable, give the steps the person already finished `status: 'complete'`.
 
-<StorybookEmbed story="components-stepper--linear" title="Linear stepper" height={520} />
+<ComponentPreview example="stepper/linear" story="components-stepper--linear" />
 
 ## Compact
 
@@ -101,7 +101,15 @@ Because statuses derive from `current`, going back with a press marks the later 
 <sp-stepper label="Checkout" compact clickable current="payment"></sp-stepper>
 ```
 
-<StorybookEmbed story="components-stepper--compact" title="Compact stepper" height={420} />
+<ComponentPreview example="stepper/compact" story="components-stepper--compact" />
+
+## Sizes and label placement
+
+`size="sm"` shrinks the indicator and the type. `label-placement="below"` centers the label under the indicator, which suits a short flow with descriptions. `label-placement` applies to the horizontal orientation only.
+
+<ComponentPreview example="stepper/sizes" story="components-stepper--sizes" />
+
+<ComponentPreview example="stepper/label-placement" story="components-stepper--label-placement" />
 
 ## Recipes
 
@@ -125,6 +133,8 @@ function next() {
 
 This stepper is not `clickable`, so the only way forward is the form. To let people go back, add `clickable` and cancel `sp-step-change` when going to a step would lose unsaved input.
 
+The checkout form wires its Back and Next buttons and its validation in script, so it stays a live Storybook embed. The onboarding stepper in it is the Onboarding example further down.
+
 <StorybookEmbed story="components-stepper--composition" title="Checkout form and onboarding" height={760} />
 
 ### Onboarding
@@ -144,6 +154,8 @@ stepper.current = 'verify';
 
 A description is connected to its button with `aria-describedby`, so it is read after the name.
 
+<ComponentPreview example="stepper/onboarding" story="components-stepper--composition" title="Onboarding" />
+
 ### Validation error on a step
 
 Mark the failing step with `status: 'error'`. The indicator shows an error glyph and the text "has an error" is part of its accessible name, so the error is not color alone. Clear the status when the person fixes it.
@@ -151,6 +163,8 @@ Mark the failing step with `status: 'error'`. The indicator shows an error glyph
 ### Controlling movement
 
 Cancel `sp-step-change` to keep the person on the current step, explain why next to the stepper, and set `current` yourself when the move is allowed.
+
+This one cancels the event in script, so it stays a live Storybook embed.
 
 <StorybookEmbed story="components-stepper--controlled" title="Controlled stepper" height={360} />
 
@@ -173,13 +187,13 @@ Known limits:
 - The indicator is smaller in Compact density, and the step hit area is enlarged to the 44px minimum target with an invisible layer.
 - A real Tab traversal across the shadow boundary is covered by the end-to-end suite, not by the Storybook interaction tests.
 
-<StorybookEmbed story="components-stepper--keyboard" title="Stepper keyboard" height={320} />
+<ComponentPreview example="stepper/keyboard" story="components-stepper--keyboard" title="Stepper keyboard" />
 
 ## Theme ownership
 
 Style owns the indicator shape through the Button radius: Atlas 8px, Selene 12px, Helios a pill and Ares a square. The current step uses the System selection roles, so it stays blue when the Brand hue changes. Complete and error use the Semantic status roles, and everything else uses Semantic foreground, border and surface. Density sets the indicator size, gaps and type, so Compact shrinks the whole stepper. Layout uses logical properties, so an inherited or nested `dir` mirrors the connectors and the order of steps. Motion is limited to a color change and stops under reduced motion. A circle indicator in every Style is an open decision in the theme contract.
 
-<StorybookEmbed story="components-stepper--theme-contract" title="Stepper themes and RTL" height={560} />
+<ComponentPreview example="stepper/styles" story="components-stepper--styles" title="Stepper in each style" />
 
 ## Component tokens
 

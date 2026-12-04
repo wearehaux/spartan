@@ -48,7 +48,7 @@ const meta: Meta<Args> = {
       story: { inline: false, iframeHeight: 520 },
       description: {
         component:
-          'A modal dialog on ui-sdk Dialog (Alert Dialog when `alert` is set). The whole ui-sdk tree renders in the shadow root, so ui-sdk owns the top layer, the inert page, the scroll lock, `role="dialog"`, `aria-modal`, and `aria-labelledby` and `aria-describedby` from the title and description slots. Slots: `trigger` (any button), `title`, `description`, the default body (scrolls when long), `footer` (actions, end-aligned) and `close` (replaces the glyph of the built-in close button). A control with `data-dialog-close` in any slot closes the dialog and its value is the `returnValue`. `sp-open-change` is cancelable and carries a `reason`: `escape`, `backdrop`, `close-button`, `trigger`, `action`, `parent` or `programmatic`; setting `open` from script fires nothing. Focus moves to the first focusable element (or `initial-focus`, a selector) and returns to the trigger on close. Booleans default to off, so each opt-out is named for what it turns off: `non-modal`, `non-dismissible`, `no-backdrop-close`, `hide-close`. At 40em and below the dialog becomes a full-width bottom sheet (or the whole screen with `narrow="fullscreen"`). Surface, radius and border come from Style, padding from Density, colors from scheme, contrast and hue, and layout mirrors in right-to-left. Reduced motion removes the transitions.',
+          'A modal dialog on ui-sdk Dialog (Alert Dialog when `alert` is set). The whole ui-sdk tree renders in the shadow root, so ui-sdk owns the top layer, the inert page, the scroll lock, `role="dialog"`, `aria-modal`, and `aria-labelledby` and `aria-describedby` from the title and description slots. Slots: `trigger` (any button), `title`, `description`, the default body (scrolls when long), `footer` (actions, end-aligned) and `close` (replaces the glyph of the built-in close button). A control with `data-dialog-close` in any slot closes the dialog and its value is the `returnValue`. `sp-open-change` is cancelable and carries a `reason`: `escape`, `backdrop`, `close-button`, `trigger`, `action`, `parent` or `programmatic`; setting `open` from script fires nothing. Focus moves to the first focusable element (or `initial-focus`, a selector) and returns to the trigger on close. Booleans default to off, so each opt-out is named for what it turns off: `non-modal`, `non-dismissible`, `no-backdrop-close`, `hide-close`. At 40em and below the dialog becomes a full-width bottom sheet (or the whole screen with `narrow="fullscreen"`). Surface, radius and border come from Style, padding from Density, colors from scheme, contrast and hue, and layout mirrors in right-to-left. Reduced motion keeps a fade and drops the scale and slide.',
       },
     },
   },
@@ -585,14 +585,11 @@ export const Motion: Story = {
     await open(host);
     const { content, backdrop } = parts(host);
     const duration = (el: HTMLElement) => parseFloat(getComputedStyle(el).transitionDuration);
-    // Entry and exit run on the Motion tokens (base in, fast out), and reduced motion removes them.
-    if (reduced()) {
-      await expect(duration(content)).toBe(0);
-      await expect(duration(backdrop!)).toBe(0);
-    } else {
-      await expect(duration(content)).toBeGreaterThan(0);
-      await expect(duration(backdrop!)).toBeGreaterThan(0);
-    }
+    // Entry and exit run on the Motion tokens (base in, fast out) and the backdrop shares the panel timing.
+    // Reduced motion keeps the fade and drops the scale and slide.
+    await expect(duration(content)).toBeGreaterThan(0);
+    await expect(duration(backdrop!)).toBe(duration(content));
+    if (reduced()) await expect(getComputedStyle(content).transitionProperty).toBe('opacity');
     const completes: boolean[] = [];
     // The enter transition may still be completing, so only collect the closing completion.
     host.addEventListener('sp-open-complete', e => { const { open } = (e as CustomEvent<{ open: boolean }>).detail; if (!open) completes.push(open); });

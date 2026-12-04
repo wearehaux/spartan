@@ -107,6 +107,7 @@ export class SpCard extends LitElement {
 
   constructor() {
     super();
+    this.addEventListener('pointerdown', this.#onPress);
     this.variant = 'default';
     this.size = 'md';
     this.orientation = 'vertical';
@@ -142,6 +143,27 @@ export class SpCard extends LitElement {
       </div>
     </div>`;
   }
+
+  // Press feedback for an interactive card: while the primary button is held on the title target (its
+  // stretched hit area covers the card), the base carries `data-pressed` and settles to the press scale.
+  // Presses on action, footer or content controls hit those controls instead, so the card stays still.
+  // `:has()` inside `:host()` does not match in Chromium, so this state is set from script.
+  #onPress = (event: PointerEvent) => {
+    if (!this.interactive || event.button !== 0) return;
+    const target = event.target as Element | null;
+    if (!target || target.getAttribute('slot') !== 'title' || target.parentElement !== this) return;
+    if (!target.matches('a[href], button:not(:disabled)') || target.getAttribute('aria-disabled') === 'true') return;
+    const base = this.renderRoot.querySelector('.base');
+    if (!base) return;
+    base.toggleAttribute('data-pressed', true);
+    const release = () => {
+      base.removeAttribute('data-pressed');
+      window.removeEventListener('pointerup', release, true);
+      window.removeEventListener('pointercancel', release, true);
+    };
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+  };
 
   #sync(region: Region, event: Event) {
     const slot = event.target as HTMLSlotElement;

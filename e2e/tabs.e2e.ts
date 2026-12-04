@@ -209,3 +209,33 @@ test('items property renders the same tabs and keyboard model, with plain panel 
   assert.equal(await page.getByText('Panel one', { exact: true }).isVisible(), false);
   await page.close();
 });
+
+test('motion: a pointer slides the indicator and fades the panel in, the keyboard moves both at once', async () => {
+  const page = await page1();
+  const motion = () => page.locator('#t').evaluate(el => {
+    const root = el.shadowRoot!, ind = getComputedStyle(root.querySelector('ui-tabs-indicator')!);
+    return { input: (root.querySelector('ui-tabs') as HTMLElement).dataset.input ?? '', property: ind.transitionProperty, duration: ind.transitionDuration.split(', ')[0], translate: ind.translate };
+  });
+  // The first placement does not animate.
+  assert.equal((await motion()).input, '');
+  const before = (await motion()).translate;
+  await page.getByRole('tab', { name: 'Password' }).click();
+  const pointer = await motion();
+  assert.equal(pointer.input, 'pointer');
+  assert.match(pointer.property, /translate/);
+  assert.equal(pointer.duration, '0.2s', 'slides over the base duration');
+  await page.waitForFunction(b => getComputedStyle(document.querySelector('#t')!.shadowRoot!.querySelector('ui-tabs-indicator')!).translate !== b, before);
+  // The panel that a pointer shows fades in.
+  assert.match(await page.locator('#t').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('ui-tabs-panel:not([hidden])')!).transitionProperty), /opacity/);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  const keys = await motion();
+  assert.equal(keys.input, 'keyboard');
+  assert.equal(keys.duration, '0s', 'the keyboard never waits on the indicator');
+  assert.equal(await selected(page), 'Notifications');
+  // Under reduced motion the indicator never slides.
+  await page.getByRole('tab', { name: 'Account' }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal((await motion()).duration, '0s');
+  await page.close();
+});

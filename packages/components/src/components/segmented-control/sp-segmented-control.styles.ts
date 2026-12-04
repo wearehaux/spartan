@@ -8,8 +8,13 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // Style through the Segmented Control radius role. The indicator uses the shared raised-control
 // elevation, so a Style with no elevation draws a flat indicator that the border still separates from
 // the track. Color uses Semantic roles through Segmented Control Component tokens, so scheme, contrast
-// and hue apply; selection stays brand-independent. The slide uses the Motion base duration and
-// standard easing.
+// and hue apply; selection stays brand-independent.
+// Motion: a pointer selection slides the indicator over the Motion base duration on the loop curve,
+// because it is already on screen and moves. The position is a translate (transform), and only the
+// width and height still transition as size. The first placement does not slide (ui-sdk activation
+// direction none), and neither does a keyboard change: when an item has keyboard focus the indicator
+// jumps, so arrow keys stay direct. Item text color eases over the fast duration on the standard curve.
+// Reduced motion drops the slide and keeps the color fade.
 // Layout uses logical properties and an inherited `dir` mirrors the order. The indicator is placed
 // with ui-sdk's measured `left`, which is a physical offset and stays correct in RTL.
 export const segmentedControlStyles = css`
@@ -31,6 +36,8 @@ export const segmentedControlStyles = css`
     --_text-hover: var(--sp-segmented-control-text-hover);
     --_text-checked: var(--sp-segmented-control-text-checked);
     --_motion: ${motionDuration('base')};
+    --_move-curve: ${motionEasing('loop')};
+    --_color-duration: ${motionDuration('fast')};
     --_ease: ${motionEasing('standard')};
 
     display: inline-grid;
@@ -113,21 +120,23 @@ export const segmentedControlStyles = css`
   .indicator {
     position: absolute;
     z-index: -1;
-    top: var(--segmented-control-indicator-top);
-    left: var(--segmented-control-indicator-left);
+    top: 0;
+    left: 0;
+    translate: var(--segmented-control-indicator-left) var(--segmented-control-indicator-top);
     width: var(--segmented-control-indicator-width);
     height: var(--segmented-control-indicator-height);
     border: var(--sp-border-width-default) solid var(--_indicator-line);
     border-radius: var(--_item-radius);
     background: var(--_indicator-fill);
     box-shadow: ${elevationShadow('raised')};
-    transition-property: top, left, width, height;
+    transition-property: translate, width, height;
     transition-duration: var(--_motion);
-    transition-timing-function: var(--_ease);
+    transition-timing-function: var(--_move-curve);
     pointer-events: none;
   }
 
-  .indicator[data-activation-direction='none'] {
+  .indicator[data-activation-direction='none'],
+  .control:has(.item:focus-visible) .indicator {
     transition: none;
   }
 
@@ -156,7 +165,7 @@ export const segmentedControlStyles = css`
     cursor: pointer;
     user-select: none;
     outline: none;
-    transition: color var(--_motion) var(--_ease);
+    transition: color var(--_color-duration) var(--_ease);
   }
 
   :host([full-width]) .item {
@@ -227,10 +236,9 @@ export const segmentedControlStyles = css`
     border-width: var(--sp-border-width-emphasis);
   }
 
-  /* Motion is decoration: a user who asks for less skips the slide and the color fade. */
+  /* A user who asks for less motion skips the slide; the short text color fade stays. */
   @media (prefers-reduced-motion: reduce) {
-    .indicator,
-    .item {
+    .indicator {
       transition: none;
     }
   }

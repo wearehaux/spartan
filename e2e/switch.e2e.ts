@@ -113,7 +113,8 @@ test('external label for and host id changes update both old and newly associate
 test('hover/pressed use System and invalid focus keeps Danger with a separate System ring; disabled overrides both', async () => {
   const page = await open(); await setMarkup(page, '<sp-switch id="b" label="Choice" checked></sp-switch><button>After</button>');
   const input = page.getByRole('switch', { name: 'Choice' });
-  const style = () => page.locator('#b .box').evaluate(el => { const c = getComputedStyle(el), ring = getComputedStyle(el, '::after'); return { fill: c.backgroundColor, border: c.borderColor, width: c.borderTopWidth, ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringContent: ring.content }; });
+  // Pointer hover and press ease the box colors, so read them once the transition settles.
+  const style = () => page.locator('#b .box').evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished.catch(() => undefined))); const c = getComputedStyle(el), ring = getComputedStyle(el, '::after'); return { fill: c.backgroundColor, border: c.borderColor, width: c.borderTopWidth, ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringContent: ring.content }; });
   await input.hover(); assert.ok(close(parseColor((await style()).fill), expectedColor(source, 'semantic-color.color.system.control.hover', {})));
   await page.mouse.down(); assert.ok(close(parseColor((await style()).fill), expectedColor(source, 'semantic-color.color.system.control.active', {}))); await page.mouse.up();
   await page.locator('#b').evaluate(async el => { (el as any).invalid = true; await (el as any).updateComplete; }); await page.getByRole('button', { name: 'After' }).focus(); await page.keyboard.press('Shift+Tab');
@@ -169,7 +170,7 @@ test('sizes, local shapes, placement and RTL retain target geometry and thumb st
   const page=await open();
   for(const dir of ['ltr','rtl'])for(const size of ['sm','base','lg'])for(const shape of ['default','rounded','square'])for(const placement of ['start','end']) {
     await setMarkup(page, `<div dir="${dir}"><sp-switch id="b" size="${size}" shape="${shape}" placement="${placement}" appearance="boxed" label="Sharing" description="Device preferences"></sp-switch></div>`);
-    const geometry=()=>page.locator('#b').evaluate(el=>{const root=el.shadowRoot!,box=root.querySelector('.box')!.getBoundingClientRect(),thumb=root.querySelector('.thumb')!.getBoundingClientRect(),target=root.querySelector('.target')!.getBoundingClientRect();return{w:box.width,h:box.height,tw:thumb.width,th:thumb.height,targetW:target.width,targetH:target.height,left:thumb.left-box.left,right:box.right-thumb.right,radius:getComputedStyle(root.querySelector('.box')!).borderRadius};});
+    const geometry=()=>page.locator('#b').evaluate(async el=>{const root=el.shadowRoot!;await Promise.all(root.querySelector('.thumb')!.getAnimations().map(a=>a.finished.catch(()=>undefined)));const box=root.querySelector('.box')!.getBoundingClientRect(),thumb=root.querySelector('.thumb')!.getBoundingClientRect(),target=root.querySelector('.target')!.getBoundingClientRect();return{w:box.width,h:box.height,tw:thumb.width,th:thumb.height,targetW:target.width,targetH:target.height,left:thumb.left-box.left,right:box.right-thumb.right,radius:getComputedStyle(root.querySelector('.box')!).borderRadius};});
     let v=await geometry();const dimensions=({sm:[32,16,16,12],base:[40,20,22,16],lg:[48,24,28,20]})[size]!;assert.deepEqual([v.w,v.h,v.th], [dimensions[0],dimensions[1],dimensions[3]]);assert.equal(v.tw,shape==='square'?v.th:dimensions[2]);assert.ok(v.targetW>=44 && v.targetH>=44);assert.equal(dir==='ltr'?v.left:v.right,2);
     await page.getByRole('switch',{name:'Sharing'}).check();v=await geometry();assert.equal(dir==='ltr'?v.right:v.left,2);if(shape==='square')assert.equal(v.radius,'4px');
   }await page.close();
@@ -197,4 +198,23 @@ test('dynamic slots keep label, description and error separate across repeated r
  const cdp=await page.context().newCDPSession(page);let tree=await cdp.send('Accessibility.getFullAXTree');let ax=tree.nodes.find(n=>n.role?.value==='switch'&&n.name?.value==='Sharing');assert.equal(ax?.description?.value,'Hint 5 Error 5');assert.equal(await page.locator('#b').evaluate(el=>(el as any).validity.customError),true);
  await page.locator('#b').evaluate(async el=>{(el as any).error='';await (el as any).updateComplete;});tree=await cdp.send('Accessibility.getFullAXTree');ax=tree.nodes.find(n=>n.role?.value==='switch'&&n.name?.value==='Sharing');assert.equal(ax?.description?.value,'Hint 5');assert.equal(await page.locator('#b').evaluate(el=>(el as any).validity.valid),true);
  await page.getByRole('switch',{name:'Sharing'}).focus();await page.keyboard.press('Space');assert.equal(await page.locator('#b').evaluate(el=>(el as any).checked),true);assert.deepEqual(errors,[]);await page.close();
+});
+
+test('the thumb slides with a transform on pointer and keyboard toggles; reduced motion moves it at once', async () => {
+  const page = await open(); await setMarkup(page, '<sp-switch id="b" label="Sharing"></sp-switch>');
+  const thumb = () => page.locator('#b').evaluate(el => { const t = el.shadowRoot!.querySelector('.thumb') as HTMLElement; return { translate: getComputedStyle(t).translate, inset: getComputedStyle(t).insetInlineStart, running: t.getAnimations().map(a => (a as CSSTransition).transitionProperty).sort() }; });
+  const settle = () => page.locator('#b').evaluate(el => Promise.all(el.shadowRoot!.querySelector('.thumb')!.getAnimations().map(a => a.finished.catch(() => undefined))));
+  const rest = await thumb();
+  assert.deepEqual([rest.translate, rest.running], ['none', []], 'first render does not slide');
+  await page.getByRole('switch', { name: 'Sharing' }).click();
+  const moving = await thumb();
+  assert.ok(moving.running.includes('translate'), 'a pointer toggle slides the thumb'); assert.equal(moving.inset, rest.inset, 'the inset never changes; only the transform moves');
+  await settle(); assert.equal((await thumb()).translate, '14px');
+  await page.mouse.move(0, 0); await page.keyboard.press('Space');
+  assert.deepEqual((await thumb()).running, ['translate'], 'a keyboard toggle slides without a color fade');
+  await settle();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.keyboard.press('Space');
+  assert.deepEqual(await thumb(), { translate: '14px', inset: rest.inset, running: [] });
+  await page.close();
 });

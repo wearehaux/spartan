@@ -1,0 +1,37 @@
+<!-- layout: column -->
+<sp-select label="Placeholder" placeholder="Choose a role">
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Selected" value="editor" clearable>
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Invalid" error="Choose a role" placeholder="Choose a role">
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Disabled" value="viewer" disabled>
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Read only" value="billing" readonly>
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="No options" placeholder="No roles available"></sp-select>

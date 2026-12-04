@@ -1,11 +1,11 @@
 ---
 title: Select
-description: Single selection with a top-layer listbox, grouped options, typeahead and owned form state.
+description: Single selection with a top-layer listbox, grouped options, typeahead and owned form state, built on ui-sdk Select.
 ---
 
-`sp-select` chooses one value from a custom listbox. It owns the trigger, value, popup and native form association. Reusable `sp-select-item`, `sp-select-group`, `sp-select-label` and `sp-select-separator` compose the options through native slots. Native Select and editable Combobox are separate families; this component does not accept free text or multiple values.
+`sp-select` chooses one value from a custom listbox. It owns the trigger, value, popup and native form association. The whole ui-sdk select tree renders in the element's own shadow root, so ui-sdk owns pointer handling, the open and close lifecycle, positioning, typeahead and the ARIA roles. Provide the options as data with the `items` property, or as `sp-select-item`, `sp-select-group`, `sp-select-label` and `sp-select-separator` children, which only describe the options and draw nothing. Native Select and editable Combobox are separate families; this component does not accept free text or multiple values.
 
-<StorybookEmbed story="components-select--playground" title="Select playground" height={440} />
+<ComponentPreview component="select" story="components-select--playground" />
 
 ## Usage
 
@@ -24,7 +24,30 @@ import '@spartan/components/select';
 </sp-select>
 ```
 
-Item values must be unique and non-empty. Empty is reserved for the placeholder. Empty/duplicate values produce a configuration validity error; malformed options cannot be selected. Only the first occurrence of a repeated value is eligible. Missing, removed, hidden, inert or disabled selected options keep the current value but do not submit it. Groups can be hidden/inert to remove all their options from navigation.
+The same options as data. `items` wins when both are present:
+
+```js
+select.items = [
+  { value: 'free', label: 'Free', description: 'For personal projects' },
+  { value: 'pro', label: 'Pro', description: 'For growing teams' },
+  { type: 'separator' },
+  { type: 'group', label: 'Contact sales', items: [{ value: 'enterprise', label: 'Enterprise' }] },
+];
+```
+
+Item values must be unique and non-empty. Empty is reserved for the placeholder. Empty or duplicate values produce a configuration validity error and only the first occurrence of a repeated value is eligible. A selected option that is missing, removed, hidden, inert or disabled keeps the current value but does not submit it.
+
+The preview declares the same kind of options with `sp-select-item` children, because `items` is a property and cannot be set from markup. A `description` on an item shows under its label in the list, and `slot="start"` adds an icon.
+
+<ComponentPreview example="select/with-descriptions" story="components-select--items" title="Options with descriptions, an icon and groups" />
+
+## Carriers and the hidden rule
+
+`sp-select-item`, `sp-select-group`, `sp-select-label` and `sp-select-separator` are non-rendering carriers. They keep their tags and attributes, but they are always `display: none`, and page CSS cannot reveal them. The select reads their attributes, text and `slot="start"` or `slot="description"` children, watches them for changes with a MutationObserver, and renders every option itself in its shadow root. Adding, renaming, disabling or removing a carrier updates an open list.
+
+A carrier, a group or any wrapper element that has the `hidden` or `inert` attribute leaves the list, along with everything inside it. Hiding through a class, an inline style or a stylesheet is not detected: the carrier is already hidden, so CSS cannot say whether it takes part. Use the attribute, or remove the element.
+
+Because carriers draw nothing, the rendered options exist only inside the shadow root. Reach one with `host.shadowRoot.querySelector('ui-select-item[value="pear"]')`, the trigger with `host.trigger` (the `.control` button) and the popup with the `.popup` element. Do not click, measure or style the carrier elements.
 
 ## Anatomy and composition
 
@@ -32,10 +55,10 @@ Item values must be unique and non-empty. Empty is reserved for the placeholder.
 | --- | --- |
 | Select root | `sp-select`, form state and keyboard coordination |
 | Trigger and Value | Owned button and value span, `trigger` and `value` parts |
-| Content and Viewport | Owned top-layer popover and scrolling container, `content` and `viewport` parts |
-| Group and Label | `sp-select-group label="…"` or a nested `sp-select-label` |
-| Item | `sp-select-item`, default label content plus description/start slots |
-| Separator | `sp-select-separator` |
+| Content, Viewport and List | Owned top-layer popup, scrolling container and listbox, `content`, `viewport` and `list` parts |
+| Group and Label | `sp-select-group label="…"` or a nested `sp-select-label`, or a group entry in `items`; `group` and `group-label` parts |
+| Item | `sp-select-item` or an `items` entry; `item`, `item-start`, `item-content`, `item-label`, `item-description` and `item-indicator` parts |
+| Separator | `sp-select-separator` or `{ type: 'separator' }`, drawn as `role="separator"`; `separator` part |
 | Scroll buttons | Owned `scroll-up` and `scroll-down` parts, shown only when needed |
 
 ```html
@@ -44,7 +67,7 @@ Item values must be unique and non-empty. Empty is reserved for the placeholder.
   <span slot="description">Choose where to receive your package</span>
   <sp-select-group>
     <sp-select-label>Saved places</sp-select-label>
-    <sp-select-item value="home" description="Your saved address">Home</sp-select-item>
+    <sp-select-item value="home" description="Your saved address"><span slot="start">⌂</span>Home</sp-select-item>
     <sp-select-item value="office">
       Office
       <span slot="description">Weekdays only</span>
@@ -57,15 +80,19 @@ Item values must be unique and non-empty. Empty is reserved for the placeholder.
 </sp-select>
 ```
 
-Keep option content noninteractive. Put actions outside the Select; an option is one selectable choice, not a menu containing nested buttons or links. `label` on an item provides the explicit trigger/typeahead/accessible name; otherwise unslotted default text supplies it. Description and decorative start content stay out of that name. The selected trigger displays this plain text rather than cloning arbitrary markup.
+Keep option content noninteractive. Put actions outside the Select; an option is one selectable choice, not a menu containing nested buttons or links. `label` on an item provides the explicit trigger, typeahead and accessible name; otherwise the item's own text supplies it. The description and the decorative start content stay out of that name. The selected trigger shows this plain text rather than cloning arbitrary markup.
+
+A `slot="start"` child of an item, and a `slot="description"` child, are cloned into the option when the list is read. The clone is a snapshot, so listeners attached to the original do not carry over, and the option's name and description are plain text. For options from `items`, give the select a child with `slot="start-<value>"` for an icon or `slot="description-<value>"` for a richer description. Those children are projected live. A `description` string on an entry or attribute is used when no such slot is present.
 
 | Owner | Slots | Parts |
 | --- | --- | --- |
-| Select | default options, `label`, `description`, `error`, decorative `start`, decorative `icon`, `empty` | `label`, `field`, `trigger`, `start`, `value`, `icon`, `clear`, `description`, `error`, `content`, `viewport`, `scroll-up`, `scroll-down`, `empty` |
-| Item | default label, `description`, decorative `start` | `start`, `content`, `label`, `description`, `indicator` |
-| Group | default label/items | Label uses the `label` property or nested `sp-select-label` |
+| Select | default carriers, `label`, `description`, `error`, decorative `start`, decorative `icon`, `empty`, `start-<value>`, `description-<value>` | `label`, `field`, `trigger`, `start`, `value`, `icon`, `clear`, `description`, `error`, `content`, `viewport`, `list`, `scroll-up`, `scroll-down`, `empty`, `group`, `group-label`, `separator`, `item`, `item-start`, `item-content`, `item-label`, `item-description`, `item-indicator` |
+| Item carrier | default label, `description`, decorative `start` | None. Style `sp-select::part(item)` and the `item-*` parts instead |
+| Group carrier | default items and a nested label | None. Style `sp-select::part(group)` and `group-label` |
 
-<StorybookEmbed story="components-select--groups" title="Grouped Select options" height={440} />
+<ComponentPreview example="select/groups" story="components-select--groups" title="Grouped Select options" />
+
+<ComponentPreview example="select/composition" story="components-select--composition" title="Slotted label and description, with rich options" />
 
 ## API
 
@@ -73,6 +100,7 @@ Keep option content noninteractive. Put actions outside the Select; an option is
 | --- | --- | --- | --- |
 | `value` | none | `''` | Current value, non-reflected |
 | `defaultValue` | `value` | `''` | Initial/reset value; current edits do not change it |
+| `items` | none | `undefined` | Options as data; an entry is `{ value, label?, description?, disabled? }`, `{ type: 'group', label, items }` or `{ type: 'separator' }`; property only |
 | `name` | `name` | `''` | One form entry for an eligible selected value |
 | `size` | `size` | `base` | `sm` or `base` |
 | `appearance` | `appearance` | `default` | `default`, `outlined`, `filled` |
@@ -85,48 +113,123 @@ Keep option content noninteractive. Put actions outside the Select; an option is
 | `ariaLabel` | `aria-label` | none | Name without visible label |
 | `labelledBy`, `describedBy` | `labelled-by`, `described-by` | `''` | External IDs in the host root |
 
-`show()`, `hide()`, `focus()` and `click()` expose opening/focus behavior. Readonly and disabled controls do not open. An external `<label for="host-id">` focuses the trigger without opening. The `trigger` getter exposes the owned native button when integration needs it.
+An `items` entry with an empty `label` shows its `value`. Assign a new array to `items` to change it; changing an entry in place is not observed.
 
-`form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` and `setCustomValidity(message)` follow the form-associated contract. `error` text also sets custom validity; `invalid` alone controls the visual state. Disabled fieldsets omit values and validation without discarding the selection. Reset restores `defaultValue`; string restoration updates current state without editing events. Await `updateComplete` after reactive property changes before reading constraint results. Actual history/autofill restoration remains manual QA.
+`show()`, `hide()`, `focus()` and `click()` expose opening and focus behavior. Readonly and disabled controls do not open. An external `<label for="host-id">` focuses the trigger without opening. The `trigger` getter exposes the owned native button when integration needs it.
 
-Programmatic changes are silent. A successful user commit dispatches one bubbling, composed `input` and one `change` when the value changes. Reselecting the same item is silent. Clearing commits empty and emits the same pair. Canceling trigger/item/clear clicks prevents their actions.
+`form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` and `setCustomValidity(message)` follow the form-associated contract. `error` text also sets custom validity; `invalid` alone controls the visual state. Disabled fieldsets omit values and validation without discarding the selection. Reset restores `defaultValue`; string restoration updates current state without editing events. Await `updateComplete` after reactive property changes before reading constraint results or the trigger text, because the trigger text appears once ui-sdk has upgraded. Actual history and autofill restoration remains manual QA.
+
+Programmatic changes are silent. A successful user commit dispatches one bubbling, composed `input` and one `change` when the value changes. Reselecting the same item is silent. Clearing commits empty and emits the same pair. A click that would open, close, choose or clear can still be cancelled: call `preventDefault()` on that click from any listener on the option, the trigger, the Clear button or the host, and nothing happens.
 
 ## Keyboard and selection
 
-DOM focus stays on the combobox trigger. The active option is referenced with `ariaActiveDescendantElement` across the slot boundary and scrolled into view. Active exploration is separate from the committed form value.
+DOM focus stays on the combobox trigger. The active option is referenced with `aria-activedescendant` and scrolled into view. Active exploration is separate from the committed form value.
 
 | Key or action | Behavior |
 | --- | --- |
 | Enter, Space, Arrow Up/Down | Open when closed |
 | Arrow Up/Down while open | Move active item, stopping at list boundaries; skip disabled/hidden/inert items |
 | Home, End | Open and activate first/last eligible item |
-| Page Up/Down | Move up/down ten eligible items |
+| Page Up/Down while closed | Open the list |
+| Page Up/Down while open | Move up or down ten eligible items, stopping at the ends |
 | Printable characters | Open, prefix search; repeated characters cycle matching options |
 | Enter, Space, Alt+Up while open | Commit active option and close |
-| Tab / focus leaving | Commit active option and retain normal focus navigation |
+| Tab / focus leaving | Commit the highlighted option and retain normal focus navigation |
 | Escape / clicking the open trigger | Close and retain the committed value |
 | Pointer on an option | Commit it and return focus to the trigger |
-| Outside dismissal | Close; focus departure commits the explored option |
+| Outside press | Close; the highlighted option is committed |
 
 No animation is used, including under reduced motion. Actual screen-reader announcements and browser combinations require manual verification beyond Chromium's accessibility tree.
 
+Known limits:
+
+- An option that only the pointer is hovering counts as highlighted, so an outside press while the pointer rests on an option commits that option.
+- A mouse press that is dragged onto an option and released there does not choose it. The list opens on the click and an option is chosen by a click of its own.
+- The trigger text, and the options, appear after ui-sdk has loaded. Await `updateComplete` before reading them.
+
+## Recipes
+
+### Country select in a form
+
+Give the select a `name`, mark it `required`, and let the form do the rest. The value of the chosen option is the one form entry, a missing choice blocks submit with the message `Choose an option.`, and reset returns to `defaultValue`.
+
+```html
+<form id="billing">
+  <sp-select label="Country" name="country" placeholder="Choose a country" required clearable></sp-select>
+  <sp-button type="submit">Save billing details</sp-button>
+</form>
+```
+
+```js
+const country = document.querySelector('sp-select[name="country"]');
+country.items = [
+  { value: 'au', label: 'Australia' },
+  { value: 'ca', label: 'Canada' },
+  { value: 'de', label: 'Germany' },
+  { value: 'lk', label: 'Sri Lanka' },
+];
+country.addEventListener('change', () => saveDraft(country.value));
+```
+
+Load a long list from your server by assigning `items` when it arrives. An open list picks up the new options, and a value that is not in the list yet is kept but not submitted until its option exists. Use a Select for a submitted value and a [Dropdown Menu](/docs/components/dropdown-menu) for actions.
+
+<ComponentPreview example="select/in-form" story="components-select--in-form" title="Select in a form" />
+
+### Choose a plan with descriptions
+
+Descriptions sit under the label in the list and stay out of the trigger. A disabled entry is visible and skipped by the arrow keys.
+
+```js
+plan.items = [
+  { value: 'free', label: 'Free', description: 'For personal projects' },
+  { value: 'pro', label: 'Pro', description: 'For growing teams' },
+  { type: 'separator' },
+  { type: 'group', label: 'Contact sales', items: [
+    { value: 'enterprise', label: 'Enterprise' },
+    { value: 'education', label: 'Education', disabled: true },
+  ] },
+];
+```
+
+For a plan choice with a few options that benefit from always being visible, a [Radio Group](/docs/components/radio-group) is the better control.
+
 ## Theme and positioning
+
+<ComponentPreview example="select/sizes" story="components-select--sizes" title="Small and Base" />
+
+<ComponentPreview example="select/appearances" story="components-select--appearances" title="Default, outlined and filled" />
+
+<ComponentPreview example="select/states" story="components-select--states" title="Placeholder, selected, invalid, disabled, read only and empty" />
 
 The trigger reuses Field styles directly. Small is 32/28px and Base 40/32px in Relaxed/Compact. Existing type, icon and horizontal padding metrics remain. Default Appearance follows Style; Outlined/Filled change neutral treatment while preserving Style geometry and semantic states. Danger invalid boundaries remain during focus; the independent System ring stays visible. Disabled takes precedence over invalid.
 
 The popup inherits all five theme settings from the component and uses Menu/Surface roles: Style shell radius 12/12/16/0, Surface background/border/elevation, item corners from capped Selection radii, 32/28px item minimum, 6/4px vertical padding and 8/6px gaps. Items grow for wrapped content. System owns active fill/foreground and selected text, independent of Brand. Forced colors retain platform boundaries, Highlight selection and disabled GrayText.
 
-The viewport has a new 288px maximum-height role, constrained to available viewport space. A native `popover` places it in the top layer, preserving inherited tokens and escaping clipping containers. It aligns to the trigger edge, clamps to the visual viewport, flips when necessary, and updates after scroll, resize and option-content changes. This is deliberate edge alignment rather than upstream's optional selected-item overlay positioning. Scroll controls expose long lists without adding tab stops. Content/viewport/scroll elements remain owned to protect the combobox relationships.
+The viewport has a new 288px maximum-height role, constrained to available viewport space. ui-sdk places the popup in the top layer, preserving inherited tokens and escaping clipping containers. It aligns to the trigger edge, clamps to the visual viewport, flips when necessary, and updates after scroll, resize and option changes. This is deliberate edge alignment rather than upstream's optional selected-item overlay positioning. Scroll controls expose long lists without adding tab stops.
 
 Fourteen additive Component definitions bring 752 to 766. Thirteen aliases reuse Field, Menu, Selection, Surface and Density roles; the viewport maximum is the new component-owned geometry value. No previous token definition, variable/collection/mode identity or historical HAUX-152 JSON changes. Generated CSS is committed with the source.
 
-<StorybookEmbed story="components-select--theme-contract" title="Nested Select themes and RTL" height={620} />
+<ComponentPreview example="select/styles" story="components-select--styles" title="Select in each Style" />
+
+<ComponentPreview example="select/theme-contract" story="components-select--theme-contract" title="Nested Select themes and RTL" />
+
+## Migrating from the earlier version
+
+The earlier Select drew its options in `sp-select-item` and `sp-select-group` shadow roots. Everything now renders in the one `sp-select` shadow root, and the child elements only describe options. What changes for you:
+
+- **Parts moved to `sp-select`.** `sp-select-item::part(...)` and `sp-select-group::part(...)` no longer match anything. Use `sp-select::part(item)`, `item-start`, `item-content`, `item-label`, `item-description` and `item-indicator` for options, and `group`, `group-label`, `list` and `separator` for the rest. The old item parts `start`, `content`, `label`, `description` and `indicator` map to the `item-` versions; the select's own `start` part is the trigger icon.
+- **`items` is new.** Pass data instead of child elements when the options come from an API. It wins over carriers.
+- **Child elements are carriers.** They are always hidden, so remove any CSS that shows, styles, measures or animates them, and stop selecting or clicking them in tests. Query the rendered options as `ui-select-item[value]` in the shadow root.
+- **The hidden rule is the attribute.** Use `hidden` or `inert` on an item, group or wrapper to remove options. A CSS class or style that hides a carrier is not detected.
+- **Rich content is cloned.** `slot="start"` and `slot="description"` children are snapshots copied into the option, and option names and descriptions are plain text.
+- **Test hooks changed.** The trigger is the `.control` button (`host.trigger`) and the popup is `.popup`. A separator is `role="separator"`.
+- **Events are unchanged.** One bubbling, composed `input` and one `change` per user action, and silent programmatic changes.
 
 ## Figma checkpoint
 
 [Select Field master 32:159](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=32-159), page 12:33 Select, has 32 Small/Base × Single/Multi × eight State variants. The Label property edits the displayed value/placeholder, not a visible field label. Show clear is optional. The single-select composition master 749:813 has eight Single/Multi × Empty/Filled × Closed/Open variants and connects Dropdown Menu 34:54 and its item anatomy. These links were inspected; no library changes are claimed.
 
-Code delivers the canonical single-selection scope. Multi/tag variants remain a future family decision, and Native Select remains a separate component. Code adds field labels, assistance/error slots, Default/Outlined/Filled, System states, grouped reusable options and native popup/keyboard/forms. Base text uses adopted Density 15/22 or 14/20 rather than the inspected 14/21; popup elevation follows the shared Surface recipe rather than the old unconditional floating-panel shadow. Resume later Figma work at these exact masters against the implementation revision.
+Code delivers the canonical single-selection scope. Multi/tag variants remain a future family decision, and Native Select remains a separate component. Code adds field labels, assistance/error slots, Default/Outlined/Filled, System states, grouped options, a ui-sdk popup with keyboard support, and native form association. Base text uses adopted Density 15/22 or 14/20 rather than the inspected 14/21; popup elevation follows the shared Surface recipe rather than the old unconditional floating-panel shadow. Resume later Figma work at these exact masters against the implementation revision.
 
 Chevron and Clear glyphs are downloaded local Central Icons exports from the inspected field. Item checks reuse the existing owned 16px Checkbox check asset as a semantic mask. Decorative glyphs inherit token color and scale with existing Field icon metrics; no temporary Figma URL is used at runtime. The exact field master is configured in Storybook's Design panel. Figma sharing remains unchanged. Production v2 imports remain separately gated by HAUX-85's preview, identity/alias preservation, disposable-file and repeat-apply checks. Protected 🟢 pages remain untouched.
 

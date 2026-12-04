@@ -7,7 +7,7 @@ description: A rich preview that opens when the pointer rests on a link or keybo
 
 A hover card is supplementary. It opens on hover and keyboard focus only, so touch and some screen reader users may never see it. Everything it shows must be reachable from the page the trigger goes to, and the trigger must work fully without the card: give it an `href` and an accessible name. Do not use a hover card for the label of an icon button (use a [Tooltip](/docs/components/tooltip)) or for content that opens on a press (use a [Popover](/docs/components/popover)).
 
-<StorybookEmbed story="components-hover-card--playground" title="Hover Card playground" height={420} />
+<ComponentPreview component="hover-card" story="components-hover-card--playground" />
 
 ## Usage
 
@@ -69,7 +69,21 @@ hoverCard.addEventListener('sp-open-change', event => {
 
 Parts: `trigger` (the inline box around the trigger), `content` (the card surface) and `arrow`.
 
-<StorybookEmbed story="components-hover-card--rich-content" title="Hover Card rich content" height={420} />
+### Rich content
+
+The card holds any content: a badge, text and a button.
+
+<ComponentPreview example="hover-card/rich-content" story="components-hover-card--rich-content" />
+
+### Interactive content
+
+The pointer can cross the gap into the card, so a card may hold buttons and links.
+
+<ComponentPreview example="hover-card/interactive-content" story="components-hover-card--interactive-content" />
+
+### Arrow
+
+<ComponentPreview example="hover-card/arrow" story="components-hover-card--arrow" />
 
 ## Recipes
 
@@ -129,13 +143,25 @@ Known limits:
 - Hover cards compete with tooltips and menus for the same attention. Do not put one on a control that already has a tooltip.
 - ui-sdk places the card with CSS anchor positioning where the browser supports it and falls back to script positioning otherwise. Spartan's automated tests run in Chromium only, so other engines are not covered by them.
 
-<StorybookEmbed story="components-hover-card--keyboard" title="Hover Card keyboard" height={420} />
+A hover card fits inline with prose. A link that wraps across two lines anchors the card to the whole phrase, and the paragraph around it keeps its layout.
+
+<ComponentPreview example="hover-card/in-text" story="components-hover-card--in-text" />
 
 ## Theme ownership
 
 The card is a Surface: Style owns its radius, fill, border and lift (Selene uses the muted fill, Helios the elevated fill and an overlay shadow, Ares a square corner and a strong, thicker border). Color scheme, contrast and hue apply through Semantic roles, and layout uses logical properties so an inherited or nested `dir` mirrors the card and its arrow. Open and close fade and scale from the trigger with the Motion tokens, and reduced motion removes the movement.
 
-<StorybookEmbed story="components-hover-card--directions" title="Hover Card directions" height={460} />
+Each style sets the card's own radius, border and lift:
+
+<ComponentPreview example="hover-card/styles" story="components-hover-card--styles" />
+
+`start` placements follow the reading direction, so the card lines up with the link's left edge in left to right text and its right edge in right to left text:
+
+<ComponentPreview example="hover-card/directions" story="components-hover-card--directions" />
+
+A nested `data-sp-mode-*` attribute re-resolves the card for its subtree:
+
+<ComponentPreview example="hover-card/themes" story="components-hover-card--appearance" title="Nested themes and RTL" />
 
 ## Component tokens
 

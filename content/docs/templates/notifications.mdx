@@ -1,0 +1,87 @@
+---
+title: Notifications
+description: An inbox with All, Mentions and Unread tabs, invite actions, mark read and live arrivals, inline or behind a bell.
+---
+
+<ComponentPreview component="notifications" story="templates-notifications--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/notifications';
+```
+
+```html
+<sp-notifications items='[
+  {"id":"n1","actor":{"name":"Maya Chen"},"action":"mentioned you in","target":{"label":"Q3 roadmap","href":"/projects/q3"},"time":"-4m","mention":true},
+  {"id":"n2","actor":{"name":"Jonas Weber"},"action":"invited you to","target":{"label":"Growth team"},"time":"-38m","kind":"invite"}
+]'></sp-notifications>
+
+<script>
+  const inbox = document.querySelector('sp-notifications');
+  inbox.addEventListener('sp-notifications-read', event => saveRead(event.detail.ids));
+  inbox.addEventListener('sp-notifications-respond', event => answerInvite(event.detail.id, event.detail.response));
+  socket.on('notification', item => inbox.push(item));
+</script>
+```
+
+Each row reads as one sentence: the actor in bold, the action, then the target, which is a link when it has an `href`. A relative time comes from `Intl.RelativeTimeFormat` and refreshes every minute; the full date is in its `title`. Unread rows carry a dot inside a 44px Mark as read button. Invites show Accept and Decline until they have a `response`.
+
+The element owns read and response state optimistically. Marking read, Mark all read and responding update `items` after a cancelable event, so call `preventDefault()` to veto a change or keep it pending while a request runs. Opening a target link fires `sp-notifications-open` (cancel it to route in your app) and marks the row read. A row read inside the Unread tab stays until the tab changes, so the list does not move under the pointer.
+
+`push(item)` inserts a live arrival at the top, ticks the unread count and announces "New notification: ..." through a polite live region. `time` takes a Date, epoch milliseconds, an ISO string, or an offset from now such as `-5m`, `-2h` or `-3d`.
+
+## Variants
+
+| Variant | How | Shows |
+| --- | --- | --- |
+| Default | `variant="inline"` | The panel in place, as a Surface |
+| Popover | `variant="popover"` | A bell icon button with an unread count badge; the panel opens in a modal Popover |
+| Empty | no `items` | "You are all caught up", with a per-tab message for Mentions and Unread |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `items` | `items` (JSON) | `[]` | `NotificationItem[]`, newest first |
+| `variant` | `variant` | `inline` | `inline` or `popover` |
+| `tab` | `tab` | `all` | `all`, `mentions` or `unread` |
+| `label` | `label` | `Notifications` | Panel title and the bell's name |
+| `open` | `open` | `false` | Popover variant: whether the panel shows |
+| `animated` | `animate` | `false` | Rows stagger in on first render |
+| `locale` | `locale` | browser | Locale for relative times |
+| `now` | none | live | Fixed "now" in epoch ms, for tests |
+| `headingLevel` | `heading-level` | `2` | `aria-level` of the title |
+
+`NotificationItem` is `{ id, actor: { name, avatar? }, action, target?: { label, href? }, excerpt?, time, read?, mention?, kind?, response? }`. `kind` is `comment`, `mention`, `invite`, `assign` or `update`; `response` is `accepted` or `declined`. Methods: `push(item)`, `markRead(id)`, `markAllRead()`, `play()`. Getter: `unreadCount`.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-notifications-read` | `{ ids, all }` | Rows were marked read. Cancelable |
+| `sp-notifications-respond` | `{ id, response, item }` | An invite was accepted or declined. Cancelable |
+| `sp-notifications-open` | `{ id, item, event }` | A target link was activated. Cancel to stop navigation |
+| `sp-notifications-tab-change` | `{ tab }` | A person chose a tab |
+
+| Slot | Purpose |
+| --- | --- |
+| `empty` | Replaces the empty state text |
+| `footer` | Content under the list, such as a "View all" link |
+
+Parts: `panel`, `header`, `list`, `item`, `dot`, `trigger`, `count`, `target`, `empty`.
+
+## Accessibility
+
+The panel is a labelled region with a heading. Tabs follow the Tabs pattern. Every row action is a real button: Mark as read names the row it reads ("Mark as read: Maya Chen mentioned you in Q3 roadmap"), and after Accept or Decline focus moves to the status text instead of falling to the page. The bell's name includes the unread count ("Notifications, 3 unread"); the badge itself is hidden from assistive technology. Arrivals and Mark all read are announced politely. In the popover variant the panel is modal: focus moves in, Tab wraps, Escape closes and focus returns to the bell. Forced colors show the dot as Highlight and mark unread rows with a start border.
+
+## Motion
+
+| What | Trigger | Motion |
+| --- | --- | --- |
+| Entrance | `animate` on first render, or `play()` | Rows fade and rise 8px, 35ms apart, base duration on the emphasized curve, under 400ms total |
+| Arrival | `push()` | The row opens with `grid-template-rows` 0fr to 1fr while it fades and drops in |
+| Mark read | Pointer or keyboard | The dot fades and shrinks over the fast duration, as an interruptible transition |
+| Count tick | Unread count changes | The new number rises into the bell badge |
+| Panel | Popover open and close | Popover's own fade and scale from the trigger |
+
+Reduced motion drops every translate and scale and keeps fades of 150ms or less.

@@ -19,7 +19,7 @@ const stack = 'display:grid;gap:var(--sp-form-group-gap);max-inline-size:100%';
 
 export const Playground: Story = { play: async ({ canvasElement, args }) => {
   const host = canvasElement.querySelector<SpCheckbox>('sp-checkbox')!, input = host.shadowRoot!.querySelector<HTMLElement>('.control')!;
-  await userEvent.click(input); await expect(host.checked).toBe(true); await expect(args.onInput).toHaveBeenCalledTimes(1); await expect(args.onChange).toHaveBeenCalledTimes(1);
+  await userEvent.click(input); await waitFor(() => expect(host.checked).toBe(true)); await expect(args.onInput).toHaveBeenCalledTimes(1); await expect(args.onChange).toHaveBeenCalledTimes(1);
 } };
 export const Values: Story = { render: () => html`<div style=${stack}><sp-checkbox label="Unchecked"></sp-checkbox><sp-checkbox label="Checked" checked></sp-checkbox><sp-checkbox label="Mixed" indeterminate></sp-checkbox></div>` };
 export const States: Story = { render: () => html`<div style=${stack}><sp-checkbox label="Default"></sp-checkbox><sp-checkbox label="Invalid" error="Review this choice"></sp-checkbox><sp-checkbox label="Checked invalid" checked invalid></sp-checkbox><sp-checkbox label="Disabled unchecked" disabled></sp-checkbox><sp-checkbox label="Disabled checked" checked disabled></sp-checkbox><sp-checkbox label="Disabled mixed" indeterminate disabled></sp-checkbox></div>` };
@@ -51,3 +51,19 @@ export const InForm: Story = {
   },
 };
 export const ThemeContract: Story = { render: () => html`<section data-sp-mode-style="Helios" data-sp-mode-primary="Purple" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" dir="rtl" style="display:grid;gap:var(--sp-form-group-gap);padding:var(--sp-surface-content-padding);background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default);max-inline-size:100%;box-sizing:border-box"><p dir="ltr" style="margin:0">Helios · Compact · Dark · High contrast · RTL</p><sp-checkbox label="Selection uses System despite Purple Brand" checked></sp-checkbox><sp-checkbox label="Invalid mixed choice" indeterminate error="Danger boundary and independent System focus"></sp-checkbox><div data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" dir="ltr"><sp-checkbox label="Nested Ares, Relaxed, LTR" checked description="Scheme, contrast and hue inherit"></sp-checkbox></div></section>` };
+
+/** The mark enters from half size with a fade and leaves faster. A checkbox checked on first render does not animate. */
+export const Motion: Story = {
+  render: () => html`<div style=${stack}><sp-checkbox label="Send a copy"></sp-checkbox><sp-checkbox label="Checked on load" checked></sp-checkbox><sp-checkbox label="Mixed" indeterminate></sp-checkbox></div>`,
+  play: async ({ canvasElement }) => {
+    const [box, loaded] = [...canvasElement.querySelectorAll<SpCheckbox>('sp-checkbox')];
+    const mark = (host: SpCheckbox) => host.shadowRoot!.querySelector<HTMLElement>('.mark')!;
+    await expect(mark(loaded).getAnimations()).toHaveLength(0);
+    await expect(getComputedStyle(mark(loaded)).opacity).toBe('1');
+    await expect(getComputedStyle(mark(box)).opacity).toBe('0');
+    await userEvent.click(box.shadowRoot!.querySelector<HTMLElement>('.control')!);
+    await expect(box.checked).toBe(true);
+    await Promise.all(mark(box).getAnimations().map(a => a.finished));
+    await waitFor(() => expect(getComputedStyle(mark(box)).opacity).toBe('1'));
+  },
+};

@@ -1,0 +1,19 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-select >>> [part=trigger]
+until sp-select >>> ui-select-item[value=eu-central]
+beat 1
+tap sp-select >>> ui-select-item[value=eu-central]
+beat 3
+-->
+<sp-select label="Region" name="region" placeholder="Choose a region" clearable>
+  <sp-select-group label="Americas">
+    <sp-select-item value="us-east">US East</sp-select-item>
+    <sp-select-item value="us-west">US West</sp-select-item>
+  </sp-select-group>
+  <sp-select-separator></sp-select-separator>
+  <sp-select-group label="Europe">
+    <sp-select-item value="eu-west">EU West</sp-select-item>
+    <sp-select-item value="eu-central" description="Frankfurt">EU Central</sp-select-item>
+  </sp-select-group>
+</sp-select>

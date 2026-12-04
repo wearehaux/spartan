@@ -59,3 +59,124 @@ h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 
 /* Responsive tables scroll instead of widening the page */
 .prose table { display: block; overflow-x: auto; }
+
+/* Component preview: an inset frame holds the header, a themed stage, the footer and the code.
+   The stage carries its own data-sp-mode-* attributes, so it can differ from the page. */
+.sp-preview { margin: 2rem 0; padding: 4px; border: 1px solid var(--color-fd-border); border-radius: 16px; background: var(--color-fd-card); }
+/* Only the preview's own controls: the examples on the stage keep their own type and icon sizes. */
+:is(.sp-preview-head, .sp-preview-foot) :is(button, a, select) { font: inherit; }
+:is(.sp-preview-head, .sp-preview-foot) svg { width: 14px; height: 14px; flex: none; }
+.sp-preview-head, .sp-preview-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 6px 8px 10px; }
+.sp-preview-name { margin: 0; font-size: 14px; font-weight: 600; color: var(--color-fd-foreground); }
+.sp-preview-desc { margin: 2px 0 0; font-size: 13px; color: var(--color-fd-muted-foreground); }
+.sp-preview-theme, .sp-preview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.sp-preview-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--color-fd-muted); }
+.sp-preview-seg button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 100ms ease-out, color 100ms ease-out; }
+.sp-preview-seg button[aria-checked='true'] { background: var(--color-fd-background); color: var(--color-fd-foreground); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-fd-foreground) 12%, transparent); }
+.sp-preview-select { position: relative; display: inline-flex; align-items: center; }
+.sp-preview-select select { appearance: none; height: 28px; padding: 0 26px 0 10px; border: 0; border-radius: 8px; background: var(--color-fd-muted); color: var(--color-fd-foreground); font-size: 12px; font-weight: 500; cursor: pointer; }
+.sp-preview-select svg { position: absolute; inset-inline-end: 8px; pointer-events: none; color: var(--color-fd-muted-foreground); }
+
+.sp-preview-stage {
+  display: grid; place-items: center; min-height: 240px; padding: 48px 40px; border-radius: 12px; overflow: auto;
+  color: var(--sp-color-foreground-default);
+  background-color: var(--sp-color-surface-default);
+  background-image: radial-gradient(color-mix(in srgb, var(--sp-color-border-default) 70%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sp-color-border-default) 60%, transparent);
+}
+.sp-preview-canvas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.sp-preview-canvas[data-layout='column'] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: min(100%, 380px); }
+/* Templates that span a page section fill the stage. */
+.sp-preview-canvas[data-layout='block'] { display: block; width: 100%; }
+.sp-preview-stage:has(> [data-layout='block']) { padding-inline: 24px; }
+/* Elements wait for the library so nothing flashes unstyled, then fade in once. */
+.sp-preview-stage:not([data-ready]) .sp-preview-canvas { opacity: 0; }
+.sp-preview-stage[data-ready] .sp-preview-canvas { animation: sp-preview-in 200ms cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes sp-preview-in { from { opacity: 0; translate: 0 4px; } }
+
+.sp-preview-tabs { position: relative; display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--color-fd-muted); max-width: 100%; overflow-x: auto; }
+.sp-preview-tabs button { position: relative; z-index: 1; height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color 100ms ease-out; }
+.sp-preview-tabs button[aria-selected='true'] { color: var(--color-fd-foreground); }
+.sp-preview-ind { position: absolute; top: 2px; left: 0; height: 26px; border-radius: 6px; background: var(--color-fd-background); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-fd-foreground) 12%, transparent); }
+.sp-preview-ind[data-animate] { transition: transform 200ms cubic-bezier(0.42, 0, 0.58, 1), width 200ms cubic-bezier(0.42, 0, 0.58, 1); }
+
+.sp-preview-actions button, .sp-preview-actions a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--color-fd-muted-foreground); font-size: 12.5px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 100ms ease-out, color 100ms ease-out, scale 150ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .sp-preview-actions button:hover, .sp-preview-actions a:hover, .sp-preview-seg button:hover { background: var(--color-fd-accent); color: var(--color-fd-foreground); }
+}
+.sp-preview-actions button:active, .sp-preview-actions a:active { scale: 0.97; }
+.sp-preview-chevron { transition: rotate 150ms ease-out; }
+.sp-preview-chevron[data-open] { rotate: 180deg; }
+
+/* The code opens without animating height: the row grows from 0fr to 1fr. */
+.sp-preview-code { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms cubic-bezier(0.32, 0.72, 0, 1); }
+.sp-preview-code[data-open] { grid-template-rows: 1fr; }
+.sp-preview-code > div { min-height: 0; overflow: hidden; }
+.sp-preview-code figure { margin: 0 0 0; border-radius: 12px; }
+.sp-preview-code[data-open] > div { padding-top: 4px; }
+.sp-preview-missing { margin: 1.5rem 0; padding: 12px 14px; border: 1px dashed var(--color-fd-border); border-radius: 12px; font-size: 13px; color: var(--color-fd-muted-foreground); }
+
+@media (max-width: 640px) { .sp-preview-stage { padding: 32px 16px; } .sp-preview-actions span { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sp-preview-ind[data-animate], .sp-preview-code, .sp-preview-chevron { transition: none; }
+  .sp-preview-stage[data-ready] .sp-preview-canvas { animation-name: sp-preview-fade; }
+  @keyframes sp-preview-fade { from { opacity: 0; } }
+}
+
+/* The demo pointer: an arrow in the top layer, so it shows above menus and dialogs, with a ring for each press. */
+.sp-preview-hand {
+  position: absolute; inset: 0 auto auto 0; width: 18px; height: 18px; margin: 0; padding: 0; border: 0; background: none; overflow: visible;
+  pointer-events: none; opacity: 0; color: var(--color-fd-foreground);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-out;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.22));
+}
+.sp-preview-hand.on { opacity: 1; }
+.sp-preview-hand svg { display: block; width: 18px; height: 18px; transform-origin: 3px 2px; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+.sp-preview-hand path { fill: currentColor; stroke: var(--color-fd-background); stroke-width: 1.4; stroke-linejoin: round; }
+.sp-preview-hand.down svg { transform: scale(0.82); }
+.sp-preview-hand::before { content: ''; position: absolute; left: -8px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-fd-primary); opacity: 0; }
+.sp-preview-hand.down::before { animation: sp-preview-tap 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes sp-preview-tap { from { opacity: 0.35; scale: 0.3; } to { opacity: 0; scale: 1.6; } }
+.sp-preview-hand[data-reduce], .sp-preview-hand[data-reduce] svg { transition: opacity 160ms ease-out; }
+.sp-preview-hand[data-reduce].down::before { animation: none; }
+
+/* Docs theme bar: Style and primary color for the whole site, sticky above the docs layout (Fumadocs reads its height from --fd-banner-height). */
+.sp-theme-bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 10px; height: 2.75rem; padding: 0 16px; overflow-x: auto; scrollbar-width: none; background: var(--color-fd-background); border-bottom: 1px solid var(--color-fd-border); font-size: 13px; }
+.sp-theme-bar::-webkit-scrollbar { display: none; }
+.sp-theme-bar > * { flex-shrink: 0; }
+.sp-theme-label { color: var(--color-fd-muted-foreground); font-weight: 500; }
+.sp-theme-sep { width: 1px; height: 18px; background: var(--color-fd-border); }
+.sp-theme-styles { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--color-fd-muted); }
+.sp-theme-styles button { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); font: inherit; font-weight: 500; cursor: pointer; transition: background-color 100ms ease-out, color 100ms ease-out; }
+.sp-theme-styles button[aria-checked='true'] { background: var(--color-fd-background); color: var(--color-fd-foreground); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-fd-foreground) 12%, transparent); }
+.sp-theme-styles button:hover:not([aria-checked='true']) { color: var(--color-fd-foreground); }
+.sp-theme-hues { display: inline-flex; gap: 6px; }
+.sp-theme-hues button { position: relative; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 999px; background: var(--dot); color: #fff; cursor: pointer; transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+.sp-theme-hues button svg { width: 12px; height: 12px; opacity: 0; transform: scale(0.6); transition: opacity 120ms ease-out, transform 120ms ease-out; }
+.sp-theme-hues button[aria-checked='true'] { box-shadow: 0 0 0 2px var(--color-fd-background), 0 0 0 4px var(--dot); }
+.sp-theme-hues button[aria-checked='true'] svg { opacity: 1; transform: none; }
+.sp-theme-hues button:active { transform: scale(0.92); }
+.sp-theme-right { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.sp-theme-scheme button svg { width: 14px; height: 14px; }
+.sp-theme-more { position: relative; }
+.sp-theme-trigger { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--color-fd-muted-foreground); font: inherit; font-weight: 500; cursor: pointer; }
+.sp-theme-trigger svg { width: 14px; height: 14px; }
+.sp-theme-trigger:hover, .sp-theme-trigger[aria-expanded='true'] { background: var(--color-fd-accent); color: var(--color-fd-foreground); }
+.sp-theme-menu { position: fixed; top: 2.75rem; inset-inline-end: 16px; z-index: 50; display: grid; gap: 10px; min-width: 260px; padding: 12px; border: 1px solid var(--color-fd-border); border-radius: 12px; background: var(--color-fd-popover); color: var(--color-fd-popover-foreground); box-shadow: 0 8px 24px color-mix(in srgb, var(--color-fd-foreground) 14%, transparent); }
+.sp-theme-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sp-theme-row > span { color: var(--color-fd-muted-foreground); }
+.sp-theme-reset { height: 28px; border: 1px solid var(--color-fd-border); border-radius: 8px; background: transparent; color: var(--color-fd-foreground); font: inherit; cursor: pointer; }
+.sp-theme-reset:disabled { opacity: 0.5; cursor: default; }
+.sp-theme-bar button:focus-visible { outline: 2px solid var(--color-fd-ring, var(--sp-color-focus-ring, currentColor)); outline-offset: 2px; }
+/* A selected segment keeps its highlight under the pointer. */
+.sp-preview-seg button[aria-checked='true']:hover, .sp-theme-styles button[aria-checked='true']:hover { background: var(--color-fd-background); color: var(--color-fd-foreground); }
+@media (max-width: 640px) {
+  .sp-theme-bar { gap: 6px; padding: 0 8px; }
+  .sp-theme-label, .sp-theme-sep, .sp-theme-trigger span { display: none; }
+  .sp-theme-styles button { padding: 0 8px; }
+  .sp-theme-hues { gap: 5px; }
+  .sp-theme-trigger { padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-theme-bar * { transition: none !important; } }

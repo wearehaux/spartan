@@ -5,7 +5,7 @@ description: The page hierarchy of an app as a labelled navigation list, with re
 
 `sp-breadcrumb` shows where the current page sits in the app: Workspace, Projects, one project, Settings. It renders a `nav` with an ordered list. Every step with an `href` is a real `<a>`, so middle click, open in a new tab and copy link work. The last step is the current page: it carries `aria-current="page"` and is not a link. The whole trail, including the overflow menu built on ui-sdk Menu, renders in the element's shadow root.
 
-<StorybookEmbed story="components-breadcrumb--playground" title="Breadcrumb playground" height={340} />
+<ComponentPreview component="breadcrumb" story="components-breadcrumb--playground" />
 
 ## Usage
 
@@ -75,7 +75,7 @@ Parts: `base` (the `nav`), `list`, `item` (including the ellipsis item), `link`,
 
 Separators are decorative. They are `aria-hidden`, add no list items, and the chevron and slash mirror in right-to-left text.
 
-<StorybookEmbed story="components-breadcrumb--separators" title="Breadcrumb separators" height={320} />
+<ComponentPreview example="breadcrumb/separators" story="components-breadcrumb--separators" />
 
 ## Collapse
 
@@ -89,7 +89,7 @@ Collapse is count-based. When `max-items` is set and the trail is longer, `items
 - A hidden step with an `href` is a real link in the menu and reports `source: 'menu'`. A hidden step without an `href` is shown as a disabled item.
 - A clipped label carries a native `title` with its full text, and only while it is clipped.
 
-<StorybookEmbed story="components-breadcrumb--collapsed" title="Collapsed breadcrumb" height={340} />
+<ComponentPreview example="breadcrumb/collapsed" story="components-breadcrumb--collapsed" />
 
 ## Current page
 
@@ -113,7 +113,7 @@ The standard app trail above a page title and its actions. The current page repe
 </header>
 ```
 
-<StorybookEmbed story="components-breadcrumb--composition" title="Breadcrumb in a page header" height={380} />
+<ComponentPreview example="breadcrumb/page-header" story="components-breadcrumb--composition" title="Breadcrumb in a page header" />
 
 ### A deep trail that collapses
 
@@ -163,13 +163,13 @@ The component renders `nav` with `aria-label`, an ordered list and one `li` per 
 
 Every link and the ellipsis button keep the 44px minimum target, through an invisible layer that grows the hit area without changing the layout. Links grow in height only. A real Tab traversal across the shadow boundary is covered by the end-to-end suite.
 
-<StorybookEmbed story="components-breadcrumb--collapsed-keyboard" title="Breadcrumb overflow keyboard" height={340} />
+<ComponentPreview example="breadcrumb/collapsed-keyboard" story="components-breadcrumb--collapsed-keyboard" title="Overflow menu with the keyboard" />
 
 ## Theme ownership
 
 Style sets the link radius and the hover surface through the Button radius, so Atlas, Selene, Helios and Ares change the shape. Density sets the type size, icon size and spacing, so Compact shrinks the trail while the hit areas stay 44px. Color scheme, contrast and hue apply through Semantic roles. The chevron and the three dots are masks over the text color, so they follow it in every scheme and contrast, and in forced colors they use system colors. The overflow menu is a Dropdown Menu surface and uses the Dropdown Menu tokens and its elevation. Layout uses logical properties, so an inherited or nested `dir` mirrors the trail and opens the menu from the logical start.
 
-<StorybookEmbed story="components-breadcrumb--theme-contract" title="Breadcrumb themes and RTL" height={420} />
+<ComponentPreview example="breadcrumb/styles" story="components-breadcrumb--styles" title="Breadcrumb in each style" />
 
 ## Component tokens
 

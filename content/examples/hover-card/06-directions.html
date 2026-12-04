@@ -1,0 +1,13 @@
+<!-- demo
+point div[dir=ltr] sp-hover-card a
+beat 3
+away
+point div[dir=rtl] sp-hover-card a
+beat 3
+away
+beat 1
+-->
+<div style="display:grid;gap:48px;padding:16px 24px">
+  <div dir="ltr"><sp-hover-card arrow placement="bottom-start"><a href="#ltr">Left to right</a><span slot="content">Aligned to the start edge of the link.</span></sp-hover-card></div>
+  <div dir="rtl"><sp-hover-card arrow placement="bottom-start"><a href="#rtl">Right to left</a><span slot="content">Aligned to the start edge of the link.</span></sp-hover-card></div>
+</div>

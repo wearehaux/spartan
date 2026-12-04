@@ -65,10 +65,11 @@ export const Linear: Story = {
     const root = await ready(labelled); const bare = await ready(plain);
     await expect(root).toHaveAccessibleName('Uploading photos');
     await expect(bare).toHaveAccessibleName('Plain bar, no visible label');
-    // The fill is as wide as the value and starts at the inline start of the track.
-    const track = part(labelled, 'ui-progress-track').getBoundingClientRect(), bar = part(labelled, 'ui-progress-indicator').getBoundingClientRect();
-    await expect(Math.abs(bar.width / track.width - 0.64)).toBeLessThan(0.01);
-    await expect(Math.abs(bar.left - track.left)).toBeLessThan(1);
+    // The fill spans the track and slides with translate, so the part inside the track is as wide as the
+    // value and starts at the inline start of the track. Wait for the slide to settle.
+    const track = part(labelled, 'ui-progress-track').getBoundingClientRect();
+    await waitFor(() => expect(Math.abs((part(labelled, 'ui-progress-indicator').getBoundingClientRect().right - track.left) / track.width - 0.64)).toBeLessThan(0.01));
+    await expect(Math.abs(Math.max(part(labelled, 'ui-progress-indicator').getBoundingClientRect().left, track.left) - track.left)).toBeLessThan(1);
     // No label and no value: no header row.
     await expect(getComputedStyle(part(plain, '.header')).display).toBe('none');
   },
@@ -187,6 +188,7 @@ export const Complete: Story = {
     await expect(almost.getAttribute('status')).toBe('progressing'); await expect(done.getAttribute('status')).toBe('complete');
     await expect(roots[1].hasAttribute('data-complete')).toBe(true); await expect(roots[0].hasAttribute('data-complete')).toBe(false);
     await expect(roots[1].getAttribute('aria-valuenow')).toBe('100');
+    await waitFor(() => expect(Math.abs(part(done, 'ui-progress-indicator').getBoundingClientRect().left - part(done, 'ui-progress-track').getBoundingClientRect().left)).toBeLessThan(1));
     await expect(Math.abs(width(part(done, 'ui-progress-indicator')) - width(part(done, 'ui-progress-track')))).toBeLessThan(1);
     // A finished Primary bar takes the success role, and the value text still says 100%.
     await expect(fill(done)).not.toBe(fill(almost));
@@ -289,10 +291,11 @@ export const RTL: Story = {
   render: () => html`<div dir="rtl" style=${stack}><sp-progress label="التحميل" value="30" show-value></sp-progress><sp-progress label="Connecting" indeterminate></sp-progress><div style=${row}><sp-progress shape="circular" size="lg" aria-label="Progress" value="30" show-value></sp-progress></div></div>`,
   play: async ({ canvasElement }) => {
     const [bar, , ring] = [...canvasElement.querySelectorAll<SpProgress>('sp-progress')]; await ready(bar); await ready(ring);
-    // The fill grows from the inline start, which is the right edge.
-    const track = part(bar, 'ui-progress-track').getBoundingClientRect(), fillBox = part(bar, 'ui-progress-indicator').getBoundingClientRect();
-    await expect(Math.abs(fillBox.right - track.right)).toBeLessThan(1);
-    await expect(Math.abs(fillBox.width / track.width - 0.3)).toBeLessThan(0.01);
+    // The fill grows from the inline start, which is the right edge: it slides in from there, so the part
+    // inside the track starts at the right edge and is as wide as the value.
+    const track = part(bar, 'ui-progress-track').getBoundingClientRect();
+    await waitFor(() => expect(Math.abs((track.right - part(bar, 'ui-progress-indicator').getBoundingClientRect().left) / track.width - 0.3)).toBeLessThan(0.01));
+    await expect(Math.abs(Math.min(part(bar, 'ui-progress-indicator').getBoundingClientRect().right, track.right) - track.right)).toBeLessThan(1);
     // The ring is mirrored so the arc runs counterclockwise from the top.
     await expect(getComputedStyle(part(ring, 'ui-progress-track')).scale).toBe('-1 1');
   },

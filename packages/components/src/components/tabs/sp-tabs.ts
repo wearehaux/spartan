@@ -229,6 +229,12 @@ export class SpTabs extends LitElement {
 
   #onValueChange = (event: Event) => {
     const { value, reason, source } = (event as CustomEvent<{ value: string | null; reason: string; source?: string }>).detail;
+    // Motion follows the input: a pointer slides the indicator and fades the panel in, the keyboard moves
+    // both at once, and a `value` write slides the indicator only. This runs before ui-sdk moves the
+    // indicator, so the right timing is already in place.
+    const root = event.currentTarget as HTMLElement;
+    if (reason === 'imperative') delete root.dataset.input;
+    else root.dataset.input = source === 'keyboard' ? 'keyboard' : 'pointer';
     // Our own property writes come back as `imperative`; they are not a person's choice.
     if (reason === 'imperative' || value == null) return;
     const announced = new CustomEvent<TabsChangeDetail>('sp-change', { detail: { value, reason, source }, bubbles: true, composed: true, cancelable: true });

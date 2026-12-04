@@ -1,10 +1,15 @@
 import { css } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
+import { motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 /*
  * Slider metrics are Slider Component tokens: track thickness and thumb size per size, a 44px press target,
  * the Style selection radius, the System selection colors and focus, and the shared raised-control elevation
  * on the thumb. Direction: horizontal positions use logical properties, so right to left mirrors the scale.
+ * Motion: only the thumb scale animates (fast duration, standard curve). A fine pointer hovering the thumb
+ * grows it to 1.1, and a pointer press that grabs it presses that size by the Motion press scale. The thumb
+ * position and the range fill never transition, so dragging and arrow keys stay direct, and a keyboard
+ * change does not scale the thumb. Reduced motion removes the scale.
  */
 export const sliderStyles = css`
   :host { --_track: var(--sp-slider-track-size-base); --_thumb: var(--sp-slider-thumb-size-base); --_target: var(--sp-slider-target-size); --_length: var(--sp-slider-length-vertical); --_gap: var(--sp-slider-gap); --_radius: var(--sp-slider-radius); --_fill: var(--sp-slider-range-background); --_fill-hover: var(--sp-slider-range-background-hover); --_fill-active: var(--sp-slider-range-background-active); --_rail: var(--sp-slider-track-background); --_edge: var(--sp-slider-track-border-color); --_thumb-fill: var(--sp-slider-thumb-background); display: block; min-inline-size: 0; max-inline-size: 100%; color: var(--sp-color-foreground-default); font-family: var(--sp-type-body-family), sans-serif; }
@@ -33,7 +38,7 @@ export const sliderStyles = css`
   .tick { position: absolute; inline-size: var(--sp-slider-mark-size); block-size: var(--sp-slider-mark-size); inset-block-start: 50%; inset-inline-start: var(--_p); margin-inline-start: calc(var(--sp-slider-mark-size) / -2); margin-block-start: calc(var(--sp-slider-mark-size) / -2); border-radius: 100%; background: var(--sp-color-foreground-muted); pointer-events: none; }
   .tick[data-active] { background: var(--sp-selection-foreground-checked); }
   :host([orientation=vertical]) .tick { inset-block-start: auto; inset-block-end: var(--_p); inset-inline-start: 50%; margin-block-start: 0; margin-block-end: calc(var(--sp-slider-mark-size) / -2); }
-  ui-slider-thumb { display: block; inline-size: var(--_thumb); block-size: var(--_thumb); border-radius: min(var(--_radius), calc(var(--_thumb) / 2)); background: var(--_thumb-fill); border: var(--sp-border-width-emphasis) solid var(--_fill); box-shadow: ${elevationShadow('raised')}; cursor: pointer; }
+  ui-slider-thumb { display: block; inline-size: var(--_thumb); block-size: var(--_thumb); border-radius: min(var(--_radius), calc(var(--_thumb) / 2)); background: var(--_thumb-fill); border: var(--sp-border-width-emphasis) solid var(--_fill); box-shadow: ${elevationShadow('raised')}; cursor: pointer; --_thumb-scale: 1; transition: scale ${motionDuration('fast')} ${motionEasing('standard')}; }
   ui-slider-thumb:has(:focus-visible) { outline: var(--sp-slider-focus-width) solid var(--sp-slider-focus-color); outline-offset: var(--sp-slider-focus-offset); }
   .mark-labels { position: relative; block-size: var(--sp-type-body-small-line-height); margin-inline: calc(var(--_thumb) / 2); font-family: var(--sp-type-body-small-family), sans-serif; font-size: var(--sp-type-body-small-size); line-height: var(--sp-type-body-small-line-height); color: var(--sp-color-foreground-muted); }
   .mark-label { position: absolute; inset-inline-start: var(--_p); inline-size: 0; display: flex; justify-content: center; white-space: nowrap; }
@@ -56,6 +61,12 @@ export const sliderStyles = css`
   ui-slider[data-disabled] ui-slider-track { background: var(--sp-color-surface-disabled); box-shadow: inset 0 0 0 var(--sp-border-width-default) var(--sp-color-foreground-disabled); }
   ui-slider[data-disabled] ui-slider-indicator { background: var(--sp-color-foreground-disabled); }
   ui-slider[data-disabled] ui-slider-thumb { background: var(--sp-color-surface-disabled); border-color: var(--sp-color-foreground-disabled); }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      ui-slider:not([data-disabled]):not([data-read-only]) ui-slider-thumb:hover { --_thumb-scale: 1.1; scale: var(--_thumb-scale); }
+    }
+    ui-slider:not([data-disabled]):not([data-read-only]) ui-slider-control:active ui-slider-thumb[data-dragging] { scale: calc(var(--_thumb-scale) * ${pressScale}); }
+  }
   @media (forced-colors: active) {
     ui-slider-track, ui-slider-thumb, ui-slider-indicator { forced-color-adjust: none; }
     ui-slider-track { background: Canvas; box-shadow: inset 0 0 0 var(--sp-border-width-default) CanvasText; }

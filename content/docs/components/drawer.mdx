@@ -5,7 +5,7 @@ description: An edge-anchored panel from any side with title, description, body 
 
 `sp-drawer` is a panel that slides in from an edge of the window. It suits work that needs more room than a [Dialog](/docs/components/dialog) and a clearer link to the page behind it: editing a record, a details panel, filters, a settings sheet on a phone. The whole ui-sdk drawer tree renders in the element's shadow root, so ui-sdk owns the top layer, the `dialog` role, the title and description wiring, the focus trap, the inert page and scroll lock, Escape, a backdrop press and swipe to dismiss.
 
-<StorybookEmbed story="components-drawer--playground" title="Drawer playground" height={460} />
+<ComponentPreview component="drawer" story="components-drawer--playground" />
 
 ## Usage
 
@@ -65,7 +65,15 @@ Call `preventDefault()` on `sp-open-change` to keep the current state, which is 
 
 Parts: `base`, `backdrop`, `viewport`, `panel`, `grip` (the drag affordance on top and bottom sheets), `header`, `title`, `description`, `close`, `body` and `footer`.
 
-<StorybookEmbed story="components-drawer--sides" title="Drawer sides" height={460} />
+### Sides
+
+`start` and `end` follow the writing direction, so `end` opens from the right in left to right text. `top` and `bottom` open sheets from those edges.
+
+<ComponentPreview example="drawer/sides" story="components-drawer--sides" />
+
+### Sizes
+
+<ComponentPreview example="drawer/sizes" story="components-drawer--sizes" />
 
 ## Recipes
 
@@ -84,17 +92,23 @@ drawer.addEventListener('sp-open-change', event => {
 
 Here `close-press` covers the close button and any `data-sp-drawer-close` element such as Cancel, so those still close it. Switching on `persistent` while the form is dirty is the declarative alternative: the refusals arrive as `sp-dismiss-attempt` instead.
 
+<ComponentPreview example="drawer/persistent" story="components-drawer--persistent" />
+
+The veto itself is a script listener, so this story runs in Storybook:
+
 <StorybookEmbed story="components-drawer--cancelable" title="Cancelable Drawer" height={420} />
 
 ### Details panel beside the page
 
 Add `non-modal` for a panel that previews a row of a table while the person keeps working in the page. There is no backdrop, no inert page and no scroll lock, and Tab can leave the panel.
 
+<ComponentPreview example="drawer/non-modal" story="components-drawer--non-modal" />
+
 ### Filters or actions on a phone
 
 A `bottom` sheet shows a grip and can be dragged down to dismiss (reason `swipe`). Size controls its maximum height.
 
-<StorybookEmbed story="components-drawer--bottom-sheet" title="Bottom sheet" height={460} />
+<ComponentPreview example="drawer/bottom-sheet" story="components-drawer--bottom-sheet" />
 
 ## Accessibility and keyboard
 
@@ -120,15 +134,15 @@ Known limits:
 - `show()` and `hide()` are silent, while Dialog's `show()` and `close()` fire `sp-open-change`. Do not assume the two share an imperative contract.
 - Nested drawers work: closing the inner one leaves the outer one open, and each handles its own clicks.
 
-<StorybookEmbed story="components-drawer--non-modal" title="Non-modal Drawer" height={460} />
-
 ## Theme ownership
 
 The panel is the Drawer tokens over the Surface family: Style owns the radius, fill, border and lift (only Helios draws an overlay shadow, and Ares uses a square corner and a strong, thicker border). Only the corners that face the page are rounded and the edge against the screen has no border. Density sets padding, gaps and the close button. Widths come from the Density drawer width roles, 420px, 640px and 860px, capped to the window minus the edge gap. `start` and `end` resolve for the writing direction, so a `dir="rtl"` drawer opens from the left without another rule.
 
 The backdrop is the drawer backdrop role (a dark neutral at 20% opacity), lighter than the Dialog backdrop. The slide is ui-sdk's own motion and fades under reduced motion. The Drawer corner uses the Style surface radius (12px today), not the 14px `radius/drawer` that only the Dialog bottom sheet reads.
 
-<StorybookEmbed story="components-drawer--theme-contract" title="Drawer theme and RTL" height={560} />
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the panel for its subtree:
+
+<ComponentPreview example="drawer/themes" story="components-drawer--theme-contract" title="Nested themes and RTL" />
 
 ## Component tokens
 

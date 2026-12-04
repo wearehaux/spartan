@@ -8,6 +8,9 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 // Selene, Helios and Ares change the shape and elevation), color roles follow scheme, contrast and hue, and
 // type and gap come from Density, so Relaxed and Compact change them. Layout uses logical properties, so
 // `dir="rtl"` mirrors the card and ui-sdk resolves `start` and `end` alignment from the reading direction.
+// Motion: the card fades and scales in from its trigger (`--transform-origin`) over the Motion base duration
+// on the emphasized curve and leaves over the fast duration on the standard curve. The arrow is part of the
+// card, so it shares that timing. Reduced motion keeps the fade and drops the scale.
 export const hoverCardStyles = css`
   :host {
     --_width: var(--sp-hover-card-width);
@@ -21,6 +24,10 @@ export const hoverCardStyles = css`
     --_viewport-inset: var(--sp-hover-card-viewport-inset);
     --_arrow-size: var(--sp-hover-card-arrow-size);
     --_scale-from: var(--sp-hover-card-scale-from);
+    --_duration: ${motionDuration('base')};
+    --_ease: ${motionEasing('emphasized')};
+    --_exit-duration: ${motionDuration('fast')};
+    --_ease-exit: ${motionEasing('standard')};
     display: inline;
   }
 
@@ -59,9 +66,7 @@ export const hoverCardStyles = css`
     transform-origin: var(--transform-origin);
     opacity: 1;
     scale: 1;
-    transition:
-      opacity ${motionDuration('fast')} ${motionEasing('standard')},
-      scale ${motionDuration('fast')} ${motionEasing('standard')};
+    transition: opacity var(--_duration) var(--_ease), scale var(--_duration) var(--_ease);
   }
 
   ui-hover-card-content[hidden] {
@@ -71,6 +76,11 @@ export const hoverCardStyles = css`
   ui-hover-card-content:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
     scale: var(--_scale-from);
+  }
+
+  ui-hover-card-content[data-ending-style] {
+    transition-duration: var(--_exit-duration);
+    transition-timing-function: var(--_ease-exit);
   }
 
   .body {
@@ -144,7 +154,11 @@ export const hoverCardStyles = css`
 
   @media (prefers-reduced-motion: reduce) {
     ui-hover-card-content {
-      transition: none;
+      transition-property: opacity;
+    }
+
+    ui-hover-card-content:is([data-starting-style], [data-ending-style]) {
+      scale: 1;
     }
   }
 

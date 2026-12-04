@@ -5,7 +5,7 @@ description: A vertical stack of headings that show or hide sections, with singl
 
 `sp-accordion` is a stack of headings that each show or hide a section of content. The whole ui-sdk accordion tree renders in the element's shadow root. Items come from the `items` property or from child `sp-accordion-item` carriers, and rich content is projected through named slots.
 
-<StorybookEmbed story="components-accordion--playground" title="Accordion playground" height={460} />
+<ComponentPreview component="accordion" story="components-accordion--playground" />
 
 ## Usage
 
@@ -73,7 +73,23 @@ Call `preventDefault()` on `sp-change` to cancel. Setting `value` fires nothing.
 
 Parts: `base`, `accordion` (groups the items and carries the border of the bordered variant), `item`, `heading`, `trigger`, `title`, `chevron`, `panel` (animates its height) and `content` (the padded wrapper).
 
-<StorybookEmbed story="components-accordion--multiple" title="Multiple Accordion" height={460} />
+### Variants
+
+`separated` gives each item its own surface, `bordered` outlines one group, and `flush` draws only dividers.
+
+<ComponentPreview example="accordion/variants" story="components-accordion--variants" />
+
+### Multiple
+
+`type="multiple"` opens items independently.
+
+<ComponentPreview example="accordion/multiple" story="components-accordion--multiple" />
+
+### Disabled items
+
+A disabled item cannot open or close, and its trigger stays focusable so people can discover it. `disabled` on the accordion does the same for every item.
+
+<ComponentPreview example="accordion/disabled-items" story="components-accordion--disabled-items" />
 
 ## Accessibility and keyboard
 
@@ -92,7 +108,9 @@ Keys typed inside panels and nested accordions are ignored by this handler. Modi
 
 The surface radius follows the active Style. The variant sets the grouping: separated surfaces, one bordered group or flush dividers. Density, color scheme, contrast, hue and the inherited `dir` apply through generated tokens.
 
-<StorybookEmbed story="components-accordion--theme-contract" title="Nested Accordion themes and RTL" height={620} />
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the accordion for its subtree:
+
+<ComponentPreview example="accordion/themes" story="components-accordion--theme-contract" title="Nested themes and RTL" />
 
 - <StorybookLink story="components-accordion--playground">Accordion in Storybook</StorybookLink>
 - [WAI-ARIA APG Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)

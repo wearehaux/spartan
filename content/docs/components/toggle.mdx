@@ -5,7 +5,7 @@ description: A two-state pressed button with aria-pressed, ghost and outline var
 
 `sp-toggle` is a two-state pressed button, not a switch. It renders a native `<button>` with `aria-pressed`, wrapped in ui-sdk's toggle in its shadow root, so Enter and Space toggle it and the control keeps a button's role and focus behavior. It is form associated: it submits `name=value` while pressed and nothing otherwise.
 
-<StorybookEmbed story="components-toggle--playground" title="Toggle playground" height={340} />
+<ComponentPreview component="toggle" story="components-toggle--playground" />
 
 ## Usage
 
@@ -23,6 +23,14 @@ import '@spartan/components/toggle';
 ```
 
 Use Toggle for an on/off formatting or view option that acts like a button. Use Switch for a setting and Checkbox for a form choice. Keep the name the same in both states, because `aria-pressed` announces the state.
+
+<ComponentPreview example="toggle/variants" story="components-toggle--variants" title="Ghost and outline" />
+
+<ComponentPreview example="toggle/sizes" story="components-toggle--sizes" title="Small, Base and Large, with text and icon-only" />
+
+<ComponentPreview example="toggle/with-icon" story="components-toggle--with-icon" title="With an icon" />
+
+<ComponentPreview example="toggle/states" story="components-toggle--states" title="Off, on and disabled" />
 
 ## API
 
@@ -52,7 +60,11 @@ A form reset restores the initial `pressed` state, which is the first value seen
 
 Parts: `button`, `icon` and `label`. The `start` icon is hidden from assistive technology.
 
-<StorybookEmbed story="components-toggle--icon-only" title="Icon-only Toggle" height={340} />
+<ComponentPreview example="toggle/icon-only" story="components-toggle--icon-only" title="Icon-only Toggle" />
+
+Each toggle is its own tab stop, so a row of them reads as a group when you wrap it with a name.
+
+<ComponentPreview example="toggle/composition" story="components-toggle--composition" title="A formatting group" />
 
 ## Accessibility and keyboard
 
@@ -67,7 +79,13 @@ An icon-only toggle has no text, so it needs `label`. Without one the control fa
 
 `sm` is Small, `md` is Base and `lg` is one spacing step larger, following the Button tiers. Density modes scale height, padding, type and icon size. The Style collection owns the corner radius, and layout follows the inherited `dir`. Color scheme, contrast and hue apply through generated tokens.
 
-<StorybookEmbed story="components-toggle--in-form" title="Toggle in a form" height={360} />
+<ComponentPreview example="toggle/styles" story="components-toggle--styles" title="Toggle in each Style" />
+
+<ComponentPreview example="toggle/theme-contract" story="components-toggle--theme-contract" title="Nested Toggle themes and RTL" />
+
+## In a form
+
+<ComponentPreview example="toggle/in-form" story="components-toggle--in-form" title="Toggle in a form" />
 
 - <StorybookLink story="components-toggle--playground">Toggle in Storybook</StorybookLink>
 - [WAI-ARIA APG Button, toggle button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)

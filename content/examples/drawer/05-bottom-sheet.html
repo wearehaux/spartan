@@ -1,0 +1,20 @@
+<!-- demo
+tap sp-drawer > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer sp-checkbox
+beat 2
+tap sp-drawer sp-checkbox:nth-of-type(2)
+beat 2
+tap sp-drawer sp-button[data-sp-drawer-close]
+beat 2
+-->
+<sp-drawer side="bottom">
+  <sp-button slot="trigger" variant="secondary">Filters</sp-button>
+  <span slot="title">Filter projects</span>
+  <span slot="description">Drag the grip down to dismiss.</span>
+  <div slot="body" style="display:grid;gap:12px">
+    <sp-checkbox label="Active" checked></sp-checkbox>
+    <sp-checkbox label="Archived"></sp-checkbox>
+    <sp-checkbox label="Shared with me"></sp-checkbox>
+  </div>
+  <sp-button slot="footer" data-sp-drawer-close>Apply filters</sp-button>
+</sp-drawer>

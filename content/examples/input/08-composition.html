@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-input:nth-of-type(1) sp-icon-button >>> button
+beat 1
+type sp-input:nth-of-type(1) >>> input :: invoices
+beat 3
+-->
+<sp-input label="Search" description="A named action remains independently focusable" value="quarterly report">
+  <svg slot="start" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5" /></svg>
+  <sp-icon-button slot="end" size="xs" variant="ghost" label="Clear search" onclick="const field = this.closest('sp-input'); field.value = ''; field.focus()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></sp-icon-button>
+</sp-input>
+<sp-input invalid>
+  <span slot="label">Slotted label</span>
+  <span slot="description">Rich supporting content belongs in its slot.</span>
+  <span slot="error">Inline error remains linked to the control.</span>
+</sp-input>

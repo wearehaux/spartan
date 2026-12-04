@@ -1,0 +1,24 @@
+<!-- layout: column -->
+<!-- demo
+tap section > sp-tabs:nth-of-type(2) >>> ui-tabs-tab[value=password] button
+beat 2
+tap section div sp-tabs >>> ui-tabs-tab[value=notifications] button
+beat 2
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;padding:24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-tabs label="Underline" value="account">
+    <sp-tab value="account" label="Account">Manage your profile.</sp-tab>
+    <sp-tab value="password" label="Password">Choose a new password.</sp-tab>
+  </sp-tabs>
+  <sp-tabs label="Pill" variant="pill" value="account">
+    <sp-tab value="account" label="Account">Manage your profile.</sp-tab>
+    <sp-tab value="password" label="Password">Choose a new password.</sp-tab>
+  </sp-tabs>
+  <div dir="ltr" data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" data-sp-mode-color-scheme="Light" data-sp-mode-contrast="Normal" style="padding:16px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+    <sp-tabs label="Nested" variant="pill" value="account">
+      <sp-tab value="account" label="Account">Manage your profile.</sp-tab>
+      <sp-tab value="notifications" label="Notifications">Pick which updates reach your inbox.</sp-tab>
+    </sp-tabs>
+  </div>
+</section>

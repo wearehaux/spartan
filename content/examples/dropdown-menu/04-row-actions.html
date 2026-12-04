@@ -1,0 +1,19 @@
+<!-- demo
+tap sp-dropdown-menu > sp-button >>> [part=button]
+until sp-dropdown-menu >>> [value=delete]
+beat 1
+point sp-dropdown-menu >>> [value=delete]
+beat 3
+tap sp-dropdown-menu >>> [value=duplicate]
+beat 2
+-->
+<sp-dropdown-menu side="bottom" align="end" label="Actions for Aurora redesign">
+  <sp-button variant="secondary" size="sm">Actions</sp-button>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-item value="open">Open</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="rename">Rename</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="duplicate">Duplicate</sp-dropdown-menu-item>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-item value="delete" variant="destructive">Delete project</sp-dropdown-menu-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

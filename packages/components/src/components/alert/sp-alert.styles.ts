@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // Color roles per tone, then per variant (same pattern as Badge):
 //   soft    : the tone's surface with its text role, border drawn transparent
@@ -9,6 +10,10 @@ import { css } from 'lit';
 // Every variant keeps a 1px border (transparent when it is not drawn), so the three measure the same.
 // Radius, padding, gap and the dismiss control are Component tokens. Type is the type roles. All layout
 // uses logical properties, so an inherited or nested `dir` mirrors the icon, text and dismiss button.
+// Motion: the component marks an alert added or reopened after page load with `data-entering`, and it fades
+// in and settles down by the Density space-1 step over the Motion base duration on the emphasized curve.
+// The hidden state lives only in the keyframe, so the alert is visible if the animation never runs. Reduced
+// motion swaps in a fade without the movement. The dismiss control changes color over the instant duration.
 export const alertStyles = css`
   :host {
     --_strong: var(--sp-color-foreground-default);
@@ -16,6 +21,9 @@ export const alertStyles = css`
     --_surface: var(--sp-color-surface-muted);
     --_text: var(--sp-color-foreground-default);
     --_line: var(--sp-color-border-strong);
+    --_enter-duration: ${motionDuration('base')};
+    --_ease-enter: ${motionEasing('emphasized')};
+    --_enter-offset: calc(-1 * var(--sp-density-space-1));
 
     display: block;
     min-inline-size: 0;
@@ -221,6 +229,26 @@ export const alertStyles = css`
   .dismiss:focus-visible {
     outline: var(--sp-alert-dismiss-focus-width) solid var(--_focus);
     outline-offset: var(--sp-alert-dismiss-focus-offset);
+  }
+
+  .dismiss {
+    transition: background-color ${motionDuration('instant')} ${motionEasing('standard')};
+  }
+
+  .base[data-entering] {
+    animation: alert-enter var(--_enter-duration) var(--_ease-enter) backwards;
+  }
+
+  @keyframes alert-enter {
+    from { opacity: 0; translate: 0 var(--_enter-offset); }
+  }
+
+  @keyframes alert-fade {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .base[data-entering] { animation-name: alert-fade; }
   }
 
   @media (forced-colors: active) {

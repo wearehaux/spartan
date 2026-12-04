@@ -104,7 +104,8 @@ export const WithLabelAndValue: Story = {
     await waitFor(() => expect(roots[1].getAttribute('aria-valuetext')).toBe('18 of 25 seats'));
     // A value inside a custom range sits proportionally: 720 of 300..850 is about 76%.
     await waitFor(() => expect(roots[2].getAttribute('aria-valuetext')).toBe('720'));
-    await expect(Math.abs(part(hosts[2], 'ui-meter-indicator').getBoundingClientRect().width / part(hosts[2], 'ui-meter-track').getBoundingClientRect().width - (720 - 300) / 550)).toBeLessThan(0.01);
+    // The fill spans the track and slides with translate, so measure the part inside the track.
+    await waitFor(() => { const t = part(hosts[2], 'ui-meter-track').getBoundingClientRect(); expect(Math.abs((part(hosts[2], 'ui-meter-indicator').getBoundingClientRect().right - t.left) / t.width - (720 - 300) / 550)).toBeLessThan(0.01); });
     await waitFor(() => expect(roots[3].getAttribute('aria-valuetext')).toBe('750 of 1000 requests, 75%'));
     await expect(roots[3]).toHaveAccessibleDescription('750 of 1,000 requests this month');
     await expect(roots[4].getAttribute('aria-valuetext')).toMatch(/^40\s?%$/);
@@ -160,9 +161,10 @@ export const RTL: Story = {
   render: () => html`<div dir="rtl" style=${stack}><sp-meter label="التخزين" value="30" show-value></sp-meter></div>`,
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector<SpMeter>('sp-meter')!; await ready(host);
-    const track = part(host, 'ui-meter-track').getBoundingClientRect(), bar = part(host, 'ui-meter-indicator').getBoundingClientRect();
-    await expect(Math.abs(bar.right - track.right)).toBeLessThan(1);
-    await expect(Math.abs(bar.width / track.width - 0.3)).toBeLessThan(0.01);
+    // In right-to-left the fill slides in from the right edge; the part inside the track starts there.
+    const track = part(host, 'ui-meter-track').getBoundingClientRect();
+    await waitFor(() => expect(Math.abs((track.right - part(host, 'ui-meter-indicator').getBoundingClientRect().left) / track.width - 0.3)).toBeLessThan(0.01));
+    await expect(Math.abs(Math.min(part(host, 'ui-meter-indicator').getBoundingClientRect().right, track.right) - track.right)).toBeLessThan(1);
   },
 };
 export const NarrowViewport: Story = {

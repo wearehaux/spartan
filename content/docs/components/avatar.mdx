@@ -5,7 +5,7 @@ description: A static identity avatar with an image, initials, slot or glyph fal
 
 `sp-avatar` shows who or what something is. The fallback chain is: image, then initials derived from `name`, then the default slot, then a generic person glyph. A failed or pending image never leaves the box empty. It is not interactive: wrap it in your own button or link when it needs to act.
 
-<StorybookEmbed story="components-avatar--playground" title="Avatar playground" height={320} />
+<ComponentPreview component="avatar" story="components-avatar--playground" />
 
 ## Usage
 
@@ -51,7 +51,7 @@ The sizes `sm`, `md`, `lg` and `xl` map to 32, 40, 48 and 64 px from the Compone
 
 Parts: `root`, `frame`, `fallback`, `initials`, `icon`, `image` and `status`. When the image fails, the fallback (initials, slot or glyph) is shown.
 
-<StorybookEmbed story="components-avatar--image-error-falls-back-to-initials" title="Avatar image error fallback" height={320} />
+<ComponentPreview example="avatar/image-error" story="components-avatar--image-error-falls-back-to-initials" title="Image error fallback" description="A failed image falls back to the initials, or to the generic glyph when there is no name." />
 
 ## Accessibility
 
@@ -63,6 +63,8 @@ Avatar is not focusable and has no keyboard behavior. Put it inside a button or 
 
 Sizes come from the Component tokens, so Relaxed and Compact density change them. The circle shape is a pill. The square shape takes the Style field radius, capped at a quarter of the avatar size. The fallback surface and status colors (success, warning, danger) come from semantic roles, so color scheme and contrast apply, the status dot sits at the logical end corner, and a forced-colors mode swaps in system colors.
 
-<StorybookEmbed story="components-avatar--status" title="Avatar status dots" height={320} />
+<ComponentPreview example="avatar/status" story="components-avatar--status" title="Status dots" />
+
+<ComponentPreview example="avatar/styles" story="components-avatar--styles" title="Avatar in each style" />
 
 - <StorybookLink story="components-avatar--playground">Avatar in Storybook</StorybookLink>

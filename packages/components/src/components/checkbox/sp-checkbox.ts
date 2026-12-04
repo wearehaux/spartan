@@ -13,8 +13,9 @@ export class SpCheckbox extends BinarySelectionControl {
   protected override renderControl(s: Parameters<BinarySelectionControl['renderControl']>[0]) {
     return html`<ui-checkbox class="control" part="input" .checked=${s.checked} ?disabled=${s.disabled} ?required=${s.required} aria-invalid=${s.invalid ? 'true' : nothing} @checkedchange=${s.onChange}></ui-checkbox>`;
   }
+  // The mark stays rendered while off, so checking it can transition in instead of appearing from display none.
   protected override renderIndicator() {
-    return html`<span class="mark" part="indicator" ?data-mixed=${this.indeterminate} ?hidden=${!this.checked && !this.indeterminate}></span>`;
+    return html`<span class="mark" part="indicator" ?data-mixed=${this.indeterminate} ?data-off=${!this.checked && !this.indeterminate}></span>`;
   }
 }
 declare global { interface HTMLElementTagNameMap { 'sp-checkbox': SpCheckbox; } }

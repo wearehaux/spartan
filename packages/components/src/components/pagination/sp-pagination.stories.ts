@@ -425,7 +425,8 @@ export const ThemeContract: Story = {
     const [full, compact, disabled, nested] = [...canvasElement.querySelectorAll<SpPagination>('sp-pagination')];
     for (const host of [full, compact, disabled, nested]) await ready(host);
     // The current page is a filled, bordered control in every Style, scheme and contrast.
-    for (const host of [full, nested]) await expect(getComputedStyle(parts(host).current!).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    // The fill eases in over the instant duration when ui-sdk marks the current page, so wait for it.
+    for (const host of [full, nested]) await waitFor(() => expect(getComputedStyle(parts(host).current!).backgroundColor).not.toBe('rgba(0, 0, 0, 0)'));
     await expect(parseFloat(getComputedStyle(parts(full).current!).borderTopLeftRadius)).toBeGreaterThan(12);
     await expect(parseFloat(getComputedStyle(parts(nested).current!).borderTopLeftRadius)).toBe(0);
     await expect(parts(nested).current!.getBoundingClientRect().height).toBeGreaterThan(parts(full).current!.getBoundingClientRect().height);

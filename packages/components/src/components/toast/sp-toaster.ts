@@ -137,6 +137,11 @@ export class SpToaster extends LitElement {
     return this.toaster ?? sharedToast;
   }
 
+  /** The queue this region shows: `toaster` when set, otherwise the shared `toast`. Read-only. */
+  get queue(): Toaster {
+    return this.#queue;
+  }
+
   /** Moves focus to the newest toast, or back to where it was. Returns false when there are no toasts. */
   focusToasts(): boolean {
     return (this.renderRoot.querySelector('ui-toast-region') as UiToastRegion | null)?.api?.focus() ?? false;
