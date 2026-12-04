@@ -48,10 +48,14 @@ test('Tab reaches the Browse button, and Enter and Space each open the system pi
   const page = await open(UPLOAD('multiple'));
   await page.locator('#before').focus(); await page.keyboard.press('Tab');
   assert.deepEqual(await focusLeaf(page), { tag: 'button', role: '', name: 'Browse files', id: '' });
-  for (const key of ['Enter', 'Space']) {
+  for (const [i, key] of ['Enter', 'Space'].entries()) {
     const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press(key)]);
     assert.equal(chooser.isMultiple(), true);
     await chooser.setFiles([payload(`${key}.txt`, 10, 'text/plain')]);
+    // Chromium ignores a second picker while the first is still closing, which a loaded machine shows: wait until the
+    // chosen file has reached the component, and focus is on Browse again, before the next key.
+    await page.waitForFunction(n => (document.getElementById('u') as any).value.length === n, i + 1);
+    await page.waitForFunction(() => document.getElementById('u')!.shadowRoot!.activeElement?.classList.contains('browse'));
   }
   await page.waitForFunction(() => (document.getElementById('u') as any).value.length === 2);
   assert.deepEqual(await names(page), ['Enter.txt:idle', 'Space.txt:idle']);

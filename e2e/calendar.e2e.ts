@@ -134,8 +134,9 @@ test('hover is instant, a picked day fills with the fast duration, and forced co
   const v = await day(p, '2026-10-16').evaluate(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
   assert.notEqual(v[0], v[1]);
   await p.setViewportSize({ width: 320, height: 640 });
-  // Let the resize lay out before measuring.
-  const fits = await p.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, { timeout: 2000 }).then(() => true, () => false);
+  // Let the resize lay out before measuring. It resolves as soon as it fits, so the long limit only matters on a loaded
+  // machine, where the browsers of the other test files compete for the same cores and a two-second window is too short.
+  const fits = await p.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, { timeout: 10000 }).then(() => true, () => false);
   assert.equal(fits, true, 'no horizontal scroll at 320 px');
   await p.close();
 });
