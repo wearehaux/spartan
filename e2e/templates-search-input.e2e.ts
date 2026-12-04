@@ -78,7 +78,8 @@ test('Enter searches the typed text with the filters; a suggestion runs the sear
   assert.equal(await input.inputValue(), 'quarterly planning');
   assert.match((await events(p))[1], /"query":"quarterly planning".*"source":"suggestion"/);
   await p.keyboard.press('Escape');
-  assert.equal(await p.locator('#s').evaluate(el => el.shadowRoot!.querySelector('.popup')!.matches(':popover-open')), false);
+  // The popup closes a moment after the key on a slower machine, so wait for it instead of reading it at once.
+  await p.waitForFunction(() => !document.getElementById('s')!.shadowRoot!.querySelector('.popup')!.matches(':popover-open'));
   await p.close();
 });
 
