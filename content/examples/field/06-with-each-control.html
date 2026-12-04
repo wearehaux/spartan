@@ -1,0 +1,30 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-field:nth-of-type(6) >>> .label
+beat 2
+-->
+<sp-field label="Full name" description="sp-input">
+  <sp-input name="name" autocomplete="name"></sp-input>
+</sp-field>
+<sp-field label="About" description="sp-textarea">
+  <sp-textarea name="about"></sp-textarea>
+</sp-field>
+<sp-field label="Timezone" description="sp-select">
+  <sp-select name="tz" placeholder="Choose a timezone">
+    <sp-select-item value="utc">UTC</sp-select-item>
+    <sp-select-item value="cet">Central European Time</sp-select-item>
+    <sp-select-item value="pt">Pacific Time</sp-select-item>
+  </sp-select>
+</sp-field>
+<sp-field label="Plan" description="sp-radio-group">
+  <sp-radio-group name="plan" value="pro">
+    <sp-radio-group-item value="free" label="Free"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro"></sp-radio-group-item>
+  </sp-radio-group>
+</sp-field>
+<sp-field label="Terms" description="sp-checkbox, named by the field label">
+  <sp-checkbox name="terms"></sp-checkbox>
+</sp-field>
+<sp-field label="Two-factor authentication" description="sp-switch in a horizontal field" orientation="horizontal">
+  <sp-switch name="2fa" checked></sp-switch>
+</sp-field>

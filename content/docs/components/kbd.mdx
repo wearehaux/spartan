@@ -1,0 +1,62 @@
+---
+title: Kbd
+description: A keyboard key cap or key combination with platform-aware modifier symbols and spoken key names.
+---
+
+`sp-kbd` shows a keyboard key or a key combination. It renders native `<kbd>` elements in its shadow root. It is not interactive and not focusable: it documents a shortcut, it does not register one.
+
+<ComponentPreview component="kbd" story="components-kbd--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/kbd';
+```
+
+```html
+<sp-kbd keys="mod+k"></sp-kbd>
+<sp-kbd keys="shift+enter" size="sm" platform="other"></sp-kbd>
+<sp-kbd keys="mod++"></sp-kbd>
+<sp-kbd>F5</sp-kbd>
+```
+
+`keys` is a combination joined with `+`, for example `mod+shift+k`. Each key renders as its own cap inside a wrapping `<kbd>`, which is how HTML marks up a combination. To show a literal plus, write `mod++` or the word `plus`.
+
+Named keys (case-insensitive): `mod`, `cmd`, `meta`, `ctrl`, `alt`, `option`, `shift`, `enter`, `return`, `esc`, `escape`, `tab`, `backspace`, `delete`, `space`, `up`, `down`, `left`, `right`. `mod` is Command on Apple platforms and Ctrl elsewhere; `cmd` and `meta` are Command on Apple platforms and Win elsewhere. Any other key is shown as typed, with a single letter uppercased.
+
+Without `keys`, the default slot holds one custom key. The component does not translate or validate the slotted text.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `keys` | `keys` | `''` | Combination such as `mod+k`; empty renders the default slot as one key; reflected |
+| `size` | `size` | `md` | `sm` is 20 px high, `md` is 24 px; reflected |
+| `platform` | `platform` | `auto` | `auto` detects the platform in the browser; `apple` or `other` forces the symbols; reflected |
+
+`auto` reads the platform lazily in the browser (macOS, iOS and iPadOS count as Apple). Where no `navigator` exists, such as server rendering, it falls back to the non-Apple symbols. The component has no events or methods.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | A single custom key, used when `keys` is empty |
+
+Parts: `group` (the wrapping `<kbd>` of a `keys` combination) and `key` (each key cap).
+
+<ComponentPreview example="kbd/platforms" story="components-kbd--platforms" />
+
+## Accessibility
+
+With `keys`, each cap shows a glyph that is hidden from assistive technology plus visually hidden text, and a hidden "plus" sits between caps, so a screen reader announces "Command plus K" rather than a bare symbol. In the slot form, a symbol has no spoken name unless you slot visually hidden text alongside it; the component does not add one.
+
+Kbd takes no focus and handles no keys. It does not bind the shortcut it displays.
+
+## Theme ownership
+
+Height, type, padding and corner radius come from the Density and Style collections, so the toolbar changes them. The cap radius follows the Selection style radius, capped to half the cap height. Color scheme, contrast and hue apply through generated tokens, and layout follows the inherited `dir`.
+
+<ComponentPreview example="kbd/styles" story="components-kbd--theme-contract" title="Kbd in each style" />
+
+- <StorybookLink story="components-kbd--playground">Kbd in Storybook</StorybookLink>

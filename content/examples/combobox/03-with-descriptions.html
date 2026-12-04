@@ -1,0 +1,19 @@
+<!-- layout: column -->
+<!-- demo
+type sp-combobox >>> input :: hgrant
+until sp-combobox >>> ui-combobox-item[value=hollis]
+beat 1
+tap sp-combobox >>> ui-combobox-item[value=hollis]
+beat 3
+-->
+<sp-combobox label="Assignee" placeholder="Search people" description="Try hgrant: keywords match without showing" clearable>
+  <sp-combobox-group label="Engineering">
+    <sp-combobox-item value="hollis" description="Owner" keywords="hgrant"><span slot="start" aria-hidden="true">●</span>Hollis Grant</sp-combobox-item>
+    <sp-combobox-item value="ines" description="Admin">Inès Moreau</sp-combobox-item>
+  </sp-combobox-group>
+  <sp-combobox-separator></sp-combobox-separator>
+  <sp-combobox-group label="Design">
+    <sp-combobox-item value="kofi" description="Member"><span slot="start" aria-hidden="true">●</span>Kofi Mensah</sp-combobox-item>
+    <sp-combobox-item value="wren" description="Guest" disabled>Wren Takahashi</sp-combobox-item>
+  </sp-combobox-group>
+</sp-combobox>

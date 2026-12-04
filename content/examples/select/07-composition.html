@@ -1,0 +1,24 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-select >>> [part=trigger]
+until sp-select >>> ui-select-item[value=office]
+beat 1
+tap sp-select >>> ui-select-item[value=office]
+beat 3
+-->
+<sp-select clearable>
+  <span slot="label">Delivery location</span>
+  <span slot="description">Choose where to receive your package</span>
+  <sp-select-group>
+    <sp-select-label>Saved places</sp-select-label>
+    <sp-select-item value="home" description="Your saved address"><span slot="start">⌂</span>Home</sp-select-item>
+    <sp-select-item value="office">
+      Office
+      <span slot="description">Weekdays only</span>
+    </sp-select-item>
+  </sp-select-group>
+  <sp-select-separator></sp-select-separator>
+  <sp-select-group label="Other">
+    <sp-select-item value="collection">Collection point</sp-select-item>
+  </sp-select-group>
+</sp-select>

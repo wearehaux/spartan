@@ -1,0 +1,116 @@
+---
+title: Accordion
+description: A vertical stack of headings that show or hide sections, with single or multiple mode, three variants and cancelable change events.
+---
+
+`sp-accordion` is a stack of headings that each show or hide a section of content. The whole ui-sdk accordion tree renders in the element's shadow root. Items come from the `items` property or from child `sp-accordion-item` carriers, and rich content is projected through named slots.
+
+<ComponentPreview component="accordion" story="components-accordion--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/accordion';
+```
+
+```html
+<sp-accordion type="single" variant="bordered" heading-level="3">
+  <sp-accordion-item id="shipping" heading="Shipping options" default-open>
+    Standard and express.
+  </sp-accordion-item>
+  <sp-accordion-item id="returns" heading="Return policy">Return within 30 days.</sp-accordion-item>
+  <sp-accordion-item id="vip" heading="Premium support" disabled>Members only.</sp-accordion-item>
+</sp-accordion>
+```
+
+The trigger text attribute is `heading`, not `title`, because a `title` attribute would show a native tooltip over the whole panel. A carrier gets an automatic id if you give none, and the accordion sets its `slot` attribute, so do not set it. The carrier's children are the panel content.
+
+With data, pass `items` of `{ id, title, disabled, defaultOpen, content }`:
+
+```js
+accordion.items = [
+  { id: 'a', title: 'First', content: 'Panel text' },
+  { id: 'b', title: 'Second', defaultOpen: true, content: 'More text' },
+];
+accordion.addEventListener('sp-change', event => {
+  console.log(event.detail.value, event.detail.id, event.detail.open);
+});
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `type` | `type` | `single` | `single` keeps one item open; `multiple` opens items independently; reflected |
+| `value` | `value` | `[]` | IDs of the open items; comma separated as an attribute; setting it fires no event |
+| `collapsible` | `collapsible` | `true` | In `single` mode, whether the open item can close; write `collapsible="false"` to keep one open; reflected |
+| `disabled` | `disabled` | `false` | Prevents every item from opening or closing; triggers stay focusable; reflected |
+| `variant` | `variant` | `flush` | `separated` own surface per item, `bordered` one outlined group, `flush` only dividers; reflected |
+| `headingLevel` | `heading-level` | `3` | Heading level, 1 to 6, that wraps each trigger |
+| `hiddenUntilFound` | `hidden-until-found` | `false` | Lets the browser's find in page match and open closed panels |
+| `items` | none | `[]` | Item data; when empty, child carriers are used; property only |
+
+`sp-accordion-item` attributes: `heading` (trigger text), `disabled` (cannot open or close, trigger stays focusable) and `default-open` (starts open when the accordion has no `value` of its own). Default-open is applied once. In `single` mode only the first default-open item opens.
+
+Methods: `open(id)`, `close(id)`, `toggle(id)`, `openAll()` (only in `multiple` mode), `closeAll()` and `focusItem(id)`. `open`, `close`, `toggle`, `openAll` and `closeAll` return a boolean, fire `sp-change`, and return `false` before ui-sdk has loaded.
+
+Events:
+
+| Event | When | Detail |
+| --- | --- | --- |
+| `sp-change` | Before the open items change, from a press, find in page or an imperative call; bubbles, composed, cancelable | `{ value, id, open, reason }`; `id` and `open` are `null` when several items changed, for example `closeAll()` |
+| `sp-open-complete` | After an item's panel finishes opening or closing; bubbles, composed | `{ id, open }` |
+
+Call `preventDefault()` on `sp-change` to cancel. Setting `value` fires nothing. Panels stay mounted while closed, so slotted content keeps its state.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `trigger-<id>` | Rich trigger content for the item with that id; replaces its title |
+| `panel-<id>` | Panel content for that id; a child `sp-accordion-item` is assigned here automatically |
+
+Parts: `base`, `accordion` (groups the items and carries the border of the bordered variant), `item`, `heading`, `trigger`, `title`, `chevron`, `panel` (animates its height) and `content` (the padded wrapper).
+
+### Variants
+
+`separated` gives each item its own surface, `bordered` outlines one group, and `flush` draws only dividers.
+
+<ComponentPreview example="accordion/variants" story="components-accordion--variants" />
+
+### Multiple
+
+`type="multiple"` opens items independently.
+
+<ComponentPreview example="accordion/multiple" story="components-accordion--multiple" />
+
+### Disabled items
+
+A disabled item cannot open or close, and its trigger stays focusable so people can discover it. `disabled` on the accordion does the same for every item.
+
+<ComponentPreview example="accordion/disabled-items" story="components-accordion--disabled-items" />
+
+## Accessibility and keyboard
+
+Each trigger is a button inside a heading of the chosen level. Pick a `heading-level` that fits the surrounding document.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Move between triggers, disabled ones included so they can be discovered |
+| Enter, Space | Toggle the focused item |
+| Arrow Down, Arrow Up | Move focus to the next or previous trigger; Arrow Down on the last wraps to the first |
+| Home, End | Focus the first or last trigger |
+
+Keys typed inside panels and nested accordions are ignored by this handler. Modified keys (Alt, Ctrl, Meta, Shift) are not handled. Panels animate their height and respect `prefers-reduced-motion`.
+
+## Theme ownership
+
+The surface radius follows the active Style. The variant sets the grouping: separated surfaces, one bordered group or flush dividers. Density, color scheme, contrast, hue and the inherited `dir` apply through generated tokens.
+
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the accordion for its subtree:
+
+<ComponentPreview example="accordion/themes" story="components-accordion--theme-contract" title="Nested themes and RTL" />
+
+- <StorybookLink story="components-accordion--playground">Accordion in Storybook</StorybookLink>
+- [WAI-ARIA APG Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)

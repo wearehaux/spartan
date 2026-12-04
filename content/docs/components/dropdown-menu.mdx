@@ -1,11 +1,11 @@
 ---
 title: Dropdown Menu
-description: Composable action menus with nested submenus and checkbox or radio choices.
+description: Composable action menus with nested submenus and checkbox or radio choices, from child elements or data, built on ui-sdk Menu.
 ---
 
-Dropdown Menu presents actions and local preferences. Use Select for a submitted form value. Keyboard focus moves through menu items, including disabled items so their names remain discoverable. Disabled items cannot activate.
+Dropdown Menu presents actions and local preferences. Use Select for a submitted form value. The whole ui-sdk menu tree, including the popup, every row, groups and nested submenus, renders in the `sp-dropdown-menu` shadow root, so ui-sdk owns the top layer, placement, arrow keys, typeahead, submenu hover intent, dismissal and focus. Describe the rows with the `items` property or with child elements that only describe them and draw nothing. Keyboard focus moves through menu items, including disabled items so their names remain discoverable. Disabled items cannot activate.
 
-<StorybookEmbed story="components-dropdown-menu--playground" title="Dropdown Menu playground" height={400} />
+<ComponentPreview component="dropdown-menu" story="components-dropdown-menu--playground" />
 
 Design reference: [Dropdown Menu master](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=34-54).
 
@@ -36,7 +36,48 @@ import '@spartan/components/tokens.css';
 </sp-dropdown-menu>
 ```
 
-Root and Sub require direct trigger/content children. Content accepts reusable items, groups, labels, separators and nested Sub compositions in its default slot. Optional `header` and `footer` slots contain noninteractive context. Do not place unrelated inputs, buttons or links inside a menu item or these contextual slots. Use the item’s `sp-select` handler to perform an action. A shortcut is a visual hint and does not install a global keyboard binding.
+The first child that is not a menu part is the trigger. It is slotted, so it stays your element: usually `sp-dropdown-menu-trigger`, an `sp-button` or a native `button`. Any button works because the menu finds the real control inside it. `sp-dropdown-menu-content` is a direct child that carries the rows, and a Sub needs a direct `sp-dropdown-menu-sub-trigger` and `sp-dropdown-menu-sub-content`. Content accepts items, checkbox and radio items, groups, labels, separators and nested Sub compositions in its default slot. Optional `header` and `footer` slots contain noninteractive context. Do not place unrelated inputs, buttons or links inside a menu item or these contextual slots. Use the `sp-select` event to perform an action. A shortcut is a visual hint and does not install a global keyboard binding.
+
+### Carriers and the hidden rule
+
+Everything inside the menu except the trigger is a carrier: `sp-dropdown-menu-content`, `-item`, `-checkbox-item`, `-radio-group`, `-radio-item`, `-group`, `-label`, `-separator`, `-shortcut`, `-sub`, `-sub-trigger` and `-sub-content`. They keep their tags and attributes and are always `display: none`. The menu reads their attributes and content, watches them for changes, and draws the rows itself. Setting a property such as `checked`, `disabled` or `value` on a carrier writes its attribute, so the menu updates.
+
+A carrier with the `hidden` or `inert` attribute, or inside one, is left out of the menu. A hidden content carrier gives an empty menu, and a hidden group removes all its rows. CSS hiding is not detected: a carrier is always hidden, so only the attribute says whether it takes part. Remove the element or set the attribute.
+
+Rows are real elements only in the shadow root. Never click or measure a carrier; reach a row with `host.shadowRoot.querySelector('[value="billing"]')` and the popup with `ui-menu-content`.
+
+### Menus from data
+
+Pass `items`, a typed tree, instead of child elements. It wins when both are present, and the menu then needs only a trigger.
+
+```js
+menu.items = [
+  { type: 'label', label: 'Account' },
+  { value: 'profile', label: 'Profile', shortcut: '⇧⌘P' },
+  { value: 'billing', label: 'Billing', description: 'Invoices and payment methods' },
+  { value: 'team', label: 'Team', disabled: true },
+  { type: 'separator' },
+  { type: 'checkbox', value: 'status', label: 'Status bar', checked: true, stayOpen: true },
+  { type: 'radio-group', label: 'Position', value: 'bottom', items: [
+    { value: 'top', label: 'Top', stayOpen: true },
+    { value: 'bottom', label: 'Bottom', stayOpen: true },
+  ] },
+  { type: 'submenu', label: 'Invite users', items: ['Email', 'Message'] },
+  { value: 'delete', label: 'Delete account', variant: 'destructive' },
+];
+```
+
+An entry is a plain string (an action whose label and value match), an item `{ value, label, description, disabled, variant, inset, stayOpen, shortcut, icon }`, a `checkbox` (`checked`, `indeterminate`), a `radio-group` (`value`, `items`), a `group`, a `label`, a `separator` or a `submenu` (`size`, `items`). An item without a `value` reports its `label`. A person's changes to checkboxes and radio groups are kept in the menu, not written back into your array, and assigning a new `items` array resets them. Assign a new array to change the menu; changing an entry in place is not observed. `icon` takes a node or a Lit template.
+
+<StorybookEmbed story="components-dropdown-menu--data-driven" title="Dropdown Menu from data" height={440} />
+
+### Rows with a description, a header and a footer
+
+Rows can carry a `description` and a shortcut. The `header` and `footer` slots hold noninteractive context around the rows.
+
+<ComponentPreview example="dropdown-menu/header-and-footer" story="components-dropdown-menu--reference-composition" />
+
+<ComponentPreview example="dropdown-menu/descriptions" story="components-dropdown-menu--descriptions" />
 
 ## Checkbox and radio choices
 
@@ -50,7 +91,9 @@ Root and Sub require direct trigger/content children. Content accepts reusable i
 </sp-dropdown-menu-radio-group>
 ```
 
-Checkbox `checked` and `indeterminate` are current state, without form submission/reset semantics. Activating a mixed item sets checked true and clears mixed. Radio Group owns the current `value`; use nonempty unique radio values within a group. Programmatic state changes are silent. `stay-open` keeps the popup open after a successful action; default activation closes the complete menu chain.
+<ComponentPreview example="dropdown-menu/choices" story="components-dropdown-menu--checkboxes" />
+
+Checkbox `checked` and `indeterminate` are current state, without form submission/reset semantics. Activating a mixed item sets checked true and clears mixed. Radio Group owns the current `value`; use nonempty unique radio values within a group, because only the first row with a repeated value is checked. A radio item outside a radio group acts as a plain item. Programmatic state changes are silent. `stay-open` keeps the popup open after a successful action; default activation closes the complete menu chain.
 
 ## Submenus
 
@@ -64,49 +107,158 @@ Checkbox `checked` and `indeterminate` are current state, without form submissio
 </sp-dropdown-menu-sub>
 ```
 
-Submenus open with click, Enter, Space, the forward arrow or a short pointer hover. Backward arrow and Escape close only the current submenu and focus its trigger. Directional keys and chevrons mirror under RTL. Submenu content inherits the theme at its own DOM location; content is not reparented to the document body.
+<ComponentPreview example="dropdown-menu/submenus" story="components-dropdown-menu--submenus" />
+
+Submenus open with click, Enter, Space, the forward arrow, or hover intent: the pointer rests on the row for ui-sdk's default delay of 100 ms. Backward arrow and Escape close only the current submenu and focus its trigger. Directional keys and chevrons mirror under RTL. Submenus render in the same shadow root, so they inherit the theme from the menu rather than being reparented to the document body.
+
+`sp-dropdown-menu-sub` is a carrier, not a menu. It has `open` (the live state; setting it while its parent popup is open opens the submenu, and it fires no event), `disabled`, `trigger`, `content`, `show('first' \| 'last')`, `hide(restoreFocus = true)` and `closeAll(restoreFocus = true)`. A closed parent popup ignores `show()`. A disabled Sub stays named and discoverable but cannot open.
 
 ## Properties and methods
 
 | Owner | Properties / methods |
 | --- | --- |
-| Root / Sub | `open`, `disabled`, `show('first' \| 'last')`, `hide(restoreFocus = true)`, `closeAll(restoreFocus = true)` |
-| Trigger | Shared Button `size`, `variant`, `disabled`, `loading`, `start` / `end` slots. Native type is always button, never a submit/reset action. |
-| Content | `label`, `size="small\|base\|large"`, `side="bottom\|top"`, `align="start\|end"`, `.loop` default true |
+| Root | `open`, `disabled`, `items`, `size`, `side`, `align`, `label`, `loop`, `show('first' \| 'last')`, `hide(restoreFocus = true)`, `closeAll(restoreFocus = true)` |
+| Root, read only | `trigger` (the slotted trigger), `anchor` (the real control that takes focus), `content`, `activeItem`, `blocked`, `isPopupOpen(carrier)` |
+| Sub | `open`, `disabled`, `trigger`, `content`, `show('first' \| 'last')`, `hide(restoreFocus = true)`, `closeAll(restoreFocus = true)` |
+| Trigger (`sp-dropdown-menu-trigger`) | Shared Button `size`, `variant`, `disabled`, `loading`, `start` / `end` slots. Native type is always button, never a submit/reset action. |
+| Content | `label`, `size="small\|base\|large"`, `side="bottom\|top"`, `align="start\|end"`, `loop` (`loop="false"` stops arrows at the ends), `isOpen` |
 | Item / choices / Sub Trigger | `value`, `label`, `description`, `disabled`, `variant="default\|destructive"`, `inset`, `stay-open` |
 | Checkbox Item | `checked`, `indeterminate` |
-| Radio Group | `value`, `label` |
+| Radio Group | `value`, `label`, `items` |
 | Group | `label`, or a nested visible Label |
 
-Item slots: default label, `description`, decorative `start` icon and `shortcut`. Item parts: `content`, `label`, `description`, `indicator`. Content parts: `header`, `footer`. Trigger exposes the shared Button part `button`. Content host is the popup surface; consumer width overrides may use its public token locally.
+Root `size`, `side`, `align`, `label` and `loop` apply when no `sp-dropdown-menu-content` sets its own, which is also how an `items` menu is sized and placed. `size` is `small`, `base` or `large`. `label` is the popup's accessible name and falls back to the trigger text. `loop` is a property only, `true` by default.
+
+`show()` opens the menu and focuses the first or last row, like a key press on the trigger. `show()`, `hide()`, `closeAll()` and setting `open` fire no event. They do nothing while the menu is blocked: disabled, or with a trigger that is disabled, `aria-disabled` or loading. `activeItem` is the carrier of the row that holds focus, or `null` for `items` data or when none does. An item carrier's `click()` activates it as a press would, and does nothing while the menu is closed or the row is disabled.
+
+Item slots: default label, `description`, decorative `start` icon and `shortcut`. The `label` attribute is the accessible name and typeahead text; the element's own content is what shows when it has any. `start`, `description`, `shortcut`, `sp-dropdown-menu-shortcut` and the `header` and `footer` slots are cloned into the row when the menu is read. They are snapshots, so listeners on the originals are lost and later edits are picked up by re-reading. Header and footer take any element, and a `span`, `div` or `p` there is unwrapped.
+
+Parts on `sp-dropdown-menu`: `trigger` (the wrapper and anchor), `content` (the popup surface), `submenu`, `header`, `footer`, `item`, `content-area` (a row's text block), `label` (a row label or group heading), `description`, `shortcut`, `indicator` (check or chevron), `group` and `separator`. `sp-dropdown-menu-trigger` exposes the shared Button part `button`. Override the width steps with `--sp-dropdown-menu-width-small`, `-base` and `-large` on the menu.
+
+## Sizes and states
+
+`size` sets the popup width: 240, 280 or 320px.
+
+<ComponentPreview example="dropdown-menu/sizes" story="components-dropdown-menu--sizes" />
+
+A disabled menu cannot open. Inside a menu, a disabled item stays discoverable but cannot activate, a destructive item uses the Danger roles, and checkbox rows show checked and mixed state.
+
+<ComponentPreview example="dropdown-menu/states" story="components-dropdown-menu--states" />
 
 ## Events
 
 | Event | Behavior |
 | --- | --- |
-| `sp-select` | Bubbles/composes from an item before activation; cancelable. Detail `{ value, originalEvent }`. Canceling keeps state and popup unchanged. |
-| `sp-change` | Bubbles/composes after a user checkbox or radio change. Checkbox detail `{ checked }`; Radio Group detail `{ value }`. No event when an already selected radio is activated. |
+| `sp-open-change` | Fires on the menu before a person's action opens or closes it; bubbles, composed, cancelable. Detail `{ open, reason, event }`. Canceling keeps the current state. Submenus fire nothing. |
+| `sp-select` | Bubbles/composes from a row before activation; cancelable. Detail `{ value, originalEvent }`. Canceling keeps state and popup unchanged. Fires on the item element, or on the menu for `items` data. |
+| `sp-change` | Bubbles/composes after a user checkbox or radio change; not cancelable. Checkbox detail `{ checked }`; Radio Group detail `{ value }`. No event when an already selected radio is activated. |
 
-The original click can also be canceled. Keyboard activation uses the same item click path. Programmatic `open`, `value` and `checked` updates do not emit user selection/change events.
+`reason` in `sp-open-change` says what asked: `trigger-press`, `item-press`, `escape-key`, `outside-press`, `focus-out`, `tab`, `back`, `shortcut` and other values ui-sdk reports. `event` is the DOM event behind it when there is one. A listener that calls `preventDefault()` keeps the menu as it is.
+
+An item that has no `value` attribute reports an empty string in `sp-select`, so give each action a `value`. Checkbox and radio rows fire `sp-select` first, and canceling it also prevents `sp-change` and the state change. A sub trigger fires neither.
+
+The original click can also be canceled. Menus open on pointer press, so the menu holds the open back until the trigger's click arrives: a listener on the trigger that cancels the click keeps the menu closed, and `sp-open-change` with the reason `trigger-press` fires then. Keyboard activation uses the same item click path. Programmatic `open`, `value` and `checked` updates do not emit user selection or change events.
 
 ## Keyboard and focus
 
 - Native trigger: Enter/Space opens first item; Arrow Down opens first and Arrow Up opens last.
 - Menu: Arrow Down/Up move with wrapping by default, Home/End move to edges, printable prefix and repeated-character typeahead search labels.
 - Enter/Space activates. Escape closes the current popup and returns focus to its trigger.
-- Tab/Shift+Tab closes the complete chain and continues from the root trigger’s place in page order.
+- Tab/Shift+Tab closes the complete chain and continues from the trigger's place in page order.
 - Outside pointer/focus closes without taking focus away from the destination. No modal focus trap or scroll lock.
 
-Native Popover manual mode puts content in the top layer, preserving CSS inheritance and escaping clipping. Content flips/clamps within the visual viewport, scrolls long lists natively and observes content/anchor resizing. Keyboard navigation reveals the focused item; manual scrolling does not snap back on rerenders. Hidden/inert items are excluded and removed active items repair focus. No motion is introduced.
+ui-sdk puts the menu in the top layer, preserving CSS inheritance and escaping clipping. The popup flips and clamps within the visual viewport, scrolls long lists natively and observes content and anchor resizing. Keyboard navigation reveals the focused item; manual scrolling does not snap back on rerenders. Hidden and inert items are excluded and a removed active row hands focus to the first row. No motion is introduced.
+
+Accessibility notes: the menu sets `aria-haspopup="menu"` and `aria-expanded` on the real control inside the trigger, and the popup is named by `label` or the trigger text. It does not set `aria-controls`, because a slotted trigger in the page cannot reference a popup inside the menu's shadow root. Assistive technology still finds the menu through the popup role and focus, but there is no explicit control-to-popup relationship. Rows are real elements only inside the shadow root, with `menuitem`, `menuitemcheckbox` and `menuitemradio` roles.
+
+## Recipes
+
+### Row actions with a destructive item
+
+A table row menu with common actions, a separator, and a destructive action last. Use a descriptive trigger name, give every action a `value`, and branch on it in one `sp-select` listener.
+
+```html
+<sp-dropdown-menu id="row-menu" side="bottom" align="end" label="Actions for Aurora redesign">
+  <sp-button variant="secondary" size="sm">Actions</sp-button>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-item value="open">Open</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="rename">Rename</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="duplicate">Duplicate</sp-dropdown-menu-item>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-item value="delete" variant="destructive">Delete project</sp-dropdown-menu-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>
+```
+
+```js
+document.querySelector('#row-menu').addEventListener('sp-select', event => {
+  switch (event.detail.value) {
+    case 'delete': return confirmDelete(); // open an alert dialog, never delete on the press alone
+    case 'rename': return startRename();
+    default: return runAction(event.detail.value);
+  }
+});
+```
+
+Destructive rows use the Danger roles and stay recognisable when highlighted. A destructive action that cannot be undone should open a confirmation [Dialog](/docs/components/dialog) rather than act on the press. For rows that come from a record, set `items` per row instead of writing child elements.
+
+<ComponentPreview example="dropdown-menu/row-actions" story="components-dropdown-menu--playground" />
+
+### View options that stay open
+
+Checkbox and radio rows with `stay-open` let a person change several preferences without reopening the menu. Listen for `sp-change` on the menu to persist each one.
+
+```html
+<sp-dropdown-menu id="view">
+  <sp-dropdown-menu-trigger>View</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-checkbox-item checked stay-open value="status">Status bar</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-radio-group label="Density" value="comfortable">
+      <sp-dropdown-menu-radio-item value="comfortable" stay-open>Comfortable</sp-dropdown-menu-radio-item>
+      <sp-dropdown-menu-radio-item value="compact" stay-open>Compact</sp-dropdown-menu-radio-item>
+    </sp-dropdown-menu-radio-group>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>
+```
+
+```js
+document.querySelector('#view').addEventListener('sp-change', event => savePreference(event.target.closest('sp-dropdown-menu-radio-group, sp-dropdown-menu-checkbox-item'), event.detail));
+```
+
+<ComponentPreview example="dropdown-menu/view-options" story="components-dropdown-menu--checkboxes" />
 
 ## Theme contract
 
 All five settings inherit: Style, scheme, contrast, density and Brand hue. Trigger uses Button. Popup uses Surface and Menu geometry. Rows preserve 32/28px minimum height, 6/4px vertical padding and 8/6px gaps in Relaxed/Compact, growing with text. Small typography is 14/20 or 13/18. Style owns surface radius 12/12/16/0 and item radius 4/8/12/0. System owns focused rows and checked text independently of Brand. Danger remains semantic; disabled wins. Forced colors use platform colors.
 
-`size` is popup width 240/280/320, independent of trigger size and density. Eighteen additive `dropdown-menu/*` definitions bring 766 to 784. They reuse shared family aliases plus explicit width and viewport anatomy. No previous token values, aliases, IDs or collection modes change. Source: `tokens/source.json`; rebuild with `pnpm tokens:build`.
+`size` is popup width 240/280/320, independent of trigger size and density, and the popup never grows past the viewport. Eighteen additive `dropdown-menu/*` definitions bring 766 to 784. They reuse shared family aliases plus explicit width and viewport anatomy. No previous token values, aliases, IDs or collection modes change. Source: `tokens/source.json`; rebuild with `pnpm tokens:build`.
+
+The same menu in each style:
+
+<ComponentPreview example="dropdown-menu/styles" story="components-dropdown-menu--styles" />
+
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the whole menu, popup included, for its subtree:
+
+<ComponentPreview example="dropdown-menu/themes" story="components-dropdown-menu--directions" title="Nested themes and RTL" />
+
+## Migrating from the earlier version
+
+The earlier menu was a set of shadow-rooted custom elements. Now `sp-dropdown-menu` draws the whole menu and the child elements are carriers. What changes for you:
+
+- **Parts moved to `sp-dropdown-menu`.** `sp-dropdown-menu-item::part(...)` and the content parts no longer match. Style `sp-dropdown-menu::part(item)`, `label`, `description`, `indicator`, `shortcut`, `header`, `footer`, `group`, `separator` and `submenu`. `content` is now the popup surface, and the old item part `content` (a row's text block) is `content-area`.
+- **`items` is new.** A typed tree replaces child elements when you build the menu from data. Events then fire on the menu.
+- **Child elements are carriers.** They are always hidden and draw nothing. Do not style, measure or click them. `SpDropdownMenuSub` is a carrier too and is no longer a subclass of `SpDropdownMenu`, so remove any `instanceof SpDropdownMenu` check that expected it. Its `open`, `disabled`, `show()`, `hide()` and `closeAll()` remain.
+- **The hidden rule is the attribute.** `hidden` or `inert` on a carrier or its ancestor removes it. CSS hiding is not detected.
+- **Rich content is cloned.** `start`, `description`, `shortcut`, `header` and `footer` content are snapshots, so listeners on them are lost.
+- **The trigger is any button.** The first non-menu child is slotted, and the menu sets `aria-haspopup` and `aria-expanded` on the real control. There is no `aria-controls`.
+- **`sp-open-change` is new.** It is cancelable, and carries the reason a person opened or closed the menu. Programmatic `open`, `show()` and `hide()` still fire nothing.
+- **`loop` moved to an attribute.** Use `loop="false"` on the content, or the `loop` property of the menu. The content `loop` property still reads and writes the attribute.
+- **Test hooks changed.** Rows are real elements only in the menu's shadow root, with roles `menuitem`, `menuitemcheckbox` and `menuitemradio`. Use `activeItem` to find the carrier of the focused row.
 
 ## References and verification boundaries
 
-Adapted from the [official shadcn Dropdown Menu anatomy](https://ui.shadcn.com/docs/components/base/dropdown-menu) and [APG menu keyboard pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/). This is owned Lit code with no React/Base UI/Radix runtime. Native parts replace `asChild`/portal primitives. Submenus share the same owned menu navigation/positioning implementation; Context Menu and Menubar remain separate families.
+Adapted from the [official shadcn Dropdown Menu anatomy](https://ui.shadcn.com/docs/components/base/dropdown-menu) and [APG menu keyboard pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/). This is owned Lit code on ui-sdk Menu with no React/Base UI/Radix runtime. Submenus share the same menu navigation and positioning; Context Menu and Menubar remain separate families.
 
 [Figma master 34:54](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=34-54) was inspected. Header/items/footer, widths and connected artwork inform the anatomy. The adopted Style elevation, Density typography and System states supersede older fixed shadows and row styling. Figma sync remains separate; HAUX-85 gates real production v2 token import. Browser automation does not replace real screen-reader, Safari/Firefox or touch/assistive-technology QA.
+
+- <StorybookLink story="components-dropdown-menu--playground">Dropdown Menu in Storybook</StorybookLink>

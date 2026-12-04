@@ -1,0 +1,200 @@
+---
+title: Pagination
+description: Page navigation for lists and tables on ui-sdk Pagination, with button or link pages, a cancelable change event, container-measured compact view, First and Last steps and localizable names.
+---
+
+`sp-pagination` moves between pages of a list. Give it the number of pages, or the number of items and a page size. The whole `ui-pagination` tree renders in the element's shadow root, so ui-sdk owns the navigation landmark, the list, `aria-current="page"`, the disabled ends and the page range with its gaps.
+
+It navigates; it does not fetch. Your code loads the page that was chosen and shows it. A rows-per-page control is not part of it and belongs to the future data table.
+
+<ComponentPreview component="pagination" story="components-pagination--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/pagination';
+```
+
+```html
+<sp-pagination label="Members" count="10" page="3"></sp-pagination>
+<sp-pagination label="Accounts" total="245" page-size="10" page="3" first-last></sp-pagination>
+```
+
+`count` is the number of pages and wins when both are set. With only `total`, the count is `total` divided by `page-size`, rounded up. The count is at least 1. A `page` outside the range reads as the nearest valid page, so a page past the end is the last page.
+
+```js
+pagination.addEventListener('sp-page-change', event => {
+  loadPage(event.detail.page);
+});
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `page` | `page` | `1` | The current page, from 1; reflected |
+| `count` | `count` | `undefined` | Number of pages; wins over `total`; reflected |
+| `total` | `total` | `undefined` | Number of items, to derive the count from `page-size`; reflected |
+| `pageSize` | `page-size` | `10` | Items per page, with `total`; reflected |
+| `siblings` | `siblings` | `1` | Pages shown on each side of the current one; reflected |
+| `boundaries` | `boundaries` | `1` | Pages always shown at each end; reflected |
+| `size` | `size` | `base` | `base` or `sm`, following the Button sizes; reflected |
+| `variant` | `variant` | `auto` | `auto` collapses to "Page 3 of 20" when the list does not fit; `full` and `compact` force a layout; reflected |
+| `disabled` | `disabled` | `false` | Every page and step does nothing, as while results load; reflected |
+| `firstLast` | `first-last` | `false` | Adds First and Last steps, always icon only; reflected |
+| `stepLabels` | `step-labels` | `false` | Shows the Previous and Next text beside the arrow; reflected |
+| `hrefTemplate` | `href-template` | `undefined` | A URL pattern with `{page}`, such as `?page={page}`; renders links |
+| `href` | none | `undefined` | A function from page to URL; renders links; wins over `href-template`; property only |
+
+Accessible names are properties, so they can be localized: `label` (`Pagination`), `previous-label` (`Previous page`), `next-label` (`Next page`), `first-label` (`First page`), `last-label` (`Last page`) and `status-label` (`Page {page} of {count}`, with `{page}` and `{count}` replaced).
+
+Getters and methods: `pageCount` is the count, at least 1; `currentPage` is the page that is shown; `collapsed` is true while the compact view is showing and is read only; `focus()` moves focus to the current page, or to Next and then Previous when the compact view hides the pages.
+
+### Event
+
+`sp-page-change` bubbles, is composed and is cancelable. It fires when a person chooses a page, also in link mode and before the browser follows the link. `detail` is `{ page, reason, source }`. `reason` is `item-press`, `previous-press`, `next-press`, `first-press` or `last-press`, and `source` is `keyboard`, `mouse`, `touch`, `pen` or `virtual` when ui-sdk reports it.
+
+Setting `page` from script fires nothing, like a native input. Calling `preventDefault()` keeps the current page and stops a link from navigating. That is how to control the page from outside: cancel, load, then set `page`.
+
+## Sizes and page range
+
+`size="sm"` follows the small Button. `step-labels` adds the Previous and Next text beside the arrows. `siblings` and `boundaries` decide how many pages show around the current one and at each end. The list has the same length wherever the current page is, so nothing shifts under the pointer.
+
+<ComponentPreview example="pagination/sizes" story="components-pagination--sizes" />
+
+<ComponentPreview example="pagination/siblings-and-boundaries" story="components-pagination--siblings-and-boundaries" />
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `summary` | Optional text beside the controls, such as "21 to 30 of 245"; not part of the navigation |
+
+Parts: `base` (wraps the summary and the navigation), `summary`, `nav` (the navigation landmark), `list`, `page`, `step` (Previous, Next, First and Last), `ellipsis` (the gap between page groups) and `status` (the "Page 3 of 20" text of the compact view).
+
+The component does not write the summary. Your code updates the slotted text when the page changes.
+
+<ComponentPreview example="pagination/first-last" story="components-pagination--first-last" title="Pagination with First and Last" />
+
+## Full and compact
+
+With `variant="auto"` the component shows the full list, compares the width it needs with the width it has, and keeps the compact view only when it does not fit. That happens in one task before the browser paints, and again when the container resizes, so nothing flickers. The decision comes from the container, not the viewport, so a pagination in a narrow side panel collapses while the same pagination in a wide page does not.
+
+The compact view is Previous, "Page 3 of 20" and Next, with First and Last when `first-last` is set. The page entries leave the layout and the accessibility tree. The status is a polite live region, so a screen reader hears the new page while focus stays on Next. Use `variant="compact"` to always show it and `variant="full"` to never collapse.
+
+<ComponentPreview example="pagination/compact" story="components-pagination--compact" />
+
+## Links
+
+Set `href` or `href-template` and the pages and steps become real links, so middle click, open in a new tab and server rendering keep working. A step at an end has no `href` and is `aria-disabled`.
+
+```html
+<sp-pagination label="Invoices" href-template="/invoices?page={page}" count="6" page="3"></sp-pagination>
+```
+
+```js
+pagination.href = page => `/members?page=${page}`;
+```
+
+Without a listener, a click follows the link and the browser loads the new URL. For a client-side router, cancel the event, navigate, then set the page:
+
+```js
+pagination.addEventListener('sp-page-change', event => {
+  event.preventDefault();
+  router.push(`/members?page=${event.detail.page}`);
+  pagination.page = event.detail.page;
+});
+```
+
+<ComponentPreview example="pagination/links" story="components-pagination--links" title="Pagination as links" />
+
+## Recipes
+
+### Below a list, with a summary
+
+Put the pagination under the list or table, write the range in the `summary` slot, and update both when `sp-page-change` fires.
+
+```html
+<table>...</table>
+<sp-pagination label="Accounts" total="245" page-size="10" page="3" first-last>
+  <span slot="summary">21 to 30 of 245</span>
+</sp-pagination>
+```
+
+```js
+pagination.addEventListener('sp-page-change', async event => {
+  const page = event.detail.page;
+  const from = (page - 1) * 10 + 1;
+  summary.textContent = `${from} to ${Math.min(from + 9, 245)} of 245`;
+  renderRows(await fetchAccounts(page));
+});
+```
+
+The summary sits at the start of the row and the controls at the end. Name each pagination on a page with `label` when there is more than one list.
+
+<ComponentPreview example="pagination/summary" story="components-pagination--composition" title="Pagination under a table" />
+
+### Load, then move
+
+When the next page needs a request, cancel the change, disable the control while it loads, and set the page when the data is there. Disabled controls stay focusable, so focus is not lost while results load.
+
+```js
+pagination.addEventListener('sp-page-change', async event => {
+  event.preventDefault();
+  pagination.disabled = true;
+  rows = await fetchAccounts(event.detail.page);
+  pagination.page = event.detail.page;
+  pagination.disabled = false;
+});
+```
+
+This one cancels the event and sets the page in script, so it stays a live Storybook embed.
+
+<StorybookEmbed story="components-pagination--controlled" title="Controlled pagination" height={320} />
+
+### Links for a router or a server rendered list
+
+Use `href-template` when the page lives in the URL. The links work without script, can be crawled and copied, and the event only decides whether to intercept them.
+
+## Accessibility and keyboard
+
+ui-sdk renders a `navigation` landmark named by `label`, a list of controls, and `aria-current="page"` on the current page. Pages and steps are native buttons, or links in link mode, so Enter and Space (and Enter on a link) activate them and each is a tab stop. Previous and Next always have an accessible name, even when the text is hidden. The ends are `aria-disabled` rather than removed, so they stay focusable and discoverable, and a disabled pagination keeps its current page visible.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Move across the page and step controls |
+| Enter, Space | Activate the focused button; Enter follows a focused link |
+
+Known limits:
+
+- The height of every control is a 44px hit area through an invisible layer, even though the control paints at Button height. Horizontally the layer grows only to half of the gap, so neighbouring hit areas touch and never overlap. In Compact density a page control's width is therefore its painted width plus the gap, which can be under 44px for a short page number.
+- There is no unknown-total mode. The component needs `count`, or `total` and `page-size`.
+- There is no rows-per-page control and no jump-to-page input.
+- The summary text is yours to update and is not announced by the component.
+
+<ComponentPreview example="pagination/disabled" story="components-pagination--disabled" />
+
+## Theme ownership
+
+A resting page uses the Ghost button recipe from Style, and the current page uses the neutral pressed surface of Toggle and Segmented Control. Style owns the radius and border width through the Button, so Atlas has an 8px radius, Selene 12px, Helios a pill and Ares a square corner. Density sets the control height, padding, type and icon size, so Compact is shorter than Relaxed. Color scheme, contrast and hue apply through Semantic roles. There is no motion. Layout uses logical properties, and the arrows mirror in right-to-left text.
+
+<ComponentPreview example="pagination/styles" story="components-pagination--styles" title="Pagination in each style" />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-pagination-height-base`, `--sp-pagination-font-size-base`, `--sp-pagination-line-height-base`, `--sp-pagination-icon-size-base` | Base control, aliasing the Button base roles |
+| `--sp-pagination-height-sm`, `--sp-pagination-font-size-sm`, `--sp-pagination-line-height-sm`, `--sp-pagination-icon-size-sm` | Small control, aliasing the Button small roles |
+| `--sp-pagination-padding-x`, `--sp-pagination-step-padding-x` | Page horizontal padding, and padding of steps that show their text |
+| `--sp-pagination-gap`, `--sp-pagination-inner-gap`, `--sp-pagination-row-gap` | Space between controls, between a control's icon and text, and between the summary and the controls when they wrap |
+| `--sp-pagination-radius`, `--sp-pagination-border-width` | Corner and border, from Style |
+| `--sp-pagination-foreground`, `--sp-pagination-muted-foreground` | Control text and the summary and status text |
+| `--sp-pagination-disabled-foreground`, `--sp-pagination-disabled-background`, `--sp-pagination-disabled-border` | Disabled controls |
+| `--sp-pagination-current-background`, `--sp-pagination-current-border`, `--sp-pagination-current-foreground` | Current page surface, aliasing the Toggle pressed surface |
+| `--sp-pagination-focus-color`, `--sp-pagination-focus-width`, `--sp-pagination-focus-offset`, `--sp-pagination-focus-radius` | Focus ring |
+
+The resting Ghost surface reads the Button Style roles directly, and the 44px height of the hit area reads the shared minimum target role. `page-size` (10), `siblings` (1) and `boundaries` (1) are property defaults, not tokens.
+
+- <StorybookLink story="components-pagination--playground">Pagination in Storybook</StorybookLink>

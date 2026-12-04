@@ -1,0 +1,17 @@
+<!-- demo
+tap sp-drawer > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer sp-button[data-sp-drawer-close]
+beat 2
+tap sp-switch >>> [role=switch]
+beat 3
+tap sp-drawer sp-button[data-sp-drawer-close]
+beat 2
+-->
+<sp-switch label="Compact rows"></sp-switch>
+<sp-drawer non-modal>
+  <sp-button slot="trigger" variant="secondary">Invoice details</sp-button>
+  <span slot="title">Invoice INV-1042</span>
+  <span slot="description">The page behind stays usable: no backdrop, no inert page, no scroll lock.</span>
+  <div slot="body">Acme Inc., due 14 March. Net 30.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Close</sp-button>
+</sp-drawer>

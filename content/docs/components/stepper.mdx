@@ -1,0 +1,218 @@
+---
+title: Stepper
+description: A progress indicator and navigator for ordered flows such as checkout and onboarding, with derived statuses, error and optional steps, linear mode, a cancelable step-change event and a compact layout.
+---
+
+`sp-stepper` shows where a person is in a flow with ordered steps and which steps are done: checkout, onboarding, a multi-step form, a setup wizard. When `clickable`, it also lets them go back to a step, or to any reachable step. It does not hold the content of a step. Your page shows that, and the stepper reports where the person wants to go.
+
+It renders a `nav` that holds an ordered list, one `li` per step, with `aria-current="step"` on the current one. ui-sdk has no stepper, so this is plain Lit following the same contract ui-sdk's guidance describes: a list of buttons with `aria-current`.
+
+<ComponentPreview component="stepper" story="components-stepper--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/stepper';
+```
+
+```html
+<sp-stepper label="Checkout" current="payment" clickable>
+  <sp-step value="cart" label="Cart"></sp-step>
+  <sp-step value="shipping" label="Shipping"></sp-step>
+  <sp-step value="payment" label="Payment"></sp-step>
+  <sp-step value="review" label="Review"></sp-step>
+</sp-stepper>
+```
+
+or as data, which wins when both are present:
+
+```js
+stepper.steps = [
+  { value: 'cart', label: 'Cart' },
+  { value: 'shipping', label: 'Shipping' },
+  { value: 'payment', label: 'Payment', description: 'Card or invoice' },
+  { value: 'team', label: 'Invite your team', optional: true },
+];
+```
+
+An `sp-step` is a carrier. It renders nothing, its content is not shown, and the stepper reads its attributes live. Its `label` is the attribute only, falling back to its `value` and then its position, not to its text.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `current` | `current` | `''` | The current step: a step `value`, or a zero-based index; empty is the first step; reflected |
+| `orientation` | `orientation` | `horizontal` | `horizontal` row, or `vertical` stack that always puts the label beside the indicator; reflected |
+| `labelPlacement` | `label-placement` | `inline` | Horizontal only: `inline` beside the indicator, or `below` centered under it; reflected |
+| `size` | `size` | `md` | Indicator size and type scale: `md` or `sm`; reflected |
+| `clickable` | `clickable` | `false` | Makes reachable steps buttons that fire `sp-step-change`; without it the stepper only shows progress; reflected |
+| `linear` | `linear` | `false` | Stops a jump past the first step that is not complete; matters only with `clickable`; reflected |
+| `compact` | `compact` | `false` | Draws indicators and connectors only, with a "Step 2 of 4" summary; horizontal only; reflected |
+| `label` | `label` | `Progress` | Accessible name of the `nav`; required when a page has more than one stepper |
+| `steps` | none | `undefined` | Steps as data; property only |
+| `labels` | none | `undefined` | Status words and summary text, merged over the English defaults; property only |
+
+A step has `value` (unique id), `label`, `description`, `status`, `optional` and `disabled`. `status` overrides the derived one and is `complete`, `upcoming` or `error`. `optional` shows the text "Optional" and does not block a `linear` stepper. `disabled` dims a step and makes it unchoosable. On `sp-step` the same names are attributes.
+
+`labels` has `complete` (`completed`), `error` (`has an error`), `upcoming` (`not started`), `optional` (`Optional`) and `step` (`Step {current} of {total}`). Replace them to translate the stepper.
+
+Getters and methods: `currentIndex` is the zero-based index of the current step, which is the step count when every step is complete; `currentValue` is its `value`, or an empty string when every step is complete; `statuses` lists what each step shows; `focus()` moves focus to the first pressable step, and does nothing in a stepper that is not `clickable`.
+
+### How `current` and statuses work
+
+`current` matches a step `value` first and then a whole number as an index, so `current="1"` is the second step when no step has the value `1`. Prefer string values such as `payment`, because a numeric value that does not match its position is ambiguous. An unmatched value reads as the first step. An index past the last step marks every step complete and removes `aria-current`, which is how a finished flow looks.
+
+Statuses derive from `current`: earlier steps are complete, the step itself is current, later steps are upcoming. A step's own `status` overrides that. Set `error` on a step that failed validation, or `complete` on a step finished out of order. An error on the current step keeps `aria-current`.
+
+### Event
+
+`sp-step-change` bubbles, is composed and is cancelable. It fires when a person presses a reachable step. `detail` is `{ from, to, fromIndex, toIndex, reason }`, where `from` is `undefined` and `fromIndex` is `-1` when every step was complete, and `reason` is always `item-press`. After the event the stepper sets `current` to the pressed step, unless you called `preventDefault()`. Setting `current` yourself never fires the event.
+
+```js
+stepper.addEventListener('sp-step-change', event => {
+  if (!formIsValid()) event.preventDefault();
+});
+```
+
+<ComponentPreview example="stepper/statuses" story="components-stepper--statuses" title="Statuses" />
+
+## Composition
+
+Parts: `base` (the `nav`), `list`, `item` (a step's list item), `step` (the pressable button, or the plain block of a step that is not pressable), `indicator` (the number, check or error glyph), `label`, `description`, `connector` (the line to the next step) and `summary` (the compact "Step 2 of 4" line). There are no named slots: steps come from `steps` or `sp-step` children.
+
+<ComponentPreview example="stepper/orientations" story="components-stepper--orientations" />
+
+## Clickable and linear
+
+A stepper is read only until `clickable` is set. Then every step other than the current one is a native button, and a press fires `sp-step-change`. The current step is a plain block that is not a tab stop.
+
+`linear` stops a person from jumping ahead. A step is reachable only up to the first step that is not complete. A step marked `optional` does not block, unless it has an error. An unreachable step is `aria-disabled`: it stays in the tab order so it can be found, and pressing it does nothing and fires no event.
+
+Because statuses derive from `current`, going back with a press marks the later steps upcoming, and in a `linear` stepper that makes them unreachable. To keep them reachable, give the steps the person already finished `status: 'complete'`.
+
+<ComponentPreview example="stepper/linear" story="components-stepper--linear" />
+
+## Compact
+
+`compact` is for a narrow space. It draws only the indicators and connectors and names the step in a line below, such as "Step 2 of 4 Payment". Every label stays readable to assistive technology, and the summary is hidden from it because it repeats the list. Compact is a property, not automatic: the stepper does not switch layouts by container width, so set it, or switch to `orientation="vertical"`, for the layouts that need it. It applies to the horizontal orientation only and is ignored when vertical.
+
+```html
+<sp-stepper label="Checkout" compact clickable current="payment"></sp-stepper>
+```
+
+<ComponentPreview example="stepper/compact" story="components-stepper--compact" />
+
+## Sizes and label placement
+
+`size="sm"` shrinks the indicator and the type. `label-placement="below"` centers the label under the indicator, which suits a short flow with descriptions. `label-placement` applies to the horizontal orientation only.
+
+<ComponentPreview example="stepper/sizes" story="components-stepper--sizes" />
+
+<ComponentPreview example="stepper/label-placement" story="components-stepper--label-placement" />
+
+## Recipes
+
+### Checkout paired with a form
+
+Keep one form per step, a Back and a Next button, and the step in your own state. Next validates, then sets `current`. A failed validation sets `status: 'error'` on the step and leaves `current` alone. Move focus to the new step's panel or heading after a change, so screen reader users land in the new step.
+
+```js
+function next() {
+  const step = stepper.currentValue;
+  if (!panels[step].checkValidity()) {
+    stepper.steps = stepper.steps.map(s => ({ ...s, status: s.value === step ? 'error' : undefined }));
+    panels[step].querySelector(':invalid').focus();
+    return;
+  }
+  stepper.steps = stepper.steps.map(({ status, ...s }) => s);
+  stepper.current = stepper.steps[stepper.currentIndex + 1].value;
+  show(stepper.current);
+}
+```
+
+This stepper is not `clickable`, so the only way forward is the form. To let people go back, add `clickable` and cancel `sp-step-change` when going to a step would lose unsaved input.
+
+The checkout form wires its Back and Next buttons and its validation in script, so it stays a live Storybook embed. The onboarding stepper in it is the Onboarding example further down.
+
+<StorybookEmbed story="components-stepper--composition" title="Checkout form and onboarding" height={760} />
+
+### Onboarding
+
+A vertical stepper with descriptions and an optional last step. Make it `clickable` so a person can revisit an earlier step, and `linear` if later steps depend on earlier ones.
+
+```js
+stepper.orientation = 'vertical';
+stepper.steps = [
+  { value: 'account', label: 'Create your account', description: 'Your name, work email and a password.' },
+  { value: 'verify', label: 'Verify your email', description: 'Enter the six digit code we sent you.' },
+  { value: 'workspace', label: 'Set up your workspace', description: 'Name it and choose where its data lives.' },
+  { value: 'team', label: 'Invite your team', description: 'Add teammates now, or do it later.', optional: true },
+];
+stepper.current = 'verify';
+```
+
+A description is connected to its button with `aria-describedby`, so it is read after the name.
+
+<ComponentPreview example="stepper/onboarding" story="components-stepper--composition" title="Onboarding" />
+
+### Validation error on a step
+
+Mark the failing step with `status: 'error'`. The indicator shows an error glyph and the text "has an error" is part of its accessible name, so the error is not color alone. Clear the status when the person fixes it.
+
+### Controlling movement
+
+Cancel `sp-step-change` to keep the person on the current step, explain why next to the stepper, and set `current` yourself when the move is allowed.
+
+This one cancels the event in script, so it stays a live Storybook embed.
+
+<StorybookEmbed story="components-stepper--controlled" title="Controlled stepper" height={360} />
+
+## Accessibility and keyboard
+
+The `nav` is named by `label`. Each `li` is one step, and the current step has `aria-current="step"`. Indicators and connectors are decorative. The status is text that is read but not drawn: a step's name is its label, then its status word ("Review, not started", "Payment, has an error", "Cart, completed"), then "Optional" when it applies. The current step gets no extra word because `aria-current` announces it.
+
+Each pressable step is a native `button`, so every one is a tab stop and Enter and Space press it. There is no arrow key model: this is a short list of navigation controls, not a composite widget.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Move across the pressable steps, locked ones included |
+| Enter, Space | Press the focused step |
+
+Known limits:
+
+- After a keyboard press the current step is programmatically focused. The pressed button is replaced by the non-interactive current step, so the stepper moves focus onto it (it is not a tab stop) to keep a keyboard user's place. This happens only when focus was on a step button, and not when the event is canceled. It does not replace moving focus into your own step content.
+- A locked step in `linear` mode and a `disabled` step are dimmed but stay discoverable.
+- Compact and the vertical orientation are choices you make; nothing adapts automatically to the container width.
+- The indicator is smaller in Compact density, and the step hit area is enlarged to the 44px minimum target with an invisible layer.
+- A real Tab traversal across the shadow boundary is covered by the end-to-end suite, not by the Storybook interaction tests.
+
+<ComponentPreview example="stepper/keyboard" story="components-stepper--keyboard" title="Stepper keyboard" />
+
+## Theme ownership
+
+Style owns the indicator shape through the Button radius: Atlas 8px, Selene 12px, Helios a pill and Ares a square. The current step uses the System selection roles, so it stays blue when the Brand hue changes. Complete and error use the Semantic status roles, and everything else uses Semantic foreground, border and surface. Density sets the indicator size, gaps and type, so Compact shrinks the whole stepper. Layout uses logical properties, so an inherited or nested `dir` mirrors the connectors and the order of steps. Motion is limited to a color change and stops under reduced motion. A circle indicator in every Style is an open decision in the theme contract.
+
+<ComponentPreview example="stepper/styles" story="components-stepper--styles" title="Stepper in each style" />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-stepper-indicator-size-md`, `--sp-stepper-indicator-size-sm`, `--sp-stepper-indicator-radius`, `--sp-stepper-indicator-border-width` | Indicator size, from Density, corner, from Style, and border |
+| `--sp-stepper-font-size-md`, `--sp-stepper-line-height-md`, `--sp-stepper-weight-md`, `--sp-stepper-font-size-sm`, `--sp-stepper-line-height-sm`, `--sp-stepper-weight-sm` | Label type for each size |
+| `--sp-stepper-description-font-size-md`, `--sp-stepper-description-line-height-md`, `--sp-stepper-description-font-size-sm`, `--sp-stepper-description-line-height-sm`, `--sp-stepper-meta-font-size`, `--sp-stepper-meta-line-height` | Description and "Optional" type |
+| `--sp-stepper-gap`, `--sp-stepper-text-gap`, `--sp-stepper-step-gap`, `--sp-stepper-nav-gap`, `--sp-stepper-summary-gap`, `--sp-stepper-padding-x`, `--sp-stepper-padding-y` | Gap between indicator and text, inside a text block, between vertical steps, between the list and the compact summary, within the summary, and the padding of a step |
+| `--sp-stepper-connector-width`, `--sp-stepper-connector-gap`, `--sp-stepper-connector-min-length`, `--sp-stepper-connector-color`, `--sp-stepper-connector-color-complete` | Connector metrics and colors |
+| `--sp-stepper-upcoming-border`, `--sp-stepper-current-background`, `--sp-stepper-current-foreground`, `--sp-stepper-complete-background`, `--sp-stepper-complete-foreground` | Upcoming, current and complete status surfaces |
+| `--sp-stepper-error-background`, `--sp-stepper-error-border`, `--sp-stepper-error-foreground`, `--sp-stepper-error-text` | Error status |
+| `--sp-stepper-locked-background`, `--sp-stepper-locked-border`, `--sp-stepper-disabled-foreground` | Locked and disabled steps |
+| `--sp-stepper-foreground`, `--sp-stepper-muted-foreground` | Label and supporting text |
+| `--sp-stepper-hover-background`, `--sp-stepper-pressed-background` | Pressable step hover and pressed surface |
+| `--sp-stepper-halo-width`, `--sp-stepper-halo-offset` | Ring around the current indicator |
+| `--sp-stepper-focus-color`, `--sp-stepper-focus-width`, `--sp-stepper-focus-offset`, `--sp-stepper-focus-radius` | Focus ring |
+| `--sp-stepper-duration` | Color transition |
+
+The focus roles alias the Button and System focus roles, and the Ghost button recipe used for the hover surface is read directly. A larger indicator in Compact (28px today, relying on the 44px hit area) is an open decision in the theme contract.
+
+- <StorybookLink story="components-stepper--playground">Stepper in Storybook</StorybookLink>

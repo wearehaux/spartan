@@ -1,0 +1,19 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-date-picker:nth-of-type(1) >>> [part=trigger]
+until sp-date-picker:nth-of-type(1) >>> ui-calendar-day[value="2026-10-23"]
+beat 1
+tap sp-date-picker:nth-of-type(1) >>> ui-calendar-day[value="2026-10-23"]
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-date-picker label="Due date" name="due" value="2026-10-16" required today="2026-10-16" locale="en-US"></sp-date-picker>
+  <sp-date-picker label="Period" mode="range" start-name="from" end-name="to" today="2026-10-16" locale="en-US">
+    <sp-date-picker-preset value="2026-10-10,2026-10-16">Last 7 days</sp-date-picker-preset>
+    <sp-date-picker-preset value="2026-09-17,2026-10-16">Last 30 days</sp-date-picker-preset>
+  </sp-date-picker>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

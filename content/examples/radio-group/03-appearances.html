@@ -1,0 +1,17 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-radio-group:nth-of-type(2) >>> ui-radio[value=basic]
+beat 2
+tap sp-radio-group:nth-of-type(2) >>> ui-radio[value=pro]
+beat 2
+-->
+<sp-radio-group label="Plain" value="basic">
+  <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+  <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+  <sp-radio-group-item value="enterprise" label="Enterprise" disabled></sp-radio-group-item>
+</sp-radio-group>
+<sp-radio-group label="Boxed" value="pro">
+  <sp-radio-group-item value="basic" label="Basic" description="For personal projects" appearance="boxed"></sp-radio-group-item>
+  <sp-radio-group-item value="pro" label="Pro" description="For growing teams" appearance="boxed"></sp-radio-group-item>
+  <sp-radio-group-item value="enterprise" label="Enterprise" appearance="boxed" disabled></sp-radio-group-item>
+</sp-radio-group>

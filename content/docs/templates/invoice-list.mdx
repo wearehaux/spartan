@@ -1,0 +1,70 @@
+---
+title: Invoice List
+description: Billing history with status badges, a status filter, downloads, loading and empty states.
+---
+
+<ComponentPreview component="invoice-list" story="templates-invoice-list--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/templates/invoice-list';
+```
+
+```html
+<sp-invoice-list currency="USD" invoices='[
+  {"id":"in_1046","number":"INV-1046","date":"2026-11-01","amount":228,"status":"due"},
+  {"id":"in_1045","number":"INV-1045","date":"2026-10-01","amount":228,"status":"paid"},
+  {"id":"in_1043","number":"INV-1043","date":"2026-08-01","amount":196.5,"status":"refunded"}
+]'></sp-invoice-list>
+```
+
+```js
+list.loading = true;
+list.invoices = await fetchInvoices();
+list.loading = false;
+list.addEventListener('sp-invoice-list-download', e => download(e.detail.invoice.id));
+```
+
+Amounts use `Intl.NumberFormat` with each invoice's `currency` (or the element's), and dates `Intl.DateTimeFormat`, in `locale` or the document language. When any invoice is overdue, a danger `sp-alert` above the table states how many and the total. Under about 32rem of container width, each row becomes a stacked card; the element measures its own container, not the window.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `invoices` | `invoices` (JSON) | `[]` | `{ id, number, date, amount, currency, status }`, newest first |
+| `filter` | `filter` | `all` | `all`, `paid`, `due`, `overdue` or `refunded`. Setting it fires nothing |
+| `loading` | `loading` | `false` | Skeleton rows and `aria-busy` |
+| `skeletonRows` | `skeleton-rows` | `4` | Rows drawn while loading |
+| `heading` | `heading` | `Billing history` | Visible title and the table name |
+| `currency`, `locale` | same | `USD`, document language | Formatting |
+| `animated` | `animate` | `false` | Staggers the rows once connected and when loading ends |
+
+`play()` replays the entrance. `visibleInvoices` returns the rows that pass the filter.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-invoice-list-download` | `{ invoice }` | A person pressed a row's download button |
+| `sp-invoice-list-filter-change` | `{ filter }` | A person changed the status filter |
+
+| Slot | Purpose |
+| --- | --- |
+| `heading` | Replaces the heading text |
+| `notice` | Replaces the overdue alert |
+| `empty` | Replaces the empty state |
+
+Parts: `toolbar`, `filter`, `table`, `row`, `status`, `download`, `empty`.
+
+## Accessibility
+
+The list is an ARIA table with column headers, named by the heading, so it keeps its meaning when the rows restack; on narrow containers the header row is visually hidden but still read. Status is text in an `sp-badge` with a dot, never color alone. Each download is an `sp-icon-button` named "Download invoice INV-1045", grown to a 44 px target, with a "Download PDF" tooltip on hover and focus. The filter is an `sp-select` named "Filter by status". A polite status line announces "Loading invoices" and then the row count. Loading sets `aria-busy` on the table and the skeletons are hidden from assistive technology.
+
+## Motion
+
+| What | Trigger | Duration and curve |
+| --- | --- | --- |
+| Rows rise in, 40 ms apart (capped at the fifth row, done by 360 ms) | `animate`, `play()`, or loading ending with `animate` | `base` (200 ms), `emphasized` |
+| Rows fade in | Filter changed with a pointer | `fast` (150 ms), `standard` |
+| Row hover tint | Hover on a fine pointer | `instant` (100 ms) |
+
+A filter change made with the keyboard is instant. Reduced motion turns the entrance into a single fade with no rise and no stagger.

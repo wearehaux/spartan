@@ -14,8 +14,11 @@ const variants = ['primary', 'secondary', 'danger', 'warning', 'danger-subtle', 
 let browser: Browser, server: Server, base: string;
 before(async () => { ({ server, base } = await startServer()); browser = await launch(); });
 after(async () => { await browser?.close(); server?.close(); });
-const read = (page: Page, id: string) => page.locator(id).evaluate(el => {
-  const button = el.shadowRoot!.querySelector('button')!, cs = getComputedStyle(button), ring = getComputedStyle(button, '::after');
+// Hover and press ease the colors and scale, so read the settled state after any running transition ends.
+const read = (page: Page, id: string) => page.locator(id).evaluate(async el => {
+  const button = el.shadowRoot!.querySelector('button')!;
+  await Promise.all(button.getAnimations().map(a => a.finished.catch(() => undefined)));
+  const cs = getComputedStyle(button), ring = getComputedStyle(button, '::after');
   return { fill: cs.backgroundColor, color: cs.color, border: cs.borderTopColor, radius: cs.borderTopLeftRadius, height: cs.height, font: cs.fontSize, line: cs.lineHeight, shadow: cs.boxShadow, outline: cs.outlineStyle, disabled: button.disabled, busy: button.getAttribute("aria-busy"), hostDisabled: el.hasAttribute("disabled"), hover: button.matches(":hover"), ring: ring.borderTopColor, ringWidth: ring.borderTopWidth, ringContent: ring.content };
 });
 
@@ -163,5 +166,26 @@ test('real hover and held-pointer pressed states respect each Style recipe and b
       await b.evaluate(async el => { (el as any).disabled = false; await (el as any).updateComplete; });
     }
   }
+  await page.close();
+});
+
+test('a real press scales the button and eases its colors; loading, disabled and reduced motion do not scale', async () => {
+  const page = await openCanvas(browser, base);
+  await setMarkup(page, '<sp-button id="a">Save</sp-button> <sp-button id="l" loading>Saving</sp-button> <sp-button id="d" disabled>Off</sp-button>');
+  const scaleOf = (id: string) => page.locator(id).evaluate(async el => { const b = el.shadowRoot!.querySelector('button')!; await Promise.all(b.getAnimations().map(a => a.finished.catch(() => undefined))); return getComputedStyle(b).scale; });
+  const tokenScale = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sp-motion-press-scale').trim());
+  assert.equal(await scaleOf('#a'), 'none');
+  assert.equal(await page.locator('#a').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('button')!).transitionProperty), 'scale', 'at rest only the press scale transitions, so theme changes repaint at once');
+  await page.locator('#a').hover();
+  assert.equal(await page.locator('#a').evaluate(el => getComputedStyle(el.shadowRoot!.querySelector('button')!).transitionProperty), 'scale, background-color, border-color, color');
+  await page.mouse.down();
+  assert.equal(Number(await scaleOf('#a')), Number(tokenScale));
+  await page.mouse.up();
+  assert.equal(await scaleOf('#a'), 'none', 'releasing returns to rest');
+  for (const id of ['#l', '#d']) { await page.locator(id).hover({ force: true }); await page.mouse.down(); assert.equal(await scaleOf(id), 'none', id); await page.mouse.up(); }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#a').hover(); await page.mouse.down();
+  assert.equal(await scaleOf('#a'), 'none', 'reduced motion keeps the color change and drops the scale');
+  await page.mouse.up();
   await page.close();
 });

@@ -1,0 +1,170 @@
+---
+title: Meter
+description: A measurement inside a known range, such as storage used or seats in use, with optimal, suboptimal and critical bands chosen like the native meter element and stated in text, built on ui-sdk Meter.
+---
+
+`sp-meter` shows a measurement inside a known range: storage used, seats taken, API calls against a quota. It is the `meter` role. Use [Progress](/docs/components/progress) instead for a task that is working toward completion, such as an upload.
+
+A meter never moves on its own and has no indeterminate state. The whole `ui-meter` tree renders in the element's shadow root. ui-sdk owns the role, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. It fires no events.
+
+<ComponentPreview component="meter" story="components-meter--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/meter';
+```
+
+```html
+<sp-meter label="Storage used" description="6.4 GB of 10 GB" value="64" low="60" high="85" optimum="0" show-value></sp-meter>
+```
+
+```js
+meter.bandLabels = { optimal: 'Healthy', suboptimal: 'Almost full', critical: 'Full' };
+```
+
+An accessible name is required. Set `label`, fill the `label` slot, or set `aria-label`.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `value` | `0` | The measurement; reflected |
+| `min` | `min` | `0` | Start of the range; reflected |
+| `max` | `max` | `100` | End of the range; reflected |
+| `low` | `low` | `undefined` (the `min`) | Upper edge of the low region; reflected |
+| `high` | `high` | `undefined` (the `max`) | Lower edge of the high region; reflected |
+| `optimum` | `optimum` | `undefined` (the midpoint) | The best value; its region is the optimal one; reflected |
+| `size` | `size` | `md` | `sm`, `md` or `lg`; reflected |
+| `band` | `band` | derived | `optimal`, `suboptimal` or `critical`; set by the component; reflected |
+| `label` | `label` | `''` | Text name, shown above the bar |
+| `description` | `description` | `''` | Helper text under the bar; it describes the meter |
+| `showValue` | `show-value` | `false` | Shows the formatted value |
+| `bandLabels` | none | `undefined` | Text for each band, `{ optimal, suboptimal, critical }`; property only |
+| `format` | none | `undefined` | `Intl.NumberFormat` options or a function from value to text; property only |
+| `locale` | `locale` | `''` | Locale of the number format |
+| `getValueLabel` | none | `undefined` | Text screen readers announce instead of the formatted value; property only |
+| `ariaLabel` | `aria-label` | `null` | Accessible name when there is no label |
+
+Without `format` the visible value is a percent of the range, such as `64%`. `band` is derived on every update, so writing it has no lasting effect.
+
+| Slot | Purpose |
+| --- | --- |
+| `label` | Rich label content; the `label` property is its text alternative |
+| `description` | Helper text |
+
+Parts: `root` (the `ui-meter` element with the meter role), `header`, `label`, `value`, `band`, `track`, `indicator` and `description`.
+
+## Bands
+
+`low`, `high` and `optimum` split the range into three regions: below `low`, between `low` and `high`, and above `high`. The band follows the native meter element. It is `optimal` when the value is in the optimum's region, `suboptimal` when it is one region away, and `critical` when it is in the opposite region.
+
+| Case | Settings | Result |
+| --- | --- | --- |
+| Less is better (quota, usage) | `low="60" high="85" optimum="0"` | 30 is optimal, 72 is suboptimal, 95 is critical |
+| More is better (credits, health) | `low="30" high="70" optimum="100"` | 20 is critical, 50 is suboptimal, 90 is optimal |
+| The middle is best | `low="30" high="70"` | 50 is optimal, anything outside is suboptimal |
+| No thresholds | none | Always optimal |
+
+Without `low`, `high` and `optimum`, the regions collapse and every value is optimal, so a meter with no thresholds shows a neutral measurement in the optimal color. The inputs are clamped to the range: `low` and `high` stay between `min` and `max` with `high` not below `low`, and the value is clamped for the band.
+
+The bands draw as the success, warning and danger roles. The warning fill is a light yellow, so it carries a darker edge, and the critical band is also striped so it does not depend on color. Name each band with `bandLabels` so the state is also text.
+
+<ComponentPreview example="meter/bands" story="components-meter--bands" />
+
+## Band labels
+
+`bandLabels` text appears beside the value and is appended to `aria-valuetext`, so a screen reader hears "64%, Almost full". Only the bands you name get text. Without `bandLabels` there is no band text and the spoken value stays the formatted value. With `getValueLabel` as well, the band text is appended to what your function returns.
+
+```js
+meter.format = { style: 'unit', unit: 'gigabyte' };
+meter.getValueLabel = (value, details) => `${details.formatted} of ${details.max} GB`;
+```
+
+The Plan usage recipe below shows the band text beside the value.
+
+## Label, value and description
+
+Without `format` the visible value is a percent of the range, so `max` and `min` change what the bar means. `locale` changes the digits, and the `label` and `description` slots take rich content.
+
+<ComponentPreview example="meter/label-and-value" story="components-meter--with-label-and-value" />
+
+## Sizes
+
+`size` is `sm`, `md` or `lg`.
+
+<ComponentPreview example="meter/sizes" story="components-meter--sizes" />
+
+## Recipes
+
+### Storage quota
+
+Less is better, so set `optimum` to `min` and choose thresholds that match the point where the person should act.
+
+```html
+<sp-meter label="Storage" value="9.2" max="10" low="6" high="8.5" optimum="0" show-value
+  description="You have used 9.2 GB of 10 GB. Uploads stop at 10 GB."></sp-meter>
+```
+
+```js
+storage.format = { style: 'unit', unit: 'gigabyte' };
+storage.bandLabels = { optimal: 'Healthy', suboptimal: 'Almost full', critical: 'Full' };
+```
+
+Say the consequence in `description`, because the band color alone does not tell the person what happens at the limit.
+
+### Plan usage
+
+Show seats or API calls against the plan, with a custom value text and band words that suit the quantity.
+
+```html
+<sp-meter label="Seats" value="8" max="10" low="7" high="9" optimum="0" show-value description="8 of 10 seats in use"></sp-meter>
+```
+
+```js
+seats.format = value => `${value} of 10`;
+seats.bandLabels = { optimal: 'Available', suboptimal: 'Nearly full', critical: 'Full' };
+```
+
+Group several meters in one surface under a plan heading, and give each its own `label` so each is a distinct `meter`.
+
+The example below sets `bandLabels` and `format` in script, because neither has an attribute, so it stays a live Storybook embed. It shows the band words beside the value.
+
+<StorybookEmbed story="components-meter--composition" title="Quota and plan usage" height={460} />
+
+### More is better
+
+For credits or a health score, put `optimum` at `max`: a low value is critical.
+
+```html
+<sp-meter label="Credits left" value="15" low="20" high="80" optimum="100" show-value></sp-meter>
+```
+
+## Accessibility
+
+Each meter is a named `meter` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`, and the description is connected with `aria-describedby`. The visible value is hidden from assistive technology so it is not read twice. There is no keyboard interaction because it is not a control. The band is exposed as text through `bandLabels`, never color alone, and the critical band carries stripes as a second cue. In forced colors the fill uses the highlight color against a canvas rail.
+
+## Theme ownership
+
+Style sets the corner of the track and fill: the Field radius (8, 12, pill or 0), capped at half the thickness. Density sets the label and value type. Color scheme and contrast apply through the Semantic status roles. A meter has no ambient animation: the only motion is the fill easing when the value changes, and it stops under reduced motion. The fill grows from the inline start in both directions.
+
+<ComponentPreview example="meter/styles" story="components-meter--styles" title="Meter in each style" />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-meter-track-size-sm`, `--sp-meter-track-size-base`, `--sp-meter-track-size-lg` | Track thickness |
+| `--sp-meter-radius`, `--sp-meter-gap` | Track corner, from Style, and the gap between header, bar and description |
+| `--sp-meter-rail`, `--sp-meter-rail-border` | The unfilled rail and its hairline |
+| `--sp-meter-fill-optimal`, `--sp-meter-fill-suboptimal`, `--sp-meter-fill-critical` | One fill per band |
+| `--sp-meter-fill-edge-optimal`, `--sp-meter-fill-edge-suboptimal`, `--sp-meter-fill-edge-critical` | One edge per band |
+| `--sp-meter-stripe-size`, `--sp-meter-stripe-color`, `--sp-meter-stripe-opacity` | Stripes of the critical band |
+| `--sp-meter-fill-duration` | Fill ease when the value changes |
+| `--sp-meter-foreground`, `--sp-meter-muted-foreground` | Label and value text, and the description |
+
+Meter has its own tokens that alias the same roles as Progress, so the two keep one geometry today, and a test fails if they drift apart. Whether the pair should share one gauge family is an open decision in the theme contract.
+
+- <StorybookLink story="components-meter--playground">Meter in Storybook</StorybookLink>
+- [WAI-ARIA APG Meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/)

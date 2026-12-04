@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+point sp-slider:nth-of-type(1) >>> ui-slider-thumb
+focus sp-slider:nth-of-type(1) >>> ui-slider-thumb input
+key sp-slider:nth-of-type(1) >>> ui-slider-thumb input :: ArrowRight
+key sp-slider:nth-of-type(1) >>> ui-slider-thumb input :: ArrowRight
+key sp-slider:nth-of-type(1) >>> ui-slider-thumb input :: ArrowRight
+beat 2
+-->
+<sp-slider value="35">
+  <span slot="label">Output <em>volume</em></span>
+  <span slot="description">Applies to every voice</span>
+  <span slot="start" aria-hidden="true">-</span>
+  <span slot="end" aria-hidden="true">+</span>
+</sp-slider>
+<sp-slider aria-label="Zoom" value="50"></sp-slider>

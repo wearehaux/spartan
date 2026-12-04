@@ -1,0 +1,13 @@
+<!-- layout: block -->
+<!-- demo
+tap sp-activity-feed >>> sp-segmented-control >>> ui-segmented-control-item[value=comment]
+beat 2
+tap sp-activity-feed >>> sp-segmented-control >>> ui-segmented-control-item[value=change]
+beat 3
+-->
+<sp-activity-feed filters style="inline-size:34rem;max-inline-size:100%" items='[
+  {"id":"a1","time":"-6m","actor":{"name":"Maya Chen"},"icon":"comment","text":"**Maya Chen** commented on **Q3 roadmap**"},
+  {"id":"a2","time":"-50m","actor":{"name":"Jonas Weber"},"icon":"status","text":"**Jonas Weber** moved **Invoice export** to **Done**"},
+  {"id":"a3","time":"-1d","actor":{"name":"Ana Souza"},"icon":"comment","text":"**Ana Souza** replied on **Onboarding checklist**"},
+  {"id":"a4","time":"-2d","icon":"edit","text":"**Hana Kim** renamed **Usage dashboard** to **Usage analytics**"}
+]'></sp-activity-feed>

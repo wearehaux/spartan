@@ -1,0 +1,85 @@
+---
+title: Comments
+description: A comment thread with replies, reactions, @mentions, Cmd or Ctrl+Enter to send, and a collapsible resolved state.
+---
+
+<ComponentPreview component="comments" story="templates-comments--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/comments';
+```
+
+```html
+<sp-comments current-user='{"name":"Alex Rivera"}'
+  people='[{"id":"u1","name":"Maya Chen"},{"id":"u2","name":"Jonas Weber"}]'
+  items='[{"id":"c1","author":{"name":"Maya Chen"},"time":"-3h","body":"Ready for review.","reactions":[{"emoji":"👍","count":2}]}]'></sp-comments>
+
+<script>
+  const thread = document.querySelector('sp-comments');
+  thread.addEventListener('sp-comments-submit', async event => {
+    const { body, mentions, parentId } = event.detail;
+    const saved = await saveComment({ body, mentions, parentId });
+    thread.add(saved, parentId);
+  });
+  thread.addEventListener('sp-comments-react', event => saveReaction(event.detail));
+</script>
+```
+
+Comments show an avatar, the author, a relative time and the body; `edited` adds "(edited)" and `deleted` replaces the body with "This comment was deleted." Replies nest one level under their comment; a reply to a reply joins the same level. `@Name` of a known person renders as a mention.
+
+The composer is a Textarea that grows with its text. Typing `@` opens a list of `people` under the field: Up and Down move, Enter or Tab inserts the name, Escape closes the list and keeps the draft. Cmd+Enter on Apple platforms, Ctrl+Enter elsewhere, sends. The element never stores what a person writes: sending fires `sp-comments-submit` and clears the composer, and the app calls `add(comment, parentId)` once the comment is saved. Cancel the event to keep the draft. Reply on a comment puts the composer in reply mode; Escape or the close button leaves it.
+
+Reactions toggle optimistically after a cancelable `sp-comments-react`. The smile button opens a small picker of six reactions.
+
+## Variants
+
+| Variant | How | Shows |
+| --- | --- | --- |
+| Default | `items` | The thread and the composer |
+| Resolved | `resolved`, optional `resolved-by` | A "Resolved" bar with a "Show 4 comments" expander; the composer is hidden |
+| Empty | no `items` | "No comments yet" and the composer |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `items` | `items` (JSON) | `[]` | `CommentItem[]`, oldest first |
+| `people` | `people` (JSON) | `[]` | Who can be mentioned: `{ id?, name, avatar?, description? }` |
+| `currentUser` | `current-user` (JSON) | none | The writer, shown beside the composer |
+| `resolved` | `resolved` | `false` | Collapses the thread and hides the composer |
+| `resolvedBy` | `resolved-by` | `''` | Name in the resolved bar |
+| `expanded` | `expanded` | `false` | A resolved thread shows its comments |
+| `label` | `label` | `Comments` | Accessible name of the thread |
+| `placeholder` | none | `Add a comment...` | Composer placeholder |
+| `animated` | `animate` | `false` | Comments stagger in on first render |
+| `locale`, `now` | `locale`, none | browser, live | Relative time locale and a fixed "now" for tests |
+
+`CommentItem` is `{ id, author, body, time, edited?, deleted?, reactions?: { emoji, count, reacted?, label? }[], replies? }`. Methods: `add(comment, parentId?)`, `updateComment(id, patch)`, `replyTo(id)`, `focus()`, `play()`. Getter: `count`.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-comments-submit` | `{ body, mentions, parentId }` | The composer was sent. Cancel to keep the draft |
+| `sp-comments-react` | `{ id, emoji, reacted }` | A reaction was toggled. Cancelable |
+| `sp-comments-reply` | `{ id, comment }` | Reply was pressed. Cancel to handle replies yourself |
+| `sp-comments-toggle` | `{ expanded }` | A resolved thread was expanded or collapsed |
+
+Slot: `empty`. Parts: `thread`, `list`, `comment`, `reaction`, `composer`, `mentions`, `expander`, `empty`.
+
+## Accessibility
+
+The thread is a labelled region; each comment is an article named by its author. Reactions are toggle buttons with `aria-pressed` and a spoken name ("Thumbs up, 3 reactions"). The mention list is a listbox that the textarea drives with `aria-activedescendant` and `aria-controls` through element reflection, so the caret never leaves the field; its size is announced once when it opens or changes, and an insertion is announced. A Combobox was not used because it owns its own input and cannot follow a caret inside free text, and a Popover would take focus away from the field while typing. The resolved expander is a disclosure button with `aria-expanded`; the collapsed region is `inert`. Every action reaches a 44px target.
+
+## Motion
+
+| What | Trigger | Motion |
+| --- | --- | --- |
+| Entrance | `animate` on first render, or `play()` | Comments fade and rise, 35ms apart, base duration on the emphasized curve |
+| New comment | `add()` | The row opens with `grid-template-rows` at the bottom while it rises in, and scrolls into view |
+| Reaction | Toggle | The emoji pops to 1.3x and back over the base duration |
+| Resolved expander | Show or Hide | `grid-template-rows` 0fr to 1fr with a fade on the loop curve; the chevron turns |
+| Mention list | Opens | Fades and scales in from the field |
+
+Reduced motion keeps fades of 150ms and color changes only; the reaction pop and the chevron turn are removed.

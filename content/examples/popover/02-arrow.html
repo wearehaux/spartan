@@ -1,0 +1,26 @@
+<!-- demo
+tap sp-popover:nth-of-type(1) > sp-button >>> [part=button]
+until sp-popover:nth-of-type(1) [slot=content]
+beat 3
+tap sp-popover:nth-of-type(4) > sp-button >>> [part=button]
+until sp-popover:nth-of-type(4) [slot=content]
+beat 3
+key sp-popover:nth-of-type(4) [slot=content] :: Escape
+beat 1
+-->
+<sp-popover label="Opens below" arrow placement="bottom" offset="12">
+  <sp-button variant="secondary">bottom</sp-button>
+  <span slot="content">The arrow points up at the trigger.</span>
+</sp-popover>
+<sp-popover label="Opens above" arrow placement="top" offset="12">
+  <sp-button variant="secondary">top</sp-button>
+  <span slot="content">The arrow points down at the trigger.</span>
+</sp-popover>
+<sp-popover label="Opens to the left" arrow placement="left" offset="12">
+  <sp-button variant="secondary">left</sp-button>
+  <span slot="content">The arrow points right at the trigger.</span>
+</sp-popover>
+<sp-popover label="Opens to the right" arrow placement="right" offset="12">
+  <sp-button variant="secondary">right</sp-button>
+  <span slot="content">The arrow points left at the trigger.</span>
+</sp-popover>

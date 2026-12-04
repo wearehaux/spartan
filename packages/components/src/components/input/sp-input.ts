@@ -3,13 +3,16 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
 import { TextControl, type TextControlSize, type TextControlAppearance } from '../shared/text-control.js';
 import { inputStyles } from './sp-input.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/input');
 
 export type InputType = 'text' | 'email' | 'password' | 'number';
 export type InputSize = TextControlSize;
 export type InputAppearance = TextControlAppearance;
 const TYPES: InputType[] = ['text', 'email', 'password', 'number'];
 
-/** Native single-line entry; label, description, error, decorative start and named end slots. */
+/** Native single-line entry wrapped in ui-sdk's ui-input; label, description, error, decorative start and named end slots. */
 export class SpInput extends TextControl {
   static override styles = inputStyles;
   static override properties = { ...TextControl.properties, type: { reflect: true }, min: {}, max: {}, step: {}, pattern: {} };
@@ -51,14 +54,14 @@ export class SpInput extends TextControl {
     return html`<span part="end" class="end" ?hidden=${!this.hasSlot('end')}><slot name="end" @slotchange=${this.onSlotChange}></slot></span>`;
   }
   protected renderControl(described: string) {
-    return html`<input id="control" class="control" part="input" type=${TYPES.includes(this.type) ? this.type : 'text'} name=${this.name ?? ''}
+    return html`<ui-input><input id="control" class="control" part="input" type=${TYPES.includes(this.type) ? this.type : 'text'} name=${this.name ?? ''}
       .value=${live(this.value)} placeholder=${this.placeholder ?? ''} aria-label=${this.ariaLabel?.trim() || nothing}
       aria-describedby=${described || nothing} aria-invalid=${this.invalidState ? 'true' : nothing}
       ?disabled=${this.controlDisabled} ?readonly=${this.readOnly} ?required=${this.required}
       min=${ifDefined(this.min ?? undefined)} max=${ifDefined(this.max ?? undefined)} step=${ifDefined(this.step ?? undefined)} pattern=${ifDefined(this.pattern ?? undefined)}
       minlength=${ifDefined(this.minLength ?? undefined)} maxlength=${ifDefined(this.maxLength ?? undefined)}
       autocomplete=${this.autocomplete ?? ''} inputmode=${this.inputMode ?? ''}
-      @input=${this.onInput} @change=${this.onChange} @keydown=${this.#onKeydown} @focus=${this.syncA11y} />`;
+      @input=${this.onInput} @change=${this.onChange} @keydown=${this.#onKeydown} @focus=${this.syncA11y} /></ui-input>`;
   }
 }
 

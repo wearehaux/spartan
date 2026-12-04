@@ -1,0 +1,13 @@
+<!-- layout: block -->
+<!-- demo
+tap sp-stepper >>> li[data-value=review] button
+beat 2
+tap sp-stepper >>> li[data-value=shipping] button
+beat 2
+-->
+<sp-stepper label="Checkout" clickable current="payment">
+  <sp-step value="cart" label="Cart"></sp-step>
+  <sp-step value="shipping" label="Shipping"></sp-step>
+  <sp-step value="payment" label="Payment"></sp-step>
+  <sp-step value="review" label="Review"></sp-step>
+</sp-stepper>

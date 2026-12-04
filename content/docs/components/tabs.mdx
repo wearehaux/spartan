@@ -1,0 +1,104 @@
+---
+title: Tabs
+description: A tablist with one panel per tab, built on ui-sdk Tabs with underline and pill variants and a cancelable change event.
+---
+
+`sp-tabs` is a tablist with one panel per tab. The whole ui-sdk tabs tree renders in the element's shadow root, so ui-sdk owns the ARIA roles (`tablist`, `tab`, `tabpanel`, `aria-selected`, `aria-controls`), the roving tab stop, the Arrow, Home and End keys and activation. Selection is uncontrolled by default.
+
+<ComponentPreview component="tabs" story="components-tabs--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/tabs';
+```
+
+```html
+<sp-tabs label="Account" value="profile">
+  <sp-tab value="profile" label="Profile">Profile settings</sp-tab>
+  <sp-tab value="billing" label="Billing">Billing details</sp-tab>
+  <sp-tab value="team" label="Team" disabled>Team members</sp-tab>
+</sp-tabs>
+```
+
+Provide tabs as `<sp-tab>` children, whose content is the panel, or as the `items` property (`value`, `label`, `disabled`, `content`). Items win when both are present. An `sp-tab` renders nothing itself and `sp-tabs` sets its `slot` attribute, so do not set it.
+
+```js
+tabs.items = [
+  { value: 'one', label: 'One', content: 'First panel' },
+  { value: 'two', label: 'Two', content: 'Second panel' },
+];
+tabs.addEventListener('sp-change', event => {
+  if (!isAllowed(event.detail.value)) event.preventDefault();
+});
+```
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `value` | `''` | Selected tab; empty selects the first enabled tab and reports it here; reflected |
+| `orientation` | `orientation` | `horizontal` | `horizontal` or `vertical`; reflected |
+| `variant` | `variant` | `underline` | `underline` bar or `pill` raised in a muted track; reflected |
+| `activation` | `activation` | `automatic` | `automatic` selects on arrow focus; `manual` waits for Enter or Space; reflected |
+| `size` | `size` | `base` | `base` or `sm`, following the Button sizes; reflected |
+| `loop` | `loop` | `true` | Arrow keys wrap past the ends; write `loop="false"` to stop; reflected |
+| `lazy` | `lazy` | `false` | Render a panel's content only after its tab was first selected; it stays mounted afterwards; reflected |
+| `label` | `label` | `''` | Accessible name of the tablist; needed when more than one tablist is on the page |
+| `items` | none | `undefined` | Tabs as data; property only |
+
+`sp-tab` attributes: `value` (unique id), `label` (tab text) and `disabled`. A disabled tab is focusable but not selectable, as the tabs pattern asks.
+
+Methods and getters: `select(value)` sets `value` without firing `sp-change`; `focus()` moves focus to the selected tab or the tab that holds the tab stop; `selectedValue` returns the tab that is shown.
+
+Events: `sp-change` bubbles, is composed and is cancelable. `detail` is `{ value, reason, source }`, where `reason` says what asked for the change (for example `item-press`, `list-navigation` or `find-in-page`) and `source` is `keyboard`, `mouse`, `touch`, `pen` or `virtual` when ui-sdk reports it. Setting `value` or calling `select()` fires nothing. To control the tabs, call `preventDefault()`, validate, then set `value` yourself.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | `sp-tab` children |
+| `tab-<value>` | Replaces the text of the tab with that value, for an icon or badge |
+| `panel-<value>` | Panel content for the tab with that value, when using `items` |
+
+Parts: `base`, `frame` (wrapper around the list that draws the baseline), `list` (the scrolling tablist), `tab`, `indicator` (sliding underline or pill) and `panel`.
+
+### Variants
+
+`underline` draws a sliding bar under the selected tab. `pill` raises the selected tab in a muted track.
+
+<ComponentPreview example="tabs/variants" story="components-tabs--variants" />
+
+### Vertical
+
+`orientation="vertical"` stacks the tabs beside the panel, and Arrow Up and Arrow Down move between them.
+
+<ComponentPreview example="tabs/vertical" story="components-tabs--vertical" />
+
+### Sizes
+
+`size` follows the Button sizes.
+
+<ComponentPreview example="tabs/sizes" story="components-tabs--sizes" />
+
+## Accessibility and keyboard
+
+Tab visits the tablist's single tab stop. Arrow keys, Home and End move between tabs, wrapping at the ends unless `loop="false"`; with `activation="manual"` Enter or Space selects the focused tab.
+
+<ComponentPreview example="tabs/manual-activation" story="components-tabs--manual-activation" />
+
+Known limit: ui-sdk makes a panel a tab stop unless its own children hold a focusable element, and slotted content is not its child. A panel that contains a field therefore has one extra Tab stop before it.
+
+A tab list wider than its container (or taller, when vertical) scrolls inside the list, scrolls the selected tab into view and shows a fade at the clipped edge.
+
+## Theme ownership
+
+Style sets the tab shape: the tab radius follows the Button style radius, and the pill selection follows the Selection style radius. Density sets the size and type. Color roles follow color scheme, contrast and hue, and layout follows the inherited `dir`.
+
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the tabs for its subtree. In right to left text the tabs run from the right and the arrow keys mirror.
+
+<ComponentPreview example="tabs/themes" story="components-tabs--theme-contract" title="Nested themes and RTL" />
+
+- <StorybookLink story="components-tabs--playground">Tabs in Storybook</StorybookLink>
+- [WAI-ARIA APG Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)

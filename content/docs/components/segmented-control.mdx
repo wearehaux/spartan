@@ -1,0 +1,104 @@
+---
+title: Segmented control
+description: A compact single-choice radio group with a sliding indicator, native form state and icon options.
+---
+
+`sp-segmented-control` is a compact single-choice group. It follows the radio group pattern: one Tab stop on the checked option, arrow keys move and check, Space checks the focused option. ui-sdk owns pointer, keyboard, roving focus and ARIA inside the shadow root, and the host owns the form value, validity, reset and state restore.
+
+<ComponentPreview component="segmented-control" story="components-segmented-control--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/segmented-control';
+```
+
+```html
+<sp-segmented-control name="view" label="View" value="list">
+  <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+  <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+  <sp-segmented-control-option value="map" label="Map" disabled></sp-segmented-control-option>
+</sp-segmented-control>
+```
+
+Provide options as `sp-segmented-control-option` children or as the `items` property (`value`, `label`, `disabled`, `icon`, `iconOnly`). When `items` has entries it replaces the children. Option values must be unique and non-empty; options with an empty or repeated value are skipped as configuration errors. Setting `value` from script fires no event, as for a native input.
+
+<ComponentPreview example="segmented-control/sizes" story="components-segmented-control--sizes" title="Small, Base and Large" />
+
+<ComponentPreview example="segmented-control/states" story="components-segmented-control--states" title="Unchecked, checked, partly disabled, disabled and invalid" />
+
+<ComponentPreview example="segmented-control/full-width" story="components-segmented-control--full-width" title="Full width" />
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | none | `''` | Checked option's value, empty when nothing is checked; script only |
+| `defaultValue` | `value` | `''` | Initial and reset value |
+| `items` | none | `[]` | Options as data; property only |
+| `name` | `name` | `''` | Form field name; nothing is submitted without one |
+| `size` | `size` | `md` | `sm`, `md`, `lg` |
+| `disabled` | `disabled` | `false` | Disables every option and submits nothing |
+| `required` | `required` | `false` | Blocks submission until an option is checked |
+| `fullWidth` | `full-width` | `false` | Fills the width and gives every option an equal share |
+| `invalid` | `invalid` | `false` | Error treatment without a message |
+| `label`, `description`, `error` | same | `''` | Visible label, helper text and error text; error also sets custom validity |
+| `ariaLabel` | `aria-label` | `null` | Name when there is no visible label |
+| `labelledBy`, `describedBy` | `labelled-by`, `described-by` | `''` | Space-separated IDs of naming and describing elements |
+
+Option attributes (`sp-segmented-control-option`): `value`, `label` (falls back to the element's text), `disabled`, `icon` (name of the control slot that holds the icon, default `icon-<value>`) and `icon-only` (hides the text and keeps it as the accessible name; needs an icon).
+
+`form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()` and `setCustomValidity(message)` follow the form-associated contract. `focus()` moves focus to the checked option, or the first enabled one. A required control with no eligible checked option reports "Choose an option." Reset restores `defaultValue`. A disabled or form-disabled control submits nothing.
+
+Events: a user change fires one `input` and one `change`, both bubbling and composed. Read `value` from the element. Nothing fires for script changes.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | `sp-segmented-control-option` children, which render nothing |
+| `label`, `description`, `error` | Rich versions of the text properties |
+| `icon-<value>` | Icon of the option with that value |
+
+Parts: `label`, `base` (the track), `indicator`, `item`, `icon`, `text`, `description` and `error`. An icon slot belongs to the control, as a direct child with `slot="icon-<value>"`, not inside the option element.
+
+```html
+<sp-segmented-control label="Layout" name="layout" value="grid">
+  <svg slot="icon-grid" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"></svg>
+  <sp-segmented-control-option value="grid" label="Grid" icon-only></sp-segmented-control-option>
+  <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+</sp-segmented-control>
+```
+
+<ComponentPreview example="segmented-control/with-icons" story="components-segmented-control--with-icons" title="Segmented control with icons" />
+
+It sits well next to other toolbar controls.
+
+<ComponentPreview example="segmented-control/in-a-toolbar" story="components-segmented-control--composition" title="In a toolbar" />
+
+## Accessibility and keyboard
+
+Name the control with `label`, a `label` slot, `aria-label`, `labelled-by` or a `<label for>`. An icon-only option uses its `label` as the accessible name.
+
+| Key or action | Behavior |
+| --- | --- |
+| Tab | One stop on the checked option |
+| Arrow keys on both axes | Move to the next or previous enabled option and check it, wrapping at the ends |
+| Space | Checks the focused option |
+
+Disabled options are skipped by arrow keys and cannot be checked. The indicator slide is skipped when the user prefers reduced motion. A press on the track padding or the gap between items does not move focus.
+
+## Theme ownership
+
+Size sets height, type and icon size, and Density modes scale each. The track radius follows the Button style radius, capped to half the control height. Color scheme, contrast and hue apply through generated tokens, and layout follows the inherited `dir`.
+
+<ComponentPreview example="segmented-control/styles" story="components-segmented-control--styles" title="Segmented control in each Style" />
+
+<ComponentPreview example="segmented-control/theme-contract" story="components-segmented-control--theme-contract" title="Nested Segmented control themes and RTL" />
+
+## In a form
+
+<ComponentPreview example="segmented-control/in-form" story="components-segmented-control--in-form" title="Segmented control in a form" />
+
+- <StorybookLink story="components-segmented-control--playground">Segmented control in Storybook</StorybookLink>

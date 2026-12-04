@@ -1,0 +1,15 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-tabs >>> [role=tab][tabindex="-1"]
+beat 2
+tap sp-tabs >>> ui-tabs-tab[value=team] button
+beat 2
+tap sp-tabs >>> ui-tabs-tab[value=profile] button
+beat 1
+-->
+<sp-tabs label="Account" value="profile">
+  <sp-tab value="profile" label="Profile">Name, photo and contact details.</sp-tab>
+  <sp-tab value="billing" label="Billing">Plan, invoices and payment method.</sp-tab>
+  <sp-tab value="team" label="Team">Members, roles and invitations.</sp-tab>
+  <sp-tab value="audit" label="Audit log" disabled>Available on the Business plan.</sp-tab>
+</sp-tabs>

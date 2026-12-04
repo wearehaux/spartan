@@ -230,3 +230,18 @@ export const InForm: Story = {
     </form>
   `,
 };
+
+/** Press any enabled button to see the press scale; hover eases the fill. Loading and disabled buttons do not move. */
+export const Motion: Story = {
+  render: () => html`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <sp-button>Primary</sp-button><sp-button variant="secondary">Secondary</sp-button><sp-button variant="ghost">Ghost</sp-button>
+    <sp-button loading>Saving</sp-button><sp-button disabled>Disabled</sp-button>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const [first, , , loading, disabled] = [...canvasElement.querySelectorAll<SpButton>('sp-button')].map(b => b.shadowRoot!.querySelector('button')!);
+    await expect(getComputedStyle(first).transitionProperty).toBe('scale');
+    await expect(getComputedStyle(first).scale).toBe('none');
+    await expect(getComputedStyle(loading).scale).toBe('none');
+    await expect(getComputedStyle(disabled).scale).toBe('none');
+  },
+};

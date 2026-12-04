@@ -61,12 +61,12 @@ test('required/custom validity blocks submit and disabled fieldsets exclude valu
   await page.locator('#b').evaluate(el => (el as any).setCustomValidity('Review this choice')); await page.getByRole('button', { name: 'Send' }).click(); assert.equal(await page.evaluate(() => (window as any).sent), 1);
   await page.locator('#b').evaluate(el => (el as any).setCustomValidity(''));
   await page.locator('fieldset').evaluate(el => (el as HTMLFieldSetElement).disabled = true);
-  await page.waitForFunction(() => document.querySelector('sp-checkbox')!.shadowRoot!.querySelector('input')!.disabled);
+  await page.waitForFunction(() => document.querySelector('sp-checkbox')!.shadowRoot!.querySelector('.control')!.hasAttribute('disabled'));
   assert.deepEqual(await page.locator('form').evaluate(el => [...new FormData(el as HTMLFormElement)]), []);
   assert.equal(await page.locator('#b').evaluate(el => (el as any).checked), true);
   assert.equal(await page.locator('#b').evaluate(el => (el as any).checkValidity()), true);
   await page.locator('fieldset').evaluate(el => (el as HTMLFieldSetElement).disabled = false);
-  await page.waitForFunction(() => !document.querySelector('sp-checkbox')!.shadowRoot!.querySelector('input')!.disabled);
+  await page.waitForFunction(() => !document.querySelector('sp-checkbox')!.shadowRoot!.querySelector('.control')!.hasAttribute('disabled'));
   assert.deepEqual(await page.locator('form').evaluate(el => [...new FormData(el as HTMLFormElement)]), [['terms', 'on']]);
   await page.close();
 });
@@ -172,7 +172,8 @@ test('all 128 themes preserve fixed geometry, Style selection radii, Density tex
 test('hover/pressed use System and invalid focus keeps Danger with a separate System ring; disabled overrides both', async () => {
   const page = await open(); await setMarkup(page, '<sp-checkbox id="b" label="Choice" checked></sp-checkbox><button>After</button>');
   const input = page.getByRole('checkbox', { name: 'Choice' });
-  const style = () => page.locator('#b .box').evaluate(el => { const c = getComputedStyle(el), ring = getComputedStyle(el, '::after'); return { fill: c.backgroundColor, border: c.borderColor, width: c.borderTopWidth, ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringContent: ring.content }; });
+  // Pointer hover and press ease the box colors, so read them once the transition settles.
+  const style = () => page.locator('#b .box').evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished.catch(() => undefined))); const c = getComputedStyle(el), ring = getComputedStyle(el, '::after'); return { fill: c.backgroundColor, border: c.borderColor, width: c.borderTopWidth, ring: ring.borderColor, ringWidth: ring.borderTopWidth, ringContent: ring.content }; });
   await input.hover(); assert.ok(close(parseColor((await style()).fill), expectedColor(source, 'semantic-color.color.system.control.hover', {})));
   await page.mouse.down(); assert.ok(close(parseColor((await style()).fill), expectedColor(source, 'semantic-color.color.system.control.active', {}))); await page.mouse.up();
   await page.locator('#b').evaluate(async el => { (el as any).invalid = true; await (el as any).updateComplete; }); await page.getByRole('button', { name: 'After' }).focus(); await page.keyboard.press('Shift+Tab');
@@ -198,5 +199,23 @@ test('nested theme overrides and RTL long labels wrap without overflow at 320 an
     const v = await page.locator('#b').evaluate(el => { const label = el.shadowRoot!.querySelector('.label')!, box = el.shadowRoot!.querySelector('.box')!; return { overflow: document.documentElement.scrollWidth > innerWidth, radius: getComputedStyle(box).borderRadius, dir: getComputedStyle(label).direction, left: box.getBoundingClientRect().left, labelRight: label.getBoundingClientRect().right, font: getComputedStyle(label).fontSize }; });
     assert.equal(v.overflow, false); assert.equal(v.radius, '0px'); assert.equal(v.dir, 'rtl'); assert.equal(v.font, '14px'); assert.ok(v.left > v.labelRight);
   }
+  await page.close();
+});
+
+test('checking by pointer or Space scales and fades the mark in; a checkbox checked on first render does not animate', async () => {
+  const page = await open(); await setMarkup(page, '<sp-checkbox id="b" label="Choice"></sp-checkbox><sp-checkbox id="c" label="Loaded" checked></sp-checkbox>');
+  const mark = (id: string) => page.locator(id).evaluate(el => { const m = el.shadowRoot!.querySelector('.mark') as HTMLElement, cs = getComputedStyle(m); return { opacity: cs.opacity, scale: cs.scale, running: m.getAnimations().map(a => (a as CSSTransition).transitionProperty).sort() }; });
+  const settle = (id: string) => page.locator(id).evaluate(el => Promise.all(el.shadowRoot!.querySelector('.mark')!.getAnimations().map(a => a.finished.catch(() => undefined))));
+  assert.deepEqual(await mark('#c'), { opacity: '1', scale: 'none', running: [] });
+  assert.deepEqual(await mark('#b'), { opacity: '0', scale: '0.5', running: [] });
+  await page.getByRole('checkbox', { name: 'Choice' }).click();
+  assert.deepEqual((await mark('#b')).running, ['opacity', 'scale']);
+  await settle('#b'); assert.deepEqual(await mark('#b'), { opacity: '1', scale: 'none', running: [] });
+  await page.keyboard.press('Space'); await settle('#b');
+  assert.deepEqual(await mark('#b'), { opacity: '0', scale: '0.5', running: [] });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.keyboard.press('Space');
+  assert.deepEqual((await mark('#b')).running, ['opacity'], 'reduced motion keeps only the fade');
+  await settle('#b'); assert.deepEqual(await mark('#b'), { opacity: '1', scale: 'none', running: [] });
   await page.close();
 });

@@ -1,0 +1,25 @@
+<!-- demo
+tap sp-dropdown-menu:nth-of-type(2) sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu:nth-of-type(2) >>> [value=destructive]
+beat 1
+point sp-dropdown-menu:nth-of-type(2) >>> [value=destructive]
+beat 3
+tap sp-dropdown-menu:nth-of-type(2) >>> [value=default]
+beat 2
+-->
+<sp-dropdown-menu disabled>
+  <sp-dropdown-menu-trigger>Disabled menu</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>Item states</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-item value="default">Default</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="disabled" disabled>Disabled</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item value="destructive" variant="destructive">Destructive</sp-dropdown-menu-item>
+    <sp-dropdown-menu-checkbox-item checked>Checked</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-checkbox-item indeterminate>Mixed</sp-dropdown-menu-checkbox-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

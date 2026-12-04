@@ -219,3 +219,123 @@ Native top-layer content preserves theme inheritance while escaping clipping, fl
 Eighteen additive Component definitions bring 766 to 784. Thirteen aliases reuse Menu rows, Density spacing, Small Field type/icons, Selection corners/System states and Surface border widths; width tiers 240/280/320 and viewport maximum 288 are explicit anatomy, and section padding aliases Density space/3. All previous definitions, values and identities remain unchanged. Button owns the native trigger; Surface owns popup Style elevation/boundary/corners; System owns active/checked/focus independently of Brand. Destructive and disabled remain semantic. Content grows and scrolls, with no motion.
 
 Owned Root/Trigger/Content/Item/Group/Label/Separator/Shortcut and checkbox/radio/Sub parts share menu navigation and collision behavior. Popover manual top-layer content preserves DOM theme scope. Roving focus includes disabled items for discovery, while activation is suppressed. Figma master 34:54, Item 545:118 and Sub Trigger 918:1288 remain handoff checkpoints. Current code follows the adopted Style/Density/System recipe rather than older fixed shadows/type. No Figma writes, identity invention or historical migration JSON changes.
+
+## Typography and Elevation scales
+
+One hundred thirteen additive definitions bring 784 to 897. Four existing Avatar font-size aliases and the field and surface shadow Style tokens change alias target; every resolved value is unchanged in all 128 setting combinations except the Helios high-contrast shadow colors (see below). No Figma bindings are invented. Storybook: **Foundations / Typography** and **Foundations / Elevation**.
+
+### Type scale (04 Semantic Foundation)
+
+Each role has `size`, `line-height`, `weight`, `letter-spacing` and `family`, named `type/<role>/<property>` and `--sp-type-<role>-<property>`. They alias the existing `font/*` roles, so the old names and consumers are untouched.
+
+| Role | Size | Line height | Weight | Tracking | Family |
+| --- | --- | --- | --- | --- | --- |
+| display, title, heading, subheading | 36, 30, 24, 20 | heading | heading | heading | body |
+| body-large, body, body-small | 16, 14, 12 | body | body | body | body |
+| label, label-small | 14, 12 | caption | emphasis | body | body |
+| caption | 12 | caption | body | body | body |
+| code | 14 | body | body | body | code |
+
+`title` is `font/size/heading-large` and `subheading` is `font/size/heading-small`. Control type (Button, Field, Menu) stays on the Density collection (14/15/16 Relaxed, 13/14/15 Compact) and is deliberately not aliased to the scale, so changing a role cannot move density metrics. Avatar initials 32, 40, 48 and 64 alias caption, body-large and subheading sizes, which have identical values.
+
+### Elevation scale
+
+| Layer | Token | Collection |
+| --- | --- | --- |
+| Geometry | `elevation/<role>/{contact,ambient}/{offset-y,blur}` for `none, xs, sm, md, lg, overlay` | Semantic Foundation, aliasing the space primitives |
+| Focus ring | `elevation/focus/{width,offset}` (2px and 4px, matching Button and Field focus) | Semantic Foundation |
+| Color | `color/shadow/elevation/{contact,ambient}` | Semantic Color |
+| Family recipe | `style/{field,surface,overlay}/shadow[-ambient][-offset-y or -blur]` selects a role per Style | Style |
+| Consumption | `field`, `surface`, `popover` and `dropdown-menu` `shadow[-ambient][-offset-y or -blur]` | Component |
+
+Roles (offset-y/blur, px): xs contact 2/4; sm contact 4/16; md 2/8 and 8/24; lg 4/12 and 12/32; overlay 8/16 and 16/40. A layer is two shadows because a tight contact shadow and a soft ambient shadow read as one light source. Composite `box-shadow` is not a token type, so components compose the two layers from tokens with `elevationShadow(family)` in `packages/components/src/components/shared/elevation.ts`.
+
+Themeability: colors reuse the existing overlay shadow roles in Light and Dark, and use stronger neutral alpha in Light and Dark High Contrast (contact 15 and 20 percent, ambient 20 and 50 percent), so shadows respond to scheme and contrast through the existing Semantic Color modes. Style keeps current parity: Atlas, Selene and Ares have no field, surface or overlay shadow (borders carry the hierarchy); Helios uses xs for Field and sm for Surface and Overlay. The Helios high-contrast field and surface shadow colors therefore strengthen, the only visual change. Dropdown menu aliases Popover, and Select's popup consumes Popover.
+
+## Motion and Batch 1 and 2 Component tokens
+
+One hundred sixty-one additive definitions bring 897 to 1058, with no change to any existing token, value, alias or identity. Every new Component token aliases the variable its component read before, so resolved values are unchanged in all 128 setting combinations (`tests/component-tokens.test.ts`). No Figma bindings are invented.
+
+| Group | Count | Collection | Names |
+| --- | --- | --- | --- |
+| Motion durations | 3 | 04 Semantic Foundation | `motion/duration/{fast,base,slow}` (150, 200 and 400 ms) |
+| Motion easing | 8 | 04 Semantic Foundation | `motion/easing/{standard,loop}/{x1,y1,x2,y2}` (control points of ease-out and ease-in-out) |
+| Status borders | 3 | 03 Semantic Color | `color/{success,information,danger}/border`, aliases of each tone's default, which outline Badge and Alert already drew |
+| Segmented Control radius | 1 | 07 Style | `style/segmented-control/radius`, aliasing `style/button/radius` per Style |
+| Component | 146 | 05 Component | Badge 3, Avatar 4, Skeleton 6, Spinner 7, Kbd 13, Separator 5, Tabs 26, Segmented Control 9, Toggle 24, Slider 20, Accordion 12, Alert 11 and the shared Raised family 6 |
+
+Motion lives in Semantic Foundation because it is theme-independent behavior shared by components, like elevation geometry and border widths. Durations are plain millisecond numbers and an easing curve is its four control points, because the token build supports only `px` and `percent` units and quotes string values. Components write them through `motionDuration()`, `durationOf()` and `motionEasing()` in `packages/components/src/components/shared/motion.ts`, which expand to `calc(var(--sp-motion-duration-fast) * 1ms)` and `cubic-bezier(var(...), ...)`. `standard` is the decelerating curve for state changes (Tabs 150 ms, Segmented Control and Accordion 200 ms) and `loop` is the symmetric curve for repeating animation (Skeleton, Spinner dots and pulse). The Spinner ring keeps the `linear` keyword because constant-speed rotation has no curve. `slow` is reserved and not consumed yet. Looping cycle times are Component tokens (`skeleton/duration`, `spinner/{ring,dots,reduced-motion}-duration`) because they belong to one animation, not to the motion scale. Button's loading wave keeps its own literal timings until that component adopts the scale.
+
+`raised/shadow[-ambient][-offset-y or -blur]` is one family for the Tabs pill, the Segmented Control indicator and the Slider thumb. It aliases the Style Field shadow roles, so a raised control lifts exactly like a Field, and `elevationShadow('raised')` consumes it. Splitting it per component later is a token-only change.
+
+Open decisions, none applied: independent shadow families per component; Badge height and icon-size roles (sm and md are content-driven); Avatar status dot ramp (a ratio of 0.3 today, so 9.6, 12, 14.4 and 19.2 px, while the proposal snaps to 8, 10, 12 and 16 px); Avatar square radius as a Style role; a Segmented Control large height of 44 px Relaxed and 36 px Compact (today it equals Base); a Toggle large height role (today Base plus one spacing step); a neutral solid status role for Badge and Alert; whether Badge radius moves from pill to a Style role; whether Tabs get an enlarged 44 px hit area; Slider thumb elevation and a family-neutral selection thumb color name.
+
+## Batch 3 overlay Component tokens
+
+One hundred three additive definitions bring 1058 to 1161, with no change to any existing token, value, alias or identity. Every new Component token aliases the variable its component read before, or authors the literal or derived number the component wrote locally, so resolved values are unchanged in all 128 setting combinations (`tests/component-tokens.test.ts`). No Figma bindings are invented.
+
+| Group | Count | Collection | Names |
+| --- | --- | --- | --- |
+| Overlay enter scale | 1 | 04 Semantic Foundation | `motion/overlay/scale-from` (0.96, a bare number) |
+| Component | 102 | 05 Component | Tooltip 9, Popover 7, Dialog 18, Drawer 28, Toast 29 and Hover Card 11 |
+
+Each overlay now reads its own `--sp-<component>-*` roles instead of local `--_` aliases of Surface, Density and type variables: radius, background, border and border width (Surface), foreground and description foreground, padding, gaps, edge insets, arrow size, close control, grip, loading ring and focus ring. Where the proposals named a new value, it is authored as a number: Dialog `max-width/{sm,lg}` are 384 and 768 px (the default 512 px times 0.75 and 1.5, which is no longer a derivation), Toast `width` is 352 px (Popover width 288 plus 64, no longer derived) and `toast/stack-scale-step` is 0.05. Arrow sizes alias `primitives/space/2` (8 px in both densities) and the Tooltip edge gap and Hover Card inset alias `density/space/2` (8 px in both densities). Toast `move-duration` and `fade-duration` alias `motion/duration/{slow,base}` and are read with `durationOf()`; the loading ring aliases the Spinner stroke and durations. Tooltip type size, line height and weight alias the Label small role like Kbd; the larger overlays keep reading their type roles directly.
+
+`motion/overlay/scale-from` is the one starting scale for the enter and exit of Popover, Tooltip, Hover Card and Dialog, which alias it as `tooltip/scale-from`, `popover/scale-from`, `hover-card/scale-from` and `dialog/enter-scale`. Dropdown Menu has no enter scale and the Drawer slide is ui-sdk sheet physics, so neither consumes it. Popover, Hover Card, Tooltip, Dialog, Drawer and Toast still draw their lift from `elevationShadow('popover')`, the shared overlay recipe, so no per-component shadow family was added.
+
+Left unchanged on purpose: the JavaScript defaults (Tooltip `open-delay` 600, `close-delay` 0 and `offset` 4, Popover and Hover Card `offset` 8, Hover Card delays 600 and 300, the collision padding of 8 and the arrow protrusion of 4 in the Tooltip, the Toast duration of 5000 ms) because no component reads a token from JavaScript today and the properties are public API. The Dialog narrow breakpoint stays `(width <= 40em)` in the component because a media query cannot read a variable.
+
+Open decisions, none applied: independent shadow families for Tooltip, Dialog, Drawer, Toast and Hover Card (a family needs a new member in `elevationShadow`); a shared breakpoint token for Dialog and Drawer; Motion roles for hover-intent delays and for Drawer sheet physics; reading delays and offsets from tokens in JavaScript; Hover Card and Tooltip arrow at 6 px in Compact (today 8 px in both); whether Dialog sm and lg and the Toast width stay linked to their base values; whether the Drawer close button (32 px Relaxed, 28 px Compact, below the 44 px target) gets an enlarged hit area; whether sheet heights get roles of their own instead of reusing the three Drawer widths; whether Drawer corners use the Style surface radius (12 px today) or `radius/drawer` (14 px, unused by the Drawer and used only by the Dialog bottom sheet); a scheme-aware scrim role replacing the Dialog and Drawer backdrop colors; and the contrast of the Toast tone text roles on the Surface fill in every scheme and high contrast.
+
+## Batch 4 Component tokens
+
+Two hundred thirty additive definitions bring 1161 to 1391, with no change to any existing token, value, alias, mode or identity, and no new Semantic Foundation role. Every new Component token aliases the variable its component read before, or authors the number the component derived locally, so resolved values are unchanged in all 128 setting combinations (`tests/component-tokens.test.ts`). No Figma bindings are invented.
+
+| Component | Count | Groups |
+| --- | --- | --- |
+| Card | 53 | surface (radius, background, border, border width), the default shadow family (6), the elevated shadow family (6), foreground and description foreground, `sm` and `lg` padding and gaps, title gap and action gap, title type for md and sm (size, line height, family, letter spacing) and weight, media and body basis, the variant surfaces (outline, filled, elevated) and their hairline, the selected ring, focus, hover and pressed tint opacity, duration |
+| Breadcrumb | 26 | font size, line height, icon size, gap and ellipsis size for md and sm, item gap, underline offset, radius, link, hover, page and separator colors, page weight, hover and pressed surface, focus, menu width, menu enter scale, duration |
+| Pagination | 27 | control height, type and icon size for base and sm, page and step padding, gaps, radius and border width, focus (color, width, offset, radius), foreground, muted and disabled colors, the current page surface |
+| Progress | 34 | track and ring size and ring stroke for sm, base and lg, radius, gap, rail and rail border, ring rail, one fill and one edge per tone (primary, neutral, success, warning, danger), stripe size, color and opacity, current-tone rail opacity, indeterminate, ring, stripe and fill durations, foreground and muted |
+| Meter | 19 | track size for sm, base and lg, radius, gap, rail and rail border, stripe size, color and opacity, fill and edge per band (optimal, suboptimal, critical), fill duration, foreground and muted |
+| Stepper | 51 | indicator size and type for md and sm, radius, borders and halo, description and meta type, gaps and connector metrics, connector colors, the five status surfaces (upcoming, current, complete, error, locked), hover and pressed, focus, duration |
+| Avatar group | 20 | overlap ratio for tight, default and loose, ring width and color, radius and square radius, foreground, overflow hover surface, focus, overflow type (font size and line height for each of the four Avatar sizes) |
+
+Each component reads its own `--sp-<component>-*` roles through its local `--_` aliases. The borrowed cross-component reads are gone: Progress `indeterminate-duration` and `ring-duration` alias `skeleton/duration` (1600) and `spinner/ring-duration` (800), Pagination `current-*` aliases the Toggle pressed surface, Breadcrumb `menu-width` aliases `dropdown-menu/width/small`, the Breadcrumb, Pagination and Stepper focus roles alias the Button and System focus roles as before, and the three components that read `checkbox/target-size` now read the shared `size/min-target`. That role and the Checkbox token are both 44 px in every setting, so no per-component target token was added. Meter has its own tokens that alias the same roles as Progress, so the two keep one geometry today; `tests/component-tokens.test.ts` fails if they drift apart.
+
+Authored numbers: Card `media-size` and `body-min-size` are 192 px (they were `space/16` times 3), and the Avatar group `overlap-ratio-{tight,default,loose}` are the bare numbers 0.4, 0.25 and 0.1, so they multiply a length in `calc()`. The Stepper `halo-offset` aliases `primitives/space/0-5` (2 px) instead of repeating the literal. Card draws both of its shadows from one local helper over its own two families; `card/shadow*` alias the Surface shadow and `card/elevated/shadow*` alias the `md` Elevation role and the elevation shadow colors, so the elevated variant still lifts in every Style. `elevationShadow` in `shared/elevation.ts` is unchanged.
+
+Left unchanged on purpose: the JavaScript defaults (Pagination `page-size` 10, `siblings` 1, `boundaries` 1, Breadcrumb `items-before-collapse` 1, `max-items` 0, Avatar group `max` 0, Progress and Meter `min` 0 and `max` 100, Card `heading-level` 3) because they are public API and no component reads a token from JavaScript. The Progress indeterminate sweep stays `calc(100% / 3)` because its keyframes travel 300 percent of that third, so a token for the width alone would break the animation. The remaining CSS literals are the allowed geometry (0, 100%, 1 px and 2 px hit and clip boxes, the `70%` Stepper glyph, the `/ 4` square clamp of the Avatar group). Type roles (Body, Label, Caption, Code) and the Ghost button Style recipe that Pagination reads for resting controls are shared roles and stay read directly, as in Batch 3. The Avatar group reads the Avatar size tokens directly so the group cannot drift from the avatars it holds.
+
+Open decisions, none applied: a `card` family in `elevationShadow` instead of the local helper; owning the nine Ghost button Style roles in Pagination, Stepper and Breadcrumb; independent Breadcrumb menu surface tokens instead of the shared Dropdown Menu roles; one shared `gauge` family for Progress and Meter instead of two; whether the `size/min-target` role should gain a Stepper or Breadcrumb override; a circle indicator in every Style for Stepper (today it follows the Button radius) and a larger Compact indicator (28 px relying on the 44 px hit area); snapping the Avatar group overlap to space steps per size (8, 10, 12, 16 px) instead of ratios; a real hover role for the Avatar group overflow avatar (it uses `border/default` as a fill because no hover role differs from `surface/muted`); and a neutral solid status role for Progress `fill-neutral`, which reuses muted foreground.
+
+## Motion foundation for micro-interactions
+
+Six additive Semantic Foundation definitions bring 1391 to 1397, with no change to any existing token, value, alias, mode or identity.
+
+| Role | Count | Value |
+| --- | --- | --- |
+| `motion/duration/instant` | 1 | 100 ms, for hover color and press feedback |
+| `motion/easing/emphasized/{x1,y1,x2,y2}` | 4 | 0.32, 0.72, 0, 1: the strong ease-out for elements entering the screen |
+| `motion/press/scale` | 1 | 0.97, the pressed scale of buttons and pressable surfaces |
+
+`shared/motion.ts` exposes them as `motionDuration('instant')`, `motionEasing('emphasized')` and `pressScale`. The rules every component follows: popups, menus and panels enter over `base` with `emphasized` from `var(--transform-origin)` and exit faster over `fast` with `standard`; elements already on screen that move (Switch thumb, Tabs and Segmented Control indicators) use `loop`; hover and press colors use `instant`; keyboard-driven changes (menu highlight, arrow keys in Tabs, Radio, Calendar and Segmented Control) never animate; nothing animates on first render; and every motion has a reduced-motion path that drops movement and keeps opacity and color at 200 ms or less. Theme, Style and scheme switches repaint at once in the controls, whose color transitions apply only under the pointer.
+
+## Batch 5 Component tokens
+
+Ninety-eight additive Component definitions bring 1397 to 1495, with no change to any existing token, value, alias, mode or identity. Every new token aliases the variable its component read before (three of them one alias hop closer to the Density role), so resolved values are unchanged.
+
+| Component | Count | Groups |
+| --- | --- | --- |
+| Combobox | 14 | chip height, padding, gap, radius, type, background, border and enter scale; 44 px target size, item minimum height, popup padding, border width and icon size |
+| Calendar and Date Picker | 16 | day size and radius, selected day background, foreground and hover (System selection, never Brand), range band, day hover, today indicator, focus color, the month turn distance, popup padding and the preset row height and selected colors |
+| File Upload | 37 | drop zone radius, padding, gap, border and fills for rest, hover, drag and reject, the zone icon box, the file list gap, row radius, padding, gap, surface and borders, row icon, error and success text, the 44 px target, the row action box, icon and hover and pressed fills, and focus |
+| Field and Form Layout | 31 | field label, message and column gaps, label and message type, message, error, counter warning and disabled colors; form layout section, column, field and header gaps, heading and description type and color, divider, danger zone border and heading, radius, padding and the footer save bar surface, border and gap |
+
+Compact Calendar day cells are 36 px, below the 44 px target, the same density trade as Compact rows.
+
+## Templates
+
+Templates in `packages/components/src/templates` (stat cards, chart card, usage limit, plan picker, profile menu, invoice list, notifications, comments, activity feed, onboarding checklist, search input, banner, empty state) are a composition layer over the components. They add no tokens of their own: they read existing Component, Semantic and motion roles, so every Style, color scheme, contrast, hue and density applies to them unchanged. A template that needs a value no role provides asks for a new component role through a reviewed change rather than adding a template token.
+
+Entrance motion plays only when the element has the `animate` attribute (property `animated`, because `animate` is the built-in `Element.animate()` method) or when `play()` is called. Live arrivals such as a pushed notification or a new comment always animate, since the user or the data caused them after load.

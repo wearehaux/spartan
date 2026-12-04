@@ -1,0 +1,14 @@
+<!-- demo
+point section > sp-tooltip sp-button
+beat 3
+away
+point section div sp-tooltip sp-button
+beat 3
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;justify-items:start;padding:24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-tooltip arrow content="Inherited from the section" placement="bottom"><sp-button variant="secondary">Dark</sp-button></sp-tooltip>
+  <div dir="ltr" data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" data-sp-mode-color-scheme="Light" data-sp-mode-contrast="Normal" style="padding:16px;background:var(--sp-color-surface-default)">
+    <sp-tooltip content="Nested Ares, Light, LTR" placement="bottom"><sp-button variant="secondary">Light</sp-button></sp-tooltip>
+  </div>
+</section>

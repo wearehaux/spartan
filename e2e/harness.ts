@@ -4,7 +4,7 @@ import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright-core';
 import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
 
-const ROOT = join(process.cwd(), 'packages/components/storybook-static');
+const ROOT = process.env.SB_STATIC ?? join(process.cwd(), 'packages/components/storybook-static');
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 export async function startServer(): Promise<{ server: Server; base: string }> {
@@ -72,7 +72,8 @@ export function close(a: { r: number; g: number; b: number; a: number }, b: { r:
 // both sides are compared as eight-digit hex.
 const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
 const COLOR = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
-export const canon = (s: string) => s.replace(/\s+/g, ' ').trim().replace(COLOR, c => {
+// Chromium also drops the leading zero of a unitless decimal (0.58 becomes .58).
+export const canon = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/(^|[\s,(])\.(\d)/g, '$10.$2').replace(COLOR, c => {
   if (c.startsWith('#')) {
     const d = c.slice(1);
     const full = d.length <= 4 ? [...d].map(x => x + x).join('') : d;

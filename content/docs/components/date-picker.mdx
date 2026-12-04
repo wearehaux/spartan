@@ -1,0 +1,117 @@
+---
+title: Date Picker
+description: Date field on ui-sdk Date Picker with a typed input in the locale's order, a calendar popup, range mode with two inputs, presets such as Last 7 days, and native form behavior.
+---
+
+`sp-date-picker` is a field for a date or a date range. People can type the date in their language's order, such as 10/16/2026 in American English or 16.10.2026 in German, or open the calendar with the trigger and pick it. Your code always receives ISO dates.
+
+The field, the inputs, the trigger, the popup and the calendar render in one shadow root, so ui-sdk owns parsing, the APG date picker dialog, the date grid keys, positioning and dismissal. The host owns the form value and validity.
+
+<ComponentPreview component="date-picker" story="components-date-picker--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/date-picker';
+```
+
+```html
+<sp-date-picker label="Due date" name="due" value="2026-10-16"></sp-date-picker>
+
+<sp-date-picker label="Created" mode="range" months="2" start-name="from" end-name="to">
+  <sp-date-picker-preset value="2026-10-10,2026-10-16">Last 7 days</sp-date-picker-preset>
+  <sp-date-picker-preset value="2026-09-17,2026-10-16">Last 30 days</sp-date-picker-preset>
+</sp-date-picker>
+```
+
+A typed date commits on Enter or when focus leaves the input. Until then nothing changes and no event fires. Text that is not a date, or a date outside `min`, `max` or `unavailable`, stays visible, marks the field invalid and blocks the form with "Enter a valid date.".
+
+<ComponentPreview example="date-picker/range" story="components-date-picker--range" title="Range" />
+
+<ComponentPreview example="date-picker/min-max" story="components-date-picker--min-max" title="Min and max" />
+
+<ComponentPreview example="date-picker/unavailable-dates" story="components-date-picker--disabled-dates" title="Unavailable dates" />
+
+### Properties
+
+| Property | Attribute | Purpose |
+| --- | --- | --- |
+| `mode` | `mode` | `single` (default) or `range`, which adds an end input |
+| `value` | | The selected date, or `start,end`. Empty for none |
+| `defaultValue` | `value` | The starting value, and the one a form reset returns to |
+| `name` | `name` | Submits the ISO date; in range mode both ends under one name |
+| `startName`, `endName` | `start-name`, `end-name` | Separate names for the ends of a range |
+| `label`, `description`, `error` | same | Visible label, helper text and error text (or the `label`, `description` and `error` slots) |
+| `placeholder` | `placeholder` | Placeholder of a single input. Defaults to the locale's format, such as MM/DD/YYYY |
+| `startLabel`, `endLabel` | `start-label`, `end-label` | Names and placeholders of the range inputs |
+| `required`, `disabled`, `readOnly`, `invalid` | same | Form and state flags. Disabled wins over invalid |
+| `min`, `max`, `unavailable` | same | Limits for typing, picking and presets |
+| `locale`, `weekStartsOn`, `weekdayFormat`, `months`, `today`, `month`, `fixedWeeks` | as in [Calendar](/docs/components/calendar) | The calendar in the popup |
+| `presets` | | Quick choices as data: `{ label, value, disabled? }[]`. Wins over preset children |
+| `clearable` | `clearable` | Shows a Clear button |
+| `closeOnSelect` | `close-on-select` | Set to `false` to keep the popup open after a pick |
+| `open` | `open` | Whether the popup is open |
+| `size`, `appearance` | same | Field size (`sm`, `base`) and appearance (`default`, `outlined`, `filled`) |
+| `side`, `align` | same | Where the popup opens against the field |
+| `triggerLabel`, `presetsLabel`, `previousLabel`, `nextLabel` | `trigger-label`, `presets-label`, `previous-label`, `next-label` | Names for translation |
+
+### Events
+
+| Event | When |
+| --- | --- |
+| `input`, `change` | Once each per committed change: a pick, a typed date, a preset or Clear. Read `value` |
+| `sp-open-change` | The popup opened or closed. `detail` is `{ open, reason }` |
+
+## Presets for filters
+
+SaaS filters often start from a relative range. Your code calculates the dates, then passes them as `presets` or as `sp-date-picker-preset` children. A preset closes the popup, and the one that matches the value is marked as pressed. Pin `today` when the presets are computed from a fixed date.
+
+The preview declares the presets as `sp-date-picker-preset` children; the `presets` property takes the same choices as data.
+
+<ComponentPreview example="date-picker/range-presets" story="components-date-picker--presets" title="Range with presets" />
+
+```js
+picker.presets = [
+  { label: 'Last 7 days', value: `${addDays(today, -6)},${today}` },
+  { label: 'This month', value: `${startOfMonth(today)},${endOfMonth(today)}` },
+];
+```
+
+## Forms
+
+The element is form associated. `required` blocks an empty submit with "Choose a date.", bad typed text blocks it as bad input, a form reset restores `value` and drops typed text that never became a date, a disabled `fieldset` disables the field and omits it from the form data, and `setCustomValidity()` adds your own message.
+
+<ComponentPreview example="date-picker/in-form" story="components-date-picker--in-form" title="Date Picker in a form" />
+
+<ComponentPreview example="date-picker/states" story="components-date-picker--disabled" title="Disabled, read only and invalid" />
+
+## Accessibility and keyboard
+
+The input is a plain text field named by the label and described by the format hint, the description and the error. The trigger has `aria-haspopup="dialog"` and `aria-expanded`. Opening moves focus to the selected date, else today. Picking a date or pressing Escape returns focus to the trigger.
+
+| Key | Where | Behavior |
+| --- | --- | --- |
+| Enter | Input | Commit the typed date |
+| Alt+Down | Input | Open the calendar |
+| Enter, Space | Trigger | Open or close the calendar |
+| Escape | Popup | Drop an unfinished range first, then close |
+| Arrows, Home, End, Page Up, Page Down | Calendar | As in [Calendar](/docs/components/calendar) |
+
+## Motion
+
+The popup enters from the field: it fades in, grows from the overlay start scale and moves a few pixels away from the field, from the field's side, with the base duration and the emphasized curve. It leaves faster and quieter, with the fast duration and the standard curve. Month turns follow the Calendar rules: a pointer turn slides, a keyboard turn is instant. Under reduced motion the popup only fades.
+
+## Size and targets
+
+The field follows the Field heights (40 px Relaxed, 32 px Compact), so the trigger inside it is the field height, like the Select and Input icons. Days and presets in the popup use the Density assistive row height: 44 px in Relaxed and 36 px in Compact.
+
+## Theme ownership
+
+The field is the shared Field recipe. The popup is a Surface with the Menu radius and the popover Elevation. The selected day, the range ends and the selected preset use System roles, never Brand.
+
+<ComponentPreview example="date-picker/styles" story="components-date-picker--styles" title="Date Picker in each Style" />
+
+## Component tokens
+
+The date picker reads existing roles through local custom properties until the Date Picker Component aliases are added. The requested aliases are `date-picker/popup-padding`, `date-picker/preset-height`, `date-picker/preset-selected-background` and `date-picker/preset-selected-foreground`, together with the Calendar aliases.

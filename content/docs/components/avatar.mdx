@@ -1,0 +1,70 @@
+---
+title: Avatar
+description: A static identity avatar with an image, initials, slot or glyph fallback chain and an optional status dot.
+---
+
+`sp-avatar` shows who or what something is. The fallback chain is: image, then initials derived from `name`, then the default slot, then a generic person glyph. A failed or pending image never leaves the box empty. It is not interactive: wrap it in your own button or link when it needs to act.
+
+<ComponentPreview component="avatar" story="components-avatar--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/avatar';
+```
+
+```html
+<sp-avatar name="Ada Lovelace"></sp-avatar>
+<sp-avatar src="/people/grace.jpg" name="Grace Hopper" size="xl" status="online"></sp-avatar>
+<sp-avatar shape="square" alt="Build bot">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"></svg>
+</sp-avatar>
+```
+
+Initials are the first letters of the first and last words of `name`, uppercased, up to two. When `name` yields initials they win over the default slot, so the slot only shows when `name` is empty. With no `name`, no slot content and no image, the generic person glyph is shown. The package also exports the helper `initialsFromName(name)`.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `src` | `src` | `''` | Image URL; reflected. Changing it restarts loading |
+| `alt` | `alt` | none | Accessible name; wins over `name`; reflected |
+| `name` | `name` | `''` | Person or entity name, source of the initials and the fallback accessible name; reflected |
+| `size` | `size` | `md` | `sm`, `md`, `lg`, `xl`; reflected |
+| `shape` | `shape` | `circle` | `circle` or `square`; reflected |
+| `status` | `status` | none | `online`, `away`, `busy`, `offline`; reflected |
+| `statusLabel` | `status-label` | none | Replaces the built-in English status text in the accessible name |
+| `imageState` | `image-state` | `none` | State of the image: `none`, `loading`, `loaded`, `error`; reflected |
+
+`imageState` is described as read-only. The component sets it itself: `none` without a `src`, `loading` when `src` changes, then `loaded` or `error`. Treat it as an output, not an input.
+
+Events: a native `load` and `error` event are dispatched on the host when the image finishes or fails. They do not bubble.
+
+The sizes `sm`, `md`, `lg` and `xl` map to 32, 40, 48 and 64 px from the Component tokens.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Fallback content when there is no image and no initials; replaces the generic glyph |
+
+Parts: `root`, `frame`, `fallback`, `initials`, `icon`, `image` and `status`. When the image fails, the fallback (initials, slot or glyph) is shown.
+
+<ComponentPreview example="avatar/image-error" story="components-avatar--image-error-falls-back-to-initials" title="Image error fallback" description="A failed image falls back to the initials, or to the generic glyph when there is no name." />
+
+## Accessibility
+
+The root exposes `role="img"` with an accessible name built from `alt` (or `name` when `alt` is empty), followed by the status text, for example "Ada Lovelace, Online". When there is no name, no alt and no status, no role is set and the avatar is treated as decorative. The rendered image uses an empty `alt` so it is not announced twice, and initials are hidden from assistive technology. The status dot has no text of its own: its meaning is added to the accessible name, so colour is never the only signal.
+
+Avatar is not focusable and has no keyboard behavior. Put it inside a button or link, and name that control.
+
+## Theme ownership
+
+Sizes come from the Component tokens, so Relaxed and Compact density change them. The circle shape is a pill. The square shape takes the Style field radius, capped at a quarter of the avatar size. The fallback surface and status colors (success, warning, danger) come from semantic roles, so color scheme and contrast apply, the status dot sits at the logical end corner, and a forced-colors mode swaps in system colors.
+
+<ComponentPreview example="avatar/status" story="components-avatar--status" title="Status dots" />
+
+<ComponentPreview example="avatar/styles" story="components-avatar--styles" title="Avatar in each style" />
+
+- <StorybookLink story="components-avatar--playground">Avatar in Storybook</StorybookLink>

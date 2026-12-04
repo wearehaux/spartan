@@ -1,0 +1,67 @@
+---
+title: Onboarding Checklist
+description: A "Get started" card with a progress ring, expandable setup steps, a drawn check and a short completion celebration.
+---
+
+<ComponentPreview component="onboarding-checklist" story="templates-onboarding-checklist--default" />
+
+`sp-onboarding-checklist` guides a new account through setup. A progress ring reads "3 of 5 done"; each step has a check, a title that expands its description, a time estimate and an action. Completing a step draws its check, strikes and mutes the title, advances the progress and expands the next open step. When every step is done the card celebrates once and offers to be dismissed. `variant="compact"` is a narrow sidebar widget with a progress bar.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/onboarding-checklist';
+```
+
+```html
+<sp-onboarding-checklist heading="Get started" dismissible steps='[
+  {"id":"workspace","title":"Create your workspace","estimate":"1 min","done":true},
+  {"id":"invite","title":"Invite your team","description":"Teammates join every shared project.","action":"Invite people","estimate":"2 min"},
+  {"id":"project","title":"Start your first project","action":"New project","estimate":"3 min"}
+]'></sp-onboarding-checklist>
+```
+
+```ts
+const checklist = document.querySelector('sp-onboarding-checklist');
+checklist.addEventListener('sp-onboarding-checklist-action', e => openStep(e.detail.step.id));
+checklist.addEventListener('sp-onboarding-checklist-change', e => saveProgress(e.detail.step.id, e.detail.done));
+```
+
+The element never fetches. It keeps `steps` current as the user checks steps, so `checklist.steps` always holds the latest state, and it reports every action as an event.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `steps` | `steps` (JSON) | `[]` | `{ id, title, description?, action?, estimate?, done? }[]` |
+| `heading`, `description` | same | `'Get started'`, `''` | Card heading and supporting text |
+| `variant` | `variant` | `default` | `default` (ring) or `compact` (sidebar widget with a bar) |
+| `expanded` | `expanded` | `''` | Id of the expanded step; empty expands the first open step, `none` expands none |
+| `collapsed` | `collapsed` | `false` | Shows only the header |
+| `dismissible`, `dismissed` | same | `false` | Dismiss control, and the dismissed state |
+| `headingLevel` | `heading-level` | `2` | Heading level |
+| `completeHeading`, `completeDescription` | `complete-heading`, `complete-description` | | Completion message |
+| `animated` | `animate` | `false` | Plays the entrance once on connect; `play()` replays it |
+
+| Event | Detail |
+| --- | --- |
+| `sp-onboarding-checklist-change` | `{ step, done, completed, total }` |
+| `sp-onboarding-checklist-action` | `{ step }` |
+| `sp-onboarding-checklist-complete` | none; the user finished the last step |
+| `sp-onboarding-checklist-toggle` | `{ collapsed }` |
+| `sp-onboarding-checklist-dismiss` | none; cancelable, the card stays when canceled |
+
+Slots: `heading`, `description`, `complete`. Parts: `base`, `header`, `progress`, `heading`, `summary`, `collapse`, `dismiss`, `steps`, `step`, `check`, `step-title`, `estimate`, `step-panel`, `step-action`, `complete`.
+
+## Accessibility
+
+The card is a region named by its heading. Each check is a button with the checkbox role named by the step title, so it reads "Invite your team, checkbox, not checked"; it follows the System selection role and never the Brand color. Each step title is a disclosure button with `aria-expanded` and `aria-controls`; a closed panel is inert. The progress is an `sp-progress` named "Setup progress, 3 of 5 done". The collapse button reports `aria-expanded`, and the completion message is a status region. Every target is at least 44 px tall.
+
+## Motion
+
+- With `animate`, the header and the rows rise and fade in 40 ms apart, under 400 ms in total.
+- The check swaps from an empty ring to a filled check with a deep scale (0.3), blur and fade, and its stroke draws (base duration, emphasized curve). The title color and strike fade in.
+- Step panels and the list open and close with grid rows. Dismissal collapses the card's space while it fades.
+- Finishing the last step plays a one-time burst around the ring and pops the completion icon (slow duration). A completed list shown on load does not celebrate.
+- A change made from the keyboard is instant. Reduced motion keeps only short fades and drops the burst.

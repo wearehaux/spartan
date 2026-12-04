@@ -1,0 +1,164 @@
+---
+title: Drawer
+description: An edge-anchored panel from any side with title, description, body and footer slots, modal and non-modal modes, a persistent option and cancelable open events, built on ui-sdk Drawer.
+---
+
+`sp-drawer` is a panel that slides in from an edge of the window. It suits work that needs more room than a [Dialog](/docs/components/dialog) and a clearer link to the page behind it: editing a record, a details panel, filters, a settings sheet on a phone. The whole ui-sdk drawer tree renders in the element's shadow root, so ui-sdk owns the top layer, the `dialog` role, the title and description wiring, the focus trap, the inert page and scroll lock, Escape, a backdrop press and swipe to dismiss.
+
+<ComponentPreview component="drawer" story="components-drawer--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/drawer';
+```
+
+```html
+<sp-drawer side="end" size="medium">
+  <sp-button slot="trigger" variant="secondary">Edit customer</sp-button>
+  <span slot="title">Edit customer</span>
+  <span slot="description">Changes apply to all open invoices.</span>
+  <div slot="body">
+    <sp-input label="Company name" name="company"></sp-input>
+  </div>
+  <sp-button slot="footer" variant="secondary" data-sp-drawer-close>Cancel</sp-button>
+  <sp-button slot="footer">Save changes</sp-button>
+</sp-drawer>
+```
+
+Open state is uncontrolled and mirrored in `open`. Unslotted children are body content too. Mark any slotted element `data-sp-drawer-close` (a Cancel button in the footer, say) and activating it closes the drawer with the reason `close-press`. Elements in the `close` slot do the same.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `open` | `open` | `false` | Whether the drawer is open; reflected; setting it from script fires no event |
+| `side` | `side` | `end` | `start`, `end`, `top` or `bottom`; `start` and `end` follow the writing direction, so `end` opens from the right in `ltr` and the left in `rtl`; reflected |
+| `size` | `size` | `small` | `small`, `medium` or `large`: the width of a side drawer, or the height cap of a top or bottom sheet; reflected |
+| `nonModal` | `non-modal` | `false` | Leaves the page usable and focus free to leave; a modal drawer dims the page, makes it inert and locks scrolling; reflected |
+| `persistent` | `persistent` | `false` | Refuses Escape, outside presses and swipes, and reports each refusal in `sp-dismiss-attempt`; reflected |
+| `label` | `label` | `''` | Accessible name when there is no `title` slot; reflected |
+| `closeLabel` | `close-label` | `Close` | Accessible name of the default close button |
+
+Methods: `show()` and `hide()` open and close like setting `open`, with no event.
+
+Events:
+
+| Event | When | Detail |
+| --- | --- | --- |
+| `sp-open-change` | Before a person's request opens or closes it (trigger, close button, a close element, Escape, backdrop press, swipe); bubbles, composed, cancelable | `{ open, reason, source }`; `reason` is `trigger-press`, `close-press`, `outside-press`, `escape-key`, `swipe`, `back`, `shortcut`, `parent-close` or `action`; `source` is `keyboard`, `mouse`, `touch`, `pen` or `virtual` when known |
+| `sp-dismiss-attempt` | A dismissal was refused because `persistent` is set; bubbles, composed | `{ reason }`: `escape-key`, `outside-press`, `swipe` or `back` |
+
+Call `preventDefault()` on `sp-open-change` to keep the current state, which is how to control the drawer. A script that sets `open` fires nothing. There is no completion event: unlike Dialog and Hover Card, the drawer does not re-emit ui-sdk's open-complete.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `trigger` | The element that opens the drawer, usually a button; its control gets `aria-haspopup="dialog"` and `aria-expanded` |
+| `title` | The heading; names the dialog |
+| `description` | Supporting text; describes the dialog |
+| `body` | The scrolling content; unslotted children are body content too |
+| `footer` | Actions, aligned to the end |
+| `close` | Replaces the default close button; activating it closes the drawer |
+
+Parts: `base`, `backdrop`, `viewport`, `panel`, `grip` (the drag affordance on top and bottom sheets), `header`, `title`, `description`, `close`, `body` and `footer`.
+
+### Sides
+
+`start` and `end` follow the writing direction, so `end` opens from the right in left to right text. `top` and `bottom` open sheets from those edges.
+
+<ComponentPreview example="drawer/sides" story="components-drawer--sides" />
+
+### Sizes
+
+<ComponentPreview example="drawer/sizes" story="components-drawer--sizes" />
+
+## Recipes
+
+### Edit a record in a drawer
+
+Use `size="medium"` for a form with a handful of fields. The body scrolls while the header and footer stay put, and Save sits at the end of the footer next to Cancel. Protect unsaved work by vetoing the dismissals a stray click or key can cause, and letting only the deliberate controls through.
+
+```js
+drawer.addEventListener('sp-open-change', event => {
+  const { open, reason } = event.detail;
+  if (open || reason === 'close-press' || !formIsDirty()) return;
+  event.preventDefault();
+  confirmDiscard();
+});
+```
+
+Here `close-press` covers the close button and any `data-sp-drawer-close` element such as Cancel, so those still close it. Switching on `persistent` while the form is dirty is the declarative alternative: the refusals arrive as `sp-dismiss-attempt` instead.
+
+<ComponentPreview example="drawer/persistent" story="components-drawer--persistent" />
+
+The veto itself is a script listener, so this story runs in Storybook:
+
+<StorybookEmbed story="components-drawer--cancelable" title="Cancelable Drawer" height={420} />
+
+### Details panel beside the page
+
+Add `non-modal` for a panel that previews a row of a table while the person keeps working in the page. There is no backdrop, no inert page and no scroll lock, and Tab can leave the panel.
+
+<ComponentPreview example="drawer/non-modal" story="components-drawer--non-modal" />
+
+### Filters or actions on a phone
+
+A `bottom` sheet shows a grip and can be dragged down to dismiss (reason `swipe`). Size controls its maximum height.
+
+<ComponentPreview example="drawer/bottom-sheet" story="components-drawer--bottom-sheet" />
+
+## Accessibility and keyboard
+
+The panel has the `dialog` role, named by the `title` slot or, without one, by `label`, and described by the `description` slot. A modal drawer sets `aria-modal`, makes the rest of the page inert and locks scrolling.
+
+| Input | Behavior |
+| --- | --- |
+| Trigger press | Opens it; focus lands on the first stop inside the panel, which is the close button |
+| Tab, Shift+Tab | Wraps inside a modal drawer; leaves a non-modal one |
+| Escape | Closes it; refused and reported when `persistent` is set |
+| Backdrop press | Closes a modal drawer; refused when `persistent` is set |
+| Close button, `data-sp-drawer-close` element | Closes it with `close-press` |
+| Swipe toward the edge | Dismisses with the reason `swipe` unless `persistent` is set; exercised on the bottom sheet |
+
+Focus returns to the trigger, or to the element that held focus before it opened, when the drawer closes.
+
+Known limits:
+
+- The default close button is 32px in Relaxed density and 28px in Compact (the Small control height) and has no enlarged hit area, so it is below the 44px touch target that the Toast buttons reach. Whether to enlarge it is an open decision in the theme contract.
+- Initial focus goes to the close button because the drawer has no initial focus option, unlike Dialog. Move it yourself on `sp-open-change` if a form field should start focused.
+- ui-sdk hands a key to the drawer only when the target sits inside its content element by DOM ancestry, which slotted content does not. Tab (the focus wrap) and Escape pressed in slotted content are forwarded to the content by the element.
+- A non-modal drawer tests focus by containment too, so its Escape is handled by the element and applies only while focus is inside it.
+- `show()` and `hide()` are silent, while Dialog's `show()` and `close()` fire `sp-open-change`. Do not assume the two share an imperative contract.
+- Nested drawers work: closing the inner one leaves the outer one open, and each handles its own clicks.
+
+## Theme ownership
+
+The panel is the Drawer tokens over the Surface family: Style owns the radius, fill, border and lift (only Helios draws an overlay shadow, and Ares uses a square corner and a strong, thicker border). Only the corners that face the page are rounded and the edge against the screen has no border. Density sets padding, gaps and the close button. Widths come from the Density drawer width roles, 420px, 640px and 860px, capped to the window minus the edge gap. `start` and `end` resolve for the writing direction, so a `dir="rtl"` drawer opens from the left without another rule.
+
+The backdrop is the drawer backdrop role (a dark neutral at 20% opacity), lighter than the Dialog backdrop. The slide is ui-sdk's own motion and fades under reduced motion. The Drawer corner uses the Style surface radius (12px today), not the 14px `radius/drawer` that only the Dialog bottom sheet reads.
+
+A nested `data-sp-mode-*` attribute or `dir` re-resolves the panel for its subtree:
+
+<ComponentPreview example="drawer/themes" story="components-drawer--theme-contract" title="Nested themes and RTL" />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-drawer-size-small`, `--sp-drawer-size-medium`, `--sp-drawer-size-large` | Widths, from the Density drawer width roles |
+| `--sp-drawer-radius`, `--sp-drawer-background`, `--sp-drawer-border`, `--sp-drawer-border-width` | Surface recipe from Style |
+| `--sp-drawer-foreground`, `--sp-drawer-description-foreground` | Text and description colors |
+| `--sp-drawer-backdrop` | Backdrop dim |
+| `--sp-drawer-padding`, `--sp-drawer-gap`, `--sp-drawer-title-gap`, `--sp-drawer-footer-gap`, `--sp-drawer-edge-gap` | Spacing from Surface and Density roles |
+| `--sp-drawer-close-size`, `--sp-drawer-close-icon-size`, `--sp-drawer-close-radius` | Close button geometry |
+| `--sp-drawer-close-foreground`, `--sp-drawer-close-hover-background`, `--sp-drawer-close-hover-foreground` | Close button colors |
+| `--sp-drawer-close-focus-color`, `--sp-drawer-close-focus-width`, `--sp-drawer-close-focus-offset` | Close button focus ring, from Button |
+| `--sp-drawer-grip-width`, `--sp-drawer-grip-height`, `--sp-drawer-grip-radius`, `--sp-drawer-grip-color` | Drag grip on top and bottom sheets |
+
+The lift reuses the shared overlay shadow family `--sp-popover-shadow` and its companions.
+
+- <StorybookLink story="components-drawer--playground">Drawer in Storybook</StorybookLink>
+- [WAI-ARIA APG Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)

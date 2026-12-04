@@ -1,0 +1,195 @@
+---
+title: Avatar group
+description: A row of overlapping avatars for collaborators, assignees and viewers, with a max, a +N overflow avatar or button, presence status, a text summary for assistive technology and a themable ring.
+---
+
+`sp-avatar-group` shows the people attached to something: collaborators on a document, assignees on a task, members of a team, viewers of a page. It overlaps avatars, draws a ring around each one so overlaps read cleanly, and collapses the rest into a `+N` avatar. Fill it with slotted [Avatar](/docs/components/avatar) elements or pass an `items` array.
+
+Avatars are images, so the group renders a visually hidden summary ("Ada Lovelace, Grace Hopper and 3 more") and hides the visual stack from assistive technology.
+
+<ComponentPreview component="avatar-group" story="components-avatar-group--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/avatar-group';
+```
+
+The avatar group imports the avatar definition itself, so the one entry is enough.
+
+```html
+<sp-avatar-group label="Collaborators" max="3">
+  <sp-avatar name="Ada Lovelace" src="/people/ada.jpg"></sp-avatar>
+  <sp-avatar name="Grace Hopper"></sp-avatar>
+  <sp-avatar name="Alan Turing"></sp-avatar>
+  <sp-avatar name="Katherine Johnson"></sp-avatar>
+  <sp-avatar name="Edsger Dijkstra"></sp-avatar>
+</sp-avatar-group>
+```
+
+or from data:
+
+```js
+group.items = [
+  { name: 'Ada Lovelace', src: '/people/ada.jpg', status: 'online' },
+  { name: 'Grace Hopper' },
+];
+```
+
+An item maps onto the properties of `sp-avatar`: `name`, `src`, `alt`, `status` and `statusLabel`. Items render inside the group's shadow root before the slotted avatars, and both can be used together. Set `label` so the group has an accessible name, for example "Collaborators on this document".
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `size` | `size` | `md` | `sm` 32px, `md` 40px, `lg` 48px or `xl` 64px; applied to slotted avatars that did not choose another size; reflected |
+| `spacing` | `spacing` | `default` | How much avatars overlap, as a share of the size: `tight` 40%, `default` 25% or `loose` 10%; reflected |
+| `stackOrder` | `stack-order` | `last-on-top` | Which avatar sits on top where two overlap: `last-on-top` or `first-on-top`; reflected |
+| `max` | `max` | `0` | Number of avatars shown; `0` shows all; the overflow avatar is extra and not counted |
+| `items` | none | `[]` | People rendered from data; property only |
+| `shape` | `shape` | `circle` | `circle` or `square`, for avatars rendered from `items` and for the overflow avatar; reflected |
+| `label` | `label` | `''` | Accessible name of the group |
+| `summary` | `summary` | `''` | Replaces the generated summary text; use it to localize |
+| `overflowLabel` | `overflow-label` | `and {count} more` | Accessible name of the overflow avatar and button, with `{count}` replaced by the hidden number |
+| `interactiveOverflow` | `interactive-overflow` | `false` | Renders the overflow avatar as a button that fires `sp-avatar-group-overflow`; reflected |
+
+`overflowCount` is a read-only getter for how many people are hidden.
+
+| Slot | Purpose |
+| --- | --- |
+| default | `sp-avatar` elements; extras beyond `max` are hidden |
+| `overflow` | Replaces the default `+N` avatar; shown only while some avatars are hidden |
+
+Parts: `group` (the `role="group"` container), `stack` (the row), `avatar` (each avatar rendered from `items`), `overflow` (the wrapper around the overflow avatar or button), `overflow-avatar` (the default `+N` avatar), `overflow-button` (the button, with `interactive-overflow`) and `summary` (the visually hidden text).
+
+The custom property `--avatar-group-ring-color` sets the ring color.
+
+### Event
+
+`sp-avatar-group-overflow` bubbles and is composed. It fires when the interactive overflow button is activated. `detail` is `{ count, items }`, where `items` lists the hidden people as `{ name, src?, alt?, status?, statusLabel? }`. The group does not open a list itself, so show the people in your own Popover or Dialog.
+
+## How `max` works
+
+`max` is the number of avatars shown. When more exist, the rest are hidden and an overflow avatar shows `+N`, or `99+` above 99. The overflow avatar is not counted, so `max="3"` with five people shows three avatars and `+2`. Items count first and slotted avatars fill what remains. A slotted avatar that you hide yourself with the `hidden` attribute is neither shown nor counted.
+
+The group hides the extras with the `hidden` attribute on the slotted element, and keeps counting when children are added or removed. Do not set a `display` value on a slotted avatar or its wrapper to override this; the group removes extras from layout even when a wrapper sets its own display.
+
+The default overflow avatar is named "and N more". Replace it with the `overflow` slot when a different control fits, such as an "All" avatar; the slotted overflow content is not counted as a person and shows only while someone is hidden.
+
+<ComponentPreview example="avatar-group/overflow" story="components-avatar-group--overflow" />
+
+## Sizes
+
+The group sets `size` on slotted `sp-avatar` children that have no size, the default size, or a size the group applied earlier, and follows later changes to the group size. An avatar that chose another size keeps it.
+
+- An explicit `size="md"` on a child cannot be told apart from the default, so the group overrides it. Choose another size, or set the group to `md`.
+- Only direct `sp-avatar` children receive the size. An avatar wrapped in a link or another element keeps its own size.
+- `shape` applies to items and the overflow avatar. Slotted avatars keep their own `shape`.
+
+<ComponentPreview example="avatar-group/sizes" story="components-avatar-group--sizes" />
+
+## Ring color
+
+Each avatar has a ring in the default surface color, drawn with the Emphasis border width, so high contrast thickens it and overlaps read cleanly in every scheme. When the group sits on another surface, set `--avatar-group-ring-color` to that surface so the ring blends in.
+
+```html
+<div style="background: var(--sp-color-surface-muted)">
+  <sp-avatar-group label="Viewers" style="--avatar-group-ring-color: var(--sp-color-surface-muted)" max="3">...</sp-avatar-group>
+</div>
+```
+
+The ring and the layout of slotted avatars are applied with `::slotted`, which loses to a document style for the same property. A page rule that sets `border-radius` or `box-shadow` on `sp-avatar` overrides the ring.
+
+<ComponentPreview example="avatar-group/ring-color" story="components-avatar-group--ring-color" title="Ring color on a muted surface" />
+
+## Recipes
+
+### Document collaborators with a Share button
+
+A group of the people who can see the document, an overflow button that lists the rest, and the primary Share action beside it. Include presence with `status`.
+
+```html
+<sp-avatar-group label="Collaborators on this document" max="3" interactive-overflow>
+  <sp-avatar name="Ada Lovelace" src="/people/ada.jpg" status="online"></sp-avatar>
+  <sp-avatar name="Grace Hopper" status="away"></sp-avatar>
+  <sp-avatar name="Alan Turing"></sp-avatar>
+  <sp-avatar name="Katherine Johnson"></sp-avatar>
+  <sp-avatar name="Edsger Dijkstra"></sp-avatar>
+</sp-avatar-group>
+<sp-button>Share</sp-button>
+```
+
+```js
+group.addEventListener('sp-avatar-group-overflow', event => {
+  showPeople(event.detail.items); // event.detail.count people are hidden
+});
+```
+
+Status is part of the summary, so a screen reader hears "Ada Lovelace (Online), Grace Hopper (Away)" and the hidden count.
+
+<ComponentPreview example="avatar-group/collaborators-and-tasks" story="components-avatar-group--composition" title="Collaborators and task assignees" />
+
+### Task assignees
+
+A small group with a low `max` in each row of a task list. Name each group after its task so the rows are distinguishable.
+
+```html
+<sp-avatar-group label="Assignees for Review pricing copy" size="sm" max="2">
+  <sp-avatar name="Alan Turing"></sp-avatar>
+  <sp-avatar name="Katherine Johnson"></sp-avatar>
+  <sp-avatar name="Edsger Dijkstra"></sp-avatar>
+  <sp-avatar name="Margaret Hamilton"></sp-avatar>
+</sp-avatar-group>
+```
+
+### Linked profiles
+
+An avatar can sit inside a link to a profile page. The group then keeps the stack exposed, so each link keeps its own name, and leaves out the summary so nothing is announced twice. The overflow avatar keeps its own accessible name. Give each wrapper an `aria-label` and a radius that matches the avatar shape.
+
+```html
+<sp-avatar-group label="Profiles" max="2">
+  <a href="/people/ada" aria-label="Ada Lovelace" style="border-radius: var(--sp-radius-pill); display: inline-flex">
+    <sp-avatar name="Ada Lovelace"></sp-avatar>
+  </a>
+  ...
+</sp-avatar-group>
+```
+
+<ComponentPreview example="avatar-group/linked-profiles" story="components-avatar-group--wrapped-avatars" title="Avatars inside links" />
+
+## Accessibility and keyboard
+
+The group is `role="group"` with the name from `label`. For plain avatars the group renders a visually hidden summary such as "Ada Lovelace, Grace Hopper and 3 more" and hides the visual stack with `aria-hidden`. When a slotted child is not a plain `sp-avatar`, for example an avatar wrapped in a link, the stack stays exposed and the summary is omitted. Use `summary` to replace the generated text, for example to translate "and".
+
+The static overflow avatar is not a tab stop. With `interactive-overflow` it is a real button named "and N more", a tab stop that activates with Enter and Space, with a 44px hit area that grows around a smaller avatar and adds nothing to a larger one. The summary then stops before the button so the two read as one sentence. Slotted avatars themselves are not interactive; wrap them in your own button or link when they should act.
+
+| Key | Behavior |
+| --- | --- |
+| Tab, Shift+Tab | Move to the overflow button when `interactive-overflow` is set |
+| Enter, Space | Activate the overflow button, which fires `sp-avatar-group-overflow` |
+
+In forced colors the ring becomes a Canvas-colored outline, because shadows are dropped.
+
+## Theme ownership
+
+Avatar sizes come straight from the Avatar tokens, so the group cannot drift from the avatars it holds. The ring, overlap, radius, focus and overflow type are Avatar group tokens. Style does not change round avatars, which stay round in every Style; square avatars keep the Style field radius clamped to a quarter of the size, so Atlas, Selene and Ares follow. The ring uses the Emphasis border width and the default surface color, so color scheme and contrast apply. Overlap is a share of the avatar size, which keeps the proportion constant across sizes and densities. Layout uses logical properties, so `dir="rtl"` mirrors the stack and the overflow avatar.
+
+<ComponentPreview example="avatar-group/styles" story="components-avatar-group--theme-contract" title="Avatar group in each style" />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-avatar-group-overlap-ratio-tight`, `--sp-avatar-group-overlap-ratio-default`, `--sp-avatar-group-overlap-ratio-loose` | Overlap as a bare number (0.4, 0.25, 0.1) multiplied by the avatar size |
+| `--sp-avatar-group-ring-width`, `--sp-avatar-group-ring-color` | Ring around each avatar; the color can be overridden with `--avatar-group-ring-color` |
+| `--sp-avatar-group-radius`, `--sp-avatar-group-square-radius` | Round corner, and the Style field radius for square avatars |
+| `--sp-avatar-group-foreground` | Overflow text color |
+| `--sp-avatar-group-overflow-hover-background` | Fill of the interactive overflow avatar on hover |
+| `--sp-avatar-group-overflow-font-size-32`, `--sp-avatar-group-overflow-font-size-40`, `--sp-avatar-group-overflow-font-size-48`, `--sp-avatar-group-overflow-font-size-64` | Overflow text size for each Avatar size |
+| `--sp-avatar-group-overflow-line-height-32`, `--sp-avatar-group-overflow-line-height-40`, `--sp-avatar-group-overflow-line-height-48`, `--sp-avatar-group-overflow-line-height-64` | Overflow text line height for each Avatar size |
+| `--sp-avatar-group-focus-color`, `--sp-avatar-group-focus-width`, `--sp-avatar-group-focus-offset` | Focus ring of the overflow button |
+
+The overflow hover fill uses a border role because no hover role differs from the muted surface; a real hover role is an open decision in the theme contract, as is snapping the overlap to space steps instead of ratios. `max` (0) is a property default, not a token.
+
+- <StorybookLink story="components-avatar-group--playground">Avatar group in Storybook</StorybookLink>

@@ -1,0 +1,20 @@
+<!-- layout: column -->
+<!-- demo
+tap section > sp-accordion >>> ui-accordion-item[value=returns] button
+beat 2
+tap section div sp-accordion >>> ui-accordion-item[value=returns] button
+beat 2
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;padding:24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-accordion variant="separated" value="shipping">
+    <sp-accordion-item id="shipping" heading="What are the shipping options?">Standard takes five to seven days.</sp-accordion-item>
+    <sp-accordion-item id="returns" heading="What is the return policy?">Return any unused item within 30 days.</sp-accordion-item>
+  </sp-accordion>
+  <div dir="ltr" data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" data-sp-mode-color-scheme="Light" data-sp-mode-contrast="Normal" style="padding:16px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+    <sp-accordion variant="bordered" value="shipping">
+      <sp-accordion-item id="shipping" heading="What are the shipping options?">Standard takes five to seven days.</sp-accordion-item>
+      <sp-accordion-item id="returns" heading="What is the return policy?">Return any unused item within 30 days.</sp-accordion-item>
+    </sp-accordion>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+title: Stat Cards
+description: A row of headline metrics with deltas and sparklines that roll to a new period.
+---
+
+<ComponentPreview component="stat-cards" story="templates-stat-cards--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/stat-cards';
+```
+
+```html
+<sp-stat-cards heading="Overview" period="7d" periods='[
+  { "value": "7d", "label": "7d", "comparison": "vs previous 7 days", "metrics": [
+    { "id": "revenue", "label": "Revenue", "value": 48210, "previous": 44380,
+      "trend": [6100, 6420, 6300, 6880, 7020, 7150, 7400],
+      "format": { "style": "currency", "currency": "USD", "maximumFractionDigits": 0 } },
+    { "id": "churn", "label": "Churn", "value": 0.018, "previous": 0.021, "better": "down",
+      "format": { "style": "percent", "minimumFractionDigits": 1, "maximumFractionDigits": 1 } }
+  ] },
+  { "value": "30d", "label": "30d", "comparison": "vs previous 30 days", "metrics": [] }
+]'></sp-stat-cards>
+```
+
+Show two to four metrics; a fifth and later are not drawn. Keep each metric's `id` the same in every period so a switch rolls that card instead of replacing it. Values format with `Intl.NumberFormat`, so a currency, a percent or a unit comes from `format`, and `locale` picks the digits. The delta is computed from `previous`: up, down or flat (under 0.05%), green when it moves the good way, red when it does not. Set `better: "down"` for churn, cost or latency. The badge shows the signed percent and also says it in words to screen readers, with the period's `comparison`.
+
+Set data with the `periods` property or the JSON `periods` attribute. The element never fetches; listen for `sp-stat-cards-period-change` if a new period has to load, then replace `periods`.
+
+## Variants
+
+| Variant | `variant` | Shows |
+| --- | --- | --- |
+| Default | `default` | Value, delta, comparison and a sparkline |
+| Compact | `compact` | Value and delta, no sparkline, a smaller value |
+| With target | `target` | Value, delta and a Progress bar toward the metric's `target` |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `periods` | `periods` (JSON) | `[]` | Every period: `value`, `label`, `comparison`, `metrics` |
+| `period` | `period` | first period | The shown period, reflected. Setting it from script rolls without an event |
+| `variant` | `variant` | `default` | `default`, `compact` or `target` |
+| `animated` | `animate` | `false` | Plays the entrance once on first render |
+| `heading` | `heading` | `''` | Visible heading, also the section name |
+| `periodLabel` | `period-label` | `Period` | Accessible name of the period switch |
+| `locale` | `locale` | document | Locale for every number |
+
+A metric is `{ id, label, value, previous?, trend?, target?, format?, better? }`. `play()` replays the entrance.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-stat-cards-period-change` | `{ period, previous }` | The user picked another period. Bubbles and composes |
+
+| Slot | Purpose |
+| --- | --- |
+| `heading` | Rich heading instead of `heading` |
+| `actions` | Controls after the period switch, such as an export button |
+
+Parts: `base`, `header`, `heading`, `period`, `grid`, `card`, `label`, `value`, `delta`, `comparison`, `sparkline`, `target`.
+
+## Accessibility
+
+The period switch is a Segmented Control: one Tab stop, arrow keys move and check. Each card is a list item. The visible value is hidden from assistive technology while it rolls; a visually hidden copy always holds the final value, so a screen reader never reads a number mid-roll. The delta badge carries words ("Up 8.6% vs previous 7 days"), so direction never rests on color or the arrow alone. Sparklines are decorative; the delta and value carry the meaning.
+
+## Motion
+
+- **Period switch, pointer:** values roll and sparklines morph over the slow duration (400 ms) on the standard curve. A second switch mid-roll continues from the current numbers. Every sparkline is resampled to 32 points so any two periods morph cleanly.
+- **Period switch, keyboard:** instant.
+- **Entrance (`animate` or `play()`):** cards rise 4 px and fade in 40 ms apart (base duration, emphasized curve); each sparkline draws in with `stroke-dashoffset` (slow, standard); values roll up from zero.
+- **Reduced motion:** no roll, no travel and no drawing. The entrance is a 200 ms fade and a switch dims the values for 150 ms.

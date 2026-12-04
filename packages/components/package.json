@@ -10,7 +10,9 @@
     "./src/foundations/**/color-palette.ts",
     "./dist/index.js",
     "./dist/components/**/define.js",
-    "./dist/tokens.css"
+    "./dist/tokens.css",
+    "./src/templates/**/define.ts",
+    "./dist/templates/**/define.js"
   ],
   "exports": {
     ".": {
@@ -114,6 +116,362 @@
     "./dropdown-menu-content/class": {
       "types": "./dist/components/dropdown-menu/sp-dropdown-menu-content.d.ts",
       "default": "./dist/components/dropdown-menu/sp-dropdown-menu-content.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge/define.d.ts",
+      "default": "./dist/components/badge/define.js"
+    },
+    "./badge/class": {
+      "types": "./dist/components/badge/sp-badge.d.ts",
+      "default": "./dist/components/badge/sp-badge.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/avatar/define.d.ts",
+      "default": "./dist/components/avatar/define.js"
+    },
+    "./avatar/class": {
+      "types": "./dist/components/avatar/sp-avatar.d.ts",
+      "default": "./dist/components/avatar/sp-avatar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/define.d.ts",
+      "default": "./dist/components/skeleton/define.js"
+    },
+    "./skeleton/class": {
+      "types": "./dist/components/skeleton/sp-skeleton.d.ts",
+      "default": "./dist/components/skeleton/sp-skeleton.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/spinner/define.d.ts",
+      "default": "./dist/components/spinner/define.js"
+    },
+    "./spinner/class": {
+      "types": "./dist/components/spinner/sp-spinner.d.ts",
+      "default": "./dist/components/spinner/sp-spinner.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/kbd/define.d.ts",
+      "default": "./dist/components/kbd/define.js"
+    },
+    "./kbd/class": {
+      "types": "./dist/components/kbd/sp-kbd.d.ts",
+      "default": "./dist/components/kbd/sp-kbd.js"
+    },
+    "./separator": {
+      "types": "./dist/components/separator/define.d.ts",
+      "default": "./dist/components/separator/define.js"
+    },
+    "./separator/class": {
+      "types": "./dist/components/separator/sp-separator.d.ts",
+      "default": "./dist/components/separator/sp-separator.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/define.d.ts",
+      "default": "./dist/components/tabs/define.js"
+    },
+    "./tabs/class": {
+      "types": "./dist/components/tabs/sp-tabs.d.ts",
+      "default": "./dist/components/tabs/sp-tabs.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/components/segmented-control/define.d.ts",
+      "default": "./dist/components/segmented-control/define.js"
+    },
+    "./segmented-control/class": {
+      "types": "./dist/components/segmented-control/sp-segmented-control.d.ts",
+      "default": "./dist/components/segmented-control/sp-segmented-control.js"
+    },
+    "./toggle": {
+      "types": "./dist/components/toggle/define.d.ts",
+      "default": "./dist/components/toggle/define.js"
+    },
+    "./toggle/class": {
+      "types": "./dist/components/toggle/sp-toggle.d.ts",
+      "default": "./dist/components/toggle/sp-toggle.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/define.d.ts",
+      "default": "./dist/components/slider/define.js"
+    },
+    "./slider/class": {
+      "types": "./dist/components/slider/sp-slider.d.ts",
+      "default": "./dist/components/slider/sp-slider.js"
+    },
+    "./accordion": {
+      "types": "./dist/components/accordion/define.d.ts",
+      "default": "./dist/components/accordion/define.js"
+    },
+    "./accordion/class": {
+      "types": "./dist/components/accordion/sp-accordion.d.ts",
+      "default": "./dist/components/accordion/sp-accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/components/alert/define.d.ts",
+      "default": "./dist/components/alert/define.js"
+    },
+    "./alert/class": {
+      "types": "./dist/components/alert/sp-alert.d.ts",
+      "default": "./dist/components/alert/sp-alert.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip/define.d.ts",
+      "default": "./dist/components/tooltip/define.js"
+    },
+    "./tooltip/class": {
+      "types": "./dist/components/tooltip/sp-tooltip.d.ts",
+      "default": "./dist/components/tooltip/sp-tooltip.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/define.d.ts",
+      "default": "./dist/components/popover/define.js"
+    },
+    "./popover/class": {
+      "types": "./dist/components/popover/sp-popover.d.ts",
+      "default": "./dist/components/popover/sp-popover.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog/define.d.ts",
+      "default": "./dist/components/dialog/define.js"
+    },
+    "./dialog/class": {
+      "types": "./dist/components/dialog/sp-dialog.d.ts",
+      "default": "./dist/components/dialog/sp-dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer/define.d.ts",
+      "default": "./dist/components/drawer/define.js"
+    },
+    "./drawer/class": {
+      "types": "./dist/components/drawer/sp-drawer.d.ts",
+      "default": "./dist/components/drawer/sp-drawer.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast/define.d.ts",
+      "default": "./dist/components/toast/define.js"
+    },
+    "./toast/class": {
+      "types": "./dist/components/toast/sp-toaster.d.ts",
+      "default": "./dist/components/toast/sp-toaster.js"
+    },
+    "./hover-card": {
+      "types": "./dist/components/hover-card/define.d.ts",
+      "default": "./dist/components/hover-card/define.js"
+    },
+    "./hover-card/class": {
+      "types": "./dist/components/hover-card/sp-hover-card.d.ts",
+      "default": "./dist/components/hover-card/sp-hover-card.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/components/avatar-group/define.d.ts",
+      "default": "./dist/components/avatar-group/define.js"
+    },
+    "./avatar-group/class": {
+      "types": "./dist/components/avatar-group/sp-avatar-group.d.ts",
+      "default": "./dist/components/avatar-group/sp-avatar-group.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb/define.d.ts",
+      "default": "./dist/components/breadcrumb/define.js"
+    },
+    "./breadcrumb/class": {
+      "types": "./dist/components/breadcrumb/sp-breadcrumb.d.ts",
+      "default": "./dist/components/breadcrumb/sp-breadcrumb.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/define.d.ts",
+      "default": "./dist/components/card/define.js"
+    },
+    "./card/class": {
+      "types": "./dist/components/card/sp-card.d.ts",
+      "default": "./dist/components/card/sp-card.js"
+    },
+    "./meter": {
+      "types": "./dist/components/meter/define.d.ts",
+      "default": "./dist/components/meter/define.js"
+    },
+    "./meter/class": {
+      "types": "./dist/components/meter/sp-meter.d.ts",
+      "default": "./dist/components/meter/sp-meter.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/pagination/define.d.ts",
+      "default": "./dist/components/pagination/define.js"
+    },
+    "./pagination/class": {
+      "types": "./dist/components/pagination/sp-pagination.d.ts",
+      "default": "./dist/components/pagination/sp-pagination.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress/define.d.ts",
+      "default": "./dist/components/progress/define.js"
+    },
+    "./progress/class": {
+      "types": "./dist/components/progress/sp-progress.d.ts",
+      "default": "./dist/components/progress/sp-progress.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/stepper/define.d.ts",
+      "default": "./dist/components/stepper/define.js"
+    },
+    "./stepper/class": {
+      "types": "./dist/components/stepper/sp-stepper.d.ts",
+      "default": "./dist/components/stepper/sp-stepper.js"
+    },
+    "./combobox": {
+      "types": "./dist/components/combobox/define.d.ts",
+      "default": "./dist/components/combobox/define.js"
+    },
+    "./combobox/class": {
+      "types": "./dist/components/combobox/sp-combobox.d.ts",
+      "default": "./dist/components/combobox/sp-combobox.js"
+    },
+    "./calendar": {
+      "types": "./dist/components/calendar/define.d.ts",
+      "default": "./dist/components/calendar/define.js"
+    },
+    "./calendar/class": {
+      "types": "./dist/components/calendar/sp-calendar.d.ts",
+      "default": "./dist/components/calendar/sp-calendar.js"
+    },
+    "./date-picker": {
+      "types": "./dist/components/date-picker/define.d.ts",
+      "default": "./dist/components/date-picker/define.js"
+    },
+    "./date-picker/class": {
+      "types": "./dist/components/date-picker/sp-date-picker.d.ts",
+      "default": "./dist/components/date-picker/sp-date-picker.js"
+    },
+    "./file-upload": {
+      "types": "./dist/components/file-upload/define.d.ts",
+      "default": "./dist/components/file-upload/define.js"
+    },
+    "./file-upload/class": {
+      "types": "./dist/components/file-upload/sp-file-upload.d.ts",
+      "default": "./dist/components/file-upload/sp-file-upload.js"
+    },
+    "./field": {
+      "types": "./dist/components/field/define.d.ts",
+      "default": "./dist/components/field/define.js"
+    },
+    "./field/class": {
+      "types": "./dist/components/field/sp-field.d.ts",
+      "default": "./dist/components/field/sp-field.js"
+    },
+    "./form-layout": {
+      "types": "./dist/components/form-layout/define.d.ts",
+      "default": "./dist/components/form-layout/define.js"
+    },
+    "./form-layout/class": {
+      "types": "./dist/components/form-layout/sp-form-layout.d.ts",
+      "default": "./dist/components/form-layout/sp-form-layout.js"
+    },
+    "./combobox-item/class": {
+      "types": "./dist/components/combobox/sp-combobox-item.d.ts",
+      "default": "./dist/components/combobox/sp-combobox-item.js"
+    },
+    "./templates/plan-picker": {
+      "types": "./dist/templates/plan-picker/define.d.ts",
+      "default": "./dist/templates/plan-picker/define.js"
+    },
+    "./templates/plan-picker/class": {
+      "types": "./dist/templates/plan-picker/sp-plan-picker.d.ts",
+      "default": "./dist/templates/plan-picker/sp-plan-picker.js"
+    },
+    "./templates/profile-menu": {
+      "types": "./dist/templates/profile-menu/define.d.ts",
+      "default": "./dist/templates/profile-menu/define.js"
+    },
+    "./templates/profile-menu/class": {
+      "types": "./dist/templates/profile-menu/sp-profile-menu.d.ts",
+      "default": "./dist/templates/profile-menu/sp-profile-menu.js"
+    },
+    "./templates/invoice-list": {
+      "types": "./dist/templates/invoice-list/define.d.ts",
+      "default": "./dist/templates/invoice-list/define.js"
+    },
+    "./templates/invoice-list/class": {
+      "types": "./dist/templates/invoice-list/sp-invoice-list.d.ts",
+      "default": "./dist/templates/invoice-list/sp-invoice-list.js"
+    },
+    "./templates/stat-cards": {
+      "types": "./dist/templates/stat-cards/define.d.ts",
+      "default": "./dist/templates/stat-cards/define.js"
+    },
+    "./templates/stat-cards/class": {
+      "types": "./dist/templates/stat-cards/sp-stat-cards.d.ts",
+      "default": "./dist/templates/stat-cards/sp-stat-cards.js"
+    },
+    "./templates/chart-card": {
+      "types": "./dist/templates/chart-card/define.d.ts",
+      "default": "./dist/templates/chart-card/define.js"
+    },
+    "./templates/chart-card/class": {
+      "types": "./dist/templates/chart-card/sp-chart-card.d.ts",
+      "default": "./dist/templates/chart-card/sp-chart-card.js"
+    },
+    "./templates/usage-limit": {
+      "types": "./dist/templates/usage-limit/define.d.ts",
+      "default": "./dist/templates/usage-limit/define.js"
+    },
+    "./templates/usage-limit/class": {
+      "types": "./dist/templates/usage-limit/sp-usage-limit.d.ts",
+      "default": "./dist/templates/usage-limit/sp-usage-limit.js"
+    },
+    "./templates/notifications": {
+      "types": "./dist/templates/notifications/define.d.ts",
+      "default": "./dist/templates/notifications/define.js"
+    },
+    "./templates/notifications/class": {
+      "types": "./dist/templates/notifications/sp-notifications.d.ts",
+      "default": "./dist/templates/notifications/sp-notifications.js"
+    },
+    "./templates/comments": {
+      "types": "./dist/templates/comments/define.d.ts",
+      "default": "./dist/templates/comments/define.js"
+    },
+    "./templates/comments/class": {
+      "types": "./dist/templates/comments/sp-comments.d.ts",
+      "default": "./dist/templates/comments/sp-comments.js"
+    },
+    "./templates/activity-feed": {
+      "types": "./dist/templates/activity-feed/define.d.ts",
+      "default": "./dist/templates/activity-feed/define.js"
+    },
+    "./templates/activity-feed/class": {
+      "types": "./dist/templates/activity-feed/sp-activity-feed.d.ts",
+      "default": "./dist/templates/activity-feed/sp-activity-feed.js"
+    },
+    "./templates/onboarding-checklist": {
+      "types": "./dist/templates/onboarding-checklist/define.d.ts",
+      "default": "./dist/templates/onboarding-checklist/define.js"
+    },
+    "./templates/onboarding-checklist/class": {
+      "types": "./dist/templates/onboarding-checklist/sp-onboarding-checklist.d.ts",
+      "default": "./dist/templates/onboarding-checklist/sp-onboarding-checklist.js"
+    },
+    "./templates/search-input": {
+      "types": "./dist/templates/search-input/define.d.ts",
+      "default": "./dist/templates/search-input/define.js"
+    },
+    "./templates/search-input/class": {
+      "types": "./dist/templates/search-input/sp-search-input.d.ts",
+      "default": "./dist/templates/search-input/sp-search-input.js"
+    },
+    "./templates/banner": {
+      "types": "./dist/templates/banner/define.d.ts",
+      "default": "./dist/templates/banner/define.js"
+    },
+    "./templates/banner/class": {
+      "types": "./dist/templates/banner/sp-banner.d.ts",
+      "default": "./dist/templates/banner/sp-banner.js"
+    },
+    "./templates/empty-state": {
+      "types": "./dist/templates/empty-state/define.d.ts",
+      "default": "./dist/templates/empty-state/define.js"
+    },
+    "./templates/empty-state/class": {
+      "types": "./dist/templates/empty-state/sp-empty-state.d.ts",
+      "default": "./dist/templates/empty-state/sp-empty-state.js"
     }
   },
   "files": [

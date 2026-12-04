@@ -1,0 +1,81 @@
+---
+title: Activity Feed
+description: A timeline of project events grouped by day, with a connector line, filters, Load more and live arrivals.
+---
+
+<ComponentPreview component="activity-feed" story="templates-activity-feed--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/activity-feed';
+```
+
+```html
+<sp-activity-feed filters has-more items='[
+  {"id":"a1","time":"-6m","actor":{"name":"Maya Chen"},"icon":"comment","text":"**Maya Chen** commented on **Q3 roadmap**"},
+  {"id":"a2","time":"-1d","icon":"status","text":"**Jonas Weber** moved **Invoice export** to **Done**"}
+]'></sp-activity-feed>
+
+<script>
+  const feed = document.querySelector('sp-activity-feed');
+  feed.addEventListener('sp-activity-feed-load-more', async () => {
+    const page = await fetchOlderEvents();
+    feed.appendItems(page.items);
+    feed.hasMore = page.hasMore;
+  });
+  socket.on('activity', event => feed.push(event));
+</script>
+```
+
+Events are grouped under "Today", "Yesterday", then a weekday and date, all localized through `Intl`. Each event has a marker (the actor's avatar, or an icon), a sentence and the time of day. Wrap entities in double asterisks to bold them; the rest of the sentence uses the muted foreground so the entities stand out. Nothing in `text` is parsed as HTML. A connector line joins the events of one day.
+
+Load more fires `sp-activity-feed-load-more` and shows the button's loading state until `appendItems()` runs or `items` changes. `push(item)` inserts a live event at the top and announces its sentence politely.
+
+## Variants
+
+| Variant | How | Shows |
+| --- | --- | --- |
+| Default | `variant="default"` | Avatar or icon markers, optional detail lines |
+| Compact | `variant="compact"` | Small icon markers, smaller text, no detail lines |
+| With filters | `filters` | An All / Comments / Changes Segmented Control above the list |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `items` | `items` (JSON) | `[]` | `ActivityItem[]`, newest first |
+| `variant` | `variant` | `default` | `default` or `compact` |
+| `filters` | `filters` | `false` | Shows the filter control |
+| `filter` | `filter` | `all` | `all`, `comment` or `change` |
+| `hasMore` | `has-more` | `false` | Shows Load more |
+| `loading` | `loading` | `false` | Load more shows its loading state |
+| `label` | `label` | `Activity` | Accessible name of the feed |
+| `animated` | `animate` | `false` | Events stagger in on first render |
+| `locale`, `now` | `locale`, none | browser, live | Locale for day and time labels, and a fixed "now" |
+| `headingLevel` | `heading-level` | `3` | `aria-level` of the day headings |
+
+`ActivityItem` is `{ id, time, text, actor?: { name, avatar? }, icon?, kind?, detail? }`. `icon` is `comment`, `edit`, `create`, `delete`, `status`, `member` or `upload`; `kind` (`comment` or `change`) decides the filter and defaults from the icon. Methods: `push(item)`, `appendItems(items)`, `play()`.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-activity-feed-load-more` | none | Load more was pressed |
+| `sp-activity-feed-filter-change` | `{ filter }` | A person chose a filter |
+
+Slot: `empty`. Parts: `feed`, `filters`, `group`, `day`, `event`, `marker`, `more`, `empty`.
+
+## Accessibility
+
+The feed is a labelled region; each day is a group named by its heading, and its events are an ordered list. Markers are decorative because the sentence names the actor. Times carry a `datetime` and the full date in their `title`. The filter is a Segmented Control (radio group: one Tab stop, arrow keys choose). Load more keeps its place in the Tab order while loading. Arrivals and loaded pages are announced politely. Forced colors draw the connector and markers in CanvasText.
+
+## Motion
+
+| What | Trigger | Motion |
+| --- | --- | --- |
+| Entrance | `animate` on first render, or `play()` | Events fade and rise, 35ms apart, base duration on the emphasized curve, under 400ms total |
+| Arrival | `push()` | The row opens with `grid-template-rows` 0fr to 1fr and drops in at the top |
+| Older page | `appendItems()` | New rows fade and rise with the same stagger |
+| Filter | Pointer choice | The list cross-fades over the fast duration; a keyboard choice swaps it at once |
+
+Reduced motion keeps only the fades.

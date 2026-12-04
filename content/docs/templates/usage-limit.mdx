@@ -1,0 +1,76 @@
+---
+title: Usage Limit
+description: Monthly spend against a budget cap, with a forecast marker, a draggable cap and a save action.
+---
+
+<ComponentPreview component="usage-limit" story="templates-usage-limit--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/usage-limit';
+```
+
+```html
+<sp-usage-limit heading="Monthly usage" description="Resets on the 1st. Day 14 of 31."
+  spend="1240" forecast="2180" cap="2500" currency="USD"></sp-usage-limit>
+
+<script>
+  document.querySelector('sp-usage-limit').addEventListener('sp-usage-limit-save', event => {
+    saveBudget(event.detail.cap);
+  });
+</script>
+```
+
+A Meter shows the spend so far; a dashed marker shows the month-end forecast and a solid marker the cap, on one scale from zero to `max` (or a round number above the largest figure). Dragging the Slider edits a draft cap: the cap marker, the legend, the status badge and the warning follow at once. Reset returns to `cap`; Save emits `sp-usage-limit-save` and then adopts the draft. Call `preventDefault()` on that event to keep `cap` while a request runs, then set `cap` yourself. The element never fetches or persists anything.
+
+## Variants
+
+| Variant | How | Shows |
+| --- | --- | --- |
+| Default | forecast under the cap | "On track" badge, no notice |
+| Forecast over | forecast above the draft cap | "Forecast over limit" badge and a warning with the projected overage |
+| Over limit | spend at or above the cap | "Over limit" badge, a danger alert, striped critical meter fill |
+| Read only | `readonly` | The slider is focusable but does not move; no Reset or Save |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `spend` | `spend` | `0` | Spend so far this period |
+| `forecast` | `forecast` | `0` | Projected spend at the end of the period |
+| `cap` | `cap` | `0` | The saved cap; the slider edits a draft until Save |
+| `max` | `max` | `0` (auto) | Top of the scale and the slider |
+| `step` | `step` | `50` | Slider step |
+| `currency` | `currency` | `USD` | ISO 4217 code for every amount |
+| `locale` | `locale` | document | Locale for amounts |
+| `readonly` | `readonly` | `false` | Shows the cap without letting it change |
+| `heading`, `description` | same | `Monthly usage`, `''` | Card title and supporting text |
+| `status` | `status` | derived | Read only: `within`, `forecast-over` or `over`, reflected |
+| `animated` | `animate` | `false` | Plays the entrance once on first render |
+
+Read-only getters: `draft`, `dirty`, `scaleMax`. `play()` replays the entrance.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-usage-limit-input` | `{ cap }` | The draft changed by drag or keys |
+| `sp-usage-limit-save` | `{ cap, previous }` | Save was activated. Cancelable |
+
+| Slot | Purpose |
+| --- | --- |
+| `heading`, `description` | Rich title and text |
+| `footer` | Replaces the default Reset and Save actions |
+
+Parts: `card`, `figures`, `spend`, `scale`, `meter`, `forecast-marker`, `cap-marker`, `legend`, `slider`, `notice`, `actions`, `status`.
+
+## Accessibility
+
+The meter has the name "Spend so far" and a value text with its band in words ("$2,640, over the limit"). The markers are decorative; the legend lists spend, forecast and limit as text. The slider is labeled "Monthly limit", announces currency values and takes arrow keys, Page Up and Page Down, Home and End. The status is always words: the badge, and an alert with `role="status"` when the forecast or the spend passes the cap. A collapsing notice keeps its text while it closes but is inert. Saving announces "Limit saved" in a polite live region.
+
+## Motion
+
+- **Notice:** expands with `grid-template-rows` from `0fr` to `1fr` (base duration, standard curve) and fades in 150 ms; it collapses the same way with its last text.
+- **Cap marker:** follows a drag or a key press directly with no easing. Reset glides it back over 200 ms on the symmetric curve, since it moves on screen.
+- **Entrance (`animate` or `play()`):** the spend rolls up from zero (400 ms, standard), then the forecast and cap markers and the legend rise 4 px and fade in, 40 ms apart.
+- **Reduced motion:** no glide and no rise; the notice and the entrance keep a short fade.

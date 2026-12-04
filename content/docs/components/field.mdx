@@ -1,0 +1,113 @@
+---
+title: Field
+description: Label, description, error and character count for any Spartan control, announced across shadow roots.
+---
+
+`sp-field` wraps one control and gives it a label, an optional or required marker, a description, an error message and a character count. It works with `sp-input`, `sp-textarea`, `sp-select`, `sp-checkbox`, `sp-switch`, `sp-radio-group` and native `input`, `select` and `textarea` elements. Use it when a form needs one consistent field anatomy, for example in a settings page built with [Form Layout](/docs/components/form-layout).
+
+<ComponentPreview component="field" story="components-field--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/field';
+import '@spartan/components/input';
+```
+
+```html
+<sp-field label="Display name" description="Shown on your profile and in mentions." required>
+  <sp-input name="display-name" autocomplete="name"></sp-input>
+</sp-field>
+```
+
+Set the texts on the field, not on the control. A control keeps its own `label`, `description` and `error` for standalone use; inside a field leave them empty so nothing renders twice.
+
+<ComponentPreview example="field/required-and-optional" story="components-field--required" title="Required and optional markers" />
+
+<ComponentPreview example="field/description" story="components-field--description" title="Description text and a rich description" />
+
+## How the wiring works
+
+Every Spartan control renders its focusable element inside its own shadow root. An ID inside the field's shadow root cannot name an element in another shadow root, so the field does not render the texts there. Instead it keeps them as light-DOM elements next to the control:
+
+- Content you slot (`slot="label"`, `slot="description"`, `slot="error"`, `slot="optional"`) is used as is. The field gives it an ID if it has none.
+- Text from the `label`, `description`, `error` and `optional-text` properties becomes a generated `<span slot="...">` child, marked `data-sp-field-generated`.
+
+The field then passes those IDs to the control's public `labelledBy` and `describedBy` properties. The control resolves them in its own root and sets element references (`ariaLabelledByElements`, `ariaDescribedByElements`) on its native element, plus a text name for engines without full cross-root support. A native control receives `aria-labelledby` and `aria-describedby` directly.
+
+- The accessible name is the label, followed by the optional marker when `optional` is set.
+- The description is the error (when there is one), then the description, then any `describedBy` you set on the control yourself. The field records your value when the control attaches, appends to it and restores it when the control leaves.
+- `required`, `disabled` and `invalid` are set on the control while the field needs them, and the control's own values come back afterwards.
+
+## Messages and motion
+
+An error replaces the description in the same place. Its row opens from `0fr` to `1fr`, so the space grows without a jump, and the text fades in while moving down 2px (Fast, emphasized curve). It leaves at Instant with the standard curve. The description keeps its row while hidden, so swapping back never moves the controls below. In a horizontal field the description stays under the label and only the error appears under the control.
+
+Nothing animates on the first render. With reduced motion the row snaps open and only opacity changes.
+
+<ComponentPreview example="field/error" story="components-field--motion" title="Error message" />
+
+## Character count
+
+Set `counter` to show the count under the control. The limit comes from the field's `maxlength` or, when that is unset, from the control's own `maxlength`.
+
+- Within 10% of the limit the count turns Warning; over the limit it turns Danger. The color change is a Fast transition.
+- A control `maxlength` is a hard limit: the native element stops input.
+- A field `maxlength` is a soft limit: typing continues, and over the limit the field and the control become invalid.
+- The visible count is hidden from assistive technology. Near or over the limit a polite live region says how many characters are left or over, half a second after typing stops.
+
+<ComponentPreview example="field/character-count" story="components-field--character-count" title="Character count" />
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `label` | `label` | `''` | Label text. A `slot="label"` child wins |
+| `description` | `description` | `''` | Helper text |
+| `error` | `error` | `''` | Error text. Makes the field and the control invalid |
+| `required` | `required` | `false` | Shows the required marker and sets `required` on the control |
+| `optional` | `optional` | `false` | Shows the optional marker, which joins the accessible name |
+| `optionalText` | `optional-text` | `Optional` | Text of the optional marker |
+| `disabled` | `disabled` | `false` | Disables the control; wins over invalid styling |
+| `invalid` | `invalid` | `false` | Invalid without a message |
+| `counter` | `counter` | `false` | Shows the character count |
+| `maxLength` | `maxlength` | none | Soft limit for the counter |
+| `orientation` | `orientation` | `vertical` | `horizontal` puts label and description beside the control from 36rem of field width |
+
+`control` (read only) returns the wired control. The field also reflects its combined state as custom states, so you can style `sp-field:state(invalid)`, `:state(disabled)` and `:state(required)`. The invalid state also follows the control: its own `invalid`, and a failed native constraint after submission until the value is valid again.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | The control |
+| `label` | Rich label |
+| `optional` | Rich optional marker |
+| `description` | Rich helper text |
+| `error` | Rich error text; an empty element is not an error |
+
+| Part | Element |
+| --- | --- |
+| `root`, `label-row`, `label`, `required`, `optional`, `control`, `description`, `error`, `counter` | The matching regions |
+
+Pressing the label focuses the control. For a checkbox or a switch it toggles it, as a native label does. The field adds no tab stops.
+
+<ComponentPreview example="field/with-each-control" story="components-field--with-each-control" title="Every control" />
+
+A horizontal field puts the label and description beside the control once the field is 36rem wide.
+
+<ComponentPreview example="field/horizontal" story="components-field--with-each-control" title="Horizontal fields" />
+
+<ComponentPreview example="field/disabled" story="components-field--disabled" title="Disabled fields" />
+
+<ComponentPreview example="field/styles" story="components-field--styles" title="Field in each Style" />
+
+## Accessibility notes
+
+- Content that is not a known control, such as a button in a settings row, gets the layout only. Name such content yourself.
+- A field-level `error` sets `invalid` but not custom validity, so it does not block submission. Use the control's constraint attributes, or its `setCustomValidity()`, for that.
+- After a native constraint failure the control shows its own validation message; the field only marks itself invalid.
+- Generated text spans are added to the field's light DOM. Frameworks that own the field's children should slot their own elements instead.
+- If you change a control's `labelledBy` or `describedBy` property while it is in a field, also call `requestUpdate()` on the field. Attribute changes are picked up on their own.
+- Screen reader, Safari and Firefox checks are manual QA.

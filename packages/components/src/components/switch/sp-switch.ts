@@ -1,6 +1,9 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import { BinarySelectionControl } from '../shared/binary-selection.js';
 import { switchStyles } from './sp-switch.styles.js';
+import { inBrowser } from '../shared/ui-sdk.js';
+
+if (inBrowser) void import('@ui-sdk/web/switch');
 export type SwitchSize = 'sm' | 'base' | 'lg';
 export type SwitchShape = 'default' | 'rounded' | 'square';
 export type SwitchAppearance = 'plain' | 'boxed';
@@ -25,7 +28,9 @@ export class SpSwitch extends BinarySelectionControl {
       this.activateAfterClick(event);
     });
   }
-  protected override get inputRole() { return 'switch'; }
+  protected override renderControl(s: Parameters<BinarySelectionControl['renderControl']>[0]) {
+    return html`<ui-switch class="control" part="input" .checked=${s.checked === true} ?disabled=${s.disabled} ?required=${s.required} aria-invalid=${s.invalid ? 'true' : nothing} @checkedchange=${s.onChange}></ui-switch>`;
+  }
   protected override renderIndicator() { return html`<span class="thumb" part="thumb"><span class="icon" part="icon"><slot name="icon"></slot></span></span>`; }
 }
 declare global { interface HTMLElementTagNameMap { 'sp-switch': SpSwitch; } }

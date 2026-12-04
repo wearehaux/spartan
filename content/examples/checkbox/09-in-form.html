@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-checkbox >>> [role=checkbox]
+beat 2
+tap sp-button[type=reset] >>> button
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-checkbox label="I accept the terms of service" name="terms" value="accepted" required></sp-checkbox>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Continue</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

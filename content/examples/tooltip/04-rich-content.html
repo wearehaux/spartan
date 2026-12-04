@@ -1,0 +1,19 @@
+<!-- demo
+point sp-tooltip:nth-of-type(1) sp-icon-button
+beat 4
+away
+point sp-tooltip:nth-of-type(2) sp-icon-button
+beat 4
+-->
+<sp-tooltip open-delay="0">
+  <sp-icon-button label="Save" variant="secondary">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round" /></svg>
+  </sp-icon-button>
+  <span slot="content" style="display:inline-flex;gap:8px;align-items:center">Save <sp-kbd keys="mod+s" size="sm"></sp-kbd></span>
+</sp-tooltip>
+<sp-tooltip open-delay="0" placement="bottom" arrow>
+  <sp-icon-button label="Archive" variant="secondary">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v4H4zM6 10v9h12v-9M10 14h4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round" /></svg>
+  </sp-icon-button>
+  <span slot="content" style="display:inline-flex;gap:8px;align-items:center">Archive <sp-kbd keys="e" size="sm"></sp-kbd></span>
+</sp-tooltip>

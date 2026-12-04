@@ -1,4 +1,11 @@
 {
   "title": "Spartan Design System",
-  "pages": ["index", "getting-started", "foundations", "theming", "components"]
+  "pages": [
+    "index",
+    "getting-started",
+    "foundations",
+    "theming",
+    "components",
+    "templates"
+  ]
 }

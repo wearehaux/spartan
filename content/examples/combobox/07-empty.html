@@ -1,0 +1,15 @@
+<!-- layout: column -->
+<!-- demo
+type sp-combobox:nth-of-type(1) >>> input :: zzz
+beat 4
+-->
+<sp-combobox label="Framework" description="Type zzz to see the empty state">
+  <sp-combobox-item value="next">Next.js</sp-combobox-item>
+  <sp-combobox-item value="sveltekit">SvelteKit</sp-combobox-item>
+  <sp-combobox-item value="nuxt">Nuxt</sp-combobox-item>
+  <sp-combobox-item value="remix" disabled>Remix</sp-combobox-item>
+  <sp-combobox-item value="astro">Astro</sp-combobox-item>
+  <sp-combobox-item value="solidstart">SolidStart</sp-combobox-item>
+  <span slot="empty">No framework matches. Check the spelling.</span>
+</sp-combobox>
+<sp-combobox label="No options"></sp-combobox>

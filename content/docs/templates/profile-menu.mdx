@@ -1,0 +1,69 @@
+---
+title: Profile Menu
+description: The account menu behind an avatar, with a workspace switcher, a theme submenu and Sign out.
+---
+
+<ComponentPreview component="profile-menu" story="templates-profile-menu--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/templates/profile-menu';
+```
+
+```html
+<sp-profile-menu name="Avery Chen" email="avery@example.com" theme="system" workspaces='[
+  {"id":"northwind","name":"Northwind Studio","description":"Team plan, 12 members"},
+  {"id":"harbor","name":"Harbor Labs","description":"Business plan, 48 members"}
+]'></sp-profile-menu>
+```
+
+```js
+menu.addEventListener('sp-profile-menu-theme-change', e => setColorScheme(e.detail.theme));
+menu.addEventListener('sp-profile-menu-workspace-change', e => router.go(`/w/${e.detail.workspace}`));
+menu.addEventListener('sp-profile-menu-select', e => { if (e.detail.value === 'sign-out') signOut(); });
+```
+
+The menu is `sp-dropdown-menu`: a header with the name and email, the workspaces as radio rows with square avatars, Profile, Settings and Billing, a Theme submenu with System, Light and Dark, Keyboard shortcuts with its key as `sp-kbd`, Help and support, and Sign out. With one workspace, the switcher becomes a single "settings" row. The element never applies a theme or switches a workspace: it fires an event and keeps showing the choice.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `name`, `email` | same | `''` | The person, shown in the header and the trigger |
+| `src` | `src` | `''` | Avatar image. Without it the avatar shows initials |
+| `user` | none | | `{ name, email, avatar }` in one object |
+| `workspaces` | `workspaces` (JSON) | `[]` | `{ id, name, description, avatar }` |
+| `workspace` | `workspace` | first one | Id of the active workspace |
+| `theme` | `theme` | `system` | `system`, `light` or `dark` |
+| `trigger` | `trigger` | `full` | `full` (avatar, name and workspace) or `avatar` |
+| `shortcut` | `shortcut` | `mod+/` | Keys on the Keyboard shortcuts row, as `sp-kbd` `keys` |
+| `animated` | `animate` | `false` | Plays the trigger entrance once connected |
+
+`show()` and `hide()` open and close the menu. `menu` returns the inner `sp-dropdown-menu`.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-profile-menu-workspace-change` | `{ workspace }` | A person picked another workspace. The menu closes |
+| `sp-profile-menu-theme-change` | `{ theme }` | A person picked a theme. The submenu stays open |
+| `sp-profile-menu-select` | `{ value }` | `profile`, `settings`, `billing`, `shortcuts`, `help`, `sign-out`, or `workspace-settings` |
+
+The inner menu's own `sp-select`, `sp-change` and `sp-open-change` events stop at the element.
+
+Parts: `trigger`, `name`, `workspace`, `menu`.
+
+## Accessibility
+
+The trigger is a native button with `aria-haspopup="menu"` and `aria-expanded`, at least 44 by 44 px. The avatar-only trigger is named "Account menu, Avery Chen"; the avatars inside are decorative because the name is visible text. Enter, Space and ArrowDown open the menu on its first row, arrows move, typeahead jumps, ArrowRight opens Theme, and Escape closes and returns focus to the trigger. Workspace and theme rows are `menuitemradio` with checked state, and Sign out uses the destructive row treatment.
+
+## Motion
+
+| What | Trigger | Duration and curve |
+| --- | --- | --- |
+| Menu and submenu open and close | Dropdown Menu | Its own `base` enter and `fast` exit |
+| Chevron turns | Menu opens or closes | `fast` (150 ms), `standard` |
+| New workspace name rises in under the name | Workspace switch | `base` (200 ms), `emphasized` |
+| Trigger press | Pointer press | Shared press scale, `fast` |
+| Trigger rises in | `animate` or `play()` | `base`, `emphasized` |
+
+Reduced motion keeps color and opacity: the chevron flips at once, the press does not scale, and the name and entrance only fade.

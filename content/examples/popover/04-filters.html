@@ -1,0 +1,23 @@
+<!-- demo
+tap sp-popover > sp-button >>> [part=button]
+until sp-popover sp-checkbox
+beat 1
+tap sp-popover sp-checkbox:nth-of-type(2)
+beat 1
+tap sp-popover sp-checkbox:nth-of-type(3)
+beat 2
+tap sp-popover sp-button[data-popover-close]
+beat 2
+-->
+<sp-popover label="Filter invoices" placement="bottom-start">
+  <sp-button variant="secondary">Filters</sp-button>
+  <div slot="content" style="display:grid;gap:12px">
+    <strong>Status</strong>
+    <sp-checkbox label="Paid" checked></sp-checkbox>
+    <sp-checkbox label="Overdue"></sp-checkbox>
+    <sp-checkbox label="Draft"></sp-checkbox>
+    <div style="display:flex;justify-content:flex-end">
+      <sp-button data-popover-close>Done</sp-button>
+    </div>
+  </div>
+</sp-popover>

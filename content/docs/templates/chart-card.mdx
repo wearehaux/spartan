@@ -1,0 +1,80 @@
+---
+title: Chart Card
+description: A line chart card with a comparison series, range switch, legend toggles and a keyboard crosshair.
+---
+
+<ComponentPreview component="chart-card" story="templates-chart-card--default" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/chart-card';
+```
+
+```html
+<sp-chart-card heading="Active users" description="Unique users who signed in"
+  current-label="This period" comparison-label="Previous period"
+  ranges='[
+    { "value": "7d", "label": "7d", "points": [
+      { "label": "Mar 1", "current": 1240, "comparison": 1100 },
+      { "label": "Mar 2", "current": 1310, "comparison": 1080 }
+    ] },
+    { "value": "30d", "label": "30d", "points": [] }
+  ]'></sp-chart-card>
+```
+
+The SVG is written by the element; there is no chart library. Each point holds both series at one x position, oldest first. Omit `comparison` everywhere for a single series: the comparison toggle disappears. The y axis starts at zero with four or five clean ticks, compact (10K) once it reaches 10,000. Values format with `format` (`Intl.NumberFormat` options, also a JSON attribute). There is one y scale; never plot two measures of different units in one card.
+
+Series colors follow one accent and one de-emphasis hue: the current series uses the Primary role, the comparison the muted foreground role, dashed, so identity never rests on color alone and the legend names both. Text always uses text roles.
+
+## Variants
+
+| Variant | `variant` | Marks |
+| --- | --- | --- |
+| Default | `line` | Two 2 px lines, comparison dashed |
+| Area | `area` | The current line over a 10% wash of its color |
+| Bars | `bars` | Grouped columns, at most 24 px thick, 4 px rounded tops, 2 px gap |
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `ranges` | `ranges` (JSON) | `[]` | Every range: `value`, `label`, `points` |
+| `range` | `range` | first range | The shown range, reflected |
+| `variant` | `variant` | `line` | `line`, `area` or `bars` |
+| `heading`, `description` | same | `''` | Card title and supporting text |
+| `currentLabel` | `current-label` | `This period` | Legend, readout and table name of the current series |
+| `comparisonLabel` | `comparison-label` | `Previous period` | Same for the comparison series |
+| `format` | `format` (JSON) | whole numbers | `Intl.NumberFormat` options for values and ticks |
+| `locale` | `locale` | document | Locale for numbers |
+| `rangeLabel` | `range-label` | `Range` | Accessible name of the range switch |
+| `animated` | `animate` | `false` | Plays the entrance once on first render |
+
+Methods: `play()` replays the entrance; `setSeriesVisible(series, visible)` shows or hides a series without an event.
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `sp-chart-card-range-change` | `{ range, previous }` | The user picked another range |
+| `sp-chart-card-series-toggle` | `{ series, visible }` | A legend toggle showed or hid `current` or `comparison` |
+| `sp-chart-card-inspect` | `{ index, point }` | The inspected point changed; both `null` when cleared |
+
+| Slot | Purpose |
+| --- | --- |
+| `heading`, `description` | Rich title and text |
+| `actions` | Controls after the range switch |
+
+Parts: `card`, `legend`, `toggle`, `plot`, `svg`, `grid`, `axis`, `series-current`, `series-comparison`, `crosshair`, `tooltip`, `table`.
+
+## Accessibility
+
+The plot is one Tab stop with `role="group"` and a summary name: chart type, range, point count, first and last labels and the latest values. Focus inspects the latest point. Left and Right (also Up and Down) move one point, Home and End jump to the ends, Escape clears; every move is announced in a polite live region with each visible series. The readout beside the crosshair repeats the same values for sighted users. A visually hidden table lists every point, so nothing depends on hover. Legend toggles are Toggle buttons with `aria-pressed`. The time axis runs left to right in right-to-left pages too, so Right always means later; the card chrome mirrors. Forced colors draw the current series in CanvasText and the comparison in GrayText.
+
+## Motion
+
+- **Pointer over the plot:** the crosshair snaps to the nearest point and follows the pointer with no easing.
+- **Arrow keys:** the point moves instantly.
+- **Legend toggle:** the series fades out or in over 150 ms (standard curve). It is a transition, so a quick second press reverses from where it is.
+- **Range switch, pointer:** the new marks fade in and settle 4 px (base duration, emphasized curve). A keyboard switch is instant.
+- **Entrance (`animate` or `play()`):** the current line draws in with `stroke-dashoffset` (400 ms), the comparison and area fade in, bars grow from the baseline in order within 400 ms.
+- **Reduced motion:** the entrance is a fade, the range switch has no travel, and the legend keeps its short fade.

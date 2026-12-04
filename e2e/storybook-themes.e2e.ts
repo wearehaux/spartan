@@ -29,6 +29,9 @@ async function expectSettings(page: Page, expected: Settings, message = '') {
   assert.deepEqual(last, expected, message);
 }
 const toggle = (page: Page) => page.getByRole('switch', { name: 'High contrast' });
+// The manager re-renders the switch a moment after the preview changes its attribute, so wait for the state instead of
+// reading it at once; a slower machine otherwise sees the old state.
+const isOn = (page: Page, on: boolean) => page.getByRole('switch', { name: 'High contrast', checked: on }).waitFor({ timeout: 5000 });
 const dropdown = (page: Page, label: string) => page.getByRole('button', { name: new RegExp(`${label}: `) });
 async function openUi(url: string): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
@@ -49,7 +52,7 @@ describe('Storybook theme controls', () => {
     assert.deepEqual(await settingsOf(page), DEFAULTS);
     for (const text of ['Style: Atlas', 'Theme: Light', 'Hue: Blue', 'Density: Relaxed']) assert.equal(await dropdown(page, text.split(':')[0]).innerText(), text);
     assert.equal(await toggle(page).innerText(), 'High contrast: Off');
-    assert.equal(await toggle(page).getAttribute('aria-checked'), 'false');
+    await isOn(page, false);
     await page.close();
   });
 
@@ -70,13 +73,13 @@ describe('Storybook theme controls', () => {
     await pick(page, 'Style', 'Helios'); await check({ style: 'Helios' });
     await pick(page, 'Theme', 'Dark'); await check({ 'color-scheme': 'Dark' });
     await toggle(page).click(); await check({ contrast: 'High' });
-    assert.equal(await toggle(page).getAttribute('aria-checked'), 'true');
+    await isOn(page, true);
     assert.equal(await toggle(page).innerText(), 'High contrast: On');
     await pick(page, 'Style', 'Ares'); await check({ style: 'Ares' });
     await pick(page, 'Theme', 'Light'); await check({ 'color-scheme': 'Light' });
     await expectSettings(page, { ...expected, contrast: 'High' }, 'high contrast survives style and theme changes');
     await toggle(page).click(); await check({ contrast: 'Normal' });
-    assert.equal(await toggle(page).getAttribute('aria-checked'), 'false');
+    await isOn(page, false);
     await page.close();
   });
 
@@ -86,10 +89,10 @@ describe('Storybook theme controls', () => {
     assert.match(await page.locator('body').ariaSnapshot(), /switch "High contrast"/);
     await page.keyboard.press('Space');
     await expectSettings(page, { ...DEFAULTS, contrast: 'High' });
-    assert.equal(await toggle(page).getAttribute('aria-checked'), 'true');
+    await isOn(page, true);
     await page.keyboard.press('Enter');
     await expectSettings(page, DEFAULTS);
-    assert.equal(await toggle(page).getAttribute('aria-checked'), 'false');
+    await isOn(page, false);
     // A dropdown opens from the keyboard and an option is chosen from the keyboard.
     await dropdown(page, 'Style').focus();
     await page.keyboard.press('Enter');

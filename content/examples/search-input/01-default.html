@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-search-input >>> input
+beat 1
+type sp-search-input >>> input :: quarterly
+until sp-search-input >>> ui-autocomplete-item[value^="s"][value$="quarterly report"]
+beat 1
+tap sp-search-input >>> ui-autocomplete-item[value^="s"][value$="quarterly report"]
+beat 3
+-->
+<sp-search-input placeholder="Search projects, tasks and files" style="max-inline-size: 32rem; inline-size: 100%"
+  recent='["quarterly report","onboarding checklist","billing export"]'
+  filter-options='[{"key":"in","value":"Projects"},{"key":"in","value":"Tasks"},{"key":"in","value":"Files"},{"key":"status","value":"Open"},{"key":"status","value":"Closed"},{"key":"owner","value":"me"}]'
+  suggestions='[{"value":"quarterly report","description":"Reports · Updated 2 days ago"},{"value":"quarterly planning","description":"Projects · 12 tasks"},{"value":"quota usage","description":"Billing · Usage"},{"value":"invoice template","description":"Files · PDF"}]'></sp-search-input>

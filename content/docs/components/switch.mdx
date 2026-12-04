@@ -5,7 +5,7 @@ description: Binary settings with native forms, keyboard access and independent 
 
 `sp-switch` turns a setting on or off. Its native checkbox input exposes `role="switch"` and owns Space/pointer activation; the form-associated host owns submission and validity. Checkbox and Switch share native selection, default/current state and label mechanics, while their public state APIs and visual styles remain separate.
 
-<StorybookEmbed story="components-switch--playground" title="Switch playground" height={360} />
+<ComponentPreview component="switch" story="components-switch--playground" />
 
 ## Usage
 
@@ -41,6 +41,20 @@ Keep the label stable when the switch changes state. Use a Checkbox for mixed se
 
 Native composed `input` and bridged composed `change` each fire once per successful user toggle. Canceling click prevents the state change and editing events. Required means the switch must be on; use this constraint only where an on/off setting requires it.
 
+<ComponentPreview example="switch/states" story="components-switch--states" title="Off, on, invalid and disabled" />
+
+### Sizes and shapes
+
+`sm` is 32 by 16, `base` is 40 by 20 and `lg` is 48 by 24. The default shape follows the Style; `rounded` and `square` override it.
+
+<ComponentPreview example="switch/sizes" story="components-switch--sizes" title="Small, Base and Large" />
+
+<ComponentPreview example="switch/shapes" story="components-switch--shapes" title="Default, rounded and square" />
+
+### In a form
+
+<ComponentPreview example="switch/in-form" story="components-switch--in-form" title="Switch in a form" />
+
 ## Composition
 
 | Slot | Purpose |
@@ -63,7 +77,9 @@ Native composed `input` and bridged composed `change` each fire once per success
 
 Parts: `row`, `target`, `input`, `control`, `thumb`, `icon`, `label`, `description`, `error`. Compose groups with native fieldset/legend. External `<label for="host-id">` association is supported, including reassociation and cancellation. Description/error do not become part of the control name.
 
-<StorybookEmbed story="components-switch--appearances" title="Plain and boxed Switch rows" height={520} />
+<ComponentPreview example="switch/composition" story="components-switch--composition" title="Slots in a fieldset" />
+
+<ComponentPreview example="switch/appearances" story="components-switch--appearances" title="Plain and boxed Switch rows" />
 
 ## Theme ownership
 
@@ -75,7 +91,9 @@ System owns checked/default/hover/pressed and focus, independent of Brand. Neutr
 
 Fourteen additive Component aliases bring 738 to 752 definitions, reusing existing target/type/gap, Selection, Button focus, Field geometry and primitive roles. No prior definition, identity or mode changes. Approved size anatomy uses the existing `switch/control/*` metrics rather than the older infrastructure Selection Switch 40×24 fixture.
 
-<StorybookEmbed story="components-switch--theme-contract" title="Nested Switch themes and RTL" height={600} />
+<ComponentPreview example="switch/styles" story="components-switch--styles" title="Switch in each Style" />
+
+<ComponentPreview example="switch/theme-contract" story="components-switch--theme-contract" title="Nested Switch themes and RTL" />
 
 ## Figma handoff and verification boundary
 

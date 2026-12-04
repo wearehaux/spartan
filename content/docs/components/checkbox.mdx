@@ -5,7 +5,7 @@ description: Native selection, mixed state and form validation with System color
 
 `sp-checkbox` uses a native checkbox for pointer and Space activation. Spartan owns its Lit API, form association, slots and appearance. System colors own selection and keyboard focus independently of Brand. There is no React, Radix or Base UI runtime dependency.
 
-<StorybookEmbed story="components-checkbox--playground" title="Checkbox playground" height={250} />
+<ComponentPreview component="checkbox" story="components-checkbox--playground" />
 
 Design reference: [Checkbox master in Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=35-75).
 
@@ -26,6 +26,14 @@ import '@spartan/components/tokens.css';
 ```
 
 Every checkbox needs a visible label, a label slot, an associated external label or an explicit `aria-label`. Use a native fieldset and legend for related choices. Explain the required asterisk once in the form. Keep submit enabled so native validation can explain missing choices.
+
+<ComponentPreview example="checkbox/in-form" story="components-checkbox--in-form" />
+
+## Values
+
+A checkbox is unchecked, checked or mixed. Mixed is a presentation of the underlying boolean, not a third submitted value.
+
+<ComponentPreview example="checkbox/values" story="components-checkbox--values" />
 
 ## Properties and methods
 
@@ -67,8 +75,9 @@ Mixed is a presentation of a boolean checkbox, not a third submission value. A m
 
 Reset restores `defaultChecked` and clears mixed. State restoration uses the component's saved boolean pair. The callback is covered by automated tests; real browser-history and autofill restoration require manual QA. There is no artificial checkbox group component: derive parent state in the owning form/table and compose native fieldsets and labels.
 
-<StorybookEmbed story="components-checkbox--group" title="Checkbox group and mixed parent" height={330} />
-<StorybookEmbed story="components-checkbox--table" title="Table selection example" height={330} />
+<ComponentPreview example="checkbox/group" story="components-checkbox--group" />
+
+<ComponentPreview example="checkbox/table" story="components-checkbox--table" />
 
 ## Slots and parts
 
@@ -77,6 +86,8 @@ Reset restores `defaultChecked` and clears mixed. State restoration uses the com
 | `label` | Rich visible label. Nested links retain native link behavior. |
 | `description` | Supporting text associated with the input. |
 | `error` | Validation text associated with the input and rendered in a polite live region. |
+
+<ComponentPreview example="checkbox/composition" story="components-checkbox--composition" />
 
 Parts are `row`, `target`, `input`, `control`, `indicator`, `label`, `description` and `error`. The decorative indicator is owned by the checkbox so checked/mixed meaning remains synchronized. Check and minus glyphs are the unchanged 16px SVGs from the inspected Figma Central Icons instances; CSS masks apply the semantic foreground without changing their geometry.
 
@@ -99,7 +110,13 @@ There is no extra Size or Appearance selector. Style supplies the applicable sel
 
 HAUX-88 adds 12 unbound Component definitions, bringing the authored contract from 711 to 723: size, target-size, mark-size, gap, font-size, line-height, radius, border-width and four focus roles. Only target-size introduces a value, 44px; the others alias existing Selection, Field, Button, Density or primitive roles. No existing definition/value/identity/mode changes. Generated CSS is committed with the authored source. The historical HAUX-152 migration JSON remains its own snapshot.
 
-<StorybookEmbed story="components-checkbox--theme-contract" title="Checkbox theme inheritance" height={400} />
+<ComponentPreview example="checkbox/states" story="components-checkbox--states" />
+
+<ComponentPreview example="checkbox/styles" story="components-checkbox--styles" />
+
+<ComponentPreview example="checkbox/density" story="components-checkbox--density" />
+
+<ComponentPreview example="checkbox/theme-contract" story="components-checkbox--theme-contract" />
 
 ## Figma handoff
 

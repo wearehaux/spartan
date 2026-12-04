@@ -1,0 +1,49 @@
+<!-- layout: block -->
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start;width:100%">
+  <sp-card interactive>
+    <a slot="title" href="#project-atlas">Atlas redesign</a>
+    <span slot="description">Design system migration, due 14 March</span>
+    <sp-icon-button slot="action" variant="ghost" size="sm" label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></sp-icon-button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <sp-badge tone="success" dot>On track</sp-badge>
+      <sp-badge variant="outline">12 tasks</sp-badge>
+    </div>
+    <sp-avatar slot="footer" size="sm" name="Ada Lovelace"></sp-avatar>
+    <sp-avatar slot="footer" size="sm" name="Grace Hopper"></sp-avatar>
+    <sp-avatar slot="footer" size="sm" name="Alan Turing"></sp-avatar>
+    <sp-button slot="footer" size="sm" variant="secondary" style="margin-inline-start:auto">Share</sp-button>
+  </sp-card>
+  <sp-card variant="outline" heading-level="2">
+    <span slot="title">Notifications</span>
+    <span slot="description">Choose what reaches your inbox.</span>
+    <div style="display:grid;gap:12px">
+      <sp-switch label="Product updates" checked></sp-switch>
+      <sp-switch label="Weekly digest"></sp-switch>
+      <sp-switch label="Security alerts" checked></sp-switch>
+    </div>
+    <sp-button slot="footer" size="sm">Save changes</sp-button>
+    <sp-button slot="footer" size="sm" variant="ghost">Cancel</sp-button>
+  </sp-card>
+  <sp-card variant="elevated" size="lg" selected>
+    <span slot="title">Pro</span>
+    <span slot="description">For growing teams.</span>
+    <sp-badge slot="action" tone="primary" size="sm">Current plan</sp-badge>
+    <p style="margin:0;font-size:24px;font-weight:600">$24 <span style="font-size:14px;font-weight:400;opacity:.7">per seat, per month</span></p>
+    <ul style="margin:12px 0 0;padding-inline-start:20px;display:grid;gap:6px">
+      <li>Unlimited projects</li>
+      <li>Priority support</li>
+    </ul>
+    <sp-button slot="footer" style="flex:1 1 100%">Manage plan</sp-button>
+  </sp-card>
+  <div style="display:grid;gap:16px">
+    <sp-card variant="filled" size="sm">
+      <span slot="title">Monthly revenue</span>
+      <div style="display:flex;gap:8px;align-items:center"><span style="font-size:24px;font-weight:600">$48,210</span><sp-badge tone="success" size="sm">+12.4%</sp-badge></div>
+      <span slot="footer" style="font-size:12px;opacity:.7">Compared with last month</span>
+    </sp-card>
+    <sp-card variant="filled" size="sm">
+      <span slot="title">Active users</span>
+      <div style="display:flex;gap:8px;align-items:center"><span style="font-size:24px;font-weight:600">3,482</span><sp-badge tone="danger" size="sm">-2.1%</sp-badge></div>
+    </sp-card>
+  </div>
+</div>

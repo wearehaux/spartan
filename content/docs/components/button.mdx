@@ -5,7 +5,7 @@ description: An action button with seven variants, two sizes, four styles, and f
 
 `sp-button` renders a native `<button>` in its shadow root, so Tab, Enter, and Space behave as for any button. It is form-associated: `type="submit"` and `type="reset"` act on the closest form.
 
-<StorybookEmbed story="components-button--playground" title="Button playground" height={200} />
+<ComponentPreview component="button" story="components-button--playground" />
 
 Design reference: [Button set in Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=21-27). Sizes map to the Figma set: `sm` is Small and `base` is Base. The corner radius, Secondary treatment, and state colors come from the active style, so there is no `shape` property.
 
@@ -26,11 +26,13 @@ import '@spartan/components/button';
 
 `primary` (default), `secondary`, `danger`, `ghost`, `dashed`, `danger-subtle`, and `warning`.
 
-<StorybookEmbed story="components-button--variants" title="All variants" height={140} />
+<ComponentPreview example="button/variants" story="components-button--variants" />
 
 ## Sizes
 
-<StorybookEmbed story="components-button--sizes" title="Small and Base" height={120} />
+`base` is the default. `sm` is the compact control for dense toolbars and table rows. Every variant is available in both sizes.
+
+<ComponentPreview example="button/sizes" story="components-button--sizes" />
 
 ## Styles
 
@@ -42,7 +44,7 @@ The style setting (`data-sp-mode-style`: Atlas, Selene, Helios, Ares) owns the c
 </div>
 ```
 
-<StorybookEmbed story="components-button--styles" title="Button in each style" height={320} />
+<ComponentPreview example="button/styles" story="components-button--styles" />
 
 ## Properties
 
@@ -75,7 +77,7 @@ An icon slot takes up no space until something is slotted. Any inline `<svg>` or
 </sp-button>
 ```
 
-<StorybookEmbed story="components-button--with-icons" title="Left and right icons" height={140} />
+<ComponentPreview example="button/with-icon" story="components-button--with-icons" />
 
 ## Parts
 
@@ -96,18 +98,21 @@ The six Figma states map to behavior, not to properties.
 | Disabled | `disabled`, or an ancestor `<fieldset disabled>`. |
 | Loading | `loading`. |
 
-<StorybookEmbed story="components-button--disabled" title="Disabled variants" height={140} />
-<StorybookEmbed story="components-button--loading" title="Loading variants" height={140} />
+<ComponentPreview example="button/disabled" story="components-button--disabled" />
+
+<ComponentPreview example="button/loading" story="components-button--loading" />
 
 ## Direction
 
 Layout follows the inherited `dir` attribute. `start` is the leading side in both LTR and RTL, and a nested `dir` overrides the document's. Slotted icons are not mirrored, so flip a direction-sensitive icon yourself.
 
-<StorybookEmbed story="components-button--directions" title="LTR and RTL" height={260} />
+<ComponentPreview example="button/direction" story="components-button--directions" />
 
 ## Density
 
 Heights are 40px (Base) and 32px (Small) in Relaxed, and 32px and 28px in Compact. Wrap content in `data-sp-mode-density="Compact"` to switch. See [Density](/docs/foundations/density).
+
+<ComponentPreview example="button/density" story="components-button--density" />
 
 Button consumes `--sp-button-font-size-{sm,base}`, `--sp-button-line-height-{sm,base}`, and `--sp-button-icon-size-{sm,base}` aliases to the Density roles. Base labels are 15px/22px in Relaxed and 14px/20px in Compact; Small is 14px/20px and 13px/18px. The approved Figma Base sample currently resolves 16px/24px despite its density bindings. The adopted code contract preserves the density values; this intentional difference does not authorize editing the protected Figma page.
 
@@ -115,7 +120,7 @@ Button consumes `--sp-button-font-size-{sm,base}`, `--sp-button-line-height-{sm,
 
 Primary actions use the selected product Brand. Focus uses the independent System role, so changing Purple to Orange does not recolor the keyboard indicator. Style owns radius, neutral treatment and state recipes. Button has no local field Appearance property; its `variant` selects action emphasis. See [Theme ownership](/docs/theming/contract).
 
-<StorybookEmbed story="components-button--theme-contract" title="Nested Button theme contract" height={360} />
+<ComponentPreview example="button/theme-contract" story="components-button--theme-contract" />
 
 The focus geometry aliases are `--sp-button-focus-width` (2px), `--sp-button-focus-offset` (4px), and `--sp-button-focus-radius` (Style's field focus radius). `--sp-button-focus-color` aliases semantic System focus. Local token overrides are available for product integrations; keep a visible indicator and verify the affected sizes and contrast.
 
@@ -131,7 +136,7 @@ The loading wave retains the approved 16px frame across sizes and densities. Its
 </form>
 ```
 
-<StorybookEmbed story="components-button--in-form" title="Button inside a form" height={120} />
+<ComponentPreview example="button/in-form" story="components-button--in-form" />
 
 ## Accessibility
 

@@ -1,0 +1,11 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-date-picker >>> [part=trigger]
+until sp-date-picker >>> ui-calendar-day[value="2026-10-21"]
+beat 1
+tap sp-date-picker >>> ui-calendar-day[value="2026-10-21"]
+beat 1
+tap sp-date-picker >>> ui-calendar-day[value="2026-10-26"]
+beat 3
+-->
+<sp-date-picker label="Meeting day" description="October 20 to 23 are unavailable" unavailable="2026-10-20,2026-10-21,2026-10-22,2026-10-23" today="2026-10-16" locale="en-US"></sp-date-picker>

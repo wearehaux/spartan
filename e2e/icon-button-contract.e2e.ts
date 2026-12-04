@@ -16,8 +16,10 @@ let browser: Browser, server: Server, base: string;
 before(async () => { ({ server, base } = await startServer()); browser = await launch(); });
 after(async () => { await browser?.close(); server?.close(); });
 const open = () => openCanvas(browser, base, 'components-icon-button--playground');
-const read = (page: Page, selector: string) => page.locator(selector).evaluate(el => {
+// Hover and press ease the colors and scale, so read the settled state after any running transition ends.
+const read = (page: Page, selector: string) => page.locator(selector).evaluate(async el => {
   const button = el.shadowRoot!.querySelector('button')!, glyph = el.shadowRoot!.querySelector('.icon')!;
+  await Promise.all(button.getAnimations().map(a => a.finished.catch(() => undefined)));
   const b = button.getBoundingClientRect(), i = glyph.getBoundingClientRect(), cs = getComputedStyle(button), ring = getComputedStyle(button, '::after');
   return { width: b.width, height: b.height, iconWidth: i.width, iconHeight: i.height, centered: Math.abs(i.x + i.width / 2 - b.x - b.width / 2) < .1 && Math.abs(i.y + i.height / 2 - b.y - b.height / 2) < .1, fill: cs.backgroundColor, color: cs.color, border: cs.borderTopColor, borderWidth: cs.borderTopWidth, borderStyle: cs.borderTopStyle, radius: cs.borderTopLeftRadius, shadow: cs.boxShadow, ringColor: ring.borderTopColor, ringWidth: ring.borderTopWidth, ringRadius: ring.borderTopLeftRadius, ringContent: ring.content, ringGrowth: Math.round(parseFloat(ring.width) - b.width), disabled: button.disabled };
 });

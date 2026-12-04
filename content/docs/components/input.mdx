@@ -5,7 +5,7 @@ description: Native text entry with shared Field styles, density, labels and for
 
 `sp-input` wraps a native input in Lit. It supports Text, Email, Password and Number, with Small/Base sizes and Default/Outlined/Filled appearances. Label, description, error and leading/trailing slots keep composition with the field.
 
-<StorybookEmbed story="components-input--playground" title="Input playground" height={240} />
+<ComponentPreview component="input" story="components-input--playground" />
 
 Design reference: [Input set in Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS?node-id=32-105).
 
@@ -23,6 +23,12 @@ import '@spartan/components/tokens.css';
   <sp-button type="submit">Save</sp-button>
 </form>
 ```
+
+## Types
+
+`text`, `email`, `password` and `number`. Other values fall back to text. Each type keeps the native keyboard, validation and entry hints of the browser.
+
+<ComponentPreview example="input/types" story="components-input--types" />
 
 ## Properties
 
@@ -67,7 +73,7 @@ field.reportValidity();
 
 Parts: `label`, `field`, `input`, `start`, `end`, `description`, `error`. The `field` part is the styled frame; labels and messages are outside it. Keep end actions independently labelled and manage their disabled state with the owning application. Disabling Input disables editing, not a separate slotted action.
 
-<StorybookEmbed story="components-input--composition" title="Input slots and trailing action" height={320} />
+<ComponentPreview example="input/composition" story="components-input--composition" />
 
 ## Sizes and styles
 
@@ -76,13 +82,21 @@ Parts: `label`, `field`, `input`, `start`, `end`, `description`, `error`. The `f
 | Relaxed | 32px / 14px, 20px line | 40px / 15px, 22px line |
 | Compact | 28px / 13px, 18px line | 32px / 14px, 20px line |
 
+<ComponentPreview example="input/sizes" story="components-input--sizes" />
+
+<ComponentPreview example="input/density" story="components-input--density" />
+
 Heights are minima; taller trailing content may grow the frame. Narrow fields shrink the text area without squeezing the trailing action. Logical spacing and native `dir` support inherited and nested RTL. Direction-sensitive glyph selection stays with the consumer.
 
 Default follows the family recipe: Atlas outlined, Selene muted fill, Helios raised pill, Ares transparent underline. Local Outlined/Filled change surface and border treatment while retaining Style radius and elevation. Hover keeps explicit appearance backgrounds. High contrast restores boundaries. Error keeps Danger while focused; the separate keyboard ring uses System independently of Brand. Disabled styling takes precedence over error; read-only values remain focusable and selectable.
 
-<StorybookEmbed story="components-input--appearances" title="Input appearances" height={320} />
-<StorybookEmbed story="components-input--styles" title="Input styles" height={400} />
-<StorybookEmbed story="components-input--theme-contract" title="Nested Input themes and RTL" height={360} />
+<ComponentPreview example="input/appearances" story="components-input--appearances" />
+
+<ComponentPreview example="input/states" story="components-input--states" />
+
+<ComponentPreview example="input/styles" story="components-input--styles" />
+
+<ComponentPreview example="input/theme-contract" story="components-input--theme-contract" />
 
 Input reuses `--sp-field-*` Component roles. Four additional Small aliases refer to existing Density font size, line height, glyph size and horizontal padding. Three focus aliases reuse System color and existing 2px width / 4px offset. No new palette or Figma identities are introduced. Typography uses the regular primitive weight. Forced-colors focus uses system Highlight.
 
@@ -96,7 +110,7 @@ Available methods: `checkValidity`, `reportValidity`, `setCustomValidity`, `sele
 
 Enter defers outer-form implicit submission until bubbling finishes, so `preventDefault()` and IME composition can cancel it. The first native or Spartan submit button is the default submitter; a disabled default suppresses submission. With no submitter, a single blocking text-entry field can submit. Submitter name/value and native validation are retained.
 
-<StorybookEmbed story="components-input--in-form" title="Input inside a form" height={280} />
+<ComponentPreview example="input/in-form" story="components-input--in-form" />
 
 ## Accessibility
 

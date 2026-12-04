@@ -1,0 +1,218 @@
+---
+title: Toast
+description: Brief, non-blocking notifications shown by one sp-toaster region and an imperative toast API with tones, actions, promises, stacking, timers and a cancelable dismiss event, built on ui-sdk Toast.
+---
+
+A toast is a short message that confirms something happened and then leaves on its own. Spartan splits it in two. `sp-toaster` is the region that renders the stack, and the `toast` function adds to it from anywhere: an event handler, a fetch callback, another module. There is no `sp-toast` element and no per-toast markup, because a toast is data (`title`, `description`, `tone`, `action`) that the region renders.
+
+The whole ui-sdk toast region renders in the `sp-toaster` shadow root, so a page needs no ui-sdk overlay host. Use a toast for brief feedback the person does not have to act on. Anything that must stay visible belongs in an [Alert](/docs/components/alert), and a decision belongs in a [Dialog](/docs/components/dialog).
+
+<ComponentPreview component="toast" story="components-toast--playground" />
+
+The buttons in these previews fire real toasts: press one yourself, or press Replay to watch the demo do it. In your own page, call `toast` from the button's click handler. A toast appears at the edge of the window, not inside the preview.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import { toast } from '@spartan/components/toast';
+```
+
+Place one region near the root of the page, then call `toast` wherever you need it.
+
+```html
+<sp-toaster placement="bottom-end"></sp-toaster>
+```
+
+```js
+toast('Settings saved');
+toast.success({ title: 'Invoice sent', description: 'Acme Inc. will receive it shortly.' });
+```
+
+The shared `toast` queue is private to Spartan: it has its own overlay registry, so an app that also mounts ui-sdk's host never shows a toast twice. Give a second region its own queue with `createToaster()` and the `toaster` property. Two regions on one queue would show every toast twice. On a server every call does nothing and returns an empty string, so the package is safe to import in server rendering.
+
+```js
+import { createToaster } from '@spartan/components/toast';
+const settingsToaster = createToaster({ duration: 3000 });
+document.querySelector('#settings-toaster').toaster = settingsToaster;
+```
+
+## The toast function
+
+Every form returns the toast's `id`.
+
+| Call | Purpose |
+| --- | --- |
+| `toast(message, options?)` | A neutral toast; `message` is a string, a DOM node, or an options object |
+| `toast.neutral`, `info`, `success`, `warning`, `danger` | The same with a tone; `error` is an alias of `danger` |
+| `toast.loading(message, options?)` | A loading toast that stays until it is updated or dismissed |
+| `toast.promise(promise, messages, options?)` | A loading toast for a promise, then a success or danger toast when it settles |
+| `toast.update(id, options)` | Changes a showing toast and restarts its timer; returns whether it was still there |
+| `toast.dismiss(id?)` | Closes one toast, or every toast without an id |
+| `toast.toasts()` | The queued toasts, newest first |
+| `toast.subscribe(listener)` | Calls `listener` when a toast is added, updated or closed; returns a function that stops it |
+
+`toast.promise(promise, { loading, success, error }, options?)` takes either a promise or a function that returns one. Each of `success` and `error` can be a message, an options object, or a function of the settled value that returns either. Without a `success` or `error` message the toast closes when the promise settles. A toast dismissed while loading stays closed.
+
+### Options
+
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `id` | generated | Reuses a toast: one with this id that is still showing is updated instead of added again |
+| `title`, `description` | none | Text or DOM nodes; either can be omitted |
+| `tone` | `neutral` | `neutral` (no icon), `info`, `success`, `warning`, `danger`, `loading` |
+| `duration` | `5000` | Milliseconds it shows while nothing pauses it; `Infinity` keeps it until dismissed; `loading` defaults to `Infinity`; at least 10000 when there is an action |
+| `priority` | `assertive` for `danger`, `polite` otherwise | How screen readers announce it |
+| `action` | none | `{ label, onAction?, dismiss? }`, a button such as Undo |
+| `dismissible` | `true` | Whether a person can dismiss it by swipe, Escape and the close button; timers and `dismiss()` still close it |
+| `closeButton` | auto | Forces the close button on or off; by default it shows on a toast that stays until dismissed |
+| `icon` | tone icon | A DOM node that replaces the tone icon; mark a slotted `svg` `aria-hidden` |
+| `data` | none | Anything you want to keep with the toast |
+| `onDismiss` | none | Runs when it closes, with `details.reason`; call `details.cancel()` to keep it |
+
+The constants `TOAST_DEFAULT_DURATION` (5000) and `TOAST_ACTION_MIN_DURATION` (10000) are exported. A toast with an action stays at least 10 seconds so a person has time to reach the button (WCAG 2.2.1 Timing Adjustable): a shorter `duration` is raised to it, and a longer one or `Infinity` is kept. Adding an action with `update()` raises the duration too.
+
+`action.onAction(event, details)` runs when the button is pressed. A returned promise keeps the toast open and marks the button pending, then closes the toast when it resolves. A rejection keeps the toast. Set `dismiss: false` to leave the toast open after a synchronous action.
+
+The dismiss reasons are `timeout`, `close-press`, `swipe`, `escape-key`, `action` and `imperative`.
+
+<ComponentPreview example="toast/tones" story="components-toast--tones" />
+
+## The region
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `placement` | `placement` | `bottom-end` | `top` or `bottom` plus `start`, `center` or `end`, which follow the writing direction; reflected |
+| `limit` | `limit` | `3` | How many toasts show at once; older ones wait with their timers stopped until there is room; reflected |
+| `expanded` | `expanded` | `false` | Keeps the stack stacked out; otherwise it expands while the pointer or focus is in it; reflected |
+| `hotkey` | `hotkey` | `F6` | Key that moves focus to the newest toast and back, such as `alt+t`; `none` or empty turns it off; reflected |
+| `label` | `label` | `Notifications` | Accessible name of the notifications landmark; set it in the page's language; reflected |
+| `closeButton` | `close-button` | `false` | Shows a close button on every dismissible toast; a toast's own `closeButton` wins; reflected |
+| `dismissLabel` | `dismiss-label` | `Dismiss` | Accessible name of the close button |
+| `pendingLabel` | `pending-label` | `Loading` | What screen readers hear once an action or close button has been pending for a second |
+| `toneLabels` | none | English names | Text names of the tone icons for assistive technology, merged over the defaults; property only |
+| `toaster` | none | shared `toast` | The queue to show; pass a `createToaster()` queue for a separate stack; property only |
+| `queue` | none | the queue shown | Read-only: the queue the region shows, which is `toaster` when set and the shared `toast` otherwise; property only |
+
+Method: `focusToasts()` moves focus to the newest toast, or back to where it was, and returns `false` when there are no toasts.
+
+Event: `sp-toast-dismiss` fires on the region when a toast is about to close. It bubbles, is composed and is cancelable, with `detail` `{ id, tone, title, reason }`. Call `preventDefault()` to keep the toast open; a timeout then starts its countdown again. A toast's own `onDismiss` runs first and its `details.cancel()` skips this event.
+
+Parts: `region`, `icon`, `content`, `title`, `description`, `action` (the action wrapper, whose first button is the control) and `close`.
+
+## Recipes
+
+### Confirm a save, with Undo
+
+Show the result of an action that can be reversed, and give the person a way back. An action raises the duration to 10 seconds. Returning a promise from `onAction` keeps the toast open until the undo has finished.
+
+```js
+async function archive(id) {
+  await api.archive(id);
+  toast.info({
+    title: 'Message archived',
+    description: 'Moved to the archive.',
+    action: {
+      label: 'Undo',
+      onAction: () => api.restore(id),
+    },
+  });
+}
+```
+
+<ComponentPreview example="toast/with-action" story="components-toast--with-action" />
+
+### Save with progress and a result
+
+`toast.promise` turns one async call into loading, success and failure toasts that share an id. Give the failure its own title, description and a retry action.
+
+```js
+toast.promise(saveInvoice(draft), {
+  loading: 'Saving invoice',
+  success: invoice => `Saved ${invoice.number}`,
+  error: {
+    title: 'Could not save',
+    description: 'Check your connection and try again.',
+    action: { label: 'Retry', onAction: () => saveInvoice(draft) },
+  },
+});
+```
+
+For a long upload, create a loading toast with a fixed `id` and call `toast.update('upload', { title: 'Uploading 60%' })`, then update it to `tone: 'success'` with a short `duration` when it finishes.
+
+The preview below runs that flow.
+
+<ComponentPreview example="toast/progress" story="components-toast--update-and-dismiss" />
+
+### Errors and things that must stay
+
+A failure the person has to act on should not vanish after five seconds. Use `duration: Infinity`, which also shows the close button, or give it an action, which keeps it at least 10 seconds.
+
+```js
+toast.danger({ title: 'Payment failed', description: 'Your card was declined.', duration: Infinity });
+```
+
+<ComponentPreview example="toast/persistent" story="components-toast--persistent" />
+
+Do not use a toast for form validation or for state the page needs to show permanently. Show those inline next to the field or in an Alert.
+
+## Behavior
+
+- Newest toast in front. Older toasts peek behind it, scaled down with their text hidden, and the stack expands to full size while the pointer or focus is in it, or always with `expanded`.
+- Only `limit` toasts show. The rest wait in the queue with their timers stopped, and dismissing the front toast brings the next one in.
+- Timers pause while the pointer or focus is in the stack, while the window has lost focus, and while the page is hidden. They resume afterwards.
+- Swipe toward the edge the stack sits on dismisses a toast, and so does Escape on the focused toast.
+
+<ComponentPreview example="toast/stacking" story="components-toast--stacking" />
+
+## Accessibility and keyboard
+
+Toasts are announced once through shared live regions outside the visible stack: politely for every tone and assertively for `danger`, unless `priority` says otherwise. The visible stack is a landmark named by `label` while it has toasts. Tone is never color alone: each tone icon has a text name, which `toneLabels` can translate, and the title and description carry the message.
+
+| Key | Behavior |
+| --- | --- |
+| F6 (the `hotkey`) | Moves focus to the newest toast, and again back to where it was |
+| Tab, Shift+Tab | Walks the toasts, each followed by its buttons in order: the action, then close |
+| Enter, Space | Activates the focused action or close button |
+| Escape | Dismisses the focused toast; focus moves to the next toast rather than falling to the page |
+
+Known limits:
+
+- The action and close buttons keep their Density size (the action is a Button Small, the close is an Icon Button Extra small), and their hit areas extend to the 44px minimum target.
+- A toast without an action closes after five seconds by default, including a danger toast. Set `duration` deliberately for anything a person needs time to read.
+- The tone text roles that color the icons are not yet verified for contrast against the Surface fill in every scheme and in high contrast. That check is an open decision in the theme contract.
+- A DOM node can live in only one place, so a node passed as `title`, `description`, `icon` or an action label cannot be reused in a second toast.
+- `closeButton` on the region applies to toasts shown afterwards.
+- Timers pause while the pointer or focus is in the stack, so a toast stays on screen for as long as the pointer rests on it.
+
+<ComponentPreview example="toast/keyboard" story="components-toast--keyboard" />
+
+## Theme ownership
+
+Style owns the surface radius, fill, border and lift: only Helios draws an overlay shadow, and Ares uses a square corner and a strong, thicker border. Density tightens padding, gaps and the icon, so Compact shrinks the whole stack. Color scheme, contrast and hue apply through Semantic roles, and tone colors the icon through the status text roles. Layout uses logical properties, so an inherited or nested `dir` mirrors the region and the buttons; the physical insets take the larger safe-area value. Movement uses the slow Motion duration and the fade the base duration, and reduced motion drops the movement and keeps a fade.
+
+A themed stack needs its own queue, which is a script setting (`.toaster = createToaster()`), so this story runs in Storybook:
+
+<StorybookEmbed story="components-toast--theme-contract" title="Toast themes and RTL" height={520} />
+
+## Component tokens
+
+| Token | Role |
+| --- | --- |
+| `--sp-toast-width` | Toast width, 352px |
+| `--sp-toast-padding-x`, `--sp-toast-padding-y`, `--sp-toast-gap`, `--sp-toast-content-gap` | Spacing from Density roles |
+| `--sp-toast-stack-peek`, `--sp-toast-stack-scale-step` | How far and how small the toasts behind the front one show (the scale step is 0.05) |
+| `--sp-toast-viewport-inset` | Distance from the window edge |
+| `--sp-toast-radius`, `--sp-toast-background`, `--sp-toast-border`, `--sp-toast-border-width` | Surface recipe from Style |
+| `--sp-toast-foreground`, `--sp-toast-description-foreground` | Text and description colors |
+| `--sp-toast-icon-size` | Tone icon, from Button Small |
+| `--sp-toast-close-size`, `--sp-toast-close-icon-size`, `--sp-toast-close-foreground`, `--sp-toast-close-hover-foreground` | Close control, from Icon Button Extra small |
+| `--sp-toast-action-height`, `--sp-toast-action-padding-x` | Action button, from Button Small |
+| `--sp-toast-spinner-stroke-width`, `--sp-toast-spinner-duration`, `--sp-toast-spinner-reduced-motion-duration` | Loading ring, from Spinner |
+| `--sp-toast-move-duration`, `--sp-toast-fade-duration` | Slow and base Motion durations |
+| `--sp-toast-focus-color`, `--sp-toast-focus-width`, `--sp-toast-focus-offset` | Focus ring, from Button |
+
+The lift reuses the shared overlay shadow family `--sp-popover-shadow` and its companions. The default duration (5000) and the action minimum (10000) are constants in code, not tokens.
+
+- <StorybookLink story="components-toast--playground">Toast in Storybook</StorybookLink>
+- [WAI-ARIA APG Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)

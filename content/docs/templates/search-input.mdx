@@ -1,0 +1,69 @@
+---
+title: Search Input
+description: A search field with scoped filter chips, recent searches and suggestions, a slash shortcut and a loading state.
+---
+
+<ComponentPreview component="search-input" story="templates-search-input--default" />
+
+`sp-search-input` is the search box at the top of a list or an app. A leading icon, scoped filter chips such as `in:Projects` and `status:Open`, the text input, a `/` hint that focuses it from anywhere on the page, and a clear button. Focusing it opens Recent searches and the filters it can add; typing narrows the popup to matching filters and Suggestions.
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/search-input';
+```
+
+```html
+<sp-search-input placeholder="Search projects, tasks and files"
+  recent='["quarterly report","billing export"]'
+  filter-options='[{"key":"in","value":"Projects"},{"key":"status","value":"Open"}]'
+  suggestions='[{"value":"quarterly planning","description":"Projects · 12 tasks"}]'></sp-search-input>
+```
+
+```ts
+search.addEventListener('sp-search-input-query', async e => {
+  search.loading = true;
+  search.suggestions = await fetchSuggestions(e.detail.query);
+  search.loading = false;
+});
+search.addEventListener('sp-search-input-search', e => runSearch(e.detail.query, e.detail.filters));
+```
+
+The element never fetches. It filters `suggestions` by the typed text unless `loading` is set, in which case it shows them as given.
+
+It is built on ui-sdk Autocomplete rather than Combobox: a search's value is free text that Enter submits, and choosing a suggestion runs the search, while a combobox holds a value chosen from its options.
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `value` | `value` | `''` | The typed text; setting it fires no event |
+| `filters` | `filters` (JSON) | `[]` | Applied filters, `{ key, value }[]`, shown as chips |
+| `filterOptions` | `filter-options` (JSON) | `[]` | Filters the popup offers, `{ key, value, label? }[]` |
+| `recent` | `recent` (JSON) | `[]` | Recent searches, shown while the input is empty |
+| `suggestions` | `suggestions` (JSON) | `[]` | Strings or `{ value, label?, description? }` |
+| `loading` | `loading` | `false` | Spinner in place of the icon and a "Searching" row |
+| `shortcut` | `shortcut` | `/` | Key that focuses the field; empty turns it off |
+| `placeholder`, `label` | same | `'Search'` | Placeholder and accessible name |
+| `size` | `size` | `base` | `sm` or `base` |
+| `disabled` | `disabled` | `false` | Disables the field |
+
+| Event | Detail |
+| --- | --- |
+| `sp-search-input-search` | `{ query, filters, source: 'enter' \| 'recent' \| 'suggestion' }` |
+| `sp-search-input-filter-change` | `{ filters, added?, removed? }` |
+| `sp-search-input-query` | `{ query }`, as the text changes |
+
+Parts: `field`, `icon`, `chips`, `chip`, `chip-remove`, `input`, `shortcut`, `clear`, `content`, `group-label`, `item`, `footer`. Methods: `focus()`, `clear()`.
+
+## Accessibility
+
+The field sits in a `search` landmark. The input has the combobox role from ui-sdk; arrow keys move a highlight while focus stays in the input (`aria-activedescendant`), Enter searches or chooses the highlighted entry, and Escape closes the popup. Choosing a filter adds a chip and clears the text; typing `status:Open` and pressing Enter does the same. Each chip has a remove button named "Remove filter status:Open" with a 44 px hit area, and Backspace in an empty input removes the last chip. The `/` shortcut is ignored while focus is in another text field. The shortcut hint is decorative; document the shortcut in your help.
+
+## Motion
+
+- The popup enters from the field with a fade, a slight scale and a short nudge (base duration, emphasized curve) and leaves faster.
+- A new chip fades and scales in; a removed chip leaves at once so focus never waits.
+- The search icon and the spinner swap with a deep scale and blur; the clear button and the shortcut hint swap in the same cell.
+- Highlight and filtering never animate. Reduced motion keeps only the fades.

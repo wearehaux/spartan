@@ -1,0 +1,91 @@
+---
+title: Toggle
+description: A two-state pressed button with aria-pressed, ghost and outline variants, icon-only mode and native form submission.
+---
+
+`sp-toggle` is a two-state pressed button, not a switch. It renders a native `<button>` with `aria-pressed`, wrapped in ui-sdk's toggle in its shadow root, so Enter and Space toggle it and the control keeps a button's role and focus behavior. It is form associated: it submits `name=value` while pressed and nothing otherwise.
+
+<ComponentPreview component="toggle" story="components-toggle--playground" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/toggle';
+```
+
+```html
+<sp-toggle name="bold" value="on" variant="outline">Bold</sp-toggle>
+
+<sp-toggle icon-only label="Bold" pressed>
+  <svg slot="start" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"></svg>
+</sp-toggle>
+```
+
+Use Toggle for an on/off formatting or view option that acts like a button. Use Switch for a setting and Checkbox for a form choice. Keep the name the same in both states, because `aria-pressed` announces the state.
+
+<ComponentPreview example="toggle/variants" story="components-toggle--variants" title="Ghost and outline" />
+
+<ComponentPreview example="toggle/sizes" story="components-toggle--sizes" title="Small, Base and Large, with text and icon-only" />
+
+<ComponentPreview example="toggle/with-icon" story="components-toggle--with-icon" title="With an icon" />
+
+<ComponentPreview example="toggle/states" story="components-toggle--states" title="Off, on and disabled" />
+
+## API
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `pressed` | `pressed` | `false` | Whether the toggle is on; reflected |
+| `disabled` | `disabled` | `false` | Prevents interaction and removes the control from the tab order; reflected |
+| `name` | `name` | `''` | Form field name; submitted only while pressed; reflected |
+| `value` | `value` | `on` | Value submitted while pressed; reflected |
+| `variant` | `variant` | `ghost` | `ghost` is flat until hovered, `outline` keeps a boundary; reflected |
+| `size` | `size` | `md` | `sm`, `md`, `lg`; reflected |
+| `iconOnly` | `icon-only` | `false` | Shows only the `start` slot as a square; requires `label`; reflected |
+| `label` | `label` | `''` | Accessible name; required in icon-only mode, otherwise overrides the visible text as the name; reflected |
+
+Methods and getters: `click()` presses the control as a user would, including events, and does nothing while disabled. `form` returns the associated form. There is no constraint validation API: the component has no `required`, `invalid`, `validity` or `setCustomValidity`.
+
+State is controlled by the host. Setting `pressed` in script fires no event, like a native `checked`. A user press updates `pressed`, then fires one `input` and one `change` event, both bubbling and composed; read the new state from `event.target.pressed`. As with a native checkbox, a click listener further up the tree can call `preventDefault()` on the originating click to cancel the press: the state rolls back and no event fires.
+
+A form reset restores the initial `pressed` state, which is the first value seen from the attribute or a property set before connection. A disabled fieldset removes the value. There is no separate `defaultPressed` property.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| default | Label text; hidden in icon-only mode |
+| `start` | Icon before the label, or the only visible content in icon-only mode |
+
+Parts: `button`, `icon` and `label`. The `start` icon is hidden from assistive technology.
+
+<ComponentPreview example="toggle/icon-only" story="components-toggle--icon-only" title="Icon-only Toggle" />
+
+Each toggle is its own tab stop, so a row of them reads as a group when you wrap it with a name.
+
+<ComponentPreview example="toggle/composition" story="components-toggle--composition" title="A formatting group" />
+
+## Accessibility and keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Moves focus to the button; disabled toggles are skipped |
+| Enter, Space | Toggle `pressed` |
+
+An icon-only toggle has no text, so it needs `label`. Without one the control falls back to default-slot text and logs a console warning when it has no name at all. A control smaller than 44 px keeps a 44 px hit area.
+
+## Theme ownership
+
+`sm` is Small, `md` is Base and `lg` is one spacing step larger, following the Button tiers. Density modes scale height, padding, type and icon size. The Style collection owns the corner radius, and layout follows the inherited `dir`. Color scheme, contrast and hue apply through generated tokens.
+
+<ComponentPreview example="toggle/styles" story="components-toggle--styles" title="Toggle in each Style" />
+
+<ComponentPreview example="toggle/theme-contract" story="components-toggle--theme-contract" title="Nested Toggle themes and RTL" />
+
+## In a form
+
+<ComponentPreview example="toggle/in-form" story="components-toggle--in-form" title="Toggle in a form" />
+
+- <StorybookLink story="components-toggle--playground">Toggle in Storybook</StorybookLink>
+- [WAI-ARIA APG Button, toggle button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
