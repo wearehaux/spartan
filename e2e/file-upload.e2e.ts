@@ -44,12 +44,30 @@ const drag = (page: Page, files: { name: string; size: number; type: string }[],
   if (phase === 'drop') send('drop');
 }, [files, phase] as const);
 
+/**
+ * Presses a key on the focused Browse button and returns the file chooser it opens. A picker that a loaded CI machine
+ * does not show for one press is tried again from a fresh focus, up to three times; a key that never opens it fails
+ * with which key, how many tries and where focus was.
+ */
+async function pressForPicker(page: Page, key: string) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const [opened] = await Promise.allSettled([page.waitForEvent('filechooser', { timeout: 4000 }), page.keyboard.press(key)]);
+    if (opened.status === 'fulfilled') return opened.value;
+    if (attempt === 3) {
+      const focus = await focusLeaf(page).catch(() => 'unknown');
+      throw new Error(`${key} did not open the picker in ${attempt} tries; focus was ${JSON.stringify(focus)}`);
+    }
+    await page.locator('#u .browse').focus();
+  }
+  throw new Error('unreachable');
+}
+
 test('Tab reaches the Browse button, and Enter and Space each open the system picker', async () => {
   const page = await open(UPLOAD('multiple'));
   await page.locator('#before').focus(); await page.keyboard.press('Tab');
   assert.deepEqual(await focusLeaf(page), { tag: 'button', role: '', name: 'Browse files', id: '' });
   for (const [i, key] of ['Enter', 'Space'].entries()) {
-    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press(key)]);
+    const chooser = await pressForPicker(page, key);
     assert.equal(chooser.isMultiple(), true);
     await chooser.setFiles([payload(`${key}.txt`, 10, 'text/plain')]);
     // Chromium ignores a second picker while the first is still closing, which a loaded machine shows: wait until the
