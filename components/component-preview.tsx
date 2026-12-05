@@ -2,27 +2,24 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
-import { Check, ChevronDown, Copy, ExternalLink, Moon, MousePointer2, RotateCcw, Square, Sun } from 'lucide-react';
+import { ExternalLink, MousePointer2, RotateCcw, Square } from 'lucide-react';
 import examples from '@/lib/examples.generated.json';
 import type { DemoStep } from '@/lib/preview-demo';
 import { autoDemo, BEAT, playDemo, type DemoRun } from './preview-demo-runner';
 import { storybookUrl } from './storybook-embed';
-import { siteTheme, useSiteTheme } from './docs-theme';
+import { SegTabs } from './docs/seg-tabs';
 
 type Example = { id: string; component: string; name: string; label: string; layout: 'row' | 'column' | 'block'; code: string; demo?: DemoStep[] };
 const all = examples as Example[];
 
-// The theme axes match packages/components/src/theme.ts. Each one is a data attribute that inherits, so the
-// preview sets them on its own stage and the rest of the page keeps its theme.
-const STYLES = ['Atlas', 'Selene', 'Helios', 'Ares'] as const;
-// Style, scheme and density are null until a preview's own control is used: the stage then follows the page theme set in
-// the top bar. Choosing one here overrides the page for every preview, and the next change in the top bar clears it.
-type Settings = { style: (typeof STYLES)[number] | null; scheme: 'Light' | 'Dark' | null; dir: 'ltr' | 'rtl'; density: 'Relaxed' | 'Compact' | null };
-const DEFAULTS: Settings = { style: null, scheme: null, dir: 'ltr', density: null };
-const KEY = 'sp-docs-preview-2';
+// The page theme (style, hue, density, contrast, color scheme) comes from the Theme menu in the top bar and reaches the
+// stage through the attributes on <html>, so a preview has no theme controls of its own. Only the reading direction stays here:
+// it is a property of the example, not of the site.
+type Settings = { dir: 'ltr' | 'rtl' };
+const DEFAULTS: Settings = { dir: 'ltr' };
+const KEY = 'sp-docs-preview-3';
 
-// One setting for every preview on the page, remembered per viewer: picking Helios in one preview shows every
-// example in Helios, the way a site-wide style switch does.
+// One direction for every preview on the page, remembered per viewer.
 let settings: Settings = DEFAULTS;
 const listeners = new Set<() => void>();
 let loaded = false;
@@ -31,7 +28,7 @@ const load = () => {
   loaded = true;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Settings> | null;
-    if (saved) settings = { ...DEFAULTS, ...saved };
+    if (saved?.dir === 'rtl' || saved?.dir === 'ltr') settings = { dir: saved.dir };
   } catch {
     /* storage blocked: keep the defaults */
   }
@@ -50,18 +47,6 @@ const store = {
   },
 };
 const useSettings = () => useSyncExternalStore(store.subscribe, store.get, () => DEFAULTS);
-// A change in the top bar is the newer choice: it clears what the previews overrode.
-if (typeof window !== 'undefined') {
-  let last = JSON.stringify(siteTheme.get());
-  siteTheme.subscribe(() => {
-    const now = JSON.stringify(siteTheme.get());
-    if (now === last) return;
-    last = now;
-    store.set({ style: null, scheme: null, density: null });
-  });
-  // The page's color scheme changing, from the top bar or the system, also drops a preview's own Light or Dark.
-  new MutationObserver(() => store.set({ scheme: null })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-sp-mode-color-scheme'] });
-}
 
 // The component library registers every sp-* element. It is loaded once, in the browser only.
 let library: Promise<unknown> | undefined;
@@ -105,18 +90,6 @@ const useReducedMotion = () =>
     () => false,
   );
 
-// The page's own color scheme, so the Light and Dark switch shows which one the stage is following.
-const usePageScheme = () =>
-  useSyncExternalStore(
-    fn => {
-      const observer = new MutationObserver(fn);
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-sp-mode-color-scheme'] });
-      return () => observer.disconnect();
-    },
-    () => (document.documentElement.getAttribute('data-sp-mode-color-scheme') === 'Dark' ? 'Dark' : 'Light'),
-    () => 'Light' as const,
-  );
-
 function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: React.ReactNode; title?: string }[]; onChange: (v: T) => void }) {
   return (
     <div role="radiogroup" aria-label={label} className="sp-preview-seg">
@@ -135,19 +108,14 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
  * the exact HTML that rendered. `component="switch"` shows every example of that component as tabs;
  * `example="switch/states"` shows one.
  */
-export function ComponentPreview({ component, example, title, description, story }: { component?: string; example?: string; title?: string; description?: string; story?: string }) {
+export function ComponentPreview({ component, example, title, description, story, facts }: { component?: string; example?: string; title?: string; description?: string; story?: string; facts?: string[] }) {
   const list = example ? all.filter(e => e.id === example) : all.filter(e => e.component === component);
   const s = useSettings();
-  const site = useSiteTheme();
-  const pageScheme = usePageScheme();
   const [active, setActive] = useState(0);
   const [run, setRun] = useState(0);
   const [showCode, setShowCode] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [ready, setReady] = useState(false);
   const base = useId();
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<{ x: number; w: number; animate: boolean } | null>(null);
   const figureRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -164,14 +132,6 @@ export function ComponentPreview({ component, example, title, description, story
     loadLibrary().then(() => live && setReady(true));
     return () => void (live = false);
   }, []);
-
-  // The tab indicator slides when a pointer picks a tab and jumps for the keyboard and on first paint.
-  const pointer = useRef(false);
-  useEffect(() => {
-    const tab = tabsRef.current?.querySelectorAll<HTMLElement>('[role=tab]')[active];
-    if (tab) setIndicator(prev => ({ x: tab.offsetLeft, w: tab.offsetWidth, animate: !!prev && pointer.current }));
-    pointer.current = false;
-  }, [active, list.length]);
 
   const current0 = list[Math.min(active, list.length - 1)];
   const demo = current0?.demo;
@@ -259,36 +219,14 @@ export function ComponentPreview({ component, example, title, description, story
   const current = list[Math.min(active, list.length - 1)];
   const heading = title ?? (example ? current.label : undefined);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(current.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* clipboard blocked */
-    }
-  };
-
-  const onTabKey = (e: React.KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1, Home: -active, End: list.length - 1 - active }[e.key];
-    if (step === undefined) return;
-    e.preventDefault();
-    const next = (active + step + list.length) % list.length;
-    setActive(next);
-    tabsRef.current?.querySelectorAll<HTMLElement>('[role=tab]')[next]?.focus();
-  };
-
-  const stageAttrs = {
-    ...(s.style ? { 'data-sp-mode-style': s.style } : {}),
-    ...(s.density ? { 'data-sp-mode-density': s.density } : {}),
-    ...(s.scheme ? { 'data-sp-mode-color-scheme': s.scheme } : {}),
-    dir: s.dir,
-  };
+  const stageAttrs = { dir: s.dir };
 
   return (
     <figure className="sp-preview not-prose" ref={figureRef}>
       <div className="sp-preview-head">
-        {heading || description ? (
+        {list.length > 1 ? (
+          <SegTabs label="Examples" idBase={base} tabs={list.map(e => ({ id: e.id, label: e.label }))} value={current.id} onChange={id => setActive(Math.max(0, list.findIndex(e => e.id === id)))} />
+        ) : heading || description ? (
           <div className="sp-preview-title">
             {heading ? <p className="sp-preview-name">{heading}</p> : null}
             {description ? <p className="sp-preview-desc">{description}</p> : null}
@@ -296,67 +234,7 @@ export function ComponentPreview({ component, example, title, description, story
         ) : (
           <span />
         )}
-        <div className="sp-preview-theme">
-          <label className="sp-preview-select">
-            <span className="sr-only">Style</span>
-            <select value={s.style ?? site.style} onChange={e => store.set({ style: e.target.value as Settings['style'] })}>
-              {STYLES.map(v => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden />
-          </label>
-          <Segmented
-            label="Color scheme"
-            value={s.scheme ?? pageScheme}
-            onChange={v => store.set({ scheme: v })}
-            options={[
-              { value: 'Light', label: <Sun aria-hidden />, title: 'Light' },
-              { value: 'Dark', label: <Moon aria-hidden />, title: 'Dark' },
-            ]}
-          />
-          <Segmented label="Direction" value={s.dir} onChange={v => store.set({ dir: v })} options={[{ value: 'ltr', label: 'LTR' }, { value: 'rtl', label: 'RTL' }]} />
-          <Segmented
-            label="Density"
-            value={s.density ?? site.density}
-            onChange={v => store.set({ density: v })}
-            options={[
-              { value: 'Relaxed', label: 'Relaxed' },
-              { value: 'Compact', label: 'Compact' },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div className="sp-preview-stage" ref={stageRef} data-playing={playing ? '' : undefined} {...stageAttrs} role={list.length > 1 ? 'tabpanel' : undefined} id={`${base}-panel`} aria-labelledby={list.length > 1 ? `${base}-tab-${active}` : undefined} data-ready={ready ? '' : undefined}>
-        <div key={`${current.id}-${run}`} className="sp-preview-canvas" data-layout={current.layout} dangerouslySetInnerHTML={{ __html: current.code }} />
-      </div>
-
-      <div className="sp-preview-foot">
-        {list.length > 1 ? (
-          <div role="tablist" aria-label="Examples" className="sp-preview-tabs" ref={tabsRef} onKeyDown={onTabKey}>
-            {indicator ? <span className="sp-preview-ind" data-animate={indicator.animate ? '' : undefined} style={{ transform: `translateX(${indicator.x}px)`, width: indicator.w }} aria-hidden /> : null}
-            {list.map((e, i) => (
-              <button
-                key={e.id}
-                type="button"
-                role="tab"
-                id={`${base}-tab-${i}`}
-                aria-selected={i === active}
-                aria-controls={`${base}-panel`}
-                tabIndex={i === active ? 0 : -1}
-                onPointerDown={() => (pointer.current = true)}
-                onClick={() => setActive(i)}
-              >
-                {e.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span />
-        )}
         <div className="sp-preview-actions">
-          {(
             <button
               type="button"
               aria-pressed={playing}
@@ -376,19 +254,7 @@ export function ComponentPreview({ component, example, title, description, story
               {playing ? <Square aria-hidden /> : <MousePointer2 aria-hidden />}
               <span>{playing ? 'Stop' : 'Animate'}</span>
             </button>
-          )}
-          <button type="button" onClick={() => setRun(r => r + 1)} title="Replay the entrance">
-            <RotateCcw aria-hidden />
-            <span>Replay</span>
-          </button>
-          <button type="button" onClick={copy}>
-            {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
-          </button>
-          <button type="button" aria-expanded={showCode} aria-controls={`${base}-code`} onClick={() => setShowCode(v => !v)}>
-            <span>{showCode ? 'Hide code' : 'Show code'}</span>
-            <ChevronDown aria-hidden className="sp-preview-chevron" data-open={showCode ? '' : undefined} />
-          </button>
+          <Segmented label="Direction" value={s.dir} onChange={v => store.set({ dir: v })} options={[{ value: 'ltr', label: 'LTR' }, { value: 'rtl', label: 'RTL' }]} />
           {story ? (
             <a href={storybookUrl(`?path=/story/${encodeURIComponent(story)}`)} target="_blank" rel="noreferrer">
               <span>Storybook</span>
@@ -398,9 +264,34 @@ export function ComponentPreview({ component, example, title, description, story
         </div>
       </div>
 
+      <div className="sp-preview-stage" ref={stageRef} data-playing={playing ? '' : undefined} {...stageAttrs} role={list.length > 1 ? 'tabpanel' : undefined} id={`${base}-panel`} aria-labelledby={list.length > 1 ? `${base}-tab-${current.id}` : undefined} data-ready={ready ? '' : undefined}>
+        <div key={`${current.id}-${run}`} className="sp-preview-canvas" data-layout={current.layout} dangerouslySetInnerHTML={{ __html: current.code }} />
+      </div>
+
+      <div className="sp-preview-foot">
+        {facts?.length ? (
+          <ul className="sp-preview-facts" aria-label="Motion">
+            {facts.map(f => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        ) : (
+          <span />
+        )}
+        <div className="sp-preview-actions">
+          <button type="button" onClick={() => setRun(r => r + 1)}>
+            <RotateCcw aria-hidden />
+            <span>Replay entrance</span>
+          </button>
+          <button type="button" className="sp-preview-show" aria-expanded={showCode} aria-controls={`${base}-code`} onClick={() => setShowCode(v => !v)}>
+            <span>{showCode ? 'Hide code' : 'Show code'}</span>
+          </button>
+        </div>
+      </div>
+
       <div id={`${base}-code`} className="sp-preview-code" data-open={showCode ? '' : undefined} inert={!showCode}>
         <div>
-          <DynamicCodeBlock lang="html" code={current.code} codeblock={{ allowCopy: false }} />
+          <DynamicCodeBlock lang="html" code={current.code} />
         </div>
       </div>
     </figure>

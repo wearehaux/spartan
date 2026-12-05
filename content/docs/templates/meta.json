@@ -1,1 +1,1 @@
-{ "title": "Templates", "pages": ["index", "stat-cards", "chart-card", "usage-limit", "plan-picker", "profile-menu", "invoice-list", "notifications", "comments", "activity-feed", "onboarding-checklist", "search-input", "banner", "empty-state"] }
+{ "title": "Templates", "root": true, "pages": ["index", "activity-feed", "banner", "chart-card", "comments", "empty-state", "invoice-list", "notifications", "onboarding-checklist", "plan-picker", "profile-menu", "search-input", "stat-cards", "usage-limit"] }
