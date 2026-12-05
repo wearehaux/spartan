@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Attio style sheet · Spartan</title>
+  <style>
+    /* Light theme values of the Spartan tokens named in each swatch. Reference copy only: components must read var(--sp-color-*) from the generated tokens.css. */
+    :root {
+      --bg:#F8F8F9; --surface:#FFFFFF; --surface-muted:#F8F8F9;
+      --fg:#1E2227; --fg-muted:#4E5661; --fg-disabled:#7D8795;
+      --border-subtle:#EDEEF0; --border:#DFE1E5; --ring:rgba(17,20,23,.05);
+      --primary:#006DCE; --control:#0485F7; --accent:#804FC4;
+      --success:#00853C; --danger:#D00021; --warning:#EED12B; --info:#0076AF;
+      --ambient:rgba(17,20,23,.08); --contact:rgba(17,20,23,.06);
+      --ease:cubic-bezier(.32,.72,0,1);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:14px/20px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:var(--primary); text-underline-offset:3px; }
+    :focus-visible { outline:2px solid var(--control); outline-offset:2px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:40px 24px 80px; }
+    h1 { margin:0 0 6px; font-size:20px; line-height:28px; font-weight:600; }
+    h2 { margin:0; font-size:15px; line-height:20px; font-weight:600; }
+    p { margin:0; }
+    .lede { max-width:680px; color:var(--fg-muted); }
+    .meta { margin-top:10px; font-size:12px; line-height:18px; color:var(--fg-muted); }
+    section { margin-top:32px; }
+    .head { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; }
+    .num { font-size:12px; font-weight:600; color:var(--fg-disabled); font-variant-numeric:tabular-nums; }
+    .rule { max-width:680px; margin-bottom:12px; color:var(--fg-muted); font-size:13px; }
+    .stage { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; padding:20px; border-radius:16px; background:var(--bg); box-shadow:0 0 0 1px var(--ring); }
+    .surface { background:var(--surface); border-radius:12px; box-shadow:0 0 0 1px var(--ring); }
+    .float { box-shadow:0 0 0 1px var(--ring),0 8px 24px var(--ambient),0 1px 2px var(--contact); }
+    .cap { font-size:12px; line-height:16px; color:var(--fg-muted); margin-bottom:6px; }
+    .row { display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .row + .row { border-top:1px solid var(--border-subtle); }
+    .grow { flex:1; min-width:0; }
+    .muted { color:var(--fg-muted); } .disabled { color:var(--fg-disabled); }
+    .w500 { font-weight:500; } .w600 { font-weight:600; }
+    .key { display:inline-flex; justify-content:center; min-width:18px; padding:0 4px; font:11px/16px "IBM Plex Mono",ui-monospace,Menlo,monospace; border:1px solid var(--border); border-radius:4px; color:var(--fg-muted); }
+    .chip { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 6px; border-radius:6px; background:var(--surface-muted); font-size:12px; }
+    .logo { width:16px; height:16px; border-radius:4px; background:var(--fg); color:#fff; font-size:10px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
+    .dot { width:6px; height:6px; border-radius:3px; flex-shrink:0; }
+    .btn { display:inline-flex; align-items:center; height:28px; padding:0 10px; border:0; border-radius:8px; font:500 13px/20px inherit; font-family:inherit; cursor:pointer; background:var(--surface-muted); color:var(--fg); transition:transform 100ms var(--ease); }
+    .btn:active { transform:scale(.97); }
+    .btn.primary { background:var(--primary); color:#fff; }
+    .slot { width:56px; display:flex; justify-content:flex-end; flex-shrink:0; }
+    .hover-row .slot .btn { opacity:0; transition:opacity 100ms var(--ease); }
+    .hover-row:hover { background:var(--surface-muted); }
+    .hover-row:hover .slot .btn, .hover-row:focus-within .slot .btn { opacity:1; }
+    .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; width:100%; }
+    .sw { padding:8px; }
+    .sw i { display:block; height:48px; border-radius:8px; box-shadow:inset 0 0 0 1px var(--ring); }
+    .sw b { display:block; margin-top:8px; font-size:12px; line-height:16px; font-weight:500; }
+    .sw span { font:11px/16px "IBM Plex Mono",ui-monospace,Menlo,monospace; color:var(--fg-muted); }
+    .type { padding:14px 16px; width:100%; }
+    .type div { display:flex; align-items:baseline; gap:16px; padding:6px 0; }
+    .type small { width:210px; flex-shrink:0; font-size:12px; color:var(--fg-muted); }
+    .radii { display:flex; gap:16px; align-items:flex-end; }
+    .radii div { text-align:center; font-size:12px; color:var(--fg-muted); }
+    .radii i { display:block; width:72px; height:48px; margin-bottom:6px; background:var(--surface); box-shadow:0 0 0 1px var(--border); }
+    .input { height:28px; padding:0 8px; border:0; border-radius:8px; font:13px/20px inherit; font-family:inherit; color:var(--fg); background:var(--surface); box-shadow:0 0 0 2px var(--control); outline:none; width:160px; }
+    .menu { width:280px; padding:4px; }
+    .menu .row { height:32px; padding:0 8px; border:0; border-radius:8px; }
+    .menu .row.on { background:var(--surface-muted); }
+    .pop { animation:pop 150ms var(--ease) both; transform-origin:top left; }
+    @keyframes pop { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+    .slide { animation:slide 200ms var(--ease) both; }
+    @keyframes slide { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:none; } }
+    @media (prefers-reduced-motion: reduce) { .pop, .slide { animation:none; } .btn { transition:none; } }
+    .empty { width:260px; padding:20px 16px; text-align:center; }
+    .empty p { margin:2px 0 10px; font-size:13px; color:var(--fg-muted); }
+    table { border-collapse:collapse; width:100%; font-size:13px; }
+    th, td { text-align:left; padding:8px 12px; border-top:1px solid var(--border-subtle); vertical-align:top; }
+    th { border-top:0; font-size:12px; font-weight:500; color:var(--fg-muted); }
+    td:first-child { font-variant-numeric:tabular-nums; color:var(--fg-disabled); width:36px; }
+    .note { margin-top:10px; font-size:12px; line-height:18px; color:var(--fg-muted); max-width:680px; }
+    @media (max-width:640px) { .type small { width:120px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Attio style sheet for Spartan</h1>
+  <p class="lede">Fifteen rules that make a Spartan component feel calm, dense and record-centric, in the manner of Attio, without copying it. Every rule is expressed in Spartan tokens. Attio is the reference for visual language and density only: no Attio layout, brand, icon, illustration, copy or product name is reproduced here.</p>
+  <p class="meta">Written 2026-12-04 for the Research 40 study (40 component designs in Paper, artboards "Research 40 / A" to "E"). Source: Attio screens seen on Mobbin, labelled "Attio". Swatches show light theme values; components must read <code>var(--sp-color-*)</code> from the generated tokens. This page is a design reference, not an approved token change.</p>
+
+  <section>
+    <div class="head"><span class="num">00</span><h2>Palette in use</h2></div>
+    <p class="rule">Neutral by default. Each color below has exactly one job.</p>
+    <div class="stage"><div class="swatches">
+      <div class="sw surface"><i style="background:var(--bg)"></i><b>background-default</b><span>#F8F8F9 canvas</span></div>
+      <div class="sw surface"><i style="background:var(--surface)"></i><b>surface-default</b><span>#FFFFFF panels</span></div>
+      <div class="sw surface"><i style="background:var(--border-subtle)"></i><b>border-subtle</b><span>#EDEEF0 hairlines</span></div>
+      <div class="sw surface"><i style="background:var(--border)"></i><b>border-default</b><span>#DFE1E5 controls, keycaps</span></div>
+      <div class="sw surface"><i style="background:var(--fg)"></i><b>foreground-default</b><span>#1E2227 values</span></div>
+      <div class="sw surface"><i style="background:var(--fg-muted)"></i><b>foreground-muted</b><span>#4E5661 labels, meta</span></div>
+      <div class="sw surface"><i style="background:var(--fg-disabled)"></i><b>foreground-disabled</b><span>#7D8795 empty values</span></div>
+      <div class="sw surface"><i style="background:var(--primary)"></i><b>primary-default</b><span>#006DCE one primary action</span></div>
+      <div class="sw surface"><i style="background:var(--control)"></i><b>system-control-default</b><span>#0485F7 focus, selection</span></div>
+      <div class="sw surface"><i style="background:var(--accent)"></i><b>accent-default</b><span>#804FC4 AI authored marks</span></div>
+      <div class="sw surface"><i style="background:var(--success)"></i><b>success-default</b><span>#00853C done, healthy</span></div>
+      <div class="sw surface"><i style="background:var(--warning)"></i><b>warning-default</b><span>#EED12B needs attention</span></div>
+      <div class="sw surface"><i style="background:var(--danger)"></i><b>danger-default</b><span>#D00021 failed, blocked</span></div>
+      <div class="sw surface"><i style="background:var(--info)"></i><b>information-default</b><span>#0076AF neutral notice</span></div>
+    </div></div>
+    <p class="note">The overlay ring is neutral-950 at the border-overlay opacity (a color-mix in the generated CSS); the two shadow values here are stand-ins. Read exact values from <code>public/tokens.css</code>.</p>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">01</span><h2>Density</h2></div>
+    <p class="rule">List and table rows 32 to 36px, menu rows 32px, controls 28 to 32px, panel padding 12 to 16px, gaps 4, 6 or 8. Nothing is taller than 40px unless it holds two lines.</p>
+    <div class="stage">
+      <div class="surface" style="width:420px">
+        <div class="row"><span class="grow w500">Northwind Freight</span><span class="muted">Renewal</span><span>$48,200.00</span></div>
+        <div class="row"><span class="grow w500">Halden Robotics</span><span class="muted">Expansion</span><span>$12,000.00</span></div>
+        <div class="row"><span class="grow w500">Oakline Dental</span><span class="muted">New</span><span>$6,450.00</span></div>
+      </div>
+      <div><div class="cap">Controls, 28px</div><button class="btn primary">Save</button> <button class="btn">Cancel</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">02 to 04</span><h2>Type, weight and muted text</h2></div>
+    <p class="rule">Body 13 to 14px, meta 12px, titles 14 to 16px at 600, never above 20px inside a component. 400 for values, 500 for names and active items, 600 only for titles and totals. Hierarchy comes from color before weight: labels muted, empty values disabled, values default.</p>
+    <div class="stage"><div class="surface type">
+      <div><small>Title, 15/20, 600</small><span style="font-size:15px;font-weight:600">Payout batch, 4 December</span></div>
+      <div><small>Name, 13/20, 500</small><span style="font-size:13px;font-weight:500">Priya Raman</span></div>
+      <div><small>Value, 13/20, 400</small><span style="font-size:13px;font-variant-numeric:tabular-nums">$135.00 of $350.00</span></div>
+      <div><small>Label and meta, 12/16, muted</small><span class="muted" style="font-size:12px">Updated 14:02</span></div>
+      <div><small>Empty value, disabled</small><span class="disabled" style="font-size:13px">Set owner</span></div>
+      <div><small>Keycap, 11px mono</small><span><span class="key">Esc</span> <span class="key">Enter</span> <span class="key">K</span></span></div>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">05 to 07</span><h2>Surfaces, elevation and radii</h2></div>
+    <p class="rule">White surfaces on the canvas, grouped by 1px hairlines, not shadows. Only things that float get the ambient and contact shadow; inline panels get the ring alone. Radii are derived: surface 12, control 8, chip 6, and inner equals outer minus padding.</p>
+    <div class="stage">
+      <div><div class="cap">Inline panel: ring only</div><div class="surface" style="width:200px;height:72px"></div></div>
+      <div><div class="cap">Floating: ring, ambient, contact</div><div class="surface float" style="width:200px;height:72px"></div></div>
+      <div><div class="cap">Derived radii</div><div class="radii">
+        <div><i style="border-radius:12px"></i>12 surface</div>
+        <div><i style="border-radius:8px"></i>8 control</div>
+        <div><i style="border-radius:6px"></i>6 chip</div>
+        <div><i style="border-radius:4px"></i>4 keycap</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">08 to 10</span><h2>Color restraint and attribute display</h2></div>
+    <p class="rule">Primary blue marks the one primary action, links, selection and focus. Status colors appear only as a 6px dot, a small chip or one line of text. Purple is reserved for AI authored content. Attributes read label left in muted, value right; records are chips with a 16px mark; an empty editable field invites the edit instead of showing a dash.</p>
+    <div class="stage">
+      <div class="surface" style="width:360px">
+        <div class="row"><span class="muted" style="width:96px">Company</span><span class="chip"><span class="logo">K</span>Kestrel Labs</span></div>
+        <div class="row"><span class="muted" style="width:96px">Stage</span><span class="dot" style="background:var(--success)"></span>Won</div>
+        <div class="row"><span class="muted" style="width:96px">Health</span><span class="dot" style="background:var(--danger)"></span><span style="color:var(--danger)">Payment failed</span></div>
+        <div class="row"><span class="muted" style="width:96px">Summary</span><span class="dot" style="background:var(--accent)"></span>Drafted by assistant</div>
+        <div class="row"><span class="muted" style="width:96px">Owner</span><span class="disabled">Set owner</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">11 to 13</span><h2>Inline editing, hover reveals and keyboard hints</h2></div>
+    <p class="rule">A clicked value becomes an input in place with the 2px system focus ring; Enter saves, Esc cancels. Row actions appear on hover or focus in a fixed-width slot at the row end, so columns never shift. Keycaps show the shortcut wherever an action lives. Hover the rows below.</p>
+    <div class="stage">
+      <div class="surface" style="width:440px">
+        <div class="row hover-row"><span class="grow w500">Meridian Foods</span><span class="muted">Billing</span><span>6:12</span><span class="slot"><button class="btn" style="height:24px;padding:0 8px;border-radius:6px">Take</button></span></div>
+        <div class="row hover-row"><span class="grow w500">Brightwater Co</span><span class="muted">Sign-in</span><span>0:41</span><span class="slot"><button class="btn" style="height:24px;padding:0 8px;border-radius:6px">Take</button></span></div>
+        <div class="row"><span class="muted" style="width:96px">Amount</span><input class="input" value="$180.00" aria-label="Amount"><span class="grow"></span><span class="key">Enter</span><span class="key">Esc</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">14</span><h2>Overlays and motion</h2></div>
+    <p class="rule">Menus 240 to 320px, popovers 320 to 400px, side panels 360 to 420px, anchored to their trigger with 4px outer padding. Menus and popovers enter with opacity 0 to 1 and scale 0.96 to 1 over 150ms, leave in 100ms. Panels slide 8 to 16px over 200ms. All use the emphasized easing (0.32, 0.72, 0, 1). Durations come from the Spartan motion tokens: 100, 150, 200 and 400ms. Nothing bounces, pulses or loops.</p>
+    <div class="stage">
+      <div><div class="cap">Menu, 150ms in</div>
+        <div class="surface float menu pop" id="menu">
+          <div class="row"><span class="grow">Later today</span><span class="muted">17:00</span><span class="key">L</span></div>
+          <div class="row on"><span class="grow w500">Tomorrow</span><span class="muted">Sat 09:00</span><span class="key">T</span></div>
+          <div class="row"><span class="grow">Next week</span><span class="muted">Mon 09:00</span><span class="key">W</span></div>
+        </div>
+      </div>
+      <div><div class="cap">Panel, 12px slide, 200ms</div>
+        <div class="surface float slide" id="panel" style="width:240px;padding:12px 14px"><div class="w600">Oakline Dental</div><div class="muted" style="font-size:12px">Renewal quote due Mon 7 Dec</div></div>
+      </div>
+      <div style="align-self:center"><button class="btn" id="replay">Replay</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">15</span><h2>States</h2></div>
+    <p class="rule">Empty: one title, one sentence, one action, the same action the toolbar offers. Loading: skeleton rows at real row height with a short label. Errors: one line of danger text beside the thing that failed, with a retry verb. Banners are a single row with the action on the right.</p>
+    <div class="stage">
+      <div><div class="cap">Empty</div><div class="surface empty"><div class="w500">No runs yet</div><p>Runs appear here once the workflow is live.</p><button class="btn">Publish workflow</button></div></div>
+      <div><div class="cap">Loading</div><div class="surface" style="width:240px">
+        <div class="row"><span class="grow" style="height:8px;border-radius:4px;background:var(--border-subtle)"></span></div>
+        <div class="row"><span class="grow" style="height:8px;border-radius:4px;background:var(--border-subtle);max-width:70%"></span></div>
+        <div class="row muted" style="font-size:12px">Loading runs</div></div></div>
+      <div><div class="cap">Error, beside what failed</div><div class="surface" style="width:300px"><div class="row"><span class="grow" style="color:var(--danger)">Positions are 20 min old</span><a href="#" class="w500" style="text-decoration:none">Retry</a></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">Ref</span><h2>The fifteen rules</h2></div>
+    <div class="surface" style="overflow:hidden">
+      <table>
+        <tr><th>#</th><th>Rule</th><th>Spartan tokens</th></tr>
+        <tr><td>01</td><td>Rows 32 to 36px, controls 28 to 32px, padding 12 to 16px</td><td>space 4, 6, 8, 12, 16; Density collection</td></tr>
+        <tr><td>02</td><td>13 to 14px body, 12px meta, titles 14 to 16px</td><td>font-size roles; nothing above 20px</td></tr>
+        <tr><td>03</td><td>400 values, 500 names, 600 titles and totals</td><td>font-weight roles</td></tr>
+        <tr><td>04</td><td>Labels muted, empty values disabled, values default</td><td>foreground-muted, foreground-disabled, foreground-default</td></tr>
+        <tr><td>05</td><td>White surfaces on canvas, hairline grouping</td><td>surface-default, background-default, border-subtle</td></tr>
+        <tr><td>06</td><td>Shadow only on floating layers</td><td>border-overlay ring, shadow-elevation-ambient, shadow-elevation-contact</td></tr>
+        <tr><td>07</td><td>Derived radii: 12, 8, 6</td><td>radius roles; inner = outer minus padding</td></tr>
+        <tr><td>08</td><td>Neutral by default, one job per color</td><td>primary, system-control, success, warning, danger, information, accent</td></tr>
+        <tr><td>09</td><td>Label left, value right, record chips, dot statuses, tabular figures</td><td>surface-muted chips, 6px dots</td></tr>
+        <tr><td>10</td><td>Empty editable values invite the edit</td><td>foreground-disabled</td></tr>
+        <tr><td>11</td><td>Edit in place, 2px focus ring, Enter and Esc</td><td>system-control-default</td></tr>
+        <tr><td>12</td><td>Hover actions in a fixed slot</td><td>surface-muted row hover</td></tr>
+        <tr><td>13</td><td>Keycap hints beside actions</td><td>11px mono, border-default</td></tr>
+        <tr><td>14</td><td>Anchored overlays, scale from 0.96, quiet motion</td><td>motion 100, 150, 200, 400ms; emphasized easing</td></tr>
+        <tr><td>15</td><td>Plain empty, loading and error states</td><td>danger text for errors only</td></tr>
+      </table>
+    </div>
+    <p class="note">Limits: derived from Attio screens on Mobbin and public attio.com headings, light theme only. Dark, high contrast and the Relaxed and Compact densities were not checked. The companion research log, the 40 picks and credits are in the Obsidian note "Spartan Attio Research 40".</p>
+  </section>
+</div>
+<script>
+  document.getElementById('replay').addEventListener('click', function () {
+    ['menu', 'panel'].forEach(function (id) {
+      var el = document.getElementById(id), cls = id === 'menu' ? 'pop' : 'slide';
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    });
+  });
+</script>
+</body>
+</html>

@@ -154,10 +154,25 @@ export class SpStatCards extends LitElement {
     // A reflow between removing and adding restarts the CSS keyframes when play() is called again.
     void this.offsetWidth;
     this.setAttribute('data-entering', reduced ? 'fade' : '');
-    const from = new Map(period.metrics.map(m => [m.id, { value: 0, trend: resample(m.trend ?? [], SPARK_POINTS) }]));
-    this.#roll(from, period, reduced ? 0 : durationMs(this, 'slow'), Math.min(3, period.metrics.length - 1) * durationMs(this, 'instant') * 0.4);
     clearTimeout(this.#enterTimer);
-    this.#enterTimer = window.setTimeout(() => { this.removeAttribute('data-entering'); this.#entering = false; }, durationMs(this, 'slow') * 2);
+    const done = () => { this.removeAttribute('data-entering'); this.#entering = false; };
+    if (reduced) { this._shown = this.#targets(period); this.#enterTimer = window.setTimeout(done, durationMs(this, 'base') + 50); return; }
+    // Each value rolls up with its own card: it starts when that card has faded in (fast after its stagger slot)
+    // and runs slow, so the cards count up one after another instead of all at once behind finished cards.
+    const to = this.#targets(period), ids = [...to.keys()].slice(0, 4);
+    const stagger = durationMs(this, 'instant') * 0.6, lead = durationMs(this, 'fast'), ms = durationMs(this, 'slow');
+    const total = lead + stagger * (ids.length - 1) + ms;
+    const ease = easing(this, 'emphasized');
+    this._shown = new Map([...to].map(([id, t]) => [id, { value: 0, trend: t.trend }]));
+    this.#cancel = tween(total, t => t, t => {
+      const elapsed = t * total;
+      this._shown = new Map([...to].map(([id, target]) => {
+        const k = Math.max(0, ids.indexOf(id));
+        const p = ease(Math.min(1, Math.max(0, (elapsed - lead - k * stagger) / ms)));
+        return [id, { value: lerp(0, target.value, p), trend: target.trend }];
+      }));
+    });
+    this.#enterTimer = window.setTimeout(done, total + 50);
   }
 
   protected override willUpdate(changed: PropertyValues<this>) {
