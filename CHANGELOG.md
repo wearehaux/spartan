@@ -1,0 +1,11 @@
+# Changelog
+
+What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
+
+## 2026-12-07
+
+- [Process] Linear restructured: the Spartan Design System initiative with Figma components, Code components and Docs site as primary projects, plus Token pipeline and Figma token sync plugin. Old open issues canceled. (PRO-001)
+- [Process] Figma and Code work tracked as separate related issues; `Dev:` and `Figma:` track labels retired. (PRO-002)
+- [Process] Local task tracker, task API and `doc/task-order.html` rule removed; `/docs/project/tasks` redirects to the Linear initiative. (PRO-003)
+- [Process] Decision log (`decisions/`) and this changelog added. (PRO-004)
+- [Figma] Figma-first restart: audit, file structure, foundations, documentation template, then components. Figma agents and `.doc/figma-workflow.md` added. (FIG-001, FIG-002)

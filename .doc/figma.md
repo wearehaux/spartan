@@ -4,12 +4,13 @@ Collaborative copy: [Figma component guideline in Linear](https://linear.app/wea
 
 This guideline is part of the project instructions in [AGENTS.md](../AGENTS.md). Apply it when creating, editing, or reviewing Figma designs.
 
-## Current stage: components only
+## Current stage: foundations first, then documented components
 
-During this stage, deliver only the requested components and their necessary variants, properties, slots, and token bindings.
+Figma work restarted on 2026-12-07 ([FIG-001](../decisions/figma.md)). Follow the order and step loop in [figma-workflow.md](figma-workflow.md): audit and file structure, foundations, documentation template, then components. Iroshan leads each step and confirms before Figma is changed ([FIG-002](../decisions/figma.md)).
 
-- Do not create or expand component documentation pages, reference or showcase frames, usage sheets, specimen boards, or explanatory canvas annotations unless the user explicitly requests them.
-- Keep the main components and component sets organized and usable directly. A component request does not imply a documentation deliverable.
+- Every component gets a documentation page built from the agreed template once that template exists (SDS-119). Until then, build only what the current issue asks for.
+- Do not add showcase frames, specimen boards or canvas annotations outside the documentation pages unless Iroshan asks.
+- Keep the main components and component sets organized and usable directly.
 - Create the applicable interaction states as real reusable variants, including default, hover, pressed, focus and disabled for interactive controls, plus selected, checked, expanded, loading, error, success or readonly where relevant. Keep item states on nested item components. Do not omit required states merely to reduce variant count; avoid meaningless states on noninteractive primitives.
 - Continue structural and visual verification. Prefer inspecting the components directly; when temporary instances or frames are needed to check themes, resizing, or slot behavior, remove them after verification rather than retaining them as documentation.
 - Do not remove existing documentation or user reference material unless the user asks for that cleanup.
