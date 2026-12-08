@@ -22,6 +22,7 @@ You write documentation pages in the Spartan DS Figma file (`fileKey PhcMPmdpkpg
 
 - Build pages from the template components, using real instances of the component being documented. Never detach the documented component.
 - Use text styles and variables for all page text and color; the page must follow mode changes.
+- Turn off Clip content on every frame you create, including specimen frames, grids and the page wrapper (`node.clipsContent = false`). The Plugin API turns it on by default, and it crops shadows and focus rings. Only a dedicated inner viewport that must crop or scroll keeps it on (FIG-003).
 - Write plainly: short sentences, no em dashes, no marketing language.
 - Do not touch pages marked 🟢. Do not mark anything 🟣.
 

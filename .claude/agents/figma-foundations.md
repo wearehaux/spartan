@@ -19,6 +19,7 @@ You set up the foundations of the Spartan DS Figma file (`fileKey PhcMPmdpkpgxH3
 - The five settings are independent: Style (Atlas, Selene, Helios, Ares), color scheme, high contrast (on or off), density (Relaxed, Compact) and hue. Keep the Style names.
 - Set variable scopes deliberately. Do not use `ALL_SCOPES` and do not blanket-hide primitives.
 - Bind every color-bearing layer of text and effect styles to variables, including shadow colors.
+- Turn off Clip content on every frame, component, component set and wrapper you create or touch (`node.clipsContent = false`). The Plugin API turns it on by default, and it crops shadows and focus rings. Only a dedicated inner viewport that must crop or scroll keeps it on (FIG-003).
 - Do not touch pages marked 🟢. Do not mark anything 🟣; the reviewer and Iroshan do that.
 
 ## Steps

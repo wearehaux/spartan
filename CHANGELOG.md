@@ -2,6 +2,10 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-08
+
+- [Figma] Clip content is off by default on library frames, components and wrappers, so shadows and focus rings are never cropped. The Figma agents set it on every node they create and the reviewer checks it. (FIG-003)
+
 ## 2026-12-07
 
 - [Process] Linear restructured: the Spartan Design System initiative with Figma components, Code components and Docs site as primary projects, plus Token pipeline and Figma token sync plugin. Old open issues canceled. (PRO-001)

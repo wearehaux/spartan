@@ -26,6 +26,7 @@ Read the component in `packages/components/src/components/<name>/` and its stori
 - Reuse library components, variables and styles. Never hard-code a color, size or radius that has a token.
 - Map code properties to Figma properties with the same names in Title Case. Interaction states are real variants.
 - Use native slots for content that changes by use case and nested item components for repeatable items (see `.doc/figma.md`).
+- Turn off Clip content on every frame, component, component set and wrapper you create or touch (`node.clipsContent = false`). The Plugin API turns it on by default, and it crops shadows and focus rings. Only a dedicated inner viewport that must crop or scroll keeps it on (FIG-003).
 - Preserve existing component IDs, instance links and useful properties when rebuilding in place.
 - Do not touch pages marked 🟢. Do not mark anything 🟣.
 - If the code pattern cannot map into maintainable Figma components, stop and report the mismatch with options.
@@ -33,6 +34,6 @@ Read the component in `packages/components/src/components/<name>/` and its stori
 ## Steps
 
 1. Return the handoff and a proposed Figma structure (component sets, properties, variant count, slots, bindings). Stop and wait for confirmation.
-2. Build in small `use_figma` calls, verifying after each.
+2. Build in small `use_figma` calls, verifying after each. End each call by setting `clipsContent = false` on every node it created.
 3. Check every state in Relaxed and Compact, light and dark, high contrast, and each Style. Remove temporary check frames afterwards.
 4. Return: node IDs, the property table, screenshots, gaps, and the decisions Iroshan should record. The `figma-documenter` agent writes the documentation page next.

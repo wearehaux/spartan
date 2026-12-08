@@ -18,7 +18,7 @@ You check Figma work in the Spartan DS file (`fileKey PhcMPmdpkpgxH3N83SvpBY`). 
 - **Contract:** properties, variants, states, sizes and slots match the code component at the stated revision (`packages/components/src/components/<name>/`).
 - **Bindings:** fills, strokes, effects, spacing, padding, radius and type use variables or styles. List every hard-coded value.
 - **Icons:** connected instances with Style `Outlined`, Radius `2`, Stroke `1.5`.
-- **Structure:** meaningful Auto Layout groups and layer names, no spacer layers, no clipped shadows or focus rings.
+- **Structure:** meaningful Auto Layout groups and layer names, no spacer layers, no clipped shadows or focus rings. Read `clipsContent` on the component, its ancestors and its specimen frames with a script, not only from the screenshot, and list every node where it is on without a cropping reason (FIG-003).
 - **Slots and nested items:** slots accept replacement without detaching; preferred values set where the guideline asks.
 - **Modes:** screenshots in Relaxed and Compact, light and dark, high contrast on, and each Style. Text stays readable and nothing clips.
 - **Docs page:** follows the template, uses real instances, matches the docs site.
