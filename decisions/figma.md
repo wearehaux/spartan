@@ -2,6 +2,26 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-004: Keep, rebuild or remove verdicts from the file audit
+
+- **Date:** 2026-12-09
+- **Status:** Proposed
+- **Links:** SDS-113, [audit document](https://linear.app/wearehaux/document/sds-113-spartan-ds-figma-audit-2026-12-09-6dce6e45f68d)
+
+**Decision.** Proposed, item by item, in the SDS-113 audit document. The headline verdicts:
+
+- **Keep** all 7 variable collections and their modes, and extend them from `tokens/source.json` (948 code-only tokens, 31 changed). Live Figma still matches the October export exactly.
+- **Keep** the 🟢 pages (Button, Icon Button, Link action, Avatar, Keyboard shortcut) untouched until Iroshan authorises edits. Their gaps (clip content, missing states, API differences) are recorded, not fixed.
+- **Rebuild** components whose Figma API differs from the Lit contract: Badge, Card, Button Group, Table / Composed, Banner, Empty, Progress, Spinner, Loading, Skeleton, Slider, Radio Group, Pagination, Tabs, Popover, Tooltip, Attachment. Rebuild the unbound text styles on the `type/*` scale and the 4 literal-color shadow effect styles.
+- **Remove**, after a consumer count: the 117 `tailwind/*` text styles, the 7 hidden Large-tier variables, duplicates (Alert, Toast, Field Message, Badge appearance sets), legacy sets (Table, Chart, Date picker, File Upload `[1.0]`), Progressive Blur, Scroll Shadow, Typography specimens, and recovery, review, stray and detached frames.
+- **Move out** of the library file: Reference Screens captures, the Attio study and the Forms reference originals.
+- **Hold** Figma-only components with no Lit twin (Sidebar, Navigation Menu, Page Header, Input OTP, Input Group, Listbox, Filter, System Banner) until Iroshan decides whether Figma may lead.
+- Before any documentation page is rebuilt, move component masters out of their `<Name> / Documentation` frames, and relink instances of the orphaned mains `21:2` (legacy Button) and `398:354` (`_Documentation / Preview`).
+
+**Why.** The audit found the variable layer sound but frozen, about 60 sets that break FIG-003, masters nested in hand-built doc frames, unbound legacy styles, about 18,000 nodes of reference material in the library, and many components that disagree with code. Restarting from foundations (FIG-001) needs a clean, agreed inventory.
+
+**Consequences.** Iroshan confirms or changes each verdict and answers the open questions in the audit document. Accepted verdicts then become Accepted here, one cleanup or rebuild issue at a time. No Figma write happens until then.
+
 ## FIG-003: Clip content is off by default
 
 - **Date:** 2026-12-08
