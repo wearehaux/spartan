@@ -8,16 +8,16 @@ AGENTS.md is the project source of truth. Read the linked guide for the task: [.
 
 ## Delivery policy
 
-Follow [AGENTS.md](AGENTS.md#code-first-delivery) and the [code-first implementation plan](doc/code-first-implementation-plan.html): a safe Git token contract, working Lit components finalized in Storybook, then stable Figma family batches. The [theme report](doc/theme-system-report.html) contains open design decisions as well as recommendations; do not treat those recommendations as approved token migrations.
+Follow [AGENTS.md](AGENTS.md#delivery): Figma restarts from foundations ([decisions/figma.md](decisions/figma.md)), led by Iroshan one confirmed step at a time with the `figma-*` agents and [.doc/figma-workflow.md](.doc/figma-workflow.md). The Lit components on `dev` are the code contract Figma represents. Track work in the Linear initiative (Figma components, Code components, Docs site); a component has a related issue in each of the first two. Record decisions in `decisions/` and changes in `CHANGELOG.md`. The [theme report](doc/theme-system-report.html) and [implementation plan](doc/code-first-implementation-plan.html) are planning context, not approved migrations.
 
-Figma MCP limits and importer runtime checks gate Figma writes only. Continue code work and verified code releases when their Development prerequisites pass, while recording Figma as pending. Use one component issue with independent Development/Figma tracks, Agent Done evidence, and a stable revision/token/property/state/slot/capture handoff. Overall component Done still requires both tracks. Preserve 🟢 pages and use 🟣 only after Figma structural and visual verification.
+Figma MCP limits and importer runtime checks gate Figma writes only. Preserve 🟢 pages; only Iroshan marks a page 🟣.
 
 ## Repository state
 
 - All code lives at the repository root, with its own `package.json` and `packages/components`. The old React monorepo (`apps/`, the old `packages/`, old root config) shows as deletions or replaced files in `git status`. Keep those deletions and never restore the old project.
 - Root `.npmrc` (`engine-strict`) and `.node-version` (Node 26) still apply.
 - The React-era CI workflows, `.github/` guides, release changesets, and the `spartan-component-builder` skill were deleted. Do not recreate them; the earlier React Linear issues are historical only.
-- `doc/` holds reference captures (Attio audits). It is not part of the build. `.doc/` holds the agent guides.
+- `doc/` holds reference captures (Attio audits) and planning reports. It is not part of the build. `.doc/` holds the agent guides. `decisions/` holds the decision log by area, and `CHANGELOG.md` the dated changes.
 
 ## Commands
 
@@ -63,7 +63,7 @@ The token pipeline feeds the Lit components in `packages/components` (`@spartan/
 - Storybook has an Icons panel (`.storybook/manager.tsx`) over the licensed Central Icons set, generated into a git-ignored file. Never commit icon data or the license key; see `README.md`.
 - Theme settings are five independent attributes (style, color scheme, contrast, hue, density); high contrast is a boolean, never a theme value. The CSS composes them with inherited toggle variables, `packages/components/src/theme.ts` is the runtime API, and Storybook has a control for each. See `tokens/figma/README.md`.
 - Components consume only generated `--sp-*` variables. Sizes, paddings, type, and icon sizes come from the Component and Density collections, so Relaxed and Compact density change them.
-- The Next.js + Fumadocs app publishes the design-system usage docs from `content/docs` (Getting started, Foundations, Theming, Components) with static search at `/api/search`. Retired project routes redirect to Linear via `lib/linear-docs.json` (applied in `next.config.mjs`), and `app/api/tasks` returns 410. `content/archive` MDX and `data/tasks.json` are frozen migration snapshots; do not edit them as live docs or task state. `pnpm docs:build` also embeds the static Storybook at `/storybook`. Vercel projects and deploy steps are in `README.md`.
+- The Next.js + Fumadocs app publishes the design-system usage docs from `content/docs` (Getting started, Foundations, Theming, Components) with static search at `/api/search`. Retired project routes redirect to Linear via `lib/linear-docs.json` (applied in `next.config.mjs`). `content/archive` MDX are frozen migration snapshots; do not edit them as live docs. There is no local task tracker. `pnpm docs:build` also embeds the static Storybook at `/storybook`. Vercel projects and deploy steps are in `README.md`.
 
 ## Session logs
 

@@ -5,9 +5,9 @@ Code-owned design system using Lit, Storybook, and a custom Figma token plugin.
 Project documentation and tasks live in Linear:
 
 - [Documentation home](https://linear.app/wearehaux/document/spartant-design-system-project-home-5730425b4e0d)
-- [Project issues](https://linear.app/wearehaux/project/spartant-design-system-b4328c010ac8/overview)
+- [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874): Figma components, Code components and Docs site, plus Token pipeline and Figma token sync plugin
 
-Each component has one Linear issue with separate `Dev: ...` and `Figma: ...` labels. Both must be Done for overall completion. Other work uses normal Linear issue status.
+Each component has a Figma issue and a related Code issue; it is complete when both are Done. Decisions are recorded by area in [decisions/](decisions/README.md) and changes in [CHANGELOG.md](CHANGELOG.md). Figma work follows [.doc/figma-workflow.md](.doc/figma-workflow.md).
 
 ## Local commands
 
@@ -16,7 +16,7 @@ pnpm install
 pnpm dev
 ```
 
-`/docs` is the published design-system usage documentation (Fumadocs), served from `content/docs`. The retired project routes (`/docs/project/*`, `/docs/architecture`, `/docs/sync/*`, `/docs/development/*`) still redirect to their Linear documents. The old task API returns 410 with the Linear project URL. `content/archive` and `data/tasks.json` remain as migration snapshots and should not be updated as live documentation or task state.
+`/docs` is the published design-system usage documentation (Fumadocs), served from `content/docs`. The retired project routes (`/docs/project/*`, `/docs/architecture`, `/docs/sync/*`, `/docs/development/*`) still redirect to their Linear documents. `content/archive` remains as a migration snapshot and should not be updated as live documentation.
 
 - `pnpm storybook`: Lit Storybook playground on http://127.0.0.1:6006
 - `pnpm storybook:build`: static Storybook build
