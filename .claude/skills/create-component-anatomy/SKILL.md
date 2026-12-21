@@ -36,7 +36,18 @@ Insert it at index 2 of the documentation frame, after the hero.
    - A leader is a 1 px `fg` rectangle. Its anchor is a 7 px `fg` ellipse with a 2 px `muted` outside stroke, placed where the leader meets the part.
    - A callout is a 24 px `fg` badge with the number in `inverse`, then a title in `label` and a second line in `caption`, `fgMuted`. The second line reads `<role in code>. Figma: <layer or property name>`.
    - Number 1 is the container. The rest follow reading order.
-6. **Add native annotations.** For each part, set `node.annotations = [{label}]` on the matching layer inside the instance. The label is one or two sentences: what the part is, its code name, and which Figma property changes it. The drawn callouts are for reading the page; the annotations are what a developer sees in Dev Mode on the layer itself.
+6. **Add native annotations in the Anatomy category.** For each part, set an annotation on the matching layer inside the instance, with its category set to **Anatomy**. The label is one or two sentences: what the part is, its code name, and which Figma property changes it. The drawn callouts are for reading the page; the annotations are what a developer sees in Dev Mode on the layer itself.
+
+   Find the category by its label in the same script, never by a hard-coded id, and create it only if the file has none:
+
+   ```js
+   const cats = await figma.annotations.getAnnotationCategoriesAsync();
+   const anatomy = cats.find(c => c.label === 'Anatomy')
+     ?? await figma.annotations.addAnnotationCategoryAsync({ label: 'Anatomy', color: 'violet' });
+   node.annotations = [{ label, categoryId: anatomy.id }];
+   ```
+
+   The file's categories are Development, Interaction, Accessibility and Content (Figma presets) plus Anatomy, Spacing, Usage and Brand. Every annotation on the anatomy stage uses Anatomy, so a developer can filter Dev Mode to the anatomy alone. An annotation without a category is incomplete: check `categoryId` on each annotated layer before you report the step done. `references/button-anatomy-and-split.example.js` predates this rule and sets no category; this skill wins.
 
 ## Rules
 
