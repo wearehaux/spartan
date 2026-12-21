@@ -3038,6 +3038,62 @@
     ]
   },
   {
+    "id": "empty/default",
+    "component": "empty",
+    "name": "default",
+    "label": "Default",
+    "layout": "block",
+    "code": "<sp-empty bordered>\n  <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n  <span slot=\"title\">No projects yet</span>\n  You have not created any projects yet. Get started by creating your first project.\n  <div slot=\"content\" style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:8px\">\n    <sp-button size=\"sm\">Create project</sp-button>\n    <sp-button size=\"sm\" variant=\"secondary\">Import project</sp-button>\n  </div>\n</sp-empty>\n"
+  },
+  {
+    "id": "empty/icon",
+    "component": "empty",
+    "name": "icon",
+    "label": "Icon",
+    "layout": "block",
+    "code": "<sp-empty>\n  <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg></sp-empty-media>\n  <span slot=\"title\">No results found</span>\n  Try another search, or <a href=\"#search-help\">read how search works</a>.\n  <div slot=\"content\"><sp-button size=\"sm\" variant=\"secondary\">Clear filters</sp-button></div>\n</sp-empty>\n"
+  },
+  {
+    "id": "empty/avatar",
+    "component": "empty",
+    "name": "avatar",
+    "label": "Avatar",
+    "layout": "block",
+    "code": "<sp-empty>\n  <sp-empty-media slot=\"media\"><sp-avatar size=\"xl\" name=\"Ada Lovelace\"></sp-avatar></sp-empty-media>\n  <span slot=\"title\">Ada is away</span>\n  Ada has not shared any files with you yet. Leave a message and they will be notified.\n  <div slot=\"content\"><sp-button size=\"sm\">Leave a message</sp-button></div>\n</sp-empty>\n"
+  },
+  {
+    "id": "empty/avatar-group",
+    "component": "empty",
+    "name": "avatar-group",
+    "label": "Avatar group",
+    "layout": "block",
+    "code": "<sp-empty bordered>\n  <sp-empty-media slot=\"media\">\n    <sp-avatar-group size=\"lg\" label=\"Team members\">\n      <sp-avatar name=\"Ada Lovelace\"></sp-avatar>\n      <sp-avatar name=\"Grace Hopper\"></sp-avatar>\n      <sp-avatar name=\"Alan Turing\"></sp-avatar>\n    </sp-avatar-group>\n  </sp-empty-media>\n  <span slot=\"title\">No team members</span>\n  Invite your team to collaborate on this project.\n  <div slot=\"content\"><sp-button size=\"sm\">Invite members</sp-button></div>\n</sp-empty>\n"
+  },
+  {
+    "id": "empty/in-card",
+    "component": "empty",
+    "name": "in-card",
+    "label": "In card",
+    "layout": "block",
+    "code": "<sp-card variant=\"outline\" heading-level=\"2\" style=\"max-width:28rem;margin-inline:auto\">\n  <span slot=\"title\">Invoices</span>\n  <sp-empty>\n    <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n    <span slot=\"title\">No invoices</span>\n    Invoices appear here once a billing cycle closes.\n  </sp-empty>\n</sp-card>\n"
+  },
+  {
+    "id": "empty/density",
+    "component": "empty",
+    "name": "density",
+    "label": "Density",
+    "layout": "block",
+    "code": "<div style=\"display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));width:100%\">\n  <div data-sp-mode-density=\"Relaxed\" style=\"display:grid;gap:8px;align-content:start\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Relaxed</span>\n      Padding, gaps and the media tile follow Density.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n  <div data-sp-mode-density=\"Compact\" style=\"display:grid;gap:8px;align-content:start\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Compact</span>\n      Padding, gaps and the media tile follow Density.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n</div>\n"
+  },
+  {
+    "id": "empty/styles",
+    "component": "empty",
+    "name": "styles",
+    "label": "Styles",
+    "layout": "block",
+    "code": "<div style=\"display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));width:100%\">\n  <div data-sp-mode-style=\"Atlas\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Atlas</span>\n      No projects yet.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n  <div data-sp-mode-style=\"Selene\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Selene</span>\n      No projects yet.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n  <div data-sp-mode-style=\"Helios\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Helios</span>\n      No projects yet.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n  <div data-sp-mode-style=\"Ares\">\n    <sp-empty bordered>\n      <sp-empty-media slot=\"media\" variant=\"icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg></sp-empty-media>\n      <span slot=\"title\">Ares</span>\n      No projects yet.\n      <div slot=\"content\"><sp-button size=\"sm\">Create project</sp-button></div>\n    </sp-empty>\n  </div>\n</div>\n"
+  },
+  {
     "id": "empty-state/default",
     "component": "empty-state",
     "name": "default",

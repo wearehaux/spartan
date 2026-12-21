@@ -1,0 +1,79 @@
+---
+title: Empty
+description: An empty state with optional media, a title, a description and a content area for actions, following the shadcn Empty anatomy.
+---
+
+`sp-empty` fills a page, panel, card or table that has nothing to show yet. It holds optional media, a title, a description and a content area for actions or a small form, centered on transparent ground so it sits on any surface. It follows the shadcn Empty anatomy. For a ready-made composition with a default illustration and built-in buttons, see the [Empty State template](/docs/templates/empty-state).
+
+<ComponentPreview component="empty" story="components-empty--with-actions" />
+
+## Usage
+
+```ts
+import '@spartan/components/tokens.css';
+import '@spartan/components/empty';
+```
+
+```html
+<sp-empty bordered>
+  <sp-empty-media slot="media" variant="icon">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><!-- icon --></svg>
+  </sp-empty-media>
+  <span slot="title">No projects yet</span>
+  You have not created any projects yet. Get started by creating your first project.
+  <div slot="content">
+    <sp-button size="sm">Create project</sp-button>
+  </div>
+</sp-empty>
+```
+
+Media, title, description and content are all optional, and each hides when empty. Whitespace between tags does not count as content. `@spartan/components/empty` registers both `sp-empty` and `sp-empty-media`.
+
+## API
+
+`sp-empty`
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `bordered` | `bordered` | `false` | Draws a dashed border around the empty state; reflected |
+| `headingLevel` | `heading-level` | `3` | Level of the title heading, 1 to 6 |
+
+`sp-empty-media`
+
+| Property | Attribute | Default | Purpose |
+| --- | --- | --- | --- |
+| `variant` | `variant` | `default` | `icon` frames one icon in a muted tile; `default` shows an avatar, avatar group or image unframed; reflected |
+
+Neither element fires events. Put buttons and links in the `content` slot and listen to them directly.
+
+## Composition
+
+| Slot | Purpose |
+| --- | --- |
+| `media` | An `sp-empty-media`, an avatar or an image above the title |
+| `title` | Short heading |
+| default | Description; directly slotted links are underlined |
+| `content` | Actions, links or a small form below the text |
+
+Parts: `base` (the centered column), `header` (media, title and description), `media`, `title`, `description` and `content`. The header and content share one readable measure, so long text wraps instead of stretching across a wide panel.
+
+<ComponentPreview example="empty/icon" story="components-empty--with-icon" title="Icon media" />
+
+<ComponentPreview example="empty/avatar" story="components-empty--with-avatar" title="Avatar media" />
+
+## Accessibility
+
+The title is exposed as a heading at `heading-level` (3 by default), so it joins the page outline; pick the level that fits where the empty state sits, for example 2 at the top of a page or one below a card title. Media is decorative: mark a slotted `svg` `aria-hidden`, and give an image `alt` text only when it adds something the title does not.
+
+The component adds no live region. When an empty state replaces content after a search or filter, announce the change from the page, for example with a status message near the search field. Buttons and links in the content slot keep their own names and keyboard behavior; the empty state adds no tab stop of its own.
+
+## Theme ownership
+
+Spacing, media size, radius and type come from the `empty` Component tokens, which alias Density, Semantic and type roles, so Style, Appearance, Contrast, Hue, Density and a nested or inherited `dir` all apply. Padding and gaps follow Density space, and the icon tile follows the Density base control height (40 px Relaxed, 32 px Compact) with the large control icon inside (24 px and 20 px). The bordered outline uses the default Border color at the Surface radius.
+
+<ComponentPreview example="empty/density" story="components-empty--density" title="Empty in each density" />
+
+<ComponentPreview example="empty/styles" story="components-empty--theme-contract" title="Empty in each style" />
+
+- <StorybookLink story="components-empty--with-actions">Empty in Storybook</StorybookLink>
+- [shadcn Empty](https://ui.shadcn.com/docs/components/empty)
