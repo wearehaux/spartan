@@ -2,6 +2,42 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-006: Each component lives only on its Docs page
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Links:** [.claude/skills/create-component-docs](../.claude/skills/create-component-docs/SKILL.md)
+
+**Decision.** A component's masters live in a `<Component> / Components` Section on its `Docs / <Component>` page, to the right of the Ready-made frame. The older per-component library pages for documented components are removed. Components that do the same job under different names are merged: one component and one page per job.
+
+**Why.** Two copies of a component (Button on a library page and on its Docs page, Field Message and Support Text, Listbox Item and Select Item) let designers pick the wrong one, and fixes landed on only one copy.
+
+**Consequences.** On 2026-12-21 the 17 documented components' masters were moved onto their Docs pages with their ids kept, so every instance stays linked. Then these were removed: the old `Documentation` page, the unused `Listbox` page (Select Item and Dropdown Menu Item do that job), the unused `Description and error message` page (Support Text on Form controls does that job), and the unused `File Upload [1.0]` legacy sets. Shared building blocks used by Docs pages (Form controls, Icon Button, Close Button) stay on their pages until they get their own Docs page. A version checkpoint was saved in Figma before each deletion.
+
+## FIG-005: Component documentation is built by skills, and the common components ran as one batch
+
+- **Date:** 2026-12-09
+- **Status:** Proposed
+- **Links:** SDS-123, SDS-124 to SDS-132, [.claude/skills/create-component-docs](../.claude/skills/create-component-docs/SKILL.md)
+
+**Decision.** A component documentation page is built with the skill `create-component-docs` and its four sub-skills: `create-component-scene` (hero), `create-component-anatomy`, `create-component-examples` and `create-component-ready-made`. The skills hold the FIG-004 layout as steps and rules; when the layout changes, the skills change in the same session. At Iroshan's request the common components (Checkbox, Radio, Input, Textarea, Switch, Toggle, Button Group, Select, Native Select, Slider, Tabs, Tooltip, Popover, Dialog, Dropdown Menu, Attachment) ran as one batch of agents, each on its own page. This is a one-time exception to FIG-002, which stays the default.
+
+**Why.** The Button pilot fixed the structure, so the remaining pages are repetition. Writing the process down once keeps sixteen pages consistent and lets a later layout change be applied the same way everywhere.
+
+**Consequences.** Components on unmarked library pages were finished in place to match the code, and improved where the code was weak. Components on 🟢 and 🟣 pages were documented as they are; their mismatches with code are findings on the Linear issue, not edits. Shared findings need a foundations step: the focus ring follows `02 Primary` in Figma but not in code, Figma has no variables for the System and Selection roles, and `density/space/*` has the same values in Relaxed and Compact. Native Select and Button Group have no code component yet. Every page is `Draft` until Iroshan reviews it.
+
+## FIG-004: Documentation pages are assembled from a shared template
+
+- **Date:** 2026-12-09
+- **Status:** Proposed
+- **Links:** SDS-123, SDS-122, SDS-119
+
+**Decision.** Every documentation page in Spartan DS is a 1280 px frame assembled from the components on the page `Docs / Template parts`: Page header, Hero, Section, Preview, Example, Guideline, Token header, Token row, Index card and Footer. A component page has three frames side by side. The documentation frame follows this order: header, in-context hero, a full-width annotated anatomy (drawn callouts plus native Figma annotations on the instance), sizes and density, properties, states, variants, modes, usage with do and don't, accessibility, footer. It has no tokens section. Examples in context (Light and Dark twins) and ready-made groups are separate frames to its right. Surfaces are layered: page background, raised section cards with the Elevation/Surface style, muted preview wells inside them. The page header is a raised card with the Spartan logo, the helmet as a watermark, a ruler strip and a Status, Source and Updated strip. The index is a grid of numbered cards with a status chip and stylized previews drawn from tokens. A token page is a tree table: one group row per role family, one child row per variable, with swatches bound to the variable and the alias name per mode.
+
+**Why.** SDS-123 picks one strength from each reference collected in SDS-122: the Nuxt UI index, the HeroUI page structure, Align UI examples in context, Atlassian ready-made groups, the shadcn PRO in-context hero and the Untitled UI variable table. Shared parts keep later pages consistent and cheap to build.
+
+**Consequences.** The pilot pages are `Docs / Index`, `Docs / Button` and `Docs / Tokens: Color`. Page layout spacing in the template is numeric, not bound to variables. The earlier `Index` and `Documentation` pages stay in the file until Iroshan accepts this template, then they can be removed. The documented component is always instanced, never detached or edited.
+
 ## FIG-003: Clip content is off by default
 
 - **Date:** 2026-12-08
