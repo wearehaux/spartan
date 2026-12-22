@@ -5,6 +5,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 ## 2026-12-22
 
 - [Figma] Built the Figma-first pages Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner and Link (SDS-172 to SDS-178, SDS-143, SDS-144). Existing masters were redesigned with ids kept; Link Action is renamed Link. `Docs / Index` now lists 48 component pages, the new ones as Draft. (FIG-009)
+- [Figma] Deleted the legacy `Banner 🟣` and `Loading 🟣` pages; they held only old documentation and reference frames, no masters. (FIG-009)
 - [Figma] Deleted the Surface, Progressive Blur, Scroll Shadow, Filter and Form controls pages; Option Label moved to the Field page with its id kept. (FIG-009)
 - [Figma] Every Lit component on `dev` now has a component page: 21 new pages for 24 components, built by the documentation skills (SDS-151 to SDS-171). Masters moved onto their pages with ids kept; Avatar group, Meter, Segmented control, Hover card, Combobox, Field Counter, Form section and Form layout were built new. All pages are Draft. (FIG-007)
 - [Figma] Component pages are named after the component, without the `Docs /` prefix. (FIG-008)
