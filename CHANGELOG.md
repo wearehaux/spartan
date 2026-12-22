@@ -4,6 +4,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-22
 
+- [Figma] `Docs / Index` lists 50 component pages: added Draft cards for Data table and Command menu, and gave every card the same 368 x 270 size. Iroshan removed the old foundation pages (Color, Typography, Spacing and Radius, Elevation, Density and Contrast, Assets and icon sets, Typography specimens, Blocks and compositions) and the category dividers. (FIG-009)
 - [Figma] Checkbox has a 16 px Small size, used by Table and Data table; new Figma variable `selection/box/small`. Code does not have it yet. (FIG-010)
 - [Figma] Built Command menu (SDS-179) and Data table (SDS-180) pages, Figma-first on top of Table. (FIG-009)
 - [Figma] Built the Figma-first pages Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner and Link (SDS-172 to SDS-178, SDS-143, SDS-144). Existing masters were redesigned with ids kept; Link Action is renamed Link. `Docs / Index` now lists 48 component pages, the new ones as Draft. (FIG-009)
