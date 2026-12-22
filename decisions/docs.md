@@ -24,4 +24,4 @@ The published docs site (`content/docs`, Next.js and Fumadocs). Format: [README]
 
 **Why.** The current Fumadocs layout looks generic. A detached panel separates navigation from reading and matches the reference Iroshan supplied.
 
-**Consequences.** Only the Button page at 1440 px exists so far. The site code is not changed until this is accepted. Open points: whether the Light and Dark switch in the live demo should also offer Style and Density, and the mobile layout.
+**Consequences.** Only the Button page at 1440 px exists so far. The site code is not changed until this is accepted. The live demo toolbar has three switches: color scheme (Light, Dark), Style (Atlas, Selene, Helios, Ares) and Density (Relaxed, Compact), plus Reset. Open point: the mobile layout.
