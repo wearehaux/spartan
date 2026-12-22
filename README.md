@@ -46,6 +46,14 @@ Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>
 - `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Nothing from the icon set is in `src`, `dist`, or git, and the license forbids redistributing it.
 - Without the package installed, stories fall back to a plain plus icon and the panel explains how to enable the library.
 
+## Figma Console MCP
+
+`.mcp.json` adds [Figma Console MCP](https://github.com/southleft/figma-console-mcp) in local mode (`npx -y figma-console-mcp@latest`) for agents in this repo. It reads your token from the environment, so nothing secret is committed.
+
+- Make a Figma personal access token and export it before starting your agent: `export FIGMA_ACCESS_TOKEN=figd_...`. Keep it in 1Password; never commit it.
+- In Figma Desktop, import `~/.figma-console-mcp/plugin/manifest.json` (Plugins, Development, Import plugin from manifest). The folder appears after the server starts once. Run the Desktop Bridge plugin in the Spartan DS file; it connects by itself.
+- Ask the agent "Check Figma status" to confirm. Usage notes are in the vault note `Start Using Figma Console MCP - Spartan`.
+
 ## Branches
 
 `dev` is the default branch and the target for feature pull requests. `main` only receives release pull requests from `dev`; see `AGENTS.md`. Both are protected by rulesets and take pull requests only. The `validate` workflow runs on pull requests and pushes to both branches. Run `pnpm tokens:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm test:stories` locally before opening a pull request into `dev`. Figma drift is a separate reconciliation check and does not gate code CI.

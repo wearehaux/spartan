@@ -6,6 +6,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 - [Process] Figma or code can lead a component; both must match, checked with a design-code parity check. Replaces the code-first order. (PRO-006)
 - [Process] Southleft Skills for Figma (18 skills) added to `.claude/skills/`.
+- [Figma] `.mcp.json` adds Figma Console MCP in local mode; the token comes from `FIGMA_ACCESS_TOKEN` in your environment.
 
 ## 2026-12-21
 
