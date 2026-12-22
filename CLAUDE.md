@@ -70,7 +70,7 @@ The token pipeline feeds the Lit components in `packages/components` (`@spartan/
 Session logging: **on** (set to `off` to stop).
 
 - At the end of a working session, or when the user says "log session", call the `session-logger` subagent (`.claude/agents/session-logger.md`, Haiku). Pass only the date and a summary of 25 words or fewer: what was done and where it stopped.
-- Do not read or rewrite the log yourself; the subagent prepends one line to `Spartan Session Log` in the Obsidian vault project `02 Projects/Active/spartan-design-system/` and bumps the hub's `updated` date.
+- Do not read or rewrite the log yourself; the subagent prepends one line to `Session Log - Spartan` in the Obsidian vault folder `02 Projects/Spartan/Log/` and bumps the `updated` date of the log and of the hub `02 Projects/Spartan/Spartan.md`.
 - The log is minimal on purpose. Decisions, status and plans still go in the project hub and its notes, and issue evidence still goes in Linear.
 
 ## Writing rules
