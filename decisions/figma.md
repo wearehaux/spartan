@@ -2,6 +2,18 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-007: The remaining code components get Docs pages as a second batch
+
+- **Date:** 2026-12-22
+- **Status:** Proposed
+- **Links:** [FIG-005](#fig-005-component-documentation-is-built-by-skills-and-the-common-components-ran-as-one-batch), [FIG-006](#fig-006-each-component-lives-only-on-its-docs-page)
+
+**Decision.** At Iroshan's request, every Lit component on `dev` without a Docs page is documented in Figma with the FIG-005 skills, as parallel agents with one page each. Accordion, Avatar (with Avatar group), Badge, Breadcrumb, Card, Icon button, Kbd and Separator run first; Calendar, Date picker, Combobox, Drawer, Field, Form layout, Hover card, Meter, Progress, Pagination, Segmented control, Skeleton, Spinner, Stepper and Toast follow. This is Figma work only; no code changes. Like FIG-005, it is an exception to FIG-002.
+
+**Why.** The page template and skills are settled, so the rest is repetition, and Figma should cover the whole code contract.
+
+**Consequences.** Masters move onto their Docs pages under FIG-006, with ids kept; masters on 🟢 and 🟣 pages move but are not edited, and their mismatches with code are findings on each Linear issue. A component with no Figma master gets one built from the code. Each page is `Draft` until Iroshan reviews it. Index cards are added afterwards in one pass.
+
 ## FIG-006: Each component lives only on its Docs page
 
 - **Date:** 2026-12-21
