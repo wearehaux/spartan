@@ -1,6 +1,6 @@
 ---
 name: create-component-ready-made
-description: Builds the "Ready-made" frame of a Spartan component documentation page in Figma, eight copyable groups made of live component instances. Use when creating or redoing the ready-made frame of a the "<Component>" page page.
+description: Builds the "Ready-made" frame of a Spartan component documentation page in Figma, eight copyable groups made of live component instances. Use when creating or redoing the ready-made frame of a component documentation page.
 ---
 
 # Create ready-made groups
