@@ -14,6 +14,7 @@ Date: 2026-12-22. Research only: nothing in Figma, code, tokens or git was chang
 - **Repo docs**: `doc/attio-component-report.html`, `doc/attio-build-audit.json`, `doc/attio-built-assets/` (table, filter, no-results captures).
 - **Base UI** (base-ui.com/react/components, v1.10.0): 39 components plus utilities. New in v1.10.0 and marked Preview: Listbox, Password Field. Recently stabilised: Drawer (v1.3.0), OTP Field (v1.6.0). Preview filtering for Menu (v1.9.0) and Select (v1.10.0). Descriptions after Dialog came from a summarised fetch.
 - **shadcn/ui** (ui.shadcn.com/docs/components): 66 components. Marked New: Code Block, Trace.
+- **Altitude** (altitude.pages.dev/docs, added later the same day): 76 Lit web components by Southleft (44 atoms, 27 molecules, 5 organisms) plus 2 dashboard patterns. All beta except Theme (stable) and Alert (undeclared). Read from the components index and `llms.txt`, not each component page.
 
 Status legend: **Figma** yes = component page before `---`; parked = only on a page below `---` or only as an `Attio /` set; no = not found. **Code** yes = a component or template folder exists. Template status is noted because a template is not a reusable primitive.
 
@@ -99,6 +100,63 @@ shadcn Direction, Marker, Questionnaire, Trace and Base UI CSP Provider, Directi
 
 All 41 code component folders have a Figma component page or a set inside one (Avatar group on Avatar, Calendar on Date picker, Meter on Progress). Only templates and `sp-fieldset` lack Figma counterparts.
 
+## (d) Altitude comparison
+
+Compared with the Figma component pages as of 2026-12-22, after the FIG-009 pages (Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner, Link) were built.
+
+### Altitude components Spartan lacks
+
+| Altitude | What it is for | Also in | Priority | Reuses |
+|---|---|---|---|---|
+| Command Palette | Cmd or Ctrl+K modal search over app actions | shadcn (Command), Attio | P1 | Dialog, Input, Kbd, Item |
+| List and List Item | Stacked or row list of items with media and actions | shadcn (Item), Attio | P1 | Avatar, Badge, Button |
+| Menu and Menu Item | Standalone vertical menu with arrow keys and collapsible groups | Base UI | P2 | Dropdown menu item model |
+| Input Stepper | Numeric field with decrease and increase buttons | Base UI (Number field) | P2 | Input group, Icon button |
+| Search | Search field with clear button and suggestions | Attio, code search-input template | P1 | Input group, Combobox |
+| Checkbox Group | Fieldset of related checkboxes under one legend | Base UI | P2 | Checkbox, Fieldset |
+| Date & Time Picker, Time Selector List | Date field with a list of time slots | none | P2 | Date picker, Calendar |
+| Stat | KPI tile with headline value and change line | code stat-cards template | P2 | Card, Delta |
+| Delta | Signed change indicator with direction caret | none | P2 | Badge |
+| Sparkline | Word-sized trend line without axes | none | P3 | Charts (parked) |
+| Segmented Bar | One whole split into its parts in a single bar | none | P3 | Meter, Charts |
+| Theme Switcher | Menu that switches colour mode | none | P3 | Dropdown menu |
+| Heading, Text Block | Heading typography and styled long-form copy | shadcn (Typography) | P3 | Text styles |
+| Footer | Page footer landmark | none | P3 | Separator, Link |
+| Logo | Product wordmark in a link | none | P3 | none |
+| Testimonial | Quotation with attribution | none | P3, likely skip | Avatar |
+
+### Parked in Spartan
+
+Side Nav (Sidebar), Header (Headers), Bar Chart, Line Chart and Candlestick Chart (Charts).
+
+### Covered under another name
+
+| Altitude | Spartan |
+|---|---|
+| Toggle | Switch |
+| Toggle Button | Toggle |
+| Range | Slider (two-thumb range not checked) |
+| Divider | Separator |
+| Field Note | Field |
+| Dropdown Panel | Popover and Dropdown menu surfaces |
+| Accordion Panel, Breadcrumbs Item, Pagination Item, Stepper Item, Tab, Tab Panel | Parts of Accordion, Breadcrumb, Pagination, Stepper, Tabs |
+| Radio Group | Radio |
+| Meter | Progress page (Meter) |
+| Empty State | Empty |
+| Chip, Link, Banner, Table, Combobox, Calendar, File Upload | Same names |
+
+### Not a Figma component
+
+Focus Trap (behaviour only), Icon (Assets and icon sets page), Layout (auto layout), Theme (variable modes and the code theme API).
+
+### Patterns worth studying
+
+Product Inventory Dashboard (Side Nav shell, KPI tiles, charts, filterable stock table) and Stock Trader Dashboard (compact density, candlestick chart, order ticket, positions and watchlist tables). Both show how Table, Stat and charts compose.
+
+### What Altitude adds to the P1 list
+
+Command Palette, List and Item, and Search were already P1 from Attio and shadcn. Altitude confirms them. It adds Stat with Delta and time selection on Date picker as P2 items not raised by the other sources.
+
 ## Duplicates and overlaps
 
 - **Loading page vs Spinner**: the parked Loading page has 10 private loader styles; Spinner is the live component. Decide whether Loading becomes Spinner variants or is retired.
@@ -139,3 +197,4 @@ All 41 code component folders have a Figma component page or a set inside one (A
 - "Alert dialog" and "Fieldset" were not checked against Dialog and Field variant properties.
 - Base UI descriptions after Dialog came from a summarised page fetch.
 - Attio behaviour comes from the repo report and captures, not a new live session.
+- Altitude names and descriptions come from its components index and `llms.txt`; individual component pages were not opened.
