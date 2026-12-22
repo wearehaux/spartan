@@ -2,6 +2,18 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-009: Figma leads for components with no code yet; some are parked or dropped
+
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Links:** [FIG-005](#fig-005-component-documentation-is-built-by-skills-and-the-common-components-ran-as-one-batch), [FIG-006](#fig-006-each-component-lives-only-on-its-docs-page)
+
+**Decision.** Iroshan asked for component pages for library components that have no Lit component yet, so Figma leads for them and the code follows: Table (cells modelled on Attio's tables), Empty, Banner, Chip (the old Tag, the clickable sibling of Badge used for filters and selected values), Loading, Close button, Link (the old Link action, since the library has no other link) and Input OTP, plus Input group. Their 🟢 and 🟣 masters may be redesigned and completed, keeping node ids. Parked for later: Charts (need a better design), Headers, Navigation and Sidebar. Dropped as components: Surface, Progressive Blur, Scroll Shadow and Filter; their pages were deleted, as was `Form controls` after Option Label moved to the Field page.
+
+**Why.** Figma is ahead of the code for these, and designers need them now. The dropped items are effects or patterns, not components.
+
+**Consequences.** Each page says the code component does not exist yet. When the Lit component is built, the page is checked against it and mismatches follow the code, as for every other component. A separate research note, `doc/missing-components-research.md`, lists what Attio, Base UI and shadcn have that Spartan lacks.
+
 ## FIG-008: Component documentation pages are named after the component
 
 - **Date:** 2026-12-22
