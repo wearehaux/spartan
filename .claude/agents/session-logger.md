@@ -14,5 +14,5 @@ Files (absolute paths):
 Steps:
 1. Read the first 12 lines of the log. Insert the new line directly above the first existing `- 20` bullet, so the newest entry is first.
 2. Line format: `- YYYY-MM-DD: <what was done>. Stopped: <where it stopped>.` Use the summary you were given. Keep it under 30 words. No em dashes, no links, no extra commentary.
-3. Read the first 5 lines of the hub and set `updated:` to the same date.
+3. Set `updated:` to the same date in the log's frontmatter, then read the first 5 lines of the hub and set its `updated:` too.
 4. Reply with only `logged`. If a file is missing, reply with only `missing: <path>`.

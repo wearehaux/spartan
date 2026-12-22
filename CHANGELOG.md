@@ -4,6 +4,16 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-22
 
+- [Figma] `Docs / Index` lists 50 component pages: added Draft cards for Data table and Command menu, and gave every card the same 368 x 270 size. Iroshan removed the old foundation pages (Color, Typography, Spacing and Radius, Elevation, Density and Contrast, Assets and icon sets, Typography specimens, Blocks and compositions) and the category dividers. (FIG-009)
+- [Figma] Checkbox has a 16 px Small size, used by Table and Data table; new Figma variable `selection/box/small`. Code does not have it yet. (FIG-010)
+- [Figma] Built Command menu (SDS-179) and Data table (SDS-180) pages, Figma-first on top of Table. (FIG-009)
+- [Figma] Built the Figma-first pages Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner and Link (SDS-172 to SDS-178, SDS-143, SDS-144). Existing masters were redesigned with ids kept; Link Action is renamed Link. `Docs / Index` now lists 48 component pages, the new ones as Draft. (FIG-009)
+- [Figma] Deleted the legacy `Banner 🟣` and `Loading 🟣` pages; they held only old documentation and reference frames, no masters. (FIG-009)
+- [Figma] Deleted the Surface, Progressive Blur, Scroll Shadow, Filter and Form controls pages; Option Label moved to the Field page with its id kept. (FIG-009)
+- [Figma] Every Lit component on `dev` now has a component page: 21 new pages for 24 components, built by the documentation skills (SDS-151 to SDS-171). Masters moved onto their pages with ids kept; Avatar group, Meter, Segmented control, Hover card, Combobox, Field Counter, Form section and Form layout were built new. All pages are Draft. (FIG-007)
+- [Figma] Component pages are named after the component, without the `Docs /` prefix. (FIG-008)
+- [Figma] Removed the 15 old library pages left empty by the move, the unused duplicates `Alert / Sectioned` and `Toast / Sectioned`, and the Date picker parts it no longer uses (Date Field, Date Range Value, Date Value, Date Segment). A version checkpoint was saved first. (FIG-006)
+- [Figma] `Docs / Index` lists the component pages in page order, each with a live preview and its status (Button Ready, the rest Draft). (FIG-004)
 - [Process] Figma or code can lead a component; both must match, checked with a design-code parity check. Replaces the code-first order. (PRO-006)
 - [Process] Southleft Skills for Figma (18 skills) added to `.claude/skills/`.
 - [Figma] `.mcp.json` adds Figma Console MCP in local mode; the token comes from `FIGMA_ACCESS_TOKEN` in your environment.
