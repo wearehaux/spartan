@@ -14,6 +14,13 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 - [Figma] Component pages are named after the component, without the `Docs /` prefix. (FIG-008)
 - [Figma] Removed the 15 old library pages left empty by the move, the unused duplicates `Alert / Sectioned` and `Toast / Sectioned`, and the Date picker parts it no longer uses (Date Field, Date Range Value, Date Value, Date Segment). A version checkpoint was saved first. (FIG-006)
 - [Figma] `Docs / Index` lists the component pages in page order, each with a live preview and its status (Button Ready, the rest Draft). (FIG-004)
+- [Process] Figma or code can lead a component; both must match, checked with a design-code parity check. Replaces the code-first order. (PRO-006)
+- [Process] Southleft Skills for Figma (18 skills) added to `.claude/skills/`.
+- [Figma] `.mcp.json` adds Figma Console MCP in local mode; the token comes from `FIGMA_ACCESS_TOKEN` in your environment.
+
+## 2026-12-21
+
+- [Process] Project documentation moved from Linear documents to the Obsidian vault folder `02 Projects/Spartan`; Linear holds tasks only. (PRO-005)
 
 ## 2026-12-08
 
