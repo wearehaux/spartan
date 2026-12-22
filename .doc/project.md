@@ -6,13 +6,13 @@ The user selected Lit, Storybook as the component playground, and a custom code-
 
 ## Agreed delivery order
 
-Work restarted on 2026-12-07 with Figma foundations first ([FIG-001](../decisions/figma.md)). The Lit components already on `dev` stay; they are the code contract that the Figma library now represents.
+Work restarted on 2026-12-07 with Figma foundations first ([FIG-001](../decisions/figma.md)). The Lit components already on `dev` stay. Since [PRO-006](../decisions/process.md) a component can start in Figma or in code; it is finished only when a design-code parity check shows both match.
 
 1. Figma: audit the file, define its structure, lay down foundations (variables, modes, text and effect styles), build a documentation template, then bring components across in batches. Follow [figma-workflow.md](figma-workflow.md).
 2. Code: keep components working in Storybook. Code changes that a Figma step uncovers go through a Code components issue and, where they change a contract, a decision in `decisions/`.
 3. Docs site: each component ships with its usage page.
 
-Figma should faithfully represent the stable code contract. If a code pattern cannot map into maintainable Figma variables or components, record the mismatch and resolve it explicitly. Do not silently alter code or invent a second token contract to make Figma fit. Figma access limits gate Figma writes only, not code work or a verified code release.
+Figma and code must end in the same contract, whichever side a change started on. If a pattern cannot map into maintainable Figma variables or components, record the mismatch and resolve it explicitly. Do not silently patch either side or invent a second token contract. Figma access limits gate Figma writes only, not code work or a verified code release.
 
 The HTML reports in `doc/` ([code-first implementation plan](../doc/code-first-implementation-plan.html), [theme architecture report](../doc/theme-system-report.html)) are planning context. A proposal in them is binding only once it is recorded in `decisions/`.
 

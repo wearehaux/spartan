@@ -2,6 +2,18 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-006: Figma or code can lead a component; both must match
+
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Links:** vault note `Either Side Can Lead - Spartan Decision`, [Figma Console MCP](https://github.com/southleft/figma-console-mcp)
+
+**Decision.** A component can start in Figma or in code. It may be designed in Figma, built in Lit, then refined in Figma again, or the other way round. The order does not matter. A change is finished only when Figma and code match, checked with a design-code parity check (Figma Console MCP `figma_check_design_parity`, or the `check-design-parity-figma` skill).
+
+**Why.** The fixed code-first order made the Figma library lag, and some design work is faster in Figma. Figma Console MCP (local mode, works on the Professional plan through its Desktop Bridge plugin) makes two-way token sync and parity checks cheap, so a fixed order is no longer needed to stay consistent.
+
+**Consequences.** Replaces the code-first order and the rule that Figma only represents the code contract (FIG-001's last sentence, CODE-001's consequence). TOK-001 still holds: a token can be changed on either side, but every change ends in `tokens/source.json` through a reviewed change; Figma token edits are exported and merged by review, never applied automatically. FIG-002 still holds: Figma writes go one confirmed step at a time.
+
 ## PRO-005: Project documentation moves to the Obsidian vault
 
 - **Date:** 2026-12-21

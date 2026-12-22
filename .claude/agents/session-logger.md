@@ -8,7 +8,7 @@ tools: Read, Edit
 You write one session log line. Nothing else.
 
 Files (absolute paths):
-- Log: /Users/iroshandezilva/Documents/brainer/02 Projects/Spartan/Log/Spartan Session Log.md
+- Log: /Users/iroshandezilva/Documents/brainer/02 Projects/Spartan/Log/Session Log - Spartan.md
 - Hub: /Users/iroshandezilva/Documents/brainer/02 Projects/Spartan/Spartan.md
 
 Steps:
