@@ -7,6 +7,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 - [Figma] Every Lit component on `dev` now has a component page: 21 new pages for 24 components, built by the documentation skills (SDS-151 to SDS-171). Masters moved onto their pages with ids kept; Avatar group, Meter, Segmented control, Hover card, Combobox, Field Counter, Form section and Form layout were built new. All pages are Draft. (FIG-007)
 - [Figma] Component pages are named after the component, without the `Docs /` prefix. (FIG-008)
 - [Figma] Removed the 15 old library pages left empty by the move, the unused duplicates `Alert / Sectioned` and `Toast / Sectioned`, and the Date picker parts it no longer uses (Date Field, Date Range Value, Date Value, Date Segment). A version checkpoint was saved first. (FIG-006)
+- [Figma] `Docs / Index` lists all 40 component pages in page order, each with a live preview and its status (Button Ready, Link action Planned, the rest Draft). (FIG-004)
 
 ## 2026-12-08
 
