@@ -2,6 +2,18 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-005: Project documentation moves to the Obsidian vault
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Links:** vault folder `~/Documents/brainer/02 Projects/Spartan/`
+
+**Decision.** Project documentation (overview, goal, status, history, plain-language Dev and Figma guides, research and the session log) lives in the Obsidian vault folder `02 Projects/Spartan`, starting at `Spartan.md`. Linear holds tasks only. Decisions and the changelog stay in Git (PRO-004).
+
+**Why.** The Linear project documents were hard to read in order and had grown too long. Small notes in simple English, grouped in folders, are easier to read and keep current.
+
+**Consequences.** The Linear project documents are frozen history and are not updated. The project home in Linear carries a banner pointing to the vault. DOC-001 still holds: the docs site is usage documentation only; its note that project documentation lives in Linear is replaced by this entry.
+
 ## PRO-004: Record decisions in Git by area, with a changelog
 
 - **Date:** 2026-12-07

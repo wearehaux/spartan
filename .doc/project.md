@@ -1,8 +1,8 @@
 # Spartan project workflow
 
-Collaborative copy: [Agent workflow in Linear](https://linear.app/wearehaux/document/agent-workflow-3b7ab59c7144).
+Plain-language copy: the Obsidian vault folder `~/Documents/brainer/02 Projects/Spartan/`. The old Linear agent workflow document is frozen history.
 
-The user selected Lit, Storybook as the component playground, and a custom code-to-Figma token plugin without MCP. Project documentation and task tracking belong in Linear. These choices apply to the code at the repository root. Preserve the previous React implementation's pending deletions.
+The user selected Lit, Storybook as the component playground, and a custom code-to-Figma token plugin without MCP. Task tracking belongs in Linear; project documentation belongs in the Obsidian vault. These choices apply to the code at the repository root. Preserve the previous React implementation's pending deletions.
 
 ## Agreed delivery order
 
@@ -16,7 +16,7 @@ Figma should faithfully represent the stable code contract. If a code pattern ca
 
 The HTML reports in `doc/` ([code-first implementation plan](../doc/code-first-implementation-plan.html), [theme architecture report](../doc/theme-system-report.html)) are planning context. A proposal in them is binding only once it is recorded in `decisions/`.
 
-## Canonical Linear records
+## Canonical records
 
 The [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874) groups the work ([PRO-001](../decisions/process.md)):
 
@@ -25,7 +25,9 @@ The [Spartan Design System initiative](https://linear.app/wearehaux/initiative/s
 - Docs site: primary, the published usage docs.
 - Token pipeline and Figma token sync plugin: supporting projects.
 
-Issues created before the restart are canceled or Done and are history only. Linear is the only task tracker ([PRO-003](../decisions/process.md)); there is no local board or work-order file. The retired local project routes redirect to Linear. `content/archive` MDX are frozen migration snapshots.
+Issues created before the restart are canceled or Done and are history only. Linear is the only task tracker and holds tasks only ([PRO-003](../decisions/process.md)); there is no local board or work-order file. The retired local project routes redirect to Linear. `content/archive` MDX are frozen migration snapshots.
+
+Project documentation, status and history live in the vault folder `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`, [PRO-005](../decisions/process.md)). The Linear project documents are frozen history.
 
 ## Task contract
 
@@ -43,7 +45,7 @@ When a Figma step stops before it is finished, leave a resume checkpoint on its 
 
 ## Documentation
 
-Maintain the Linear project documents for setup, architecture, variables, plugin workflow, component development, Storybook and validation. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site (`content/docs`, published at https://spartan-docs.vercel.app) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps, ownership, and Vercel deployment are in `README.md`.
+Maintain the vault notes for setup, architecture, tokens, plugin workflow, component development, Storybook, validation, status and history (folders `Dev`, `Figma`, `Decisions`, `Log`, `Research`). Keep notes small and in simple English. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site (`content/docs`, published at https://spartan-docs.vercel.app) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps, ownership, and Vercel deployment are in `README.md`.
 
 ## Token sync
 

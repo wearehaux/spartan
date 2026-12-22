@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-AGENTS.md is the project source of truth. Read the linked guide for the task: [.doc/project.md](.doc/project.md) for code, tokens, plugin, and Linear tracking; [.doc/figma.md](.doc/figma.md) for any Figma work.
+AGENTS.md is the project source of truth. Read the linked guide for the task: [.doc/project.md](.doc/project.md) for code, tokens, plugin, and Linear task tracking; [.doc/figma.md](.doc/figma.md) for any Figma work. Project documentation lives in the Obsidian vault at `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`); Linear holds tasks only.
 
 ## Delivery policy
 
@@ -70,8 +70,8 @@ The token pipeline feeds the Lit components in `packages/components` (`@spartan/
 Session logging: **on** (set to `off` to stop).
 
 - At the end of a working session, or when the user says "log session", call the `session-logger` subagent (`.claude/agents/session-logger.md`, Haiku). Pass only the date and a summary of 25 words or fewer: what was done and where it stopped.
-- Do not read or rewrite the log yourself; the subagent prepends one line to `Spartan Session Log` in the Obsidian vault project `02 Projects/Active/spartan-design-system/` and bumps the hub's `updated` date.
-- The log is minimal on purpose. Decisions, status and plans still go in the project hub and its notes, and issue evidence still goes in Linear.
+- Do not read or rewrite the log yourself; the subagent prepends one line to `Spartan Session Log` in the Obsidian vault at `02 Projects/Spartan/Log/` and bumps the hub's `updated` date.
+- The log is minimal on purpose. Decisions go in `decisions/`, status and plans go in the vault hub and its notes, and issue evidence still goes in Linear.
 
 ## Writing rules
 

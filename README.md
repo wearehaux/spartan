@@ -2,10 +2,9 @@
 
 Code-owned design system using Lit, Storybook, and a custom Figma token plugin.
 
-Project documentation and tasks live in Linear:
+Tasks live in Linear, in the [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874): Figma components, Code components and Docs site, plus Token pipeline and Figma token sync plugin.
 
-- [Documentation home](https://linear.app/wearehaux/document/spartant-design-system-project-home-5730425b4e0d)
-- [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874): Figma components, Code components and Docs site, plus Token pipeline and Figma token sync plugin
+Project documentation, status and history live in the Obsidian vault at `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`). The older Linear project documents are frozen history.
 
 Each component has a Figma issue and a related Code issue; it is complete when both are Done. Decisions are recorded by area in [decisions/](decisions/README.md) and changes in [CHANGELOG.md](CHANGELOG.md). Figma work follows [.doc/figma-workflow.md](.doc/figma-workflow.md).
 
@@ -57,7 +56,7 @@ The docs site is Next.js with Fumadocs. Pages are MDX under `content/docs`, grou
 
 - Run it: `pnpm dev` (http://127.0.0.1:4310). Embeds point at `/storybook`, so run `pnpm docs:storybook` once, or set `NEXT_PUBLIC_STORYBOOK_URL=http://127.0.0.1:6006` and run `pnpm storybook`.
 - Add a component page: copy `content/templates/component-page.mdx` to `content/docs/components/<name>.mdx`, add the name to `content/docs/components/meta.json`, and fill every table from the component source. Describe implemented behavior only. `tests/docs.test.ts` fails if a page lacks a title or description, embeds a story id that does not exist, or uses an em dash.
-- Ownership: usage documentation lives here. Task tracking, project decisions, and workflow documents stay in Linear.
+- Ownership: usage documentation lives here. Task tracking stays in Linear. Project documentation lives in the Obsidian vault, and decisions live in `decisions/`.
 
 ## Publishing on Vercel
 
