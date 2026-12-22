@@ -4,6 +4,8 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-22
 
+- [Figma] Checkbox has a 16 px Small size, used by Table and Data table; new Figma variable `selection/box/small`. Code does not have it yet. (FIG-010)
+- [Figma] Built Command menu (SDS-179) and Data table (SDS-180) pages, Figma-first on top of Table. (FIG-009)
 - [Figma] Built the Figma-first pages Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner and Link (SDS-172 to SDS-178, SDS-143, SDS-144). Existing masters were redesigned with ids kept; Link Action is renamed Link. `Docs / Index` now lists 48 component pages, the new ones as Draft. (FIG-009)
 - [Figma] Deleted the legacy `Banner 🟣` and `Loading 🟣` pages; they held only old documentation and reference frames, no masters. (FIG-009)
 - [Figma] Deleted the Surface, Progressive Blur, Scroll Shadow, Filter and Form controls pages; Option Label moved to the Field page with its id kept. (FIG-009)

@@ -2,6 +2,18 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-010: Checkbox has a 16 px Small size for tables
+
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Links:** [FIG-009](#fig-009-figma-leads-for-components-with-no-code-yet-some-are-parked-or-dropped)
+
+**Decision.** Iroshan found the 20 px checkbox too big in tables. Checkbox (35:75) gets a `Size` property: Default keeps the 20 px box, Small is a 16 px box with a 12 px mark, bound to a new Figma variable `selection/box/small` = 16 in 05 Component. The Table Cell and Table Head checkboxes, and so every Data table, use Size=Small. Everything else keeps Default.
+
+**Why.** At 20 px the selection column dominates dense table rows. A 16 px box matches the table's 16 px icons.
+
+**Consequences.** This is a mismatch with code: `sp-checkbox` has one 20 px size and `tokens/source.json` has no `selection/box/small`. The code side needs a Code components issue to add the token and a small size (keeping the 44 px target) before the Figma variable is synced. Until then the Figma variable has no code identity.
+
 ## FIG-009: Figma leads for components with no code yet; some are parked or dropped
 
 - **Date:** 2026-12-22
