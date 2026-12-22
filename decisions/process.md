@@ -2,6 +2,30 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-006: Figma or code can lead a component; both must match
+
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Links:** vault note `Either Side Can Lead - Spartan Decision`, [Figma Console MCP](https://github.com/southleft/figma-console-mcp)
+
+**Decision.** A component can start in Figma or in code. It may be designed in Figma, built in Lit, then refined in Figma again, or the other way round. The order does not matter. A change is finished only when Figma and code match, checked with a design-code parity check (Figma Console MCP `figma_check_design_parity`, or the `check-design-parity-figma` skill).
+
+**Why.** The fixed code-first order made the Figma library lag, and some design work is faster in Figma. Figma Console MCP (local mode, works on the Professional plan through its Desktop Bridge plugin) makes two-way token sync and parity checks cheap, so a fixed order is no longer needed to stay consistent.
+
+**Consequences.** Replaces the code-first order and the rule that Figma only represents the code contract (FIG-001's last sentence, CODE-001's consequence). TOK-001 still holds: a token can be changed on either side, but every change ends in `tokens/source.json` through a reviewed change; Figma token edits are exported and merged by review, never applied automatically. FIG-002 still holds: Figma writes go one confirmed step at a time.
+
+## PRO-005: Project documentation moves to the Obsidian vault
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Links:** vault folder `~/Documents/brainer/02 Projects/Spartan/`
+
+**Decision.** Project documentation (overview, goal, status, history, plain-language Dev and Figma guides, research and the session log) lives in the Obsidian vault folder `02 Projects/Spartan`, starting at `Spartan.md`. Linear holds tasks only. Decisions and the changelog stay in Git (PRO-004).
+
+**Why.** The Linear project documents were hard to read in order and had grown too long. Small notes in simple English, grouped in folders, are easier to read and keep current.
+
+**Consequences.** The Linear project documents are frozen history and are not updated. The project home in Linear carries a banner pointing to the vault. DOC-001 still holds: the docs site is usage documentation only; its note that project documentation lives in Linear is replaced by this entry.
+
 ## PRO-004: Record decisions in Git by area, with a changelog
 
 - **Date:** 2026-12-07
