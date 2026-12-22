@@ -1,4 +1,4 @@
-// Create the page "Docs / Button" and build the first part of the Button documentation from template instances: header, in-context hero scene, and the sections anatomy, sizes and density, properties, states, variants, modes, usage, tokens and accessibility, using real Button instances
+// Create the page "Button" and build the first part of the Button documentation from template instances: header, in-context hero scene, and the sections anatomy, sizes and density, properties, states, variants, modes, usage, tokens and accessibility, using real Button instances
 const VID = {bg:'7:2',surface:'7:3',muted:'7:5',subtle:'291:2',fg:'7:8',fgMuted:'7:9',border:'7:12',borderSubtle:'7:13',borderStrong:'7:14',primary:'7:16'};
 const vc = {};
 async function V(k){ const id = VID[k]||k; if(!vc[id]) vc[id] = await figma.variables.getVariableByIdAsync('VariableID:'+id); return vc[id]; }
@@ -19,8 +19,8 @@ function B(parent,label,o={}){ const i=BSET.defaultVariant.createInstance(); par
 const cols = {}; for (const c of await figma.variables.getLocalVariableCollectionsAsync()) cols[c.name]=c;
 const setMode = (node,colName,modeName) => node.setExplicitVariableModeForCollection(cols[colName], cols[colName].modes.find(m=>m.name===modeName).modeId);
 
-const old = figma.root.children.filter(p=>p.name==='Docs / Button'); for (const p of old) p.remove();
-const page = figma.createPage(); page.name='Docs / Button'; figma.root.insertChild(3,page); await figma.setCurrentPageAsync(page);
+const old = figma.root.children.filter(p=>p.name==='Button'); for (const p of old) p.remove();
+const page = figma.createPage(); page.name='Button'; figma.root.insertChild(3,page); await figma.setCurrentPageAsync(page);
 const doc = AL(page,'VERTICAL','Button / Documentation',72,64); doc.resize(1280,100); doc.primaryAxisSizingMode='AUTO'; doc.fills=await paint('bg'); doc.cornerRadius=24; doc.x=0; doc.y=0;
 I(doc,'header',{Breadcrumb:'Components / Actions / Button',Title:'Button',Description:'An action button with seven variants, two sizes, four styles and form support.'});
 

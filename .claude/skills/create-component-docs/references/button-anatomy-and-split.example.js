@@ -1,4 +1,4 @@
-// Restructure Docs / Button: fix hero button sizes, replace the old anatomy with a full-width annotated anatomy stage (drawn callouts plus native Figma annotations), remove the tokens section, tighten section spacing, and move Examples in context and Ready-made into their own frames beside the main documentation frame. Also tint the helmet outline in the header component.
+// Restructure the Button page: fix hero button sizes, replace the old anatomy with a full-width annotated anatomy stage (drawn callouts plus native Figma annotations), remove the tokens section, tighten section spacing, and move Examples in context and Ready-made into their own frames beside the main documentation frame. Also tint the helmet outline in the header component.
 const VID = {bg:'7:2',surface:'7:3',muted:'7:5',subtle:'291:2',fg:'7:8',fgMuted:'7:9',inverse:'7:10',border:'7:12',borderSubtle:'7:13',borderStrong:'7:14',primary:'7:16'};
 const vc = {};
 async function V(k){ const id = VID[k]||k; if(!vc[id]) vc[id] = await figma.variables.getVariableByIdAsync('VariableID:'+id); return vc[id]; }

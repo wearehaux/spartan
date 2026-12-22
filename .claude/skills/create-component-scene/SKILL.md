@@ -1,6 +1,6 @@
 ---
 name: create-component-scene
-description: Builds the hero scene of a Spartan component documentation page in Figma, a small product screen where the component does real work. Use when creating or redoing the hero of a "Docs / <Component>" page, or when asked to create a scene for a component.
+description: Builds the hero scene of a Spartan component documentation page in Figma, a small product screen where the component does real work. Use when creating or redoing the hero of a the "<Component>" page page, or when asked to create a scene for a component.
 ---
 
 # Create a scene for a component

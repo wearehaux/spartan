@@ -1,6 +1,6 @@
 ---
 name: create-component-anatomy
-description: Builds the annotated anatomy block of a Spartan component documentation page in Figma, a full-width stage with the enlarged component, numbered callouts and native Figma annotations. Use when creating or redoing the anatomy of a "Docs / <Component>" page.
+description: Builds the annotated anatomy block of a Spartan component documentation page in Figma, a full-width stage with the enlarged component, numbered callouts and native Figma annotations. Use when creating or redoing the anatomy of a the "<Component>" page page.
 ---
 
 # Create a component anatomy

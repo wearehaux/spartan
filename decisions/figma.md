@@ -2,6 +2,18 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-008: Component documentation pages are named after the component
+
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Links:** [FIG-004](#fig-004-documentation-pages-are-assembled-from-a-shared-template), [create-component-docs](../.claude/skills/create-component-docs/SKILL.md)
+
+**Decision.** A component's documentation page is named after the component alone, for example `Button`, not `Docs / Button`. Pages that are not about one component keep the prefix: `Docs / Index`, `Docs / Template parts` and `Docs / Tokens: Color`.
+
+**Why.** Iroshan asked for it: the component pages are the library now, so the prefix adds nothing to the page list.
+
+**Consequences.** On 2026-12-22 the 25 component pages that existed were renamed with their ids kept. The `create-component-docs` skill and its Button example now create pages without the prefix. Earlier decisions and Linear comments that say `Docs / <Component>` refer to the same pages.
+
 ## FIG-007: The remaining code components get Docs pages as a second batch
 
 - **Date:** 2026-12-22
@@ -20,7 +32,7 @@ File structure, variables, components and documentation pages in [Spartan DS](ht
 - **Status:** Accepted
 - **Links:** [.claude/skills/create-component-docs](../.claude/skills/create-component-docs/SKILL.md)
 
-**Decision.** A component's masters live in a `<Component> / Components` Section on its `Docs / <Component>` page, to the right of the Ready-made frame. The older per-component library pages for documented components are removed. Components that do the same job under different names are merged: one component and one page per job.
+**Decision.** A component's masters live in a `<Component> / Components` Section on its documentation page, to the right of the Ready-made frame. The older per-component library pages for documented components are removed. Components that do the same job under different names are merged: one component and one page per job.
 
 **Why.** Two copies of a component (Button on a library page and on its Docs page, Field Message and Support Text, Listbox Item and Select Item) let designers pick the wrong one, and fixes landed on only one copy.
 

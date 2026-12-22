@@ -1,6 +1,6 @@
 ---
 name: create-component-examples
-description: Builds the "Examples in context" frame of a Spartan component documentation page in Figma, four product compositions each shown in Light and Dark. Use when creating or redoing the examples frame of a "Docs / <Component>" page.
+description: Builds the "Examples in context" frame of a Spartan component documentation page in Figma, four product compositions each shown in Light and Dark. Use when creating or redoing the examples frame of a the "<Component>" page page.
 ---
 
 # Create examples in context

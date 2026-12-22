@@ -1,4 +1,4 @@
-// Finish Docs / Button: give the guideline example area a muted card, add the "Examples in context" block (light and dark twins), the "Ready-made" block and the footer
+// Finish the Button page: give the guideline example area a muted card, add the "Examples in context" block (light and dark twins), the "Ready-made" block and the footer
 const VID = {bg:'7:2',surface:'7:3',muted:'7:5',subtle:'291:2',fg:'7:8',fgMuted:'7:9',border:'7:12',borderSubtle:'7:13'};
 const vc = {};
 async function V(k){ const id = VID[k]||k; if(!vc[id]) vc[id] = await figma.variables.getVariableByIdAsync('VariableID:'+id); return vc[id]; }

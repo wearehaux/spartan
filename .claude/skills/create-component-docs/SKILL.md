@@ -1,11 +1,11 @@
 ---
 name: create-component-docs
-description: Builds the full Figma documentation for one Spartan component, as three frames plus a Components section on a page "Docs / <Component>": the documentation, examples in context, ready-made groups, and the component masters themselves. Use when asked to document a component in Figma, or as /create-component-docs <component>. Runs the sub-skills create-component-scene, create-component-anatomy, create-component-examples and create-component-ready-made.
+description: Builds the full Figma documentation for one Spartan component, as three frames plus a Components section on a page named after the component ("Button", not "Docs / Button"): the documentation, examples in context, ready-made groups, and the component masters themselves. Use when asked to document a component in Figma, or as /create-component-docs <component>. Runs the sub-skills create-component-scene, create-component-anatomy, create-component-examples and create-component-ready-made.
 ---
 
 # Create component docs
 
-`/create-component-docs <component>` builds one page, `Docs / <Component>`, in Spartan DS (`fileKey PhcMPmdpkpgxH3N83SvpBY`). The layout is decision FIG-004 in `decisions/figma.md`. When that layout changes, change these skills in the same session, so the next page matches.
+`/create-component-docs <component>` builds one page, named `<Component>` with no `Docs /` prefix (for example `Button`), in Spartan DS (`fileKey PhcMPmdpkpgxH3N83SvpBY`). The layout is decision FIG-004 in `decisions/figma.md`. When that layout changes, change these skills in the same session, so the next page matches.
 
 A reader uses the three frames for three different jobs, which is why they are separate frames and never one long page. The fourth item, a Section, holds the component masters, so the page is the component's only home in the file:
 
@@ -51,7 +51,7 @@ Component work follows `.doc/figma.md`: variables for every color, size and radi
 
 Paste `references/prelude.js` at the top of every script. Each step is one `use_figma` call unless it exceeds 50,000 characters. The three `*.example.js` files in `references/` are the scripts that built the Button page; copy their structure. They predate the polish pass. Where an example and a skill disagree (card fill and radius, skeleton fill, page index, hero padding), the skill wins.
 
-1. **Page.** Create `Docs / <Component>` and insert it at the end of the first unbroken run of pages whose names start with `Docs /` (the run that begins with `Docs / Index`). Find that index inside the same script that creates the page. Other builds add pages at the same time, so a hard-coded index lands in the wrong place. If the page exists, remove its three frames and rebuild; never leave two versions. Never delete the Components section: it holds the masters that every instance in the file links to.
+1. **Page.** Create the `<Component>` page and insert it just before the first `---` divider page, so it ends the run of documentation pages that starts with `Docs / Index`. Name it after the component alone, with no `Docs /` prefix (decision FIG-008). Find that index inside the same script that creates the page. Other builds add pages at the same time, so a hard-coded index lands in the wrong place. If the page exists, remove its three frames and rebuild; never leave two versions. Never delete the Components section: it holds the masters that every instance in the file links to.
 2. **Documentation frame.** `AL(page,'VERTICAL','<Component> / Documentation',32,64)`, resized to 1280 wide, hug height, fill `bg`, radius 24, at x 0, y 0. Then, in this order:
    1. Page header (the Storybook, Code and Docs site links are part of the template; say in the report when one has no target): `I(doc,'header',{Breadcrumb,Title,Description,Status,Source,Updated})`. Breadcrumb is `Components / <Group> / <Component>`, with the group taken from the file's divider pages. Description is one sentence, 16 words or fewer. Status is `Draft`. Source is the code path. Updated is today's date.
    2. Hero: follow `create-component-scene`.
