@@ -2,6 +2,25 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-011: Nineteen missing components are built in Figma as one batch
+
+- **Date:** 2026-12-22
+- **Status:** Proposed
+- **Links:** [FIG-009](#fig-009-figma-leads-for-components-with-no-code-yet-some-are-parked-or-dropped), [FIG-006](#fig-006-each-component-lives-only-on-its-docs-page), [research](../doc/missing-components-research.md), SDS-181 to SDS-199
+
+**Decision.** At Iroshan's request, nineteen components from the missing components research get masters and a component page, with Figma leading as in FIG-009: Toggle group, Collapsible, Item, Multi-select (with Tag input), Context menu, Rich text editor, Mentions, Toolbar, Number field, Password field, Checkbox group, Listbox, Message, Code block, Search, Date time picker (with Time selector list), Delta, Sparkline and Segmented bar. The request said "Bar"; it was read as Segmented bar, because Charts stay parked.
+
+**Why.** Designers need these now, and the research ranks them as gaps. One batch keeps the pages and shared parts consistent. Like FIG-005, it is an exception to the one-step-at-a-time rule in FIG-002.
+
+**Consequences.** Every page is `Draft` and says there is no code component yet. No existing master was edited and no variable was added. Fourteen Central Icons were added inside the Components sections that need them, because the icon page was removed; they need a permanent home.
+
+Open questions for Iroshan:
+
+1. Multi-select or the Multiple mode of Combobox: keep both, or merge under FIG-006?
+2. Listbox Option or Select Item: FIG-006 removed an older Listbox page because Select Item did that job. The new Listbox is an always-visible list. Keep it, or merge the two items?
+3. Input still has the types Number and Password. Remove them now that Number field and Password field exist?
+4. Is Segmented bar the right reading of "Bar"?
+
 ## FIG-010: Checkbox has a 16 px Small size for tables
 
 - **Date:** 2026-12-22
