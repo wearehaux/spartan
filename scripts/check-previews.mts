@@ -52,7 +52,7 @@ for (const path of pages) {
     await fig.evaluate(e => e.scrollIntoView({ block: 'center' }));
     // A demo starts by itself once the preview is on screen; let that happen before reading the Animate button.
     await page.waitForTimeout(900);
-    const tabs = fig.locator('.sp-preview-tabs > [role=tab]');
+    const tabs = fig.locator('.sp-preview-head [role=tablist] [role=tab]');
     const tabCount = Math.max(1, await tabs.count());
     for (let t = 0; t < tabCount; t++) {
       if ((await tabs.count()) > 0) await tabs.nth(t).click();
