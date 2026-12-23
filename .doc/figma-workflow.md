@@ -23,6 +23,24 @@ Do not start a stage before the previous one is accepted, unless Iroshan says so
 | `figma-documenter` | Yes | A foundation or component documentation page |
 | `figma-reviewer` | No | Verify a finished step before it is marked 🟣 |
 
+## Which Figma MCP
+
+Use Figma Console MCP first and the official Figma MCP as the fallback ([PRO-008](../decisions/process.md)).
+
+1. **Check the connection.** Call `figma_get_status` with `probe: true`. It needs Figma Desktop open on the Spartan DS file with the Desktop Bridge plugin running (Plugins, Development, Figma Desktop Bridge). If it fails, ask Iroshan to open the plugin, or fall back.
+2. **Figma Console MCP (`figma-console`)** for design-system work. Load tool groups with `figma_enable_toolsets` (for example `variables`, `parity`).
+   - Variables, modes and styles: the `variables` group, batch tools for up to 100 variables, `figma_get_variables`, `figma_get_text_styles`.
+   - Components: `figma_search_components`, `figma_instantiate_component`, `figma_bind_tokens`, `figma_set_*`.
+   - Checks: `figma_check_design_parity` (one component against code), `figma_check_library_parity`, `figma_audit_adherence`, `figma_lint_design`, `figma_audit_component_accessibility`.
+   - Screenshots: `figma_capture_screenshot`. Anything else through the Plugin API: `figma_execute`.
+3. **Official Figma MCP** only when Console MCP is not connected, or for `get_design_context`, `create_new_file`, Code Connect mapping and FigJam diagrams. Load `figma:figma-use` before any `use_figma` call. The Southleft skills in `.claude/skills/` (`*-figma`) do the same checks through `use_figma`.
+
+The Figma rules are the same on both servers: one confirmed step at a time, clip content off, and read-only agents never call write tools (`figma_execute`, `figma_call`, or a writing `use_figma` script).
+
+## Versions and release notes
+
+The Figma library uses semantic versions ([PRO-009](../decisions/process.md)). When Iroshan asks for a publish note or a new version, use the `figma-release` skill (`/figma-release`). It compares the library with the last snapshot, suggests the version, drafts the publish description and the entry for [figma/CHANGELOG.md](../figma/CHANGELOG.md), and after confirmation saves a named Figma version and renames the file. Iroshan clicks Publish.
+
 Agents are defined in `.claude/agents/`. Subagents cannot ask questions while they run, so every writing agent works in two passes: the first run inspects and returns a plan, then ends; after Iroshan confirms, the main session continues the same agent (SendMessage) to apply it.
 
 ## One step

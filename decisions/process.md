@@ -2,6 +2,41 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-009: Semantic versions and a changelog for the Figma library
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** [figma/CHANGELOG.md](../figma/CHANGELOG.md), skill `.claude/skills/figma-release/`
+
+**Decision.** The Figma library gets semantic versions. Each release has an entry in `figma/CHANGELOG.md`, a named version in Figma's version history with the same notes, and the version at the end of the file name (for example `Spartan DS v0.2.0`). When Iroshan asks for a publish note or a new version, the `figma-release` skill snapshots the library, compares it with the last snapshot in `figma/snapshot/`, suggests the version and drafts the notes. Removing or renaming a component, property, variant option, variable, collection, mode or style is breaking; adding one is minor; visual, value and documentation changes are patches. While the version is `0.x`, breaking changes bump the minor.
+
+**Why.** Figma's own version history shows when the file changed but not what changed for people using the library. A snapshot compared field by field gives exact notes, and semantic versions tell users when an update can break their designs.
+
+**Consequences.** Figma has no API to publish a library, so Iroshan still clicks Publish and pastes the description the skill writes. Saving the version and renaming the file are Figma writes and wait for Iroshan's confirmation (FIG-002). The Figma version is separate from the `@spartan/components` package version. The root `CHANGELOG.md` gets one `[Figma]` line per release pointing to `figma/CHANGELOG.md`.
+
+## PRO-008: Figma Console MCP first, official Figma MCP as fallback
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** vault note `Figma/Start Using Figma Console MCP - Spartan`, [Figma Console MCP](https://github.com/southleft/figma-console-mcp)
+
+**Decision.** For Figma work, agents use Figma Console MCP (`figma-console`, local mode) first. Check the connection with `figma_get_status` (`probe: true`) before a step. Use the official Figma MCP only when the Desktop Bridge is not connected, or for jobs only it does: `get_design_context` (design to code), `create_new_file`, Code Connect mapping and FigJam diagrams.
+
+**Why.** Console MCP has design-system tools the official MCP lacks: batch variables and modes, token import and export, token binding, design and library parity checks, adherence and accessibility audits, component docs and version history. With the official MCP, the same jobs need hand-written Plugin API scripts through `use_figma`.
+
+**Consequences.** Console MCP needs Figma Desktop open with the Desktop Bridge plugin running. When it is not, agents fall back to the official MCP and the Southleft skills in `.claude/skills/`, which do similar jobs through `use_figma`. All Figma rules still apply on either server: FIG-002 (one confirmed step at a time), FIG-003 (clip content off), and read-only agents never call a write tool (`figma_execute`, `figma_call`, `use_figma` writes).
+## PRO-007: Passing checks replace human review for code; Agent Done retired
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** vault note `Research/AI DS Course Review - Spartan`, [SDS-203](https://linear.app/wearehaux/issue/SDS-203), [SDS-204](https://linear.app/wearehaux/issue/SDS-204)
+
+**Decision.** For code, docs, token and infrastructure work, the automated checks are the review. An agent opens a pull request into `dev`. When the required `validate` check passes, the agent squash merges it, posts the evidence on the Linear issue and sets the issue to **Done**. Iroshan does not review each change. The **Agent Done** status is no longer used for this work. If a check fails, the agent fixes it; if it cannot, the issue stays In Progress with a comment naming the blocker. Agents never skip, disable or weaken a check to get a merge.
+
+**Why.** Spartan is a learning project and Iroshan will not review most changes, so Agent Done became a queue nobody clears. Putting the quality bar in tests and CI makes it explicit, repeatable and the same for every agent.
+
+**Consequences.** The checks must carry the bar: `validate` must be a required check on `dev` (SDS-203) and run `test:stories` and axe scans (SDS-204). Until SDS-203 lands, agents run `pnpm test`, `pnpm typecheck`, `pnpm test:e2e` and `pnpm test:stories` locally and merge only when `validate` is green. When a problem gets through, the fix includes a new test or check that would have caught it. Checks do not judge whether a component looks like its Figma design, so that stays Iroshan's one review per component: the agent runs the design-code parity check (PRO-006) and posts its report with side-by-side Figma and Storybook screenshots on the component's Figma components issue, which stops at Agent Done until Iroshan confirms the match. A component is complete when both issues are Done. Other Figma work is also out of scope: FIG-002 and the 🟣 rule still apply. Releases from `dev` to `main` are unchanged. Replaces the Agent Done consequence of PRO-002 for non-Figma work.
+
 ## PRO-006: Figma or code can lead a component; both must match
 
 - **Date:** 2026-12-22
