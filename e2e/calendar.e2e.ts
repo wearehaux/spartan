@@ -17,7 +17,8 @@ const open = async (markup: string) => {
   await page.goto(`${base}/iframe.html?id=components-calendar--styles&viewMode=story`);
   await page.waitForFunction(() => !!customElements.get('sp-calendar') && !!customElements.get('ui-calendar'));
   await page.evaluate(markup => {
-    document.getElementById('storybook-root')!.hidden = true;
+    // Not the hidden attribute: Storybook removes it when the story finishes rendering, and the story is wider than 320 px.
+    document.getElementById('storybook-root')!.style.setProperty('display', 'none', 'important');
     let fixture = document.getElementById('calendar-test-root');
     if (!fixture) { fixture = document.createElement('div'); fixture.id = 'calendar-test-root'; document.body.append(fixture); }
     fixture.innerHTML = markup;
