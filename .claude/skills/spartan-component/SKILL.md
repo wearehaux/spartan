@@ -106,7 +106,7 @@ git diff --check
 - If an assertion changes because the behavior changed on purpose, update it in the same commit and say so in the evidence.
 - Open Storybook and change the real Controls once. Record what you changed.
 - Automated tests do not replace screen reader, Safari, Firefox or manual QA. List those checks as remaining work. Never claim them as done.
-- Branch from `dev` and open the pull request into `dev`. Then follow the `spartan-linear` skill.
+- Branch from `dev` and open the pull request into `dev`. Then follow the Linear rules in `AGENTS.md`.
 
 ## 7. Review checklist (for reviewers)
 
