@@ -2,6 +2,12 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-23
+
+- [Figma] The Figma library gets semantic versions and its own changelog in `figma/CHANGELOG.md`; the `figma-release` skill drafts the version and publish notes. (PRO-009)
+- [Process] Figma agents use Figma Console MCP first and the official Figma MCP as the fallback; the `figma-*` agents get Console MCP tools. (PRO-008)
+- [Process] Passing checks replace human review for code, docs, token and infrastructure work: agents merge into `dev` when `validate` passes and set the issue to Done. Iroshan's one review per component is the Figma match, on its Figma components issue; Agent Done remains for Figma issues only. (PRO-007)
+
 ## 2026-12-22
 
 - [Process] Figma or code can lead a component; both must match, checked with a design-code parity check. Replaces the code-first order. (PRO-006)
