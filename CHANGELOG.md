@@ -28,6 +28,9 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 ## 2026-12-21
 
 - [Process] Project documentation moved from Linear documents to the Obsidian vault folder `02 Projects/Spartan`; Linear holds tasks only. (PRO-005)
+- [Code] `sp-empty` and `sp-empty-media`: empty state with media, title, description and content slots after shadcn Empty, a `bordered` dashed outline and Density sizing, with stories, story tests and e2e checks. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145), CODE-002, proposed)
+- [Tokens] 19 additive `empty/*` Component tokens (1495 to 1514), aliases of Density, Semantic and type roles. (TOK-003, proposed)
+- [Docs] Empty component page with live previews. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145))
 
 ## 2026-12-08
 

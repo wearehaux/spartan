@@ -39,6 +39,7 @@ export * from './components/date-picker/define.js';
 export * from './components/file-upload/define.js';
 export * from './components/field/define.js';
 export * from './components/form-layout/define.js';
+export * from './components/empty/define.js';
 
 export * from './templates/plan-picker/define.js';
 export * from './templates/profile-menu/define.js';
