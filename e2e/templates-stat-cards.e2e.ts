@@ -72,7 +72,7 @@ test('reduced motion swaps the numbers at once', async () => {
   await page.close();
 });
 
-test('animate plays the entrance once: staggered cards, drawn sparklines, values from zero', async () => {
+test('animate plays the entrance once: staggered cards, drawn sparklines, values rolling card by card', async () => {
   const page = await open('variant="default" animate');
   const state = await page.evaluate(() => {
     const el = document.getElementById('s')!;
@@ -82,8 +82,15 @@ test('animate plays the entrance once: staggered cards, drawn sparklines, values
   });
   assert.equal(state.entering, true);
   assert.deepEqual(state.names, ['sp-stat-rise', 'sp-stat-rise']);
-  assert.deepEqual(state.delays, ['0s', '0.04s']);
+  assert.deepEqual(state.delays, ['0s', '0.06s']);
   assert.equal(state.line, 'sp-stat-draw');
+  // Each value rolls with its own card: the first card counts up while the second is still at zero.
+  await page.waitForFunction(() => {
+    const v = [...document.getElementById('s')!.shadowRoot!.querySelectorAll('.value')].map(e => e.textContent);
+    return v[0] !== '$0' && v[0] !== '$1,000';
+  }, undefined, { timeout: 2000 });
+  const early = await values(page);
+  assert.ok(Number(early[1].replace(/\D/g, '')) <= 50 * 0.6, `second card lags the first: ${early.join(', ')}`);
   await page.waitForFunction(() => !document.getElementById('s')!.hasAttribute('data-entering'), undefined, { timeout: 3000 });
   assert.deepEqual(await values(page), ['$1,000', '50']);
   await page.close();

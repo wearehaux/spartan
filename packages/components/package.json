@@ -365,6 +365,14 @@
       "types": "./dist/components/form-layout/sp-form-layout.d.ts",
       "default": "./dist/components/form-layout/sp-form-layout.js"
     },
+    "./empty": {
+      "types": "./dist/components/empty/define.d.ts",
+      "default": "./dist/components/empty/define.js"
+    },
+    "./empty/class": {
+      "types": "./dist/components/empty/sp-empty.d.ts",
+      "default": "./dist/components/empty/sp-empty.js"
+    },
     "./combobox-item/class": {
       "types": "./dist/components/combobox/sp-combobox-item.d.ts",
       "default": "./dist/components/combobox/sp-combobox-item.js"

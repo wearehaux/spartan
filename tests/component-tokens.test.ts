@@ -723,3 +723,29 @@ test('each batch 4 style file reads every Component token of its component and n
   }
   assert.doesNotMatch(read('card/sp-card.styles.ts'), /var\(--sp-(surface-(radius|background|border|border-width|shadow[a-z-]*)|density-space-(1|2|3|6|16)|density-(form-group-gap|control-gap)|space-stack-gap|color-(surface|border|foreground)-[a-z]+|color-system-[a-z-]+|elevation-focus-[a-z]+)\)/, 'Card reads a Surface, Density, Semantic or Elevation variable that a Card token now owns');
 });
+
+test('Empty Component tokens alias Density, Semantic and type roles and stay out of Style', () => {
+  const empty = s.tokens.filter(t => t.key.startsWith('component.empty.'));
+  assert.equal(empty.length, 19);
+  for (const t of empty) {
+    assert.equal(t.collection, 'component', t.key);
+    const value = t.values.Value as { alias?: string } | number;
+    if (t.key !== 'component.empty.content-max-inline-size') assert.ok(typeof value === 'object' && value.alias && !value.alias.startsWith('style.'), `${t.key} aliases a non-Style role`);
+  }
+  assert.equal(resolve('--sp-empty-content-max-inline-size', {}), 384);
+  for (const assign of matrix) {
+    assert.deepEqual(resolve('--sp-empty-media-size', assign), resolve('--sp-density-control-height-base', assign));
+    assert.deepEqual(resolve('--sp-empty-media-icon-size', assign), resolve('--sp-density-control-icon-size-large', assign));
+    assert.deepEqual(resolve('--sp-empty-padding', assign), resolve('--sp-density-space-6', assign));
+  }
+  // Density changes the media tile: 40 and 24 Relaxed, 32 and 20 Compact.
+  assert.deepEqual([resolve('--sp-empty-media-size', { density: 'Relaxed' }), resolve('--sp-empty-media-size', { density: 'Compact' })], [40, 32]);
+  assert.deepEqual([resolve('--sp-empty-media-icon-size', { density: 'Relaxed' }), resolve('--sp-empty-media-icon-size', { density: 'Compact' })], [24, 20]);
+});
+
+test('Empty styles read every Empty Component token and no literal duration or easing', () => {
+  const css = read('empty/sp-empty.styles.ts').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  for (const t of s.tokens.filter(x => x.key.startsWith('component.empty.'))) assert.ok(css.includes(tokenCssName(t, s)), `${tokenCssName(t, s)} is not read`);
+  assert.doesNotMatch(css, /\b\d+(\.\d+)?m?s\b/);
+  assert.doesNotMatch(css, /\b(margin|padding|border)-(left|right)\b|(?<![-\w])(left|right)\s*:|text-align:\s*(left|right)/, 'physical left/right in Empty styles');
+});

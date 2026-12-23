@@ -89,6 +89,7 @@ test('published docs reference only Storybook stories that exist in the stories 
     ['packages/components/src/components/file-upload/sp-file-upload.stories.ts', 'components-file-upload'],
     ['packages/components/src/components/field/sp-field.stories.ts', 'components-field'],
     ['packages/components/src/components/form-layout/sp-form-layout.stories.ts', 'components-form-layout'],
+    ['packages/components/src/components/empty/sp-empty.stories.ts', 'components-empty'],
     ['packages/components/src/components/avatar-group/sp-avatar-group.stories.ts', 'components-avatar-group'],
     ['packages/components/src/foundations/theme-contract/theme-contract.stories.ts', 'foundations-theme-contract'],
   ]) {
