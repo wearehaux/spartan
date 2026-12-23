@@ -4,7 +4,7 @@ import { motionDuration, motionEasing, pressScale } from '../../components/share
 
 // Onboarding checklist. The card reads the Card Component roles (surface, border, radius, padding, focus) so
 // it matches sp-card in every Style; rows use Density space and the type roles. The step check is a
-// selection control, so its checked fill and focus use System Selection roles, never Brand. The progress
+// selection control, so its checked fill and focus use System Selection roles, which follow Primary. The progress
 // reading is sp-progress in the Primary tone, and Success once every step is done. The celebration uses
 // the status roles only as decoration.
 //

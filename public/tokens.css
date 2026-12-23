@@ -922,10 +922,7 @@
   --sp-color-border-overlay: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, color-mix(in srgb, var(--sp-prim-color-neutral-950) var(--sp-opacity-border-overlay), transparent))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-800))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-900))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-100)));
   --sp-color-border-strong: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-500))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-600))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-900))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-100)));
   --sp-color-border-subtle: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-900))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-500))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-500)));
-  --sp-color-control-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-active)));
-  --sp-color-control-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-default)));
   --sp-color-control-foreground: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-foreground))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-foreground))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-foreground))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-foreground)));
-  --sp-color-control-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-hover)));
   --sp-color-control-track: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-track))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-track))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-track))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-track)));
   --sp-color-danger-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-danger-800))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-danger-800))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-danger-950))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-danger-100)));
   --sp-color-danger-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-danger-600))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-danger-600))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-danger-800))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-danger-300)));
@@ -966,6 +963,7 @@
   --sp-color-surface-elevated: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-900))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-950)));
   --sp-color-surface-faint: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, color-mix(in srgb, var(--sp-prim-color-neutral-50) var(--sp-opacity-50), transparent))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, color-mix(in srgb, var(--sp-prim-color-neutral-950) var(--sp-opacity-50), transparent))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-50) var(--sp-opacity-50), transparent))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-950) var(--sp-opacity-50), transparent)));
   --sp-color-surface-muted: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-50))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-900))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-50))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-900)));
+  --sp-color-surface-range: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-800))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-300))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-700)));
   --sp-color-surface-subtle: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-50))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-950))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-950)));
   --sp-color-switch-thumb: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-50))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-50)));
   --sp-color-warning-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-yellow-500))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-yellow-500))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-warning-950))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-warning-100)));
@@ -1026,13 +1024,9 @@
   --sp-style-field-border-error: var(--sp-color-danger-default);
   --sp-style-field-border-focus: var(--sp-color-focus-ring-default);
   --sp-color-brand-foreground: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-1000)));
-  --sp-color-system-control-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-700))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-900))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-100)));
-  --sp-color-system-control-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-500))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-500))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-300)));
-  --sp-color-system-control-foreground: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-1000)));
-  --sp-color-system-control-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-600))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-600))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-800))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-200)));
+  --sp-color-system-control-foreground: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-primary-foreground))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-primary-foreground))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-primary-foreground))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-primary-foreground)));
   --sp-color-system-control-track: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-neutral-800))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-300))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-neutral-700)));
   --sp-color-system-focus: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-600))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-400))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-300)));
-  --sp-color-system-text: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-color-blue-300))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-800))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-prim-color-blue-200)));
   --sp-contrast-field-filled-width: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-prim-space-0))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-prim-space-0))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-contrast-border-width-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-contrast-border-width-default)));
   --sp-style-field-outlined-background: var(--sp-color-surface-default);
   --sp-style-field-outlined-border-default: var(--sp-color-border-default);
@@ -1043,9 +1037,6 @@
   --sp-button-focus-color: var(--sp-color-system-focus);
   --sp-field-border-focus: var(--sp-style-field-border-focus);
   --sp-field-border-error: var(--sp-style-field-border-error);
-  --sp-selection-background-checked: var(--sp-color-system-control-default);
-  --sp-selection-background-hover: var(--sp-color-system-control-hover);
-  --sp-selection-background-active: var(--sp-color-system-control-active);
   --sp-selection-foreground-checked: var(--sp-color-system-control-foreground);
   --sp-selection-track: var(--sp-color-system-control-track);
   --sp-selection-focus-color: var(--sp-color-system-focus);
@@ -1058,9 +1049,7 @@
   --sp-switch-thumb-color: var(--sp-color-switch-thumb);
   --sp-switch-border-width: var(--sp-border-width-default);
   --sp-switch-focus-color: var(--sp-selection-focus-color);
-  --sp-select-item-active-background: var(--sp-selection-background-checked);
   --sp-select-item-active-foreground: var(--sp-selection-foreground-checked);
-  --sp-dropdown-menu-item-active-background: var(--sp-selection-background-checked);
   --sp-dropdown-menu-item-active-foreground: var(--sp-selection-foreground-checked);
   --sp-color-shadow-elevation-contact: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-shadow-overlay-contact))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-shadow-overlay-contact))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-1000) var(--sp-opacity-15), transparent))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-1000) var(--sp-opacity-20), transparent)));
   --sp-color-shadow-elevation-ambient: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-shadow-overlay-ambient))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-shadow-overlay-ambient))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-1000) var(--sp-opacity-20), transparent))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, color-mix(in srgb, var(--sp-prim-color-neutral-1000) var(--sp-opacity-50), transparent)));
@@ -1099,9 +1088,6 @@
   --sp-toggle-pressed-border-outline: var(--sp-color-border-strong);
   --sp-toggle-outline-border-hover: var(--sp-color-border-strong);
   --sp-toggle-focus-color: var(--sp-button-focus-color);
-  --sp-slider-range-background: var(--sp-selection-background-checked);
-  --sp-slider-range-background-hover: var(--sp-selection-background-hover);
-  --sp-slider-range-background-active: var(--sp-selection-background-active);
   --sp-slider-track-background: var(--sp-selection-track);
   --sp-slider-track-border-color: var(--sp-color-border-default);
   --sp-slider-thumb-background: var(--sp-switch-thumb-color);
@@ -1141,7 +1127,6 @@
   --sp-card-elevated-border: var(--sp-color-border-subtle);
   --sp-card-elevated-shadow: var(--sp-color-shadow-elevation-contact);
   --sp-card-elevated-shadow-ambient: var(--sp-color-shadow-elevation-ambient);
-  --sp-card-selected-border: var(--sp-color-system-control-default);
   --sp-card-selected-border-width: var(--sp-border-width-emphasis);
   --sp-card-focus-color: var(--sp-color-system-focus);
   --sp-breadcrumb-link-color: var(--sp-color-foreground-muted);
@@ -1197,7 +1182,6 @@
   --sp-stepper-muted-foreground: var(--sp-color-foreground-muted);
   --sp-stepper-disabled-foreground: var(--sp-color-foreground-disabled);
   --sp-stepper-upcoming-border: var(--sp-color-border-strong);
-  --sp-stepper-current-background: var(--sp-color-system-control-default);
   --sp-stepper-current-foreground: var(--sp-color-system-control-foreground);
   --sp-stepper-complete-background: var(--sp-color-success-default);
   --sp-stepper-complete-foreground: var(--sp-color-success-foreground);
@@ -1214,17 +1198,12 @@
   --sp-avatar-group-foreground: var(--sp-color-foreground-default);
   --sp-avatar-group-overflow-hover-background: var(--sp-color-border-default);
   --sp-avatar-group-focus-color: var(--sp-color-focus-ring-default);
-  --sp-calendar-day-selected-background: var(--sp-selection-background-checked);
   --sp-calendar-day-selected-foreground: var(--sp-selection-foreground-checked);
-  --sp-calendar-day-selected-hover: var(--sp-selection-background-hover);
-  --sp-calendar-range-background: var(--sp-color-surface-muted);
-  --sp-calendar-range-foreground: var(--sp-color-system-text);
+  --sp-calendar-range-background: var(--sp-color-surface-range);
   --sp-calendar-day-hover-background: var(--sp-style-button-ghost-background-hover);
   --sp-calendar-day-hover-foreground: var(--sp-style-button-ghost-foreground-hover);
-  --sp-calendar-today-indicator: var(--sp-color-system-text);
   --sp-calendar-focus-color: var(--sp-selection-focus-color);
   --sp-date-picker-preset-selected-background: var(--sp-color-surface-muted);
-  --sp-date-picker-preset-selected-foreground: var(--sp-color-system-text);
   --sp-combobox-chip-background: var(--sp-color-surface-muted);
   --sp-combobox-chip-border: var(--sp-color-border-subtle);
   --sp-form-field-message-color: var(--sp-color-foreground-muted);
@@ -1242,7 +1221,6 @@
   --sp-file-upload-zone-border: var(--sp-color-border-strong);
   --sp-file-upload-zone-background: var(--sp-color-surface-faint);
   --sp-file-upload-zone-background-hover: var(--sp-color-surface-subtle);
-  --sp-file-upload-zone-drag-border: var(--sp-color-system-control-default);
   --sp-file-upload-zone-reject-border: var(--sp-color-danger-border);
   --sp-file-upload-zone-reject-background: var(--sp-color-danger-surface);
   --sp-file-upload-zone-icon-background: var(--sp-color-surface-muted);
@@ -1263,6 +1241,9 @@
 [data-sp-mode-color-scheme="Dark"],
 [data-sp-mode-contrast="Normal"],
 [data-sp-mode-contrast="High"] {
+  --sp-color-control-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-active)));
+  --sp-color-control-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-default)));
+  --sp-color-control-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-system-control-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-system-control-hover)));
   --sp-color-primary-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-brand-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-brand-active))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-brand-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-brand-active)));
   --sp-color-primary-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-brand-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-brand-default))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-brand-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-brand-default)));
   --sp-color-primary-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-brand-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-brand-hover))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-brand-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-brand-hover)));
@@ -1278,9 +1259,29 @@
   --sp-color-brand-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-700))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-900))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-200)));
   --sp-color-brand-surface: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-950))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-100))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-900)));
   --sp-color-brand-text: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-700))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-hue-color-primary-300))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-800))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-hue-color-primary-200)));
+  --sp-color-system-control-active: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-primary-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-primary-active))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-primary-active))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-primary-active)));
+  --sp-color-system-control-default: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-primary-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-primary-default))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-primary-default))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-primary-default)));
+  --sp-color-system-control-hover: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-primary-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-primary-hover))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-primary-hover))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-primary-hover)));
+  --sp-color-system-text: var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-normal, var(--sp-color-primary-text))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-normal, var(--sp-color-primary-text))) var(--_sp-not-color-scheme-light, var(--_sp-not-contrast-high, var(--sp-color-primary-text))) var(--_sp-not-color-scheme-dark, var(--_sp-not-contrast-high, var(--sp-color-primary-text)));
+  --sp-selection-background-checked: var(--sp-color-system-control-default);
+  --sp-selection-background-hover: var(--sp-color-system-control-hover);
+  --sp-selection-background-active: var(--sp-color-system-control-active);
+  --sp-select-item-active-background: var(--sp-selection-background-checked);
+  --sp-dropdown-menu-item-active-background: var(--sp-selection-background-checked);
   --sp-tabs-bar-color: var(--sp-color-primary-default);
+  --sp-slider-range-background: var(--sp-selection-background-checked);
+  --sp-slider-range-background-hover: var(--sp-selection-background-hover);
+  --sp-slider-range-background-active: var(--sp-selection-background-active);
+  --sp-card-selected-border: var(--sp-color-system-control-default);
   --sp-progress-fill-primary: var(--sp-color-primary-default);
   --sp-progress-fill-edge-primary: var(--sp-color-primary-default);
+  --sp-stepper-current-background: var(--sp-color-system-control-default);
+  --sp-calendar-day-selected-background: var(--sp-selection-background-checked);
+  --sp-calendar-day-selected-hover: var(--sp-selection-background-hover);
+  --sp-calendar-range-foreground: var(--sp-color-system-text);
+  --sp-calendar-today-indicator: var(--sp-color-system-text);
+  --sp-date-picker-preset-selected-foreground: var(--sp-color-system-text);
+  --sp-file-upload-zone-drag-border: var(--sp-color-system-control-default);
   --sp-file-upload-zone-drag-background: var(--sp-color-surface-selected);
 }
 
@@ -1588,7 +1589,6 @@
   --sp-style-field-background-hover: var(--_sp-not-style-atlas, var(--sp-color-secondary-hover)) var(--_sp-not-style-selene, var(--sp-color-secondary-active)) var(--_sp-not-style-helios, var(--sp-color-surface-elevated)) var(--_sp-not-style-ares, var(--sp-color-surface-muted));
   --sp-style-field-border-width: var(--_sp-not-style-atlas, var(--sp-border-width-default)) var(--_sp-not-style-selene, var(--sp-border-width-default)) var(--_sp-not-style-helios, var(--sp-border-width-emphasis)) var(--_sp-not-style-ares, var(--sp-border-width-emphasis));
   --sp-style-field-border-default: var(--_sp-not-style-atlas, var(--sp-color-border-default)) var(--_sp-not-style-selene, var(--sp-color-style-field-soft-border)) var(--_sp-not-style-helios, var(--sp-color-border-strong)) var(--_sp-not-style-ares, var(--sp-color-border-strong));
-  --sp-style-field-border-hover: var(--_sp-not-style-atlas, var(--sp-color-border-strong)) var(--_sp-not-style-selene, var(--sp-color-style-field-soft-border)) var(--_sp-not-style-helios, var(--sp-color-system-text)) var(--_sp-not-style-ares, var(--sp-color-system-text));
   --sp-style-field-shadow: var(--_sp-not-style-atlas, var(--sp-color-style-transparent)) var(--_sp-not-style-selene, var(--sp-color-style-transparent)) var(--_sp-not-style-helios, var(--sp-color-shadow-elevation-contact)) var(--_sp-not-style-ares, var(--sp-color-style-transparent));
   --sp-style-field-side-width: var(--_sp-not-style-atlas, var(--sp-border-width-default)) var(--_sp-not-style-selene, var(--sp-border-width-default)) var(--_sp-not-style-helios, var(--sp-border-width-emphasis)) var(--_sp-not-style-ares, var(--sp-prim-space-0));
   --sp-style-field-side-width-error: var(--_sp-not-style-atlas, var(--sp-border-width-emphasis)) var(--_sp-not-style-selene, var(--sp-border-width-emphasis)) var(--_sp-not-style-helios, var(--sp-border-width-emphasis)) var(--_sp-not-style-ares, var(--sp-prim-space-0));
@@ -1599,7 +1599,6 @@
   --sp-field-background-default: var(--sp-style-field-background-default);
   --sp-field-background-hover: var(--sp-style-field-background-hover);
   --sp-field-border-default: var(--sp-style-field-border-default);
-  --sp-field-border-hover: var(--sp-style-field-border-hover);
   --sp-field-border-width: var(--sp-style-field-border-width);
   --sp-field-side-width: var(--sp-style-field-side-width);
   --sp-field-shadow: var(--sp-style-field-shadow);
@@ -1644,8 +1643,25 @@
   --sp-card-shadow: var(--sp-surface-shadow);
   --sp-card-shadow-ambient: var(--sp-surface-shadow-ambient);
   --sp-combobox-border-width: var(--sp-select-border-width);
-  --sp-file-upload-zone-border-hover: var(--sp-field-border-hover);
   --sp-file-upload-row-background: var(--sp-card-background);
   --sp-file-upload-row-border: var(--sp-card-border);
   --sp-file-upload-row-border-width: var(--sp-card-border-width);
+}
+
+:root,
+[data-sp-mode-primary="Blue"],
+[data-sp-mode-primary="Purple"],
+[data-sp-mode-primary="Orange"],
+[data-sp-mode-primary="Sky"],
+[data-sp-mode-color-scheme="Light"],
+[data-sp-mode-color-scheme="Dark"],
+[data-sp-mode-contrast="Normal"],
+[data-sp-mode-contrast="High"],
+[data-sp-mode-style="Atlas"],
+[data-sp-mode-style="Selene"],
+[data-sp-mode-style="Helios"],
+[data-sp-mode-style="Ares"] {
+  --sp-style-field-border-hover: var(--_sp-not-style-atlas, var(--sp-color-border-strong)) var(--_sp-not-style-selene, var(--sp-color-style-field-soft-border)) var(--_sp-not-style-helios, var(--sp-color-system-text)) var(--_sp-not-style-ares, var(--sp-color-system-text));
+  --sp-field-border-hover: var(--sp-style-field-border-hover);
+  --sp-file-upload-zone-border-hover: var(--sp-field-border-hover);
 }

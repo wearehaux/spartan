@@ -8,8 +8,8 @@ import { motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 // Size: a day is a square of the Density assistive row height (44 px Relaxed, 36 px Compact), so Relaxed
 // meets the 44 px target. Compact trades it for a denser grid, the same choice Density makes for rows.
 // Below seven cells of width the columns shrink and the row height stays.
-// Color: the selected day and range ends use the System selection roles (never Brand), the range band
-// is the muted Surface with System text, hover is the Style ghost button hover, focus is the System
+// Color: the selected day and range ends use the System selection roles (which follow Primary), the range band
+// is the neutral range Surface with System text, hover is the Style ghost button hover, focus is the System
 // focus color. Shape follows the Style button radius, and a range band squares its inner corners.
 // Motion: hover color is instant. A day that becomes a single date or a range end fills with the fast
 // duration and standard curve; the range band and the preview under the pointer never animate. A month

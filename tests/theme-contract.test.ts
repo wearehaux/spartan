@@ -40,15 +40,34 @@ test('dedicated primitive Brand ramps preserve all hue values and can change wit
   assert.deepEqual(resolveToken(s, 'semantic-color.color.system.focus', { primary: 'Purple' }), resolveToken(old, 'semantic-color.color.focus-ring.default', { primary: 'Blue' }));
 });
 
-test('System selection, focus and all field feedback dependencies are independent of Primary', () => {
+test('System focus is independent of Primary', () => {
   const s = source(), deps = modeDependencies(s);
-  const keys = ['semantic-color.color.system.focus', 'semantic-color.color.system.control.default', 'semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'style.style.field.border.hover', 'component.button.focus-color', 'component.selection.background.checked'];
+  const keys = ['semantic-color.color.system.focus', 'semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'component.button.focus-color', 'component.selection.focus-color'];
   for (const key of keys) {
     assert.ok(!deps.get(key)?.includes('primary'), key);
     for (const mode of modes) for (const style of styles) {
       const values = hues.map(primary => resolveToken(s, key, { primary, style, 'semantic-color': mode }));
       values.forEach(value => assert.deepEqual(value, values[0], `${key}/${mode}/${style}`));
     }
+  }
+});
+
+test('selection roles and selection text follow Primary in every hue and mode (TOK-005)', () => {
+  const s = source();
+  const pairs = [['control.default', 'default'], ['control.hover', 'hover'], ['control.active', 'active'], ['control.foreground', 'foreground'], ['text', 'text']];
+  for (const primary of hues) for (const mode of modes) {
+    for (const [system, role] of pairs) {
+      const assign = { primary, 'semantic-color': mode };
+      assert.deepEqual(resolveToken(s, `semantic-color.color.system.${system}`, assign), resolveToken(s, `semantic-color.color.primary.${role}`, assign), `${system}/${primary}/${mode}`);
+    }
+    // Selected fills carry small text (calendar days, highlighted rows), so they need text contrast.
+    const luminance = (role: string) => {
+      const { r, g, b } = resolveToken(s, `semantic-color.color.system.control.${role}`, { primary, 'semantic-color': mode }) as { r: number; g: number; b: number };
+      const [x, y, z] = [r, g, b].map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * x + 0.7152 * y + 0.0722 * z;
+    };
+    const [hi, lo] = [luminance('default'), luminance('foreground')].sort((a, b) => b - a);
+    assert.ok((hi + 0.05) / (lo + 0.05) >= 4.5, `selected contrast ${primary}/${mode}`);
   }
 });
 
@@ -79,7 +98,7 @@ test('field appearance changes treatment while Style owns shape and semantic con
   assert.doesNotThrow(() => validateTokensV2(s));
 });
 
-test('migration preserves every existing identity and value except documented system-feedback routes', () => {
+test('migration preserves every existing identity and value except documented feedback and selection routes', () => {
   const s = source(), old = baseline(), current = new Map(s.tokens.map(t => [t.key, t]));
   assert.deepEqual(s.collections, old.collections);
   const changed = new Set<string>();
@@ -91,5 +110,6 @@ test('migration preserves every existing identity and value except documented sy
     }
   }
   // style/field/shadow also strengthens in Helios high contrast, through the Elevation scale's shadow color roles.
-  assert.deepEqual([...changed].sort(), ['semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'style.style.field.border.hover', 'style.style.field.shadow']);
+  assert.deepEqual([...changed].sort(), // TOK-005 moves selected controls to Primary; the field hover border is back on its baseline value.
+  ['semantic-color.color.control.active', 'semantic-color.color.control.default', 'semantic-color.color.control.hover', 'semantic-color.color.focus-ring.default', 'style.style.field.border.focus', 'style.style.field.shadow']);
 });

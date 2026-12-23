@@ -2,6 +2,18 @@
 
 Token contract, collections, modes, naming and sync. Format: [README](README.md). The implemented contract is in [tokens/THEME-CONTRACT.md](../tokens/THEME-CONTRACT.md).
 
+## TOK-005: Selected controls follow Primary
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** [theme contract](../tokens/THEME-CONTRACT.md), HAUX-152
+
+**Decision.** Selected controls (checkbox, radio, switch, selected day, current step, selected card ring, highlighted and selected list rows) and selection text use the Primary hue. `color/system/control/default`, `hover`, `active`, `foreground` and `color/system/text` alias the matching `color/primary/*` roles. The focus ring stays System blue, and the unselected track stays neutral.
+
+**Why.** A fixed blue selection beside a Primary button looks wrong, most of all with the Purple, Orange and Sky hues, and even with Blue the two tones differ.
+
+**Consequences.** Replaces the brand-independent selection part of the theme contract. Token names keep `system` so existing identities and consumers do not change. Field hover borders in Helios and Ares follow Primary too, because they use System text. In Dark, the selected fill against the elevated surface is 2.78:1 with Purple and 2.99:1 with Orange, just under 3:1; the foreground on the fill passes 4.9:1 or better in all 16 combinations. Figma names these roles `color/control/default`, `hover`, `active` and `foreground`; on 2026-12-23 they were re-aliased from blue primitives to `color/primary/*`, and the calendar Range middle and Range preview day text moved to `color/primary/text`. The Figma focus ring still follows Primary while code keeps it System blue; that mismatch is open.
+
 ## TOK-002: Five independent theme settings
 
 - **Date:** 2026-12-07 (recorded; adopted earlier)

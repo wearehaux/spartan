@@ -19,7 +19,7 @@ const cardShadow = (family: 'card' | 'card-elevated') =>
 // densities). `sm` and `lg` are Card Component tokens over the fixed density space roles. The gap between
 // header, content and footer follows Density. Every value below is a Card Component token (radius,
 // surface, shadow, padding, gaps, title type, variants, selection, focus, tints and duration). Selection
-// is a System role, never Brand. All spacing is logical.
+// is a selection role that follows Primary. All spacing is logical.
 //
 // Motion: only an interactive card moves. Its hover and pressed tints change over the Card duration, and
 // while its title link or button is pressed the whole card settles to the shared press scale on the same

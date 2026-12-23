@@ -5,8 +5,8 @@ import { durationOf, motionDuration, motionEasing, pressScale } from '../shared/
 // colors, focus and duration are Stepper Component tokens over the Density, Semantic and System roles, so
 // Relaxed and Compact change the indicator, gaps and type. The Style
 // collection owns the indicator shape through the Button radius (Atlas 8, Selene 12, Helios pill, Ares 0).
-// Color owners follow the component tree: the current step uses System selection roles, which stay blue
-// when the Brand hue changes; complete and error are Semantic status roles; everything else is Semantic
+// Color owners follow the component tree: the current step uses System selection roles, which follow Primary
+// (and so the Brand hue); complete and error are Semantic status roles; everything else is Semantic
 // foreground, border and surface. Layout uses logical properties, so `dir="rtl"` mirrors the connectors
 // and the order of steps. The step hit area is enlarged to the shared minimum target (44px) with a pseudo-element, so the
 // visible step stays compact. Motion: a status change recolors the indicator, label and connector over the

@@ -4,7 +4,7 @@ description: How Brand, System feedback, Density, Style and component anatomy wo
 ---
 
 The five theme settings remain independent. Brand hue selects product accent colors.
-System feedback gives focus and selected controls a predictable blue palette across
+System feedback gives focus a predictable blue palette across
 brands. Style owns family geometry and surface treatment; Density owns size metrics
 and useful spacing.
 
@@ -28,8 +28,9 @@ tokens. Existing `--sp-color-primary-*` names remain compatible aliases into the
 .keyboard-focus { outline-color: var(--sp-color-system-focus); }
 ```
 
-System's focus and selection tones follow color scheme and contrast. The field's
-hover and focus borders also use System. Error remains Danger even when the field
+Selected controls and selection text use the Primary hue. Focus stays blue. Both follow
+color scheme and contrast. The field's
+focus border also uses System. Error remains Danger even when the field
 has a separate System focus ring. Disabled styling takes precedence over an invalid
 border; readonly fields remain focusable.
 
