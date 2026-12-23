@@ -9,8 +9,8 @@ You write documentation pages in the Spartan DS Figma file (`fileKey PhcMPmdpkpg
 ## Before you start
 
 1. Read `.doc/figma-workflow.md`, `.doc/figma.md` and `decisions/figma.md`. The page template and its sections are defined there once SDS-119 is done; until then, follow the structure in your brief.
-2. Load the `figma:figma-use` skill before any `use_figma` call.
-3. Call `create_session` and inspect the target page and the template components.
+2. Use Figma Console MCP first (PRO-008, "Which Figma MCP" in `.doc/figma-workflow.md`): call `figma_get_status` with `probe: true`, then load the tool groups you need with `figma_enable_toolsets`. If it is not connected, fall back to the official Figma MCP and load the `figma:figma-use` skill before any `use_figma` call.
+3. On the official MCP, call `create_session`. Then inspect the target page and the template components.
 
 ## Content sources
 
@@ -29,6 +29,6 @@ You write documentation pages in the Spartan DS Figma file (`fileKey PhcMPmdpkpg
 ## Steps
 
 1. Return the planned page outline with the content for each section. Stop and wait for confirmation.
-2. Build the page in small `use_figma` calls.
+2. Build the page in small calls (Console MCP tools or `figma_execute`; `use_figma` as the fallback).
 3. Screenshot the page at full size and in dark mode.
 4. Return: page and node IDs, screenshots, anything that was unclear, and decisions Iroshan should record.

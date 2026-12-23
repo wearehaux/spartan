@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-AGENTS.md is the project source of truth. Read the linked guide for the task: [.doc/project.md](.doc/project.md) for code, tokens, plugin, and Linear tracking; [.doc/figma.md](.doc/figma.md) for any Figma work.
+AGENTS.md is the project source of truth. Read the linked guide for the task: [.doc/project.md](.doc/project.md) for code, tokens, plugin, and Linear task tracking; [.doc/figma.md](.doc/figma.md) for any Figma work. Project documentation lives in the Obsidian vault at `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`); Linear holds tasks only.
 
 ## Delivery policy
 
-Follow [AGENTS.md](AGENTS.md#delivery): Figma restarts from foundations ([decisions/figma.md](decisions/figma.md)), led by Iroshan one confirmed step at a time with the `figma-*` agents and [.doc/figma-workflow.md](.doc/figma-workflow.md). The Lit components on `dev` are the code contract Figma represents. Track work in the Linear initiative (Figma components, Code components, Docs site); a component has a related issue in each of the first two. Record decisions in `decisions/` and changes in `CHANGELOG.md`. The [theme report](doc/theme-system-report.html) and [implementation plan](doc/code-first-implementation-plan.html) are planning context, not approved migrations.
+Follow [AGENTS.md](AGENTS.md#delivery): Figma restarts from foundations ([decisions/figma.md](decisions/figma.md)), led by Iroshan one confirmed step at a time with the `figma-*` agents and [.doc/figma-workflow.md](.doc/figma-workflow.md). Figma or code can lead a component; it is finished only when a parity check shows both match ([PRO-006](decisions/process.md)). Track work in the Linear initiative (Figma components, Code components, Docs site); a component has a related issue in each of the first two. Record decisions in `decisions/` and changes in `CHANGELOG.md`. The [theme report](doc/theme-system-report.html) and [implementation plan](doc/code-first-implementation-plan.html) are planning context, not approved migrations.
 
 Figma MCP limits and importer runtime checks gate Figma writes only. Preserve 🟢 pages; only Iroshan marks a page 🟣.
 
@@ -70,8 +70,8 @@ The token pipeline feeds the Lit components in `packages/components` (`@spartan/
 Session logging: **on** (set to `off` to stop).
 
 - At the end of a working session, or when the user says "log session", call the `session-logger` subagent (`.claude/agents/session-logger.md`, Haiku). Pass only the date and a summary of 25 words or fewer: what was done and where it stopped.
-- Do not read or rewrite the log yourself; the subagent prepends one line to `Spartan Session Log` in the Obsidian vault project `02 Projects/Active/spartan-design-system/` and bumps the hub's `updated` date.
-- The log is minimal on purpose. Decisions, status and plans still go in the project hub and its notes, and issue evidence still goes in Linear.
+- Do not read or rewrite the log yourself; the subagent prepends one line to `Session Log - Spartan` in the Obsidian vault at `02 Projects/Spartan/Log/` and bumps the hub's `updated` date.
+- The log is minimal on purpose. Decisions go in `decisions/`, status and plans go in the vault hub and its notes, and issue evidence still goes in Linear.
 
 ## Writing rules
 

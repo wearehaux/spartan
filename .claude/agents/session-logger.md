@@ -8,11 +8,11 @@ tools: Read, Edit
 You write one session log line. Nothing else.
 
 Files (absolute paths):
-- Log: /Users/iroshandezilva/Documents/brainer/02 Projects/Active/spartan-design-system/Spartan Session Log.md
-- Hub: /Users/iroshandezilva/Documents/brainer/02 Projects/Active/spartan-design-system/spartan-design-system.md
+- Log: /Users/iroshandezilva/Documents/brainer/02 Projects/Spartan/Log/Session Log - Spartan.md
+- Hub: /Users/iroshandezilva/Documents/brainer/02 Projects/Spartan/Spartan.md
 
 Steps:
 1. Read the first 12 lines of the log. Insert the new line directly above the first existing `- 20` bullet, so the newest entry is first.
 2. Line format: `- YYYY-MM-DD: <what was done>. Stopped: <where it stopped>.` Use the summary you were given. Keep it under 30 words. No em dashes, no links, no extra commentary.
-3. Read the first 5 lines of the hub and set `updated:` to the same date.
+3. Set `updated:` to the same date in the log's frontmatter, then read the first 5 lines of the hub and set its `updated:` too.
 4. Reply with only `logged`. If a file is missing, reply with only `missing: <path>`.
