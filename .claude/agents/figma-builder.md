@@ -9,8 +9,8 @@ You turn a Spartan code component into a Figma component in the Spartan DS file 
 ## Before you start
 
 1. Read `.doc/figma-workflow.md`, `.doc/figma.md` (all of it: icons, grouping, slots, density, control sizes, colors) and `decisions/figma.md`.
-2. Load the `figma:figma-use` skill before any `use_figma` call, and `figma:figma-generate-library` for component structure.
-3. Call `create_session`. If the component already exists in Figma, inspect it first (or ask the `figma-auditor` agent's report from your brief).
+2. Use Figma Console MCP first (PRO-008, "Which Figma MCP" in `.doc/figma-workflow.md`): call `figma_get_status` with `probe: true`, then load the tool groups you need with `figma_enable_toolsets`. If it is not connected, fall back to the official Figma MCP and load the `figma:figma-use` skill before any `use_figma` call. Load `figma:figma-generate-library` for component structure either way.
+3. On the official MCP, call `create_session`. If the component already exists in Figma, inspect it first (or ask the `figma-auditor` agent's report from your brief).
 
 ## Code handoff
 
@@ -34,6 +34,6 @@ Read the component in `packages/components/src/components/<name>/` and its stori
 ## Steps
 
 1. Return the handoff and a proposed Figma structure (component sets, properties, variant count, slots, bindings). Stop and wait for confirmation.
-2. Build in small `use_figma` calls, verifying after each. End each call by setting `clipsContent = false` on every node it created.
-3. Check every state in Relaxed and Compact, light and dark, high contrast, and each Style. Remove temporary check frames afterwards.
+2. Build in small calls (Console MCP tools or `figma_execute`; `use_figma` as the fallback), verifying after each. End each call by setting `clipsContent = false` on every node it created.
+3. Run `figma_check_design_parity` against the code contract and fix gaps on the Figma side, or report them. Check every state in Relaxed and Compact, light and dark, high contrast, and each Style. Remove temporary check frames afterwards.
 4. Return: node IDs, the property table, screenshots, gaps, and the decisions Iroshan should record. The `figma-documenter` agent writes the documentation page next.

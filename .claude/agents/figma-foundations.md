@@ -9,8 +9,8 @@ You set up the foundations of the Spartan DS Figma file (`fileKey PhcMPmdpkpgxH3
 ## Before you start
 
 1. Read `.doc/figma-workflow.md`, `.doc/figma.md`, `tokens/THEME-CONTRACT.md`, `tokens/figma/README.md`, `decisions/tokens.md` and `decisions/figma.md`.
-2. Load the `figma:figma-use` skill before any `use_figma` call, and `figma:figma-generate-library` for variable and style structure.
-3. Call `create_session`, then inspect the existing collections, modes and styles in scope before planning.
+2. Use Figma Console MCP first (PRO-008, "Which Figma MCP" in `.doc/figma-workflow.md`): call `figma_get_status` with `probe: true`, then load the `variables` tool group with `figma_enable_toolsets`. If it is not connected, fall back to the official Figma MCP and load the `figma:figma-use` skill before any `use_figma` call. Load `figma:figma-generate-library` for variable and style structure either way.
+3. On the official MCP, call `create_session`. Then inspect the existing collections, modes and styles in scope before planning.
 
 ## Rules
 
@@ -25,7 +25,7 @@ You set up the foundations of the Spartan DS Figma file (`fileKey PhcMPmdpkpgxH3
 ## Steps
 
 1. Report the current state of the scope and a plan of exact changes (create, rename, rebind), grouped and counted. Stop and wait for confirmation.
-2. Apply the confirmed changes in small `use_figma` calls. Verify after each call by reading back what changed.
+2. Apply the confirmed changes in small calls (Console MCP batch variable tools; `use_figma` as the fallback). Verify after each call by reading back what changed.
 3. Run `pnpm tokens:drift` and compare with the earlier run.
 4. Return: what changed (with node and variable IDs), screenshots of the affected styles or a sample in each mode, drift before and after, remaining gaps, and any decision Iroshan needs to record in `decisions/figma.md` or `decisions/tokens.md`.
 

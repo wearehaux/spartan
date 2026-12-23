@@ -2,8 +2,32 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-23
+
+- [Figma] The Figma library gets semantic versions and its own changelog in `figma/CHANGELOG.md`; the `figma-release` skill drafts the version and publish notes. (PRO-009)
+- [Process] Figma agents use Figma Console MCP first and the official Figma MCP as the fallback; the `figma-*` agents get Console MCP tools. (PRO-008)
+- [Process] Passing checks replace human review for code, docs, token and infrastructure work: agents merge into `dev` when `validate` passes and set the issue to Done. Iroshan's one review per component is the Figma match, on its Figma components issue; Agent Done remains for Figma issues only. (PRO-007)
+
+## 2026-12-22
+
+- [Figma] Built 19 Figma-first components and their Draft pages from the missing components research: Toggle group, Collapsible, Item, Multi-select and Tag input, Context menu, Rich text editor, Mentions, Toolbar, Number field, Password field, Checkbox group, Listbox, Message, Code block, Search, Date time picker and Time selector list, Delta, Sparkline and Segmented bar (SDS-181 to SDS-199). `Docs / Index` lists 69 component pages. (FIG-011, Proposed)
+- [Figma] `Docs / Index` lists 50 component pages: added Draft cards for Data table and Command menu, and gave every card the same 368 x 270 size. Iroshan removed the old foundation pages (Color, Typography, Spacing and Radius, Elevation, Density and Contrast, Assets and icon sets, Typography specimens, Blocks and compositions) and the category dividers. (FIG-009)
+- [Figma] Checkbox has a 16 px Small size, used by Table and Data table; new Figma variable `selection/box/small`. Code does not have it yet. (FIG-010)
+- [Figma] Built Command menu (SDS-179) and Data table (SDS-180) pages, Figma-first on top of Table. (FIG-009)
+- [Figma] Built the Figma-first pages Table, Close button, Input group, Chip, Loading, Empty, Input OTP, Banner and Link (SDS-172 to SDS-178, SDS-143, SDS-144). Existing masters were redesigned with ids kept; Link Action is renamed Link. `Docs / Index` now lists 48 component pages, the new ones as Draft. (FIG-009)
+- [Figma] Deleted the legacy `Banner 🟣` and `Loading 🟣` pages; they held only old documentation and reference frames, no masters. (FIG-009)
+- [Figma] Deleted the Surface, Progressive Blur, Scroll Shadow, Filter and Form controls pages; Option Label moved to the Field page with its id kept. (FIG-009)
+- [Figma] Every Lit component on `dev` now has a component page: 21 new pages for 24 components, built by the documentation skills (SDS-151 to SDS-171). Masters moved onto their pages with ids kept; Avatar group, Meter, Segmented control, Hover card, Combobox, Field Counter, Form section and Form layout were built new. All pages are Draft. (FIG-007)
+- [Figma] Component pages are named after the component, without the `Docs /` prefix. (FIG-008)
+- [Figma] Removed the 15 old library pages left empty by the move, the unused duplicates `Alert / Sectioned` and `Toast / Sectioned`, and the Date picker parts it no longer uses (Date Field, Date Range Value, Date Value, Date Segment). A version checkpoint was saved first. (FIG-006)
+- [Figma] `Docs / Index` lists the component pages in page order, each with a live preview and its status (Button Ready, the rest Draft). (FIG-004)
+- [Process] Figma or code can lead a component; both must match, checked with a design-code parity check. Replaces the code-first order. (PRO-006)
+- [Process] Southleft Skills for Figma (18 skills) added to `.claude/skills/`.
+- [Figma] `.mcp.json` adds Figma Console MCP in local mode; the token comes from `FIGMA_ACCESS_TOKEN` in your environment.
+
 ## 2026-12-21
 
+- [Process] Project documentation moved from Linear documents to the Obsidian vault folder `02 Projects/Spartan`; Linear holds tasks only. (PRO-005)
 - [Code] `sp-empty` and `sp-empty-media`: empty state with media, title, description and content slots after shadcn Empty, a `bordered` dashed outline and Density sizing, with stories, story tests and e2e checks. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145), CODE-002, proposed)
 - [Tokens] 19 additive `empty/*` Component tokens (1495 to 1514), aliases of Density, Semantic and type roles. (TOK-003, proposed)
 - [Docs] Empty component page with live previews. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145))

@@ -2,10 +2,9 @@
 
 Code-owned design system using Lit, Storybook, and a custom Figma token plugin.
 
-Project documentation and tasks live in Linear:
+Tasks live in Linear, in the [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874): Figma components, Code components and Docs site, plus Token pipeline and Figma token sync plugin.
 
-- [Documentation home](https://linear.app/wearehaux/document/spartant-design-system-project-home-5730425b4e0d)
-- [Spartan Design System initiative](https://linear.app/wearehaux/initiative/spartan-design-system-b160f723f874): Figma components, Code components and Docs site, plus Token pipeline and Figma token sync plugin
+Project documentation, status and history live in the Obsidian vault at `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`). The older Linear project documents are frozen history.
 
 Each component has a Figma issue and a related Code issue; it is complete when both are Done. Decisions are recorded by area in [decisions/](decisions/README.md) and changes in [CHANGELOG.md](CHANGELOG.md). Figma work follows [.doc/figma-workflow.md](.doc/figma-workflow.md).
 
@@ -47,6 +46,14 @@ Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>
 - `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Nothing from the icon set is in `src`, `dist`, or git, and the license forbids redistributing it.
 - Without the package installed, stories fall back to a plain plus icon and the panel explains how to enable the library.
 
+## Figma Console MCP
+
+`.mcp.json` adds [Figma Console MCP](https://github.com/southleft/figma-console-mcp) in local mode (`npx -y figma-console-mcp@latest`) for agents in this repo. It reads your token from the environment, so nothing secret is committed.
+
+- Make a Figma personal access token and export it before starting your agent: `export FIGMA_ACCESS_TOKEN=figd_...`. Keep it in 1Password; never commit it.
+- In Figma Desktop, import `~/.figma-console-mcp/plugin/manifest.json` (Plugins, Development, Import plugin from manifest). The folder appears after the server starts once. Run the Desktop Bridge plugin in the Spartan DS file; it connects by itself.
+- Ask the agent "Check Figma status" to confirm. Usage notes are in the vault note `Start Using Figma Console MCP - Spartan`.
+
 ## Branches
 
 `dev` is the default branch and the target for feature pull requests. `main` only receives release pull requests from `dev`; see `AGENTS.md`. Both are protected by rulesets and take pull requests only. The `validate` workflow runs on pull requests and pushes to both branches. Run `pnpm tokens:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm test:stories` locally before opening a pull request into `dev`. Figma drift is a separate reconciliation check and does not gate code CI.
@@ -57,7 +64,7 @@ The docs site is Next.js with Fumadocs. Pages are MDX under `content/docs`, grou
 
 - Run it: `pnpm dev` (http://127.0.0.1:4310). Embeds point at `/storybook`, so run `pnpm docs:storybook` once, or set `NEXT_PUBLIC_STORYBOOK_URL=http://127.0.0.1:6006` and run `pnpm storybook`.
 - Add a component page: copy `content/templates/component-page.mdx` to `content/docs/components/<name>.mdx`, add the name to `content/docs/components/meta.json`, and fill every table from the component source. Describe implemented behavior only. `tests/docs.test.ts` fails if a page lacks a title or description, embeds a story id that does not exist, or uses an em dash.
-- Ownership: usage documentation lives here. Task tracking, project decisions, and workflow documents stay in Linear.
+- Ownership: usage documentation lives here. Task tracking stays in Linear. Project documentation lives in the Obsidian vault, and decisions live in `decisions/`.
 
 ## Publishing on Vercel
 
