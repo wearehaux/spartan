@@ -3,7 +3,7 @@ title: Checkbox
 description: Native selection, mixed state and form validation with System colors, Style radii and accessible labels.
 ---
 
-`sp-checkbox` uses a native checkbox for pointer and Space activation. Spartan owns its Lit API, form association, slots and appearance. System colors own selection and keyboard focus independently of Brand. There is no React, Radix or Base UI runtime dependency.
+`sp-checkbox` uses a native checkbox for pointer and Space activation. Spartan owns its Lit API, form association, slots and appearance. Selection colors follow the Brand hue; keyboard focus uses the System blue independently of Brand. There is no React, Radix or Base UI runtime dependency.
 
 <ComponentPreview component="checkbox" story="components-checkbox--playground" />
 
@@ -100,9 +100,9 @@ External `label for` uses the form-associated host ID. `labelled-by`/`described-
 | Style | Selection radius: Atlas 4px, Selene 8px, Helios 12px, Ares 0. Unselected background uses the Field Style surface. |
 | Density | Label text 15px/22px Relaxed, 14px/20px Compact; gap 8px/6px. |
 | Fixed anatomy | Selection indicator 20px, glyph 16px, interaction target 44px in both densities. |
-| Scheme/contrast | Semantic surfaces/borders and System selection/focus resolve independently; high contrast retains visible boundaries. |
-| Brand hue | Does not recolor checked/mixed or focus. |
-| Selected hover/pressed | System hover/active colors. Unselected interaction retains semantic neutral boundaries. |
+| Scheme/contrast | Semantic surfaces/borders, Brand selection and System focus resolve independently; high contrast retains visible boundaries. |
+| Brand hue | Recolors checked/mixed. Does not recolor focus. |
+| Selected hover/pressed | Primary hover/active colors. Unselected interaction retains semantic neutral boundaries. |
 | Invalid | Danger boundary remains during hover/press/focus; focus stays a separate System ring. |
 | Disabled | Disabled surface/foreground take precedence, while checked/mixed glyph remains visible. |
 

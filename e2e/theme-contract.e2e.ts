@@ -45,7 +45,7 @@ test('field recipes honor size, appearance, Style and high contrast in all 128 t
   assert.equal(checked,768);await page.close();
 });
 
-test('brand changes leave keyboard focus, selected controls and invalid+focus feedback System-owned', async () => {
+test('brand changes recolor selected controls and leave keyboard focus and invalid+focus feedback alone', async () => {
   const page=await open();await setAttrs(page,{style:'Ares','primary':'Purple','color-scheme':'Dark',contrast:'High'});
   const field=page.locator('input.contract-field');
   await field.evaluate(el=>{el.setAttribute('aria-invalid','true');el.setAttribute('data-appearance','filled');});
@@ -57,7 +57,8 @@ test('brand changes leave keyboard focus, selected controls and invalid+focus fe
     return {outline:cs.outlineColor,outlineWidth:cs.outlineWidth,border:cs.borderColor,side:cs.borderInlineStartWidth,accent:getComputedStyle(checkbox).accentColor,action:getComputedStyle(action).backgroundColor,focus:field.matches(':focus-visible')};
   });
   const first=await read();await setAttrs(page,{primary:'Orange'});const second=await read();
-  assert.equal(first.outline,second.outline);assert.equal(first.accent,second.accent);assert.notEqual(first.action,second.action);
+  assert.equal(first.outline,second.outline);assert.notEqual(first.accent,second.accent);assert.notEqual(first.action,second.action);
+  assert.ok(close(parseColor(second.accent),expectedColor(source,'semantic-color.color.primary.default',{'semantic-color':'Dark High Contrast',primary:'Orange'})));
   assert.ok(second.focus);assert.ok(parseFloat(second.outlineWidth)>=2);assert.ok(parseFloat(second.side)>=2);
   assert.ok(close(parseColor(second.outline),expectedColor(source,'semantic-color.color.system.focus',{'semantic-color':'Dark High Contrast'})));
   assert.ok(close(parseColor(second.border),expectedColor(source,'semantic-color.color.danger.default',{'semantic-color':'Dark High Contrast'})));

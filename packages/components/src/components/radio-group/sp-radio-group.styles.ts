@@ -3,7 +3,7 @@ import { motionDuration, motionEasing } from '../shared/motion.js';
 
 // One shadow root draws the group and every radio. The circle (`.box`) and dot are drawn beside an
 // invisible `ui-radio` that fills the 44px target and owns pointer, keyboard and ARIA, as in Checkbox.
-// System roles own selection and focus, so they stay brand-independent. The radio stays circular in every
+// Selection roles follow Primary; the System focus role stays brand-independent. The radio stays circular in every
 // Style; boxed rows take the bounded multiline Field geometry.
 // Motion: only a pointer selection animates. The dot of the clicked row scales in from half size with a
 // fade over the fast duration on the emphasized curve, and the circle fill and border ease over the

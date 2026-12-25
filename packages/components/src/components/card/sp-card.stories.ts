@@ -360,7 +360,7 @@ export const Selected: Story = {
     await expect(ring.borderTopStyle).toBe('solid');
     await expect(parseFloat(ring.borderTopWidth)).toBeGreaterThan(0);
     await expect(getComputedStyle(part(plain, '.base'), '::after').content).toBe('none');
-    // The ring is System selection blue, not the Brand hue and not the plain border color.
+    // The ring is the selection color (it follows Primary) and not the plain border color.
     await expect(ring.borderTopColor).not.toBe(getComputedStyle(part(plain, '.base')).borderTopColor);
     await expect(Math.round(chosen.getBoundingClientRect().height)).toBe(Math.round(plain.getBoundingClientRect().height));
     await expect(Math.round(chosen.getBoundingClientRect().width)).toBe(Math.round(plain.getBoundingClientRect().width));
@@ -550,7 +550,7 @@ export const Styles: Story = {
             <p style="margin:0">Border, radius and elevation follow the Style.</p>
             <sp-button slot="footer" size="sm">Open</sp-button>
           </sp-card>
-          <sp-card variant=${variant} selected><span slot="title">${name} selected</span><p style="margin:0">Selection stays System blue.</p></sp-card>
+          <sp-card variant=${variant} selected><span slot="title">${name} selected</span><p style="margin:0">Selection follows the hue.</p></sp-card>
         </section>`,
       )}
     </div>
@@ -615,15 +615,14 @@ export const Hues: Story = {
   render: () => html`
     <div style=${grid}>
       ${['Blue', 'Orange', 'Purple', 'Sky'].map(
-        hue => html`<div data-sp-mode-primary=${hue}><sp-card selected><span slot="title">${hue}</span><sp-badge slot="action" tone="primary" size="sm">Primary</sp-badge><p style="margin:0">Selected ring stays System blue.</p></sp-card></div>`,
+        hue => html`<div data-sp-mode-primary=${hue}><sp-card selected><span slot="title">${hue}</span><sp-badge slot="action" tone="primary" size="sm">Primary</sp-badge><p style="margin:0">Selected ring follows the hue.</p></sp-card></div>`,
       )}
     </div>
   `,
   play: async ({ canvasElement }) => {
     const ring = (hue: string) => getComputedStyle(part(canvasElement.querySelector<SpCard>(`[data-sp-mode-primary=${hue}] sp-card`)!, '.base'), '::after').borderTopColor;
     await waitFor(() => expect(ring('Blue')).not.toBe(''));
-    await expect(ring('Purple')).toBe(ring('Blue'));
-    await expect(ring('Orange')).toBe(ring('Sky'));
+    await expect(new Set(['Blue', 'Orange', 'Purple', 'Sky'].map(ring)).size).toBe(4);
   },
 };
 
@@ -770,7 +769,7 @@ export const ThemeContract: Story = {
       <sp-card interactive selected>
         ${media}
         <a slot="title" href="#theme" @click=${noNav}>Interactive and selected</a>
-        <span slot="description">Selection and focus stay System blue.</span>
+        <span slot="description">Selection follows the hue; focus stays System blue.</span>
         ${moreButton}
         <p style="margin:0">Body copy.</p>
         <sp-button slot="footer" size="sm">Open</sp-button>

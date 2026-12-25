@@ -9,6 +9,8 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-23
 
+- [Figma] `color/control/*` now aliases `color/primary/*`, so selected controls follow the hue; calendar range day text uses `color/primary/text`. (TOK-005)
+- [Tokens] Selected controls and selection text follow the Primary hue instead of System blue; the focus ring stays System. (TOK-005)
 - [Figma] Button group has a Soft variant with short dividers and a Split layout with an arrow that has its own states. Adds 15 soft tokens in Figma only. (FIG-016)
 - [Figma] Toggle On states and the selected Select option use the light primary tint `color/surface/selected`. Code does not match yet. (FIG-015)
 - [Figma] Toggle Ghost On has no border and Outline On has a primary border. (FIG-015)

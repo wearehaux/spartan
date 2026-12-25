@@ -4,7 +4,7 @@ import { motionDuration, motionEasing, pressScale } from '../../components/share
 
 // Comments. The thread is a Surface (Style owns radius, fill, border and shadow). Text uses Semantic foreground
 // roles and the type roles; a mention is the Information status role. A reaction the person has added is a
-// pressed toggle, so it uses the System selection roles, never Brand. The mention list reuses the Select
+// pressed toggle, so it uses the System selection roles, which follow Primary. The mention list reuses the Select
 // popup and item roles with the popover Elevation. Targets reach the minimum target size through ::before.
 //
 // Motion. With `animate`, comments stagger in on first render (fade and short rise, 35 ms apart, base duration on

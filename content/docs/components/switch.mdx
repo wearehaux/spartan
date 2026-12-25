@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: Binary settings with native forms, keyboard access and independent System selection.
+description: Binary settings with native forms, keyboard access and Brand-colored selection.
 ---
 
 `sp-switch` turns a setting on or off. Its native checkbox input exposes `role="switch"` and owns Space/pointer activation; the form-associated host owns submission and validity. Checkbox and Switch share native selection, default/current state and label mechanics, while their public state APIs and visual styles remain separate.
@@ -87,7 +87,7 @@ The approved existing track dimensions stay fixed across Density: Small 32×16, 
 
 Default track/thumb corners consume Selection's Style radius (Atlas 4, Selene 8, Helios 12, Ares 0), capped to each visual height. Rounded uses pill; Square reuses existing 4/2 tokens. Boxed corners use bounded Field 8/12/16/0. Default shape is a Style choice; Shape is a deliberate local override and does not change semantic states.
 
-System owns checked/default/hover/pressed and focus, independent of Brand. Neutral track and semantic thumb colors preserve contrast; unchecked thumbs carry a semantic boundary, while checked thumbs use the System control foreground, including High Contrast. Invalid boundaries stay Danger while a separate System ring remains visible; disabled surface/thumb colors take precedence. Forced colors use Canvas/CanvasText, Highlight/HighlightText and GrayText. State changes have no animation, including under reduced motion. Thumb shadow from the old Figma control is intentionally not carried into this token recipe; no shadow alias is invented.
+Checked default/hover/pressed follow the Brand hue through the selection roles; focus stays System blue. Neutral track and semantic thumb colors preserve contrast; unchecked thumbs carry a semantic boundary, while checked thumbs use the System control foreground, including High Contrast. Invalid boundaries stay Danger while a separate System ring remains visible; disabled surface/thumb colors take precedence. Forced colors use Canvas/CanvasText, Highlight/HighlightText and GrayText. State changes have no animation, including under reduced motion. Thumb shadow from the old Figma control is intentionally not carried into this token recipe; no shadow alias is invented.
 
 Fourteen additive Component aliases bring 738 to 752 definitions, reusing existing target/type/gap, Selection, Button focus, Field geometry and primitive roles. No prior definition, identity or mode changes. Approved size anatomy uses the existing `switch/control/*` metrics rather than the older infrastructure Selection Switch 40×24 fixture.
 

@@ -11,7 +11,7 @@ Checkbox, Table and other component delivery stays on their existing issues.
 | Concern | Decision | Code API and Figma mapping |
 | --- | --- | --- |
 | Brand | Retain the four Primary hue modes and their identities. Primary aliases dedicated `color/brand/<hue>/<step>` primitives, seeded with the existing palette values. | `hue` / `data-sp-mode-primary`; Figma 02 Primary stays Blue, Purple, Orange, Sky. Products can hide the picker. A single-product ramp is not adopted. |
-| System | Focus and selected controls use the shared blue/neutral palette, independent of Brand. System is a semantic role group, not a sixth selector. | `color/system/focus`, `text`, `control/default`, `hover`, `active`, `foreground`, `track` in 03 Semantic Color. |
+| System | Selected controls and selection text follow Primary ([TOK-005](../decisions/tokens.md)). Focus keeps the shared blue, independent of Brand. System is a semantic role group, not a sixth selector. | `color/system/focus`, `text`, `control/default`, `hover`, `active`, `foreground`, `track` in 03 Semantic Color. |
 | Semantic scheme and contrast | Preserve two independent code settings and four combined Figma modes. Status colors keep their meaning in every Style. | `colorScheme`, `highContrast`; Light, Dark, Light High Contrast, Dark High Contrast in Figma. |
 | Density | Keep existing control size tiers, typography, icons and approved Card padding. Add named roles for repeated content; never scale the primitive spacing ramp. | `density` / `data-sp-mode-density`; Relaxed and Compact in 06 Density. |
 | Style | Own family geometry, neutral surface treatment, borders and elevation. Preserve Button's solid semantic fills and zero shadows. | `style` / `data-sp-mode-style`; Atlas, Selene, Helios, Ares in 07 Style. |
@@ -56,14 +56,17 @@ length roles. New component anatomy uses named Component -> Density paths direct
 
 ## System tone recipes
 
+Selection roles alias Semantic Color Primary, so they follow all four hues. The role
+names stay under `color/system/`. Only focus is a fixed blue.
+
 | Role | Light | Dark | Light high contrast | Dark high contrast |
 | --- | --- | --- | --- | --- |
 | Focus | Blue 600 | Blue 400 | Blue 700 | Blue 300 |
-| Selected default | Blue 500 | Blue 500 | Blue 700 | Blue 300 |
-| Selected hover | Blue 600 | Blue 600 | Blue 800 | Blue 200 |
-| Selected active | Blue 700 | Blue 700 | Blue 900 | Blue 100 |
-| System text / field hover in Helios and Ares | Blue 700 | Blue 300 | Blue 800 | Blue 200 |
-| Selected foreground | Neutral 0 | Neutral 0 | Neutral 0 | Neutral 1000 |
+| Selected default | Primary default | Primary default | Primary default | Primary default |
+| Selected hover | Primary hover | Primary hover | Primary hover | Primary hover |
+| Selected active | Primary active | Primary active | Primary active | Primary active |
+| System text / field hover in Helios and Ares | Primary text | Primary text | Primary text | Primary text |
+| Selected foreground | Primary foreground | Primary foreground | Primary foreground | Primary foreground |
 | Unselected track | Neutral 100 | Neutral 800 | Neutral 300 | Neutral 700 |
 
 Focus and selected colors can share a palette without sharing a tone. Danger borders
@@ -129,7 +132,7 @@ HAUX-93 adds 15 unbound Radio Group aliases, bringing the current source to 738.
 Circle size 20, target 44 and dot 8 remain fixed in both densities. Labels 15/22 and
 14/20, item gap 8/6, group gap 16/12 and boxed padding 12/10 reuse existing roles.
 Radio radius remains pill; boxed radius uses bounded multiline Field geometry.
-System selection/focus is independent of Brand. Every previous definition/value/ID
+System focus is independent of Brand; selection was too until TOK-005. Every previous definition/value/ID
 and collection/mode is preserved. Figma has 24px controls; code retains the 20px
 Selection contract. No library writes; HAUX-93 records the stable handoff.
 
@@ -183,7 +186,8 @@ adding 138 unbound definitions. No existing key, collection, mode or binding ide
 is removed or renamed. Twenty-six existing definitions change their alias structure.
 Across all 128 setting combinations, only three existing tokens change resolved
 values: `color/focus-ring/default`, `style/field/border/focus` and
-`style/field/border/hover`. They now use System independently of non-Blue Brand hues.
+`style/field/border/hover`. They moved to System independently of non-Blue Brand hues;
+TOK-005 later returned the hover border, through System text, to Primary.
 The Blue baseline and all other existing resolved values are preserved.
 
 The JSON migration record is a review snapshot, not another authoring source or a
@@ -328,7 +332,7 @@ Ninety-eight additive Component definitions bring 1397 to 1495, with no change t
 | Component | Count | Groups |
 | --- | --- | --- |
 | Combobox | 14 | chip height, padding, gap, radius, type, background, border and enter scale; 44 px target size, item minimum height, popup padding, border width and icon size |
-| Calendar and Date Picker | 16 | day size and radius, selected day background, foreground and hover (System selection, never Brand), range band, day hover, today indicator, focus color, the month turn distance, popup padding and the preset row height and selected colors |
+| Calendar and Date Picker | 16 | day size and radius, selected day background, foreground and hover (Primary through System selection, TOK-005), range band, day hover, today indicator, focus color, the month turn distance, popup padding and the preset row height and selected colors |
 | File Upload | 37 | drop zone radius, padding, gap, border and fills for rest, hover, drag and reject, the zone icon box, the file list gap, row radius, padding, gap, surface and borders, row icon, error and success text, the 44 px target, the row action box, icon and hover and pressed fills, and focus |
 | Field and Form Layout | 31 | field label, message and column gaps, label and message type, message, error, counter warning and disabled colors; form layout section, column, field and header gaps, heading and description type and color, divider, danger zone border and heading, radius, padding and the footer save bar surface, border and gap |
 

@@ -68,10 +68,10 @@ test('mode dependencies are detected per token, including aliases that cross col
   assert.deepEqual(deps.get('semantic-color.color.surface.default'), ['semantic-color']);
   assert.deepEqual(deps.get('semantic-foundation.border-width.default'), ['semantic-color']);
   // Style, Semantic Color, and Primary can all matter to one token.
-  assert.deepEqual(deps.get('style.style.field.border.hover'), ['semantic-color', 'style']);
+  assert.deepEqual(deps.get('style.style.field.border.hover'), ['primary', 'semantic-color', 'style']);
   assert.deepEqual(deps.get('style.style.button.radius'), ['style']);
   assert.deepEqual(deps.get('style.style.button.secondary.border.default'), ['semantic-color', 'style']);
-  assert.equal(Math.max(...[...deps.values()].map(d => d.length)), 2);
+  assert.equal(Math.max(...[...deps.values()].map(d => d.length)), 3);
 });
 
 // ---- A small cascade simulator, independent of the generator ----
@@ -357,8 +357,8 @@ test('the style selector is its own attribute, Atlas is the default, and generat
   assert.match(css, /--sp-style-button-radius: var\(--_sp-not-style-atlas, var\(--sp-radius-control\)\) var\(--_sp-not-style-selene, var\(--sp-prim-radius-lg\)\) var\(--_sp-not-style-helios, var\(--sp-radius-pill\)\)/);
   // The names Figma already gives the 07 Style variables are the names the code generates.
   const named = s.tokens.filter(t => t.figma?.codeSyntax?.startsWith('var(--sp-'));
-  assert.equal(named.length, 86, '81 style variables and 5 color/style helpers');
-  assert.ok(named.every(t => t.collection === 'style' || t.key.startsWith('semantic-color.color.style.')));
+  assert.equal(named.length, 87, '81 style variables, 5 color/style helpers and the calendar range surface');
+  assert.ok(named.every(t => t.collection === 'style' || t.key.startsWith('semantic-color.color.style.') || t.key === 'semantic-color.color.surface.range'));
   for (const t of named) assert.equal(`var(${cssVar(s, t.key)})`, t.figma?.codeSyntax, t.key);
 });
 
