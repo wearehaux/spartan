@@ -1,19 +1,20 @@
 ---
 title: Stat Cards
 description: A row of headline metrics with deltas and sparklines that roll to a new period.
+figma: https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS
 ---
 
-<ComponentPreview component="stat-cards" story="templates-stat-cards--default" />
+## Preview
+
+<ComponentPreview component="stat-cards" story="templates-stat-cards--default" facts={['Pointer: values roll 400 ms', 'Keyboard: instant', 'Reduced motion: fade']} />
 
 ## Usage
 
-```ts
-import '@spartan/components/tokens.css';
-import '@spartan/components/templates/stat-cards';
-```
+Show two to four metrics. Keep each metric's `id` the same in every period so a switch rolls that card instead of replacing it. Set `better: "down"` for churn, cost or latency.
 
-```html
-<sp-stat-cards heading="Overview" period="7d" periods='[
+<CodeTabs
+  tabs={[
+    { label: 'HTML', lang: 'html', code: `<sp-stat-cards heading="Overview" period="7d" periods='[
   { "value": "7d", "label": "7d", "comparison": "vs previous 7 days", "metrics": [
     { "id": "revenue", "label": "Revenue", "value": 48210, "previous": 44380,
       "trend": [6100, 6420, 6300, 6880, 7020, 7150, 7400],
@@ -22,53 +23,66 @@ import '@spartan/components/templates/stat-cards';
       "format": { "style": "percent", "minimumFractionDigits": 1, "maximumFractionDigits": 1 } }
   ] },
   { "value": "30d", "label": "30d", "comparison": "vs previous 30 days", "metrics": [] }
-]'></sp-stat-cards>
-```
+]'></sp-stat-cards>` },
+    { label: 'TypeScript', lang: 'ts', code: `// Register the element and load the tokens once
+import '@spartan/components/tokens.css';
+import '@spartan/components/templates/stat-cards';
 
-Show two to four metrics; a fifth and later are not drawn. Keep each metric's `id` the same in every period so a switch rolls that card instead of replacing it. Values format with `Intl.NumberFormat`, so a currency, a percent or a unit comes from `format`, and `locale` picks the digits. The delta is computed from `previous`: up, down or flat (under 0.05%), green when it moves the good way, red when it does not. Set `better: "down"` for churn, cost or latency. The badge shows the signed percent and also says it in words to screen readers, with the period's `comparison`.
-
-Set data with the `periods` property or the JSON `periods` attribute. The element never fetches; listen for `sp-stat-cards-period-change` if a new period has to load, then replace `periods`.
-
-## Variants
-
-| Variant | `variant` | Shows |
-| --- | --- | --- |
-| Default | `default` | Value, delta, comparison and a sparkline |
-| Compact | `compact` | Value and delta, no sparkline, a smaller value |
-| With target | `target` | Value, delta and a Progress bar toward the metric's `target` |
+// The element never fetches. Load a new period when the user picks it, then replace the data.
+const cards = document.querySelector('sp-stat-cards');
+cards?.addEventListener('sp-stat-cards-period-change', event => {
+  console.log(event.detail.period);
+});` },
+  ]}
+/>
 
 ## API
 
-| Property | Attribute | Default | Purpose |
-| --- | --- | --- | --- |
-| `periods` | `periods` (JSON) | `[]` | Every period: `value`, `label`, `comparison`, `metrics` |
-| `period` | `period` | first period | The shown period, reflected. Setting it from script rolls without an event |
-| `variant` | `variant` | `default` | `default`, `compact` or `target` |
-| `animated` | `animate` | `false` | Plays the entrance once on first render |
-| `heading` | `heading` | `''` | Visible heading, also the section name |
-| `periodLabel` | `period-label` | `Period` | Accessible name of the period switch |
-| `locale` | `locale` | document | Locale for every number |
+<ApiTable
+  properties={[
+    { name: 'periods', note: 'JSON attribute', default: '[]', purpose: 'Every period: value, label, comparison and metrics.' },
+    { name: 'period', note: 'reflected', default: 'first period', purpose: 'The shown period. Setting it from script rolls without an event.' },
+    { name: 'variant', default: "'default'", purpose: 'default, compact or target. Compact drops the sparkline; target adds a Progress bar toward the metric target.' },
+    { name: 'animated', note: 'animate', default: 'false', purpose: 'Plays the entrance once on first render.' },
+    { name: 'heading', default: "''", purpose: 'Visible heading, also the section name.' },
+    { name: 'periodLabel', note: 'period-label', default: "'Period'", purpose: 'Accessible name of the period switch.' },
+    { name: 'locale', default: 'document', purpose: 'Locale for every number.' },
+  ]}
+  events={[
+    { name: 'sp-stat-cards-period-change', detail: '{ period, previous }', purpose: 'The user picked another period. Bubbles and composes.' },
+  ]}
+  slots={[
+    { name: 'heading', purpose: 'Rich heading instead of the heading property.' },
+    { name: 'actions', purpose: 'Controls after the period switch, such as an export button.' },
+  ]}
+  parts={['base', 'header', 'heading', 'period', 'grid', 'card', 'label', 'value', 'delta', 'comparison', 'sparkline', 'target']}
+>
 
-A metric is `{ id, label, value, previous?, trend?, target?, format?, better? }`. `play()` replays the entrance.
+A metric is `{ id, label, value, previous?, trend?, target?, format?, better? }`. `play()` replays the entrance. Set data with the `periods` property or the JSON `periods` attribute.
 
-| Event | Detail | When |
-| --- | --- | --- |
-| `sp-stat-cards-period-change` | `{ period, previous }` | The user picked another period. Bubbles and composes |
+Values format with `Intl.NumberFormat`, so a currency, a percent or a unit comes from `format`. The delta is computed from `previous`: up, down or flat (under 0.05%), green when it moves the good way and red when it does not. Show at most four metrics; a fifth and later are not drawn.
 
-| Slot | Purpose |
-| --- | --- |
-| `heading` | Rich heading instead of `heading` |
-| `actions` | Controls after the period switch, such as an export button |
+</ApiTable>
 
-Parts: `base`, `header`, `heading`, `period`, `grid`, `card`, `label`, `value`, `delta`, `comparison`, `sparkline`, `target`.
+<Panels>
+  <Panel icon="accessibility" tag="WCAG 2.2 AA">
 
 ## Accessibility
 
-The period switch is a Segmented Control: one Tab stop, arrow keys move and check. Each card is a list item. The visible value is hidden from assistive technology while it rolls; a visually hidden copy always holds the final value, so a screen reader never reads a number mid-roll. The delta badge carries words ("Up 8.6% vs previous 7 days"), so direction never rests on color or the arrow alone. Sparklines are decorative; the delta and value carry the meaning.
+<KeysRule keys={[['Tab'], ['←', '→']]}>**One Tab stop** for the period switch. Arrow keys move and check.</KeysRule>
+<SpeechRule speech={'"Revenue, $48,210"'}>**No mid-roll numbers.** A hidden copy always holds the final value.</SpeechRule>
+<DeltaRule value="8.6%" spoken={'"Up 8.6% vs previous 7 days"'}>**Deltas in words,** never color alone.</DeltaRule>
+
+  </Panel>
+  <Panel icon="motion" tag="Motion tokens">
 
 ## Motion
 
-- **Period switch, pointer:** values roll and sparklines morph over the slow duration (400 ms) on the standard curve. A second switch mid-roll continues from the current numbers. Every sparkline is resampled to 32 points so any two periods morph cleanly.
-- **Period switch, keyboard:** instant.
-- **Entrance (`animate` or `play()`):** cards rise 4 px and fade in 40 ms apart (base duration, emphasized curve); each sparkline draws in with `stroke-dashoffset` (slow, standard); values roll up from zero.
-- **Reduced motion:** no roll, no travel and no drawing. The entrance is a 200 ms fade and a switch dims the values for 150 ms.
+<MotionTrack label="Period switch, pointer" value="400 ms · standard" from={0} to={400} />
+<MotionTrack label="Period switch, keyboard" value="instant" kind="instant" />
+<MotionTrack label="Entrance, card by card" value="+60 ms · emphasized" kind="stagger" from={0} to={400} step={60} />
+<MotionTrack label="Reduced motion" value="200 ms fade" kind="fade" from={0} to={200} />
+<MotionAxis />
+
+  </Panel>
+</Panels>

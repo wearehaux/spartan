@@ -2,16 +2,28 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-25
+
+- [Process] Spartan will split into a design system repository, which publishes tokens and components to npm, and a docs repository that installs them. Nothing has moved yet. (PRO-010, [SDS-222](https://linear.app/wearehaux/issue/SDS-222))
+
 ## 2026-12-23
 
 - [Figma] `color/control/*` now aliases `color/primary/*`, so selected controls follow the hue; calendar range day text uses `color/primary/text`. (TOK-005)
 - [Tokens] Selected controls and selection text follow the Primary hue instead of System blue; the focus ring stays System. (TOK-005)
+- [Figma] Button group has a Soft variant with short dividers and a Split layout with an arrow that has its own states. Adds 15 soft tokens in Figma only. (FIG-016)
+- [Figma] Toggle On states and the selected Select option use the light primary tint `color/surface/selected`. Code does not match yet. (FIG-015)
+- [Figma] Toggle Ghost On has no border and Outline On has a primary border. (FIG-015)
+- [Figma] Button group items share one border instead of doubling it, and the Vertical orientation is removed. (FIG-014)
+- [Figma] All Central Icons in Spartan DS now use the library's flattened version (Layers `Flat`), and the icon rule requires it. Small icons draw slightly thinner. (FIG-012)
+- [Tokens] Figma code syntax now matches the generated `--sp-*` names on all 547 linked variables; 460 were wrong or empty. Values did not change. (TOK-004)
+- [Process] Removed the `spartan-linear` skill. It described the retired `Dev:` and `Figma:` labels; the Linear rules are in `AGENTS.md`.
 - [Figma] The Figma library gets semantic versions and its own changelog in `figma/CHANGELOG.md`; the `figma-release` skill drafts the version and publish notes. (PRO-009)
 - [Process] Figma agents use Figma Console MCP first and the official Figma MCP as the fallback; the `figma-*` agents get Console MCP tools. (PRO-008)
 - [Process] Passing checks replace human review for code, docs, token and infrastructure work: agents merge into `dev` when `validate` passes and set the issue to Done. Iroshan's one review per component is the Figma match, on its Figma components issue; Agent Done remains for Figma issues only. (PRO-007)
 
 ## 2026-12-22
 
+- [Figma] Built 19 Figma-first components and their Draft pages from the missing components research: Toggle group, Collapsible, Item, Multi-select and Tag input, Context menu, Rich text editor, Mentions, Toolbar, Number field, Password field, Checkbox group, Listbox, Message, Code block, Search, Date time picker and Time selector list, Delta, Sparkline and Segmented bar (SDS-181 to SDS-199). `Docs / Index` lists 69 component pages. (FIG-011, Proposed)
 - [Figma] `Docs / Index` lists 50 component pages: added Draft cards for Data table and Command menu, and gave every card the same 368 x 270 size. Iroshan removed the old foundation pages (Color, Typography, Spacing and Radius, Elevation, Density and Contrast, Assets and icon sets, Typography specimens, Blocks and compositions) and the category dividers. (FIG-009)
 - [Figma] Checkbox has a 16 px Small size, used by Table and Data table; new Figma variable `selection/box/small`. Code does not have it yet. (FIG-010)
 - [Figma] Built Command menu (SDS-179) and Data table (SDS-180) pages, Figma-first on top of Table. (FIG-009)
@@ -29,6 +41,9 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 ## 2026-12-21
 
 - [Process] Project documentation moved from Linear documents to the Obsidian vault folder `02 Projects/Spartan`; Linear holds tasks only. (PRO-005)
+- [Code] `sp-empty` and `sp-empty-media`: empty state with media, title, description and content slots after shadcn Empty, a `bordered` dashed outline and Density sizing, with stories, story tests and e2e checks. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145), CODE-002, proposed)
+- [Tokens] 19 additive `empty/*` Component tokens (1495 to 1514), aliases of Density, Semantic and type roles. (TOK-003, proposed)
+- [Docs] Empty component page with live previews. ([SDS-145](https://linear.app/wearehaux/issue/SDS-145))
 
 ## 2026-12-08
 

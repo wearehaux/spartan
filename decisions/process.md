@@ -2,6 +2,18 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-010: Split into a design system repo and a docs repo
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Links:** [SDS-222](https://linear.app/wearehaux/issue/SDS-222), [SDS-207](https://linear.app/wearehaux/issue/SDS-207), [SDS-220](https://linear.app/wearehaux/issue/SDS-220)
+
+**Decision.** Spartan becomes two independent GitHub repositories inside a plain local folder that is not a repository. `spartan-design-system` is this repository renamed, with its history and pull requests, and holds tokens, components, Storybook, the Figma plugin, tests and decisions. `spartan-docs` is new and holds the docs site. Tokens and components are two npm packages with separate versions and changelogs, public for now under Iroshan's personal npm account, released with Changesets. The docs install the published packages.
+
+**Why.** A component change can be built, reviewed and released on its own, and the docs upgrade when Iroshan chooses. Tokens and components stay in one repository because they change together.
+
+**Consequences.** Neither repository may import files from the other or from the parent folder. Changesets here is a new setup for the Lit packages, not a return of the deleted React-era files. Research, reports, evidence and portfolio shots move to the parent folder. This answers the public or private question in SDS-207 and brings the tokens and components part of SDS-220 forward; framework wrappers stay undecided there. A component change and its docs page become two pull requests, with a release between them. Package names, the license and the release merge method are still open and get their own entries.
+
 ## PRO-009: Semantic versions and a changelog for the Figma library
 
 - **Date:** 2026-12-23

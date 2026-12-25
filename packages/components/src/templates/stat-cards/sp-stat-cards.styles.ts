@@ -11,7 +11,7 @@ export const statCardsStyles = css`
     --_spark-height: var(--sp-density-space-8);
     --_series: var(--sp-color-primary-default);
     --_muted: var(--sp-color-foreground-muted);
-    --_stagger: calc(${motionDuration('instant')} * 0.4);
+    --_stagger: calc(${motionDuration('instant')} * 0.6);
     display: block;
     container-type: inline-size;
     min-inline-size: 0;
@@ -105,21 +105,26 @@ export const statCardsStyles = css`
     border: 0;
   }
 
-  /* Entrance, only with the animate attribute or play(): cards rise one after another (40 ms apart, done
-     within 400 ms), each sparkline draws from its start, and the values roll up in script. */
+  /* Entrance, only with the animate attribute or play(). Each card runs its own sequence, 60 ms after the one
+     before: it rises into place, then its sparkline draws and its value rolls up (in script, on the same
+     stagger) while it settles, so a card never sits finished with a zero in it. */
   :host([data-entering]) .item {
-    animation: sp-stat-rise ${motionDuration('base')} ${motionEasing('emphasized')} backwards;
+    animation: sp-stat-rise ${motionDuration('slow')} ${motionEasing('emphasized')} backwards;
     animation-delay: calc(var(--_i) * var(--_stagger));
   }
   :host([data-entering]) .spark-line {
     animation: sp-stat-draw ${motionDuration('slow')} ${motionEasing('standard')} backwards;
-    animation-delay: calc(var(--_i) * var(--_stagger));
+    animation-delay: calc(var(--_i) * var(--_stagger) + ${motionDuration('fast')});
   }
   :host([data-entering]) .spark-area {
     animation: sp-stat-fade ${motionDuration('slow')} ${motionEasing('standard')} backwards;
-    animation-delay: calc(var(--_i) * var(--_stagger));
+    animation-delay: calc(var(--_i) * var(--_stagger) + ${motionDuration('base')});
   }
-  @keyframes sp-stat-rise { from { opacity: 0; translate: 0 var(--sp-density-space-2); } }
+  /* Opacity arrives in the first half so the card is readable while it is still travelling. */
+  @keyframes sp-stat-rise {
+    from { opacity: 0; translate: 0 var(--sp-density-space-3); }
+    50% { opacity: 1; }
+  }
   @keyframes sp-stat-draw { from { stroke-dashoffset: 1; } }
   @keyframes sp-stat-fade { from { opacity: 0; } }
 

@@ -24,12 +24,17 @@ Use the following icon component variant properties:
 | Style | `Outlined` |
 | Radius | `2` |
 | Stroke | `1.5` |
+| Layers | `Flat` |
 
 These rules apply to standalone icons and icons nested inside components, including left and right button icons.
 
+- Always use the flattened icon: set Layers to `Flat`, never `Original`. The library default is `Original`, so change it on every icon you insert ([FIG-012](../decisions/figma.md)).
+- Insert icons from the published `Central Icons + Haux` library. Do not paste or copy icons from another file; copies without a Layers property are the old set.
+- A flat icon is one filled vector named `Icon`. Bind its color to a token on the fill, not the stroke. The library paint is plain black, so bind it when you insert an icon. Swapping one flat icon for another keeps the binding.
+- Point instance swap defaults and preferred values at the `Flat` variant.
 - Reuse an existing icon component instance with the required variant combination.
 - Set radius and stroke through the icon's variant properties. Wrapper corner radius and button borders do not set the icon's radius or stroke.
-- Check all three properties after inserting or swapping an icon. A swap can restore the replacement icon's defaults.
+- Check all four properties after inserting or swapping an icon. A swap can restore the replacement icon's defaults.
 - Keep icons connected to their components.
 - If the requested icon does not provide this combination, record it as a component gap. Make any exception explicit instead of silently substituting another variant.
 
@@ -94,6 +99,17 @@ These examples guide future component work; they do not indicate that every list
 - Button Group must contain instances of a dedicated `Button Group Item` component, not instances of the standalone `Button` component.
 - The item owns its labels, icon controls, sizes, states, and group-specific edge geometry. The group owns orientation and the native Items slot, so designers can add, remove, and reorder items without detaching.
 - Reuse Spartan tokens, text styles, and connected icon components inside the dedicated item. Preserve existing group component IDs and supported property values when migrating.
+
+## Component checks
+
+Run these on every component with variants, such as Button, Input, Select and Tag, before calling it finished.
+
+- **Tokens:** read the bindings back with a script and flag every hard-coded color, radius, spacing, stroke width and type value. Bind each one to an existing token. Report a gap instead of inventing a token.
+- **Reuse:** search the library and `packages/components/src/components` for an existing icon, spinner or theme part before creating one.
+- **Style:** Atlas, Selene, Helios and Ares are modes of 07 Style, inherited from the containing frame. Bind to `style/*` variables. Do not add a Style variant or property to a component. Check all four modes, and check that a frame with no Style mode set still renders the default Style correctly.
+- **States:** each state variant must match a real behavior in code. Disabled blocks interaction and has no focus ring. Loading hides the label, keeps the button width, shows the shared Loading component and blocks activation.
+- **Icon slots:** pair each show or hide boolean with an instance swap property, and check that a hidden icon leaves no gap.
+- **New variants and states:** add when to use it, its token mapping and its interaction behavior in the same step.
 
 ## Density and free sizes
 

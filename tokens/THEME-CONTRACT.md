@@ -338,6 +338,16 @@ Ninety-eight additive Component definitions bring 1397 to 1495, with no change t
 
 Compact Calendar day cells are 36 px, below the 44 px target, the same density trade as Compact rows.
 
+## Empty Component tokens
+
+Nineteen additive Component definitions bring 1495 to 1514, with no change to any existing token, value, alias, mode or identity (TOK-003, proposed).
+
+| Group | Count | Roles |
+| --- | --- | --- |
+| Layout | 8 | `padding` and `gap` (Density space 6), `header-gap` (space 2), `content-gap` (space 4), `content-max-inline-size` (384 px), `radius` (Surface radius), `border-width` and `border` for the `bordered` dashed outline |
+| Media | 5 | `media-size` (Density base control height, 40 and 32), `media-icon-size` (large control icon, 24 and 20), `media-radius` (large control radius), `media-background` (muted surface), `media-foreground` |
+| Type | 6 | `title-font-size`, `title-line-height`, `title-weight` (subheading role), `description-font-size`, `description-line-height` (body small role), `description-color` (muted foreground) |
+
 ## Templates
 
 Templates in `packages/components/src/templates` (stat cards, chart card, usage limit, plan picker, profile menu, invoice list, notifications, comments, activity feed, onboarding checklist, search input, banner, empty state) are a composition layer over the components. They add no tokens of their own: they read existing Component, Semantic and motion roles, so every Style, color scheme, contrast, hue and density applies to them unchanged. A template that needs a value no role provides asks for a new component role through a reviewed change rather than adding a template token.
