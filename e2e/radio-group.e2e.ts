@@ -1,7 +1,7 @@
 import { before, after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import type { TokenSourceV2 } from '../lib/figma-tokens';
+import type { TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 import type { Browser } from 'playwright-core';
 import type { Server } from 'node:http';
 import { close, expectedColor, launch, openCanvas, parseColor, setAttrs, setMarkup, startServer, themeAttrs } from './harness';

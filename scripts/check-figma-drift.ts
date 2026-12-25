@@ -1,7 +1,7 @@
 // An explicit read-only comparison; drift never imports into authored definitions.
 import { readFile } from 'node:fs/promises';
-import { importFigmaExport, validateTokensV2 } from '../lib/figma-tokens';
-import { diffTokenSources } from '../lib/token-drift';
+import { importFigmaExport, validateTokensV2 } from '@spartan/token-tools/figma-tokens';
+import { diffTokenSources } from '@spartan/token-tools/token-drift';
 
 if (process.argv.length > 3) throw new Error('Usage: pnpm tokens:drift [export.json]');
 const path = process.argv[2] ?? 'tokens/figma/spartan-ds.export.json';

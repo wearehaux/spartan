@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright-core';
-import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
+import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
 const ROOT = process.env.SB_STATIC ?? join(process.cwd(), 'packages/components/storybook-static');
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };

@@ -3,10 +3,10 @@
 // pages cannot drift from the contract. The specimens themselves read the live `--sp-*` variables,
 // so they follow the Style, Theme, High contrast, Hue and Density toolbar controls.
 
-import tokenSource from '../../../../../tokens/source.json';
-import { resolveToken, type TokenSourceV2 } from '../../../../../lib/figma-tokens';
+import { resolveToken, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
+import { tokenSource } from '@spartan/token-tools/token-source';
 
-export const SOURCE = tokenSource as unknown as TokenSourceV2;
+export const SOURCE: TokenSourceV2 = tokenSource;
 
 const FOUNDATION = 'semantic-foundation';
 

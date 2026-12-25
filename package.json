@@ -8,7 +8,7 @@
     "docs:storybook": "pnpm storybook:build && node scripts/copy-storybook.mjs",
     "docs:build": "pnpm docs:storybook && pnpm build",
     "start": "next start --hostname 127.0.0.1 --port 4310",
-    "typecheck": "pnpm components:build && tsc --noEmit && tsc -p plugin/tsconfig.json && pnpm --filter @spartan/components typecheck",
+    "typecheck": "pnpm components:build && tsc --noEmit && tsc -p plugin/tsconfig.json && pnpm --filter @spartan/tokens typecheck && pnpm --filter @spartan/components typecheck",
     "test": "pnpm components:build && node --import tsx --test tests/*.test.ts",
     "examples:build": "node --import tsx scripts/generate-examples.ts",
     "tokens:build": "node --import tsx scripts/build-tokens.ts",
@@ -37,6 +37,8 @@
   "devDependencies": {
     "@figma/plugin-typings": "1.141.0",
     "@spartan/components": "workspace:*",
+    "@spartan/token-tools": "workspace:*",
+    "@spartan/tokens": "workspace:*",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/mdx": "^2.0.13",
     "@types/node": "^22.0.0",

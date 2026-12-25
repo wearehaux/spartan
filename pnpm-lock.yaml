@@ -39,6 +39,12 @@ importers:
       '@spartan/components':
         specifier: workspace:*
         version: link:packages/components
+      '@spartan/token-tools':
+        specifier: workspace:*
+        version: link:packages/token-tools
+      '@spartan/tokens':
+        specifier: workspace:*
+        version: link:packages/tokens
       '@tailwindcss/postcss':
         specifier: ^4.0.0
         version: 4.3.3
@@ -72,6 +78,9 @@ importers:
 
   packages/components:
     dependencies:
+      '@spartan/tokens':
+        specifier: workspace:^
+        version: link:../tokens
       '@ui-sdk/core':
         specifier: 0.1.0-beta.17
         version: 0.1.0-beta.17
@@ -82,6 +91,9 @@ importers:
         specifier: 3.3.3
         version: 3.3.3
     devDependencies:
+      '@spartan/token-tools':
+        specifier: workspace:*
+        version: link:../token-tools
       '@storybook/addon-designs':
         specifier: 11.1.4
         version: 11.1.4(@storybook/addon-docs@10.6.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.1(@types/react@19.3.0)(react@19.2.0)))(@types/react@19.3.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(storybook@10.6.1(@types/react@19.3.0)(react@19.2.0))
@@ -128,6 +140,23 @@ importers:
       '@central-icons-react/round-outlined-radius-2-stroke-1.5':
         specifier: 1.2.8
         version: 1.2.8(react@19.2.0)
+
+  packages/token-tools: {}
+
+  packages/tokens:
+    devDependencies:
+      '@spartan/token-tools':
+        specifier: workspace:*
+        version: link:../token-tools
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.5
+      tsx:
+        specifier: ^4.0.0
+        version: 4.23.15
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
 
 packages:
 

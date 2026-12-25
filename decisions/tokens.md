@@ -17,7 +17,7 @@ Token contract, collections, modes, naming and sync. Format: [README](README.md)
 
 - **Date:** 2026-12-23
 - **Status:** Accepted
-- **Links:** [lib/figma-tokens.ts](../lib/figma-tokens.ts) (`tokenCssName`)
+- **Links:** [figma-tokens.ts](../packages/token-tools/src/figma-tokens.ts) (`tokenCssName`)
 
 **Decision.** The Web code syntax of every Figma variable that has a token in `tokens/source.json` is the exact name in `public/tokens.css`, for example `var(--sp-button-height-base)`. The rule in `tokenCssName` decides the name.
 

@@ -1,6 +1,6 @@
 // Production token pipeline: Git-authored `spartan.tokens.v2` (tokens/source.json)
 // becomes mode-aware CSS. Figma imports are separate review candidates.
-// Unlike v1 (lib/token-contract.ts, kept for the plugin and its fixture), v2 allows
+// Unlike v1 (token-contract.ts, kept for the plugin and its fixture), v2 allows
 // aliases across collections and resolves them per mode.
 
 export type Unit = 'px' | 'percent';

@@ -6,7 +6,7 @@
 // output with a full header replaces its collection, and one with a partial header
 // merges its variables into the collection by ID.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
-import type { FigmaCollection, FigmaExport, FigmaVariable } from '../lib/figma-tokens';
+import type { FigmaCollection, FigmaExport, FigmaVariable } from '@spartan/token-tools/figma-tokens';
 
 export const fnv = (s: string) => {
   let h = 0x811c9dc5;

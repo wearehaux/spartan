@@ -1,0 +1,15 @@
+{
+  "name": "@spartan/token-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repository-only token contracts, validation, CSS generation and drift checks. Never published.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./figma-tokens": "./src/figma-tokens.ts",
+    "./token-contract": "./src/token-contract.ts",
+    "./token-drift": "./src/token-drift.ts",
+    "./token-ownership": "./src/token-ownership.ts",
+    "./token-source": "./src/token-source.ts"
+  }
+}

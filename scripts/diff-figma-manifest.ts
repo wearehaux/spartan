@@ -2,7 +2,7 @@
 // the variables to refetch. Exits 1 when anything differs.
 //   pnpm tokens:manifest path/to/manifest.txt
 import { readFile } from 'node:fs/promises';
-import type { FigmaCollection, FigmaExport, FigmaVariable } from '../lib/figma-tokens';
+import type { FigmaCollection, FigmaExport, FigmaVariable } from '@spartan/token-tools/figma-tokens';
 import { fnv } from './assemble-figma-export';
 
 const variableHash = (v: FigmaVariable) => fnv(JSON.stringify({ id: v.id, key: v.key, name: v.name, type: v.type, css: v.css, values: v.values }));

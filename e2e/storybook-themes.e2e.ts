@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Browser, Page } from 'playwright-core';
 import type { Server } from 'node:http';
-import { assignmentFromAttributes, resolvedCss, tokenCssName, type TokenSourceV2 } from '../lib/figma-tokens';
+import { assignmentFromAttributes, resolvedCss, tokenCssName, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 import { canon, close, expectedColor, launch, parseColor, startServer } from './harness';
 
 const source: TokenSourceV2 = JSON.parse(readFileSync('tokens/source.json', 'utf8'));

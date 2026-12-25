@@ -49,7 +49,7 @@ Use `switch` and `HAUX-100` as the reference commit (`ba6dc21`). Touch all of th
 | `src/components/<name>/assets/` | Only if the component ships fixed icons. |
 | `packages/components/src/index.ts` | Export. |
 | `packages/components/package.json` | `./<name>` and `./<name>/class` exports. Add to `sideEffects` only through the existing globs. |
-| `tokens/source.json` + `public/tokens.css` | New aliases only. Run `pnpm tokens:build`. Never edit the CSS by hand. |
+| `tokens/source.json` + `packages/tokens/tokens.css` | New aliases only. Run `pnpm tokens:build`. Never edit the CSS by hand. |
 | `tokens/THEME-CONTRACT.md` | An "<Name> adoption (HAUX-n)" section: alias count before and after, metrics, decisions. |
 | `content/docs/foundations/index.mdx`, `content/docs/theming/contract.mdx` | Update the total token count. |
 | `content/docs/components/<name>.mdx` + `meta.json` | Usage page. Add the page to the list. |
@@ -114,8 +114,9 @@ Reject the change if any line is true:
 - A styles file has a raw value outside `forced-colors`.
 - A selected or focus color uses Brand.
 - A new runtime dependency appears in `packages/components/package.json`.
+- A file in `packages/components` or `packages/tokens` uses a path that leaves its package. `tests/package-boundaries.test.ts` fails. Import a workspace package instead.
 - A file from section 3 is missing and the issue does not say why.
-- `public/tokens.css` changed but `tokens/source.json` did not.
+- `packages/tokens/tokens.css` changed but `tokens/source.json` did not.
 - An existing token value, alias, mode or Figma ID changed.
 - A target is smaller than 44 × 44 px.
 - The text has an em dash.

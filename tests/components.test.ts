@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { validateTokensV2, renderCSSV2, tokenCssName } from '../lib/figma-tokens';
+import { validateTokensV2, renderCSSV2, tokenCssName } from '@spartan/token-tools/figma-tokens';
 
 const require = createRequire(import.meta.url);
 const source = () => validateTokensV2(JSON.parse(readFileSync('tokens/source.json', 'utf8')));

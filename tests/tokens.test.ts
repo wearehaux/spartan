@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderCSS, validateTokens } from '../lib/token-contract';
+import { renderCSS, validateTokens } from '@spartan/token-tools/token-contract';
 const fixture=()=>JSON.parse(readFileSync(new URL('../tokens/fixtures/lab.json',import.meta.url),'utf8'));
 test('CSS preserves aliases, lengths, and mode selectors deterministically',()=>{
  const css=renderCSS(fixture());assert.match(css,/--sp-radius-control: var\(--sp-radius-base\)/);assert.match(css,/6px/);assert.match(css,/data-sp-mode-lab="Dark"/);assert.equal(css,renderCSS(fixture()));

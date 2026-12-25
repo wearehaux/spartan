@@ -2,6 +2,18 @@
 
 Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 
+## CODE-003: Tokens are their own package, and packages never reach outside their folder
+
+- **Date:** 2026-12-25
+- **Status:** Proposed
+- **Links:** [SDS-225](https://linear.app/wearehaux/issue/SDS-225), [PRO-010](process.md), [packages/tokens](../packages/tokens), [packages/token-tools](../packages/token-tools)
+
+**Decision.** `packages/tokens` (`@spartan/tokens`, a temporary name) ships the generated `tokens.css`, a `tokens.json` built from `tokens/source.json` without Figma provenance and with each CSS name, and the theme API. `@spartan/components` depends on it and keeps its `./theme` and `./tokens.css` exports. The token contracts, CSS generator and drift check move from `lib/` to `packages/token-tools`, which is private and never published. `tokens/source.json` stays the canonical source. No file in `packages/tokens` or `packages/components` may use a path that leaves its package, and a test enforces it.
+
+**Why.** PRO-010 publishes tokens and components as two npm packages. A package that copies files from the repository root cannot be installed or versioned on its own. Figma IDs and keys are repository provenance, so package users do not need them.
+
+**Consequences.** `public/tokens.css` is gone; the committed file is `packages/tokens/tokens.css`, with the same content. Commands that need the theme API build `@spartan/tokens` first. A new field in `tokens/source.json` reaches `tokens.json` only when the build script adds it. The final npm scope, the license and publishing are still open.
+
 ## CODE-002: Empty is one element with slots plus a media element
 
 - **Date:** 2026-12-21

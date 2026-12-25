@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Browser } from 'playwright-core';
 import type { Server } from 'node:http';
-import { tokenCssName, type TokenSourceV2 } from '../lib/figma-tokens';
+import { tokenCssName, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 import { close, expectedColor, launch, startServer } from './harness';
 
 const fromHex = (hex: string) => ({ r: parseInt(hex.slice(1, 3), 16), g: parseInt(hex.slice(3, 5), 16), b: parseInt(hex.slice(5, 7), 16), a: hex.length > 7 ? parseInt(hex.slice(7, 9), 16) / 255 : 1 });
