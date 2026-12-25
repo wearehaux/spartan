@@ -2,7 +2,27 @@
   "name": "@spartan/components",
   "version": "0.1.0",
   "private": true,
-  "description": "Lit Web Components for the Spartan Design System.",
+  "description": "Accessible, themeable Lit web components for the Spartan Design System.",
+  "keywords": [
+    "spartan",
+    "design-system",
+    "web-components",
+    "custom-elements",
+    "lit",
+    "ui-components"
+  ],
+  "homepage": "https://spartan-docs.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wearehaux/spartan.git",
+    "directory": "packages/components"
+  },
+  "bugs": {
+    "url": "https://github.com/wearehaux/spartan/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "./src/index.ts",
@@ -483,11 +503,12 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "tokens:dist": "pnpm --filter @spartan/tokens build",
-    "build": "pnpm tokens:dist && rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-tokens.mjs && mkdir -p dist/components/checkbox/assets && cp src/components/checkbox/assets/*.svg dist/components/checkbox/assets/ && mkdir -p dist/components/select/assets && cp src/components/select/assets/*.svg dist/components/select/assets/ && mkdir -p dist/components/dropdown-menu/assets && cp src/components/dropdown-menu/assets/*.svg dist/components/dropdown-menu/assets/",
+    "build": "pnpm tokens:dist && rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-tokens.mjs && node scripts/copy-assets.mjs",
     "typecheck": "pnpm tokens:dist && pnpm icons:generate && tsc --noEmit",
     "storybook": "pnpm tokens:dist && pnpm icons:generate && storybook dev --port ${PORT:-6006} --host 127.0.0.1 --no-open",
     "build-storybook": "pnpm tokens:dist && pnpm icons:generate && storybook build --output-dir storybook-static && node scripts/check-public-icons.mjs",
@@ -501,6 +522,7 @@
     "lit": "3.3.3"
   },
   "devDependencies": {
+    "@spartan/story-icons": "workspace:*",
     "@spartan/token-tools": "workspace:*",
     "@storybook/addon-designs": "11.1.4",
     "@storybook/addon-docs": "10.6.1",
@@ -516,8 +538,5 @@
     "typescript": "~5.9.3",
     "vite": "8.2.2",
     "vitest": "5.0.3"
-  },
-  "optionalDependencies": {
-    "@central-icons-react/round-outlined-radius-2-stroke-1.5": "1.2.8"
   }
 }

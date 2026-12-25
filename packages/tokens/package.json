@@ -3,6 +3,25 @@
   "version": "0.0.0",
   "private": true,
   "description": "Design tokens and the theme API for the Spartan Design System.",
+  "keywords": [
+    "spartan",
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "theming"
+  ],
+  "homepage": "https://spartan-docs.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wearehaux/spartan.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/wearehaux/spartan/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "./tokens.css"
