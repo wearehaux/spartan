@@ -769,7 +769,7 @@ export const ThemeContract: Story = {
       <sp-card interactive selected>
         ${media}
         <a slot="title" href="#theme" @click=${noNav}>Interactive and selected</a>
-        <span slot="description">Selection and focus stay System blue.</span>
+        <span slot="description">Selection follows the hue; focus stays System blue.</span>
         ${moreButton}
         <p style="margin:0">Body copy.</p>
         <sp-button slot="footer" size="sm">Open</sp-button>

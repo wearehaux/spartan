@@ -154,7 +154,7 @@ test('external label for and host id changes update both old and newly associate
   await page.close();
 });
 
-test('all 128 themes preserve fixed geometry, Style selection radii, Density text and brand-independent selected colors', async () => {
+test('all 128 themes preserve fixed geometry, Style selection radii, Density text and selected colors that follow Primary', async () => {
   const page = await open(); await setMarkup(page, '<sp-checkbox id="b" label="Theme choice" checked></sp-checkbox>');
   for (const style of ['Atlas', 'Selene', 'Helios', 'Ares']) for (const theme of ['Light', 'Dark', 'Light High Contrast', 'Dark High Contrast']) for (const primary of ['Blue', 'Purple', 'Orange', 'Sky']) for (const density of ['Relaxed', 'Compact']) {
     await setAttrs(page, { style, primary, density, ...themeAttrs(theme) });
