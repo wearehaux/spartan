@@ -2,6 +2,10 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-25
+
+- [Process] Spartan will split into a design system repository, which publishes tokens and components to npm, and a docs repository that installs them. Nothing has moved yet. (PRO-010, [SDS-222](https://linear.app/wearehaux/issue/SDS-222))
+
 ## 2026-12-23
 
 - [Figma] Button group has a Soft variant with short dividers and a Split layout with an arrow that has its own states. Adds 15 soft tokens in Figma only. (FIG-016)
