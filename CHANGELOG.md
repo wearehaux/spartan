@@ -4,6 +4,12 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-23
 
+- [Figma] Button group has a Soft variant with short dividers and a Split layout with an arrow that has its own states. Adds 15 soft tokens in Figma only. (FIG-016)
+- [Figma] Toggle On states and the selected Select option use the light primary tint `color/surface/selected`. Code does not match yet. (FIG-015)
+- [Figma] Toggle Ghost On has no border and Outline On has a primary border. (FIG-015)
+- [Figma] Button group items share one border instead of doubling it, and the Vertical orientation is removed. (FIG-014)
+- [Figma] All Central Icons in Spartan DS now use the library's flattened version (Layers `Flat`), and the icon rule requires it. Small icons draw slightly thinner. (FIG-012)
+- [Tokens] Figma code syntax now matches the generated `--sp-*` names on all 547 linked variables; 460 were wrong or empty. Values did not change. (TOK-004)
 - [Process] Removed the `spartan-linear` skill. It described the retired `Dev:` and `Figma:` labels; the Linear rules are in `AGENTS.md`.
 - [Figma] The Figma library gets semantic versions and its own changelog in `figma/CHANGELOG.md`; the `figma-release` skill drafts the version and publish notes. (PRO-009)
 - [Process] Figma agents use Figma Console MCP first and the official Figma MCP as the fallback; the `figma-*` agents get Console MCP tools. (PRO-008)

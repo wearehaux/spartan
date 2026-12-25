@@ -2,6 +2,18 @@
 
 Token contract, collections, modes, naming and sync. Format: [README](README.md). The implemented contract is in [tokens/THEME-CONTRACT.md](../tokens/THEME-CONTRACT.md).
 
+## TOK-004: Figma code names match the generated CSS
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** [lib/figma-tokens.ts](../lib/figma-tokens.ts) (`tokenCssName`)
+
+**Decision.** The Web code syntax of every Figma variable that has a token in `tokens/source.json` is the exact name in `public/tokens.css`, for example `var(--sp-button-height-base)`. The rule in `tokenCssName` decides the name.
+
+**Why.** Figma shows this name to developers and AI tools. Of 547 linked variables, 460 had an old name (mostly `--spartant-*`) or none, so generated code pointed at variables that do not exist.
+
+**Consequences.** Set the code syntax when a variable is created or renamed. All 547 were corrected on 2026-12-23 with no change to values, names or scopes. `selection/box/small` has no token in code, so it has no code syntax until that is decided. The `codeSyntax` fields in `tokens/source.json` and the saved Figma export still hold the old names.
+
 ## TOK-003: Empty Component tokens
 
 - **Date:** 2026-12-21
