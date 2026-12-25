@@ -14,7 +14,7 @@ Figma MCP limits and importer runtime checks gate Figma writes only. Preserve ðŸ
 
 ## Repository state
 
-- All code lives at the repository root, with its own `package.json` and three packages: `packages/tokens`, `packages/components` and the private `packages/token-tools`. The old React monorepo (`apps/`, the old `packages/`, old root config) shows as deletions or replaced files in `git status`. Keep those deletions and never restore the old project.
+- All code lives at the repository root, with its own `package.json` and four packages: `packages/tokens`, `packages/components`, and the private `packages/token-tools` and `packages/story-icons` (the only place that may list the licensed icon package). The old React monorepo (`apps/`, the old `packages/`, old root config) shows as deletions or replaced files in `git status`. Keep those deletions and never restore the old project.
 - Root `.npmrc` (`engine-strict`) and `.node-version` (Node 26) still apply.
 - The React-era CI workflows, `.github/` guides, release changesets, and the `spartan-component-builder` skill were deleted. Do not recreate them; the earlier React Linear issues are historical only.
 - `doc/` holds reference captures (Attio audits) and planning reports. It is not part of the build. `.doc/` holds the agent guides. `decisions/` holds the decision log by area, and `CHANGELOG.md` the dated changes.
