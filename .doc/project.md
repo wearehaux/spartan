@@ -45,7 +45,7 @@ When a Figma step stops before it is finished, leave a resume checkpoint on its 
 
 ## Documentation
 
-Maintain the vault notes for setup, architecture, tokens, plugin workflow, component development, Storybook, validation, status and history (folders `Dev`, `Figma`, `Decisions`, `Log`, `Research`). Keep notes small and in simple English. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site (`content/docs`, published at https://spartan-docs.vercel.app) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps, ownership, and Vercel deployment are in `README.md`.
+Maintain the vault notes for setup, architecture, tokens, plugin workflow, component development, Storybook, validation, status and history (folders `Dev`, `Figma`, `Decisions`, `Log`, `Research`). Keep notes small and in simple English. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site (`content/docs`, published at https://spartan-docs.iroshandezilva.workers.dev) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps, ownership, and Cloudflare deployment are in `README.md`.
 
 ## Token sync
 

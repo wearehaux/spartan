@@ -20,7 +20,7 @@ pnpm dev
 - `pnpm storybook`: Lit Storybook playground on http://127.0.0.1:6006
 - `pnpm storybook:build`: static Storybook build
 - `pnpm docs:storybook`: build Storybook and copy it to `public/storybook`, where the docs site serves and embeds it at `/storybook`
-- `pnpm docs:build`: `docs:storybook` plus `pnpm build`, the production build of the docs site
+- `pnpm docs:build`: `docs:storybook` plus `pnpm build` and the Cloudflare rules, the production build of the docs site in `out/`
 - `pnpm components:build`: build `packages/tokens` (`@spartan/tokens`), then `packages/components` (`@spartan/components`), which depends on it
 - `pnpm tokens:build`: generate `packages/tokens/tokens.css` from Git-authored `tokens/source.json`; it never imports Figma
 - `pnpm tokens:check`: validate the authored source and fail when generated CSS is stale
@@ -66,24 +66,24 @@ The docs site is Next.js with Fumadocs. Pages are MDX under `content/docs`, grou
 - Add a component page: copy `content/templates/component-page.mdx` to `content/docs/components/<name>.mdx`, add the name to `content/docs/components/meta.json`, and fill every table from the component source. Describe implemented behavior only. `tests/docs.test.ts` fails if a page lacks a title or description, embeds a story id that does not exist, or uses an em dash.
 - Ownership: usage documentation lives here. Task tracking stays in Linear. Project documentation lives in the Obsidian vault, and decisions live in `decisions/`.
 
-## Publishing on Vercel
+## Publishing on Cloudflare
 
-There are two Vercel projects in the `iroshandezilvas-projects` team, both connected to this repository with the repo root as Root Directory. Their build settings live in the Vercel project settings, not in `vercel.json`, which only sets the install command.
-
-| Project | Framework | Build command | Output |
-| --- | --- | --- | --- |
-| `spartan-docs` (docs site, https://spartan-docs.vercel.app) | Next.js | `pnpm docs:build` | Next.js default; includes Storybook at `/storybook` |
-| `spartan-storybook` (standalone Storybook) | Other | `pnpm storybook:build` | `packages/components/storybook-static` |
-
-Both set `ignoreCommand` to skip every branch except `main` (Production) and `dev` (Preview), and skip pull request branches. To deploy by hand from the repo root:
+The docs site is live at https://spartan-docs.iroshandezilva.workers.dev. It is a static export (`out/`) served by Cloudflare Workers static assets, with no server code. `wrangler.jsonc` holds the settings. Storybook has no site of its own: the docs serve a copy at `/storybook` for their embeds and links.
 
 ```sh
-vercel link --project spartan-docs --scope iroshandezilvas-projects   # once; .vercel is git-ignored
-vercel deploy --scope iroshandezilvas-projects                         # preview
-vercel deploy --prod --scope iroshandezilvas-projects                  # production
+pnpm docs:build    # Storybook, packages, static docs, then the Cloudflare rules in out/
+pnpm docs:serve    # serve out/ locally with Cloudflare's runtime on http://127.0.0.1:4310
+pnpm docs:deploy   # check for licensed icons, then publish; needs `wrangler login` once
 ```
 
-Do not add `CENTRAL_LICENSE_KEY` to either project's environment while it is public. The Iconists license forbids sharing the icons publicly, so the published Storybook (including the copy under `/storybook` on the docs site) shows the plain fallback icon. The build enforces this: on Vercel `icons:generate` always writes an empty set, and `packages/components/scripts/check-public-icons.mjs` fails the build if the set is still present.
+- `scripts/cloudflare-files.mjs` writes `out/_redirects` (from `lib/linear-docs.json`) and `out/_headers`. `next dev` does not apply these rules.
+- Search loads the static index at `/api/search` and runs in the browser.
+- Deploys are by hand until the docs have their own repository (SDS-227). Pushing to Git does not update the Cloudflare site.
+- To undo a deploy, run `pnpm dlx wrangler@4.177.0 rollback`.
+
+Never publish a Storybook that contains the licensed icons. The Iconists license forbids sharing them. `pnpm docs:build` always writes an empty icon set, so embeds show the plain fallback icon, and `packages/components/scripts/check-public-icons.mjs` stops the build and the deploy if the set is present. Hosted builds on Cloudflare and Vercel are guarded the same way.
+
+The older Vercel projects `spartan-docs` and `spartan-storybook` stay online until Iroshan retires them (SDS-229). `vercel.json` goes with them.
 
 ## Theme settings
 

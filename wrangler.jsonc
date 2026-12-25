@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+  // The docs site: static files only, no Worker script. Build with `pnpm docs:build`, deploy with `pnpm docs:deploy`.
+  "name": "spartan-docs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./out",
+    // Next.js exports /docs/button as docs/button.html; serve it without the extension or a trailing slash.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

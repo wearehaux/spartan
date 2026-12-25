@@ -3,8 +3,8 @@
 // Output is git-ignored and never part of the published package or dist.
 // The licensed package is an optional dependency of the private @spartan/story-icons package, so
 // @spartan/components never lists it. Without it installed (its preinstall needs CENTRAL_LICENSE_KEY), an empty set is written and the stories fall back to a plain icon.
-// Vercel builds are public and the license forbids sharing the icons publicly, so they always get the
-// empty set, even when the package is installed. check-public-icons.mjs verifies the built Storybook.
+// Docs site builds (SPARTAN_PUBLIC_BUILD) and hosted builds (Cloudflare sets WORKERS_CI, Vercel sets VERCEL) are public and
+// the license forbids sharing the icons publicly, so they always get the empty set, even when the package is installed. check-public-icons.mjs verifies the built Storybook.
 // Usage: node scripts/generate-story-icons.mjs [output file]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,9 +14,9 @@ const OUT = process.argv[2] ? pathToFileURL(process.argv[2]) : new URL('../.stor
 const PACKAGE = '@central-icons-react/round-outlined-radius-2-stroke-1.5';
 mkdirSync(new URL('./', OUT), { recursive: true });
 
-if (process.env.VERCEL) {
+if (process.env.SPARTAN_PUBLIC_BUILD || process.env.WORKERS_CI || process.env.VERCEL) {
   writeFileSync(OUT, '[]\n');
-  console.log('Public Vercel build: the licensed icon set is left out. Storybook shows the fallback icon only.');
+  console.log('Public build: the licensed icon set is left out. Storybook shows the fallback icon only.');
   process.exit(0);
 }
 
