@@ -83,7 +83,7 @@ vercel deploy --scope iroshandezilvas-projects                         # preview
 vercel deploy --prod --scope iroshandezilvas-projects                  # production
 ```
 
-Do not add `CENTRAL_LICENSE_KEY` to either project's environment while it is public. The Iconists license forbids sharing the icons publicly, so the published Storybook (including the copy under `/storybook` on the docs site) shows the plain fallback icon.
+Do not add `CENTRAL_LICENSE_KEY` to either project's environment while it is public. The Iconists license forbids sharing the icons publicly, so the published Storybook (including the copy under `/storybook` on the docs site) shows the plain fallback icon. The build enforces this: on Vercel `icons:generate` always writes an empty set, and `packages/components/scripts/check-public-icons.mjs` fails the build if the set is still present.
 
 ## Theme settings
 
