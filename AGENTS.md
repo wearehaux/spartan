@@ -27,7 +27,7 @@ This repository is the Spartan Design System. Its Lit components, Storybook, tok
 - `main` only receives releases. Open every feature pull request against `dev`, the default branch; `validate` rejects pull requests into `main` that do not come from `dev`.
 - Feature work: branch from `dev`, open a pull request into `dev`, and squash merge after the required checks pass. The current `validate` workflow runs on pull requests and pushes to both `dev` and `main`; run the applicable checks locally as well.
 - Release: open a pull request from `dev` into `main` and merge it with **rebase** so `main` keeps linear history without squashing a release into one commit.
-- Vercel project settings select `main` for Production and `dev` for Preview, skipping feature and pull request branches. `vercel.json` sets the install command; see `README.md` for deployment settings and commands.
+- The docs site is on Cloudflare ([DOC-003](decisions/docs.md)). Deploy it with `pnpm docs:build` then `pnpm docs:deploy`; see `README.md`. The older Vercel projects stay online until Iroshan retires them.
 
 ## Components
 

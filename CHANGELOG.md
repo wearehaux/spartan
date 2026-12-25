@@ -4,6 +4,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-25
 
+- [Docs] The docs site is now static files on Cloudflare: https://spartan-docs.iroshandezilva.workers.dev. Storybook no longer has its own site; the docs serve a copy at `/storybook`. The Vercel sites stay online until they are retired. (DOC-003, [SDS-229](https://linear.app/wearehaux/issue/SDS-229))
 - [Code] The icons inside Checkbox, Select, Combobox and Dropdown menu are now Lucide at a 1.5 stroke instead of licensed Central Icons. `@spartan/components` no longer lists the licensed package and ships third-party notices, and both packages have npm metadata. Figma still uses the Central glyphs. (CODE-004, [SDS-225](https://linear.app/wearehaux/issue/SDS-225))
 - [Code] Tokens, their CSS and the theme API are now their own package, `@spartan/tokens`, and `@spartan/components` depends on it. Values and exports did not change. Nothing is published yet. (CODE-003, awaiting confirmation, [SDS-225](https://linear.app/wearehaux/issue/SDS-225))
 - [Docs] Public Storybook builds on Vercel always leave out the licensed Central Icons set and fail if it is present. ([SDS-223](https://linear.app/wearehaux/issue/SDS-223))

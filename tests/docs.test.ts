@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import linearDocs from '../lib/linear-docs.json' with { type: 'json' };
-import nextConfig from '../next.config.mjs';
+import { redirects, redirectsFile, headersFile } from '../scripts/cloudflare-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 
@@ -18,12 +18,14 @@ async function mdxFiles(dir: string): Promise<string[]> {
 }
 
 test('retired project routes still redirect to their Linear documents', async () => {
-  const redirects = await (nextConfig as { redirects: () => Promise<{ source: string; destination: string }[]> }).redirects();
   for (const [slug, destination] of Object.entries(linearDocs)) {
     if (slug === '') continue;
-    assert.deepEqual(redirects.find(r => r.source === `/docs/${slug}`)?.destination, destination, slug);
+    assert.equal(redirects.find(([from]) => from === `/docs/${slug}`)?.[1], destination, slug);
+    assert.ok(redirectsFile().includes(`/docs/${slug} ${destination} 307\n`), slug);
   }
-  assert.equal(redirects.some(r => r.source === '/docs/'), false, 'the docs home is real content');
+  assert.equal(redirects.some(([from]) => from === '/docs/' || from === '/docs'), false, 'the docs home is real content');
+  assert.ok(redirectsFile().startsWith('/ /docs 307\n'), 'the root opens the docs');
+  assert.match(headersFile(), /\/storybook\/\*\n  X-Frame-Options: SAMEORIGIN/);
 });
 
 test('every published page has a title and description', async () => {

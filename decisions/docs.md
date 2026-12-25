@@ -2,6 +2,18 @@
 
 The published docs site (`content/docs`, Next.js and Fumadocs). Format: [README](README.md).
 
+## DOC-003: The docs site is static files on Cloudflare, and Storybook has no site of its own
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Links:** [SDS-229](https://linear.app/wearehaux/issue/SDS-229), [wrangler.jsonc](../wrangler.jsonc), [cloudflare-files.mjs](../scripts/cloudflare-files.mjs)
+
+**Decision.** The docs site moves from Vercel to Cloudflare Workers static assets. Next.js exports it to static files, so no server code runs. Only the docs site is hosted. The docs keep a copy of Storybook at `/storybook`, because their pages embed and link to stories.
+
+**Why.** Iroshan asked for Cloudflare hosting and for the docs to be the only live site. Every page and the search index are already known at build time, so a server adds cost and upkeep with no benefit.
+
+**Consequences.** Redirects and headers are Cloudflare rules written after the build, and `next dev` does not apply them. Search downloads its index (about 0.8 MB compressed) when the dialog opens. Features that need a server, such as image optimization, are not available. Deploys are by hand until the docs repository exists (SDS-227).
+
 ## DOC-001: The docs site is usage documentation only
 
 - **Date:** 2026-12-07 (recorded; adopted earlier)

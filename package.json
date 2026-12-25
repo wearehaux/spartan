@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "pnpm examples:build && next dev --hostname 127.0.0.1 --port 4310",
     "build": "pnpm tokens:build && pnpm examples:build && pnpm plugin:build && pnpm components:build && next build --webpack",
-    "docs:storybook": "pnpm storybook:build && node scripts/copy-storybook.mjs",
-    "docs:build": "pnpm docs:storybook && pnpm build",
-    "start": "next start --hostname 127.0.0.1 --port 4310",
+    "docs:storybook": "SPARTAN_PUBLIC_BUILD=1 pnpm storybook:build && node scripts/copy-storybook.mjs",
+    "docs:build": "pnpm docs:storybook && pnpm build && node scripts/cloudflare-files.mjs && node packages/components/scripts/check-public-icons.mjs out/storybook",
+    "docs:serve": "pnpm dlx wrangler@4.177.0 dev --ip 127.0.0.1 --port 4310",
+    "docs:deploy": "node packages/components/scripts/check-public-icons.mjs out/storybook && pnpm dlx wrangler@4.177.0 deploy",
     "typecheck": "pnpm components:build && tsc --noEmit && tsc -p plugin/tsconfig.json && pnpm --filter @spartan/tokens typecheck && pnpm --filter @spartan/components typecheck",
     "test": "pnpm components:build && node --import tsx --test tests/*.test.ts",
     "examples:build": "node --import tsx scripts/generate-examples.ts",

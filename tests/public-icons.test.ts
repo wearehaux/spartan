@@ -9,14 +9,14 @@ const scripts = 'packages/components/scripts';
 const run = (script: string, args: string[], env: Record<string, string> = {}) =>
   spawnSync(process.execPath, [`${scripts}/${script}`, ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
 
-test('a Vercel build writes an empty icon set, installed or not', t => {
+for (const flag of ['SPARTAN_PUBLIC_BUILD', 'WORKERS_CI', 'VERCEL']) test(`a public build (${flag}) writes an empty icon set, installed or not`, t => {
   const dir = mkdtempSync(join(tmpdir(), 'spartan-icons-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const out = join(dir, 'icons.json');
-  const result = run('generate-story-icons.mjs', [out], { VERCEL: '1' });
+  const result = run('generate-story-icons.mjs', [out], { [flag]: '1' });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(readFileSync(out, 'utf8')), []);
-  assert.match(result.stdout, /Public Vercel build/);
+  assert.match(result.stdout, /Public build/);
 });
 
 test('the public build check rejects a bundled icon set and accepts a clean build', t => {

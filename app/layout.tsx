@@ -20,7 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {/* The theme toggle writes the Spartan color scheme attribute, so every --sp-color-* token follows it. */}
-        <RootProvider theme={{ attribute: 'data-sp-mode-color-scheme', defaultTheme: 'system', value: { light: 'Light', dark: 'Dark' } }}>
+        <RootProvider search={{ options: { type: 'static' } }} theme={{ attribute: 'data-sp-mode-color-scheme', defaultTheme: 'system', value: { light: 'Light', dark: 'Dark' } }}>
           {children}
         </RootProvider>
       </body>
