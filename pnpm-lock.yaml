@@ -91,6 +91,9 @@ importers:
         specifier: 3.3.3
         version: 3.3.3
     devDependencies:
+      '@spartan/story-icons':
+        specifier: workspace:*
+        version: link:../story-icons
       '@spartan/token-tools':
         specifier: workspace:*
         version: link:../token-tools
@@ -136,6 +139,15 @@ importers:
       vitest:
         specifier: 5.0.3
         version: 5.0.3(@types/node@22.20.5)(@vitest/browser-playwright@5.0.3)(@vitest/coverage-v8@5.0.3)(@vitest/ui@5.0.3)(vite@8.2.2(@types/node@22.20.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/story-icons:
+    dependencies:
+      react:
+        specifier: 19.2.0
+        version: 19.2.0
+      react-dom:
+        specifier: 19.2.0
+        version: 19.2.0(react@19.2.0)
     optionalDependencies:
       '@central-icons-react/round-outlined-radius-2-stroke-1.5':
         specifier: 1.2.8

@@ -1,0 +1,17 @@
+{
+  "name": "@spartan/story-icons",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repository-only home of the licensed Central Icons package, which only Storybook tooling reads. Never published.",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "optionalDependencies": {
+    "@central-icons-react/round-outlined-radius-2-stroke-1.5": "1.2.8"
+  }
+}

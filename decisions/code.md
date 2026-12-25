@@ -2,6 +2,18 @@
 
 Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 
+## CODE-004: Shipped icons are Lucide, and the licensed icon package is Storybook tooling only
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Links:** [SDS-225](https://linear.app/wearehaux/issue/SDS-225), [SDS-223](https://linear.app/wearehaux/issue/SDS-223), [third-party notices](../packages/components/THIRD_PARTY_NOTICES.md), [packages/story-icons](../packages/story-icons)
+
+**Decision.** The SVG masks in Checkbox, Select, Combobox and Dropdown menu are Lucide icons at a 1.5 stroke. Component sizes, layout and behavior do not change: each viewBox is cropped or widened so the glyph keeps close to its old size and its old drawn stroke. Only `src/components/*/assets` ships; icons used by stories live in `story-icons` folders. `@central-icons-react/round-outlined-radius-2-stroke-1.5` moves from `@spartan/components` to `@spartan/story-icons`, a private package. `@spartan/components` ships `THIRD_PARTY_NOTICES.md` with the Lucide (ISC) and Feather (MIT) licenses. `tests/publishable.test.ts` enforces all of this. Published JavaScript source maps contain their sources, and declaration maps are left out because they can only point at `src`, which does not ship.
+
+**Why.** The Central Icons license forbids redistribution, so its artwork cannot be in a public npm package. As an optional dependency it would also run its license check on every consumer's install.
+
+**Consequences.** Figma still uses the Central glyphs, so glyph shapes differ between code and Figma until a Figma decision; a parity check should report this as known. The Central exports remain in the git history from before this change. The license of the Spartan packages, their npm scope and publishing are still open.
+
 ## CODE-003: Tokens are their own package, and packages never reach outside their folder
 
 - **Date:** 2026-12-25

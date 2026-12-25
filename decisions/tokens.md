@@ -19,7 +19,7 @@ Token contract, collections, modes, naming and sync. Format: [README](README.md)
 - **Status:** Accepted
 - **Links:** [figma-tokens.ts](../packages/token-tools/src/figma-tokens.ts) (`tokenCssName`)
 
-**Decision.** The Web code syntax of every Figma variable that has a token in `tokens/source.json` is the exact name in `public/tokens.css`, for example `var(--sp-button-height-base)`. The rule in `tokenCssName` decides the name.
+**Decision.** The Web code syntax of every Figma variable that has a token in `tokens/source.json` is the exact name in `packages/tokens/tokens.css`, for example `var(--sp-button-height-base)`. The rule in `tokenCssName` decides the name.
 
 **Why.** Figma shows this name to developers and AI tools. Of 547 linked variables, 460 had an old name (mostly `--spartant-*`) or none, so generated code pointed at variables that do not exist.
 
@@ -55,7 +55,7 @@ Token contract, collections, modes, naming and sync. Format: [README](README.md)
 - **Status:** Accepted
 - **Links:** [tokens/README.md](../tokens/README.md)
 
-**Decision.** `tokens/source.json` (`spartan.tokens.v2`) is the canonical source. `public/tokens.css` is generated from it. Figma exports are compared with `pnpm tokens:drift` and only merged by hand through a review candidate.
+**Decision.** `tokens/source.json` (`spartan.tokens.v2`) is the canonical source. `packages/tokens/tokens.css` is generated from it. Figma exports are compared with `pnpm tokens:drift` and only merged by hand through a review candidate.
 
 **Why.** One authored source avoids two contracts drifting apart, and Git gives review and history.
 

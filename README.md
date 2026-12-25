@@ -42,8 +42,8 @@ This directory preserves the previous workspace's pending deletions and does not
 
 Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>` works. Storybook offers the licensed [Central Icons](https://iconists.co/central) set (round, outlined, radius 2, stroke 1.5, the Figma icon spec) through an **Icons** panel: search by name or keyword, then pick a left and a right icon.
 
-- The icon package is a story-only optional dependency. Install with your license key in the environment: `CENTRAL_LICENSE_KEY=... pnpm install`. Never commit the key.
-- `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Nothing from the icon set is in `src`, `dist`, or git, and the license forbids redistributing it.
+- The icon package is an optional dependency of `packages/story-icons`, a private package that only Storybook tooling uses, so no published package lists it. Install with your license key in the environment: `CENTRAL_LICENSE_KEY=... pnpm install`. Never commit the key.
+- `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Nothing from the icon set is in `src`, `dist`, or git, and the license forbids redistributing it. The icons that components ship are [Lucide](https://lucide.dev) (ISC); see `packages/components/THIRD_PARTY_NOTICES.md`.
 - Without the package installed, stories fall back to a plain plus icon and the panel explains how to enable the library.
 
 ## Figma Console MCP

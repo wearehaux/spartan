@@ -1,8 +1,8 @@
 // Renders the licensed Central Icons package (round, outlined, radius 2, stroke 1.5,
 // the style the Figma guideline requires) to static SVG markup for Storybook only.
 // Output is git-ignored and never part of the published package or dist.
-// Without the package installed (it is an optional dependency whose preinstall needs
-// CENTRAL_LICENSE_KEY), an empty set is written and the stories fall back to a plain icon.
+// The licensed package is an optional dependency of the private @spartan/story-icons package, so
+// @spartan/components never lists it. Without it installed (its preinstall needs CENTRAL_LICENSE_KEY), an empty set is written and the stories fall back to a plain icon.
 // Vercel builds are public and the license forbids sharing the icons publicly, so they always get the
 // empty set, even when the package is installed. check-public-icons.mjs verifies the built Storybook.
 // Usage: node scripts/generate-story-icons.mjs [output file]
@@ -20,7 +20,7 @@ if (process.env.VERCEL) {
   process.exit(0);
 }
 
-const require = createRequire(import.meta.url);
+const require = createRequire(import.meta.resolve('@spartan/story-icons/package.json'));
 let icons;
 try {
   icons = await import(require.resolve(PACKAGE));
