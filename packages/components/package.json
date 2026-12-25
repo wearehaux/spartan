@@ -489,7 +489,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json && cp ../../public/tokens.css dist/tokens.css && mkdir -p dist/components/checkbox/assets && cp src/components/checkbox/assets/*.svg dist/components/checkbox/assets/ && mkdir -p dist/components/select/assets && cp src/components/select/assets/*.svg dist/components/select/assets/ && mkdir -p dist/components/dropdown-menu/assets && cp src/components/dropdown-menu/assets/*.svg dist/components/dropdown-menu/assets/",
     "typecheck": "pnpm icons:generate && tsc --noEmit",
     "storybook": "pnpm icons:generate && storybook dev --port ${PORT:-6006} --host 127.0.0.1 --no-open",
-    "build-storybook": "pnpm icons:generate && storybook build --output-dir storybook-static",
+    "build-storybook": "pnpm icons:generate && storybook build --output-dir storybook-static && node scripts/check-public-icons.mjs",
     "icons:generate": "node scripts/generate-story-icons.mjs",
     "test:stories": "pnpm icons:generate && vitest run --project storybook"
   },
