@@ -2,6 +2,42 @@
 
 File structure, variables, components and documentation pages in [Spartan DS](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS). Format: [README](README.md).
 
+## FIG-016: Button group has a Soft variant and a Split layout
+
+- **Date:** 2026-12-23
+- **Status:** Proposed
+- **Links:** SDS-137, Figma `Button Group` (44:52) and `Button Group Item` (914:30443), [HeroUI reference](https://www.figma.com/design/Mc0BXUadg7U9pp8jH81pZj/HeroUI-Figma-Kit-V3--Community-?node-id=17672-70263)
+
+**Decision.** Both components have `Variant` = Outline or Soft. Soft is one grey filled shape with short dividers instead of borders. `Count=Split` pairs a main action with a square arrow item, in both variants. The arrow is a normal item, so it has its own hover, pressed, focus and disabled states. Soft uses new tokens: `color/soft/*` (default, hover, active, border, divider) and `style/button/soft/*`. Its border is transparent except in high contrast.
+
+**Why.** Iroshan asked for the HeroUI button group look, with separate hover and focus on the arrow. No existing neutral token worked as a resting fill; `color/control/*` is the blue selection color.
+
+**Consequences.** Set the same Variant on the group and its items. Turn `Show divider` off on an item when the item before it is hovered, pressed or focused. In Soft, the focus ring stops at the shared edge so the next item cannot cover it. The divider is a 16 px stroke in a fixed frame, because a token-bound width moved it out of place in high contrast. The 15 tokens exist only in Figma until they are added to `tokens/source.json`, and there is no code component yet.
+
+## FIG-015: Selected backgrounds are a light primary tint
+
+- **Date:** 2026-12-23
+- **Status:** Proposed
+- **Links:** Figma `Toggle` (1203:7856) and `Select Item`, State=Selected (1197:6212)
+
+**Decision.** Selected surfaces use `color/surface/selected`, the light tint of Primary, instead of neutral grey. It applies to the On states of Toggle and to the Selected option in Select. The selected option's text and check use `color/primary/text`. On Toggle, Ghost On has no visible border and Outline On has a `color/primary/default` border in every enabled state.
+
+**Why.** Iroshan decided it in a Figma comment on Toggle, which said Select might be affected too. Table and Pagination already use this token for selection.
+
+**Consequences.** Toggles that are On and selected options follow the hue. Disabled On stays neutral. In Select, the highlighted option, including one that is also selected, keeps the solid Primary fill so the active row stands out. Code still differs: `toggle/pressed-background` is neutral and the selected option has no background. Toggle group, Listbox, Dropdown menu and Command menu still use neutral or no selected backgrounds in Figma.
+
+## FIG-014: Button group shares one border between items and is horizontal only
+
+- **Date:** 2026-12-23
+- **Status:** Proposed
+- **Links:** Figma `Button Group` (44:52) and `Button Group Item` (914:30443)
+
+**Decision.** Button Group Item draws its border outside. The group has no border of its own: its slot gap and padding equal `style/button/border-width`, so neighboring borders sit on the same line. The group fill is `color/border/default`, which shows through the gap in Styles where the button border is transparent (Selene). Clip content is off. The Vertical orientation is removed from both components, with its examples.
+
+**Why.** Iroshan asked in Figma comments for a permanent fix for the overlapping borders and to drop vertical. The group and each item both drew a border, so every edge was double width. The new setup holds for any item count, and in high contrast, where the border is 2 px.
+
+**Consequences.** `Orientation` is gone from both components, which is a breaking change for the library. Corners now depend only on each item's Position (First, Middle, Last), because the group no longer clips them. Disabled items keep a border so the outline has no gap. The next item covers the right edge of a hovered or focused item. There is no code component yet. FIG-013 is on the file audit branch.
+
 ## FIG-013: Keep, rebuild or remove verdicts from the file audit
 
 - **Date:** 2026-12-09
@@ -21,6 +57,18 @@ File structure, variables, components and documentation pages in [Spartan DS](ht
 **Why.** The audit found the variable layer sound but frozen, about 60 sets that break FIG-003, masters nested in hand-built doc frames, unbound legacy styles, about 18,000 nodes of reference material in the library, and many components that disagree with code. Restarting from foundations (FIG-001) needs a clean, agreed inventory.
 
 **Consequences.** Iroshan confirms or changes each verdict and answers the open questions in the audit document. Accepted verdicts then become Accepted here, one cleanup or rebuild issue at a time. No Figma write happens until then.
+
+## FIG-012: Central Icons always use the flattened layer
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Links:** [.doc/figma.md](../.doc/figma.md#icons)
+
+**Decision.** Every Central Icons instance uses the published `Central Icons + Haux` library with Layers set to `Flat`, never `Original`. This adds to the existing Outlined, Radius 2, Stroke 1.5 rule.
+
+**Why.** Iroshan asked for the flattened style everywhere. A flat icon is one filled shape, so it scales as a whole and takes its color from one fill.
+
+**Consequences.** All icon instances in Spartan DS moved from an old local copy (live strokes, no Layers property) to the library on 2026-12-23, keeping icon and color token. Line weight now scales with size: a 16 px icon draws at about 1 px instead of 1.5 px. The suggested icons on Toggle, Input and Link still point to old icons that no longer exist and need choosing again. FIG-004 to FIG-011 are on the missing-components branch.
 
 ## FIG-011: Nineteen missing components are built in Figma as one batch
 
