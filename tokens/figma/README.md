@@ -12,7 +12,7 @@ seven collections, 547 variables, with Figma's own variable IDs and keys, every 
 aliases by variable ID. It is read-only migration provenance and a comparison snapshot.
 `tokens/source.json` (`spartan.tokens.v2`) is now the canonical Git authoring source, seeded
 from this export without changing its values, aliases, modes, or identities. Builds generate
-`public/tokens.css` from that authored source without reading Figma. See [the token authoring
+`packages/tokens/tokens.css` from that authored source without reading Figma. See [the token authoring
 guide](../README.md) for the command contract and review process.
 
 | Figma collection | Modes | Code key | CSS prefix |
@@ -47,7 +47,7 @@ With no attribute anywhere the result is Atlas, Light, normal contrast, Blue, an
 
 **High contrast is its own setting.** Figma keeps four combined Semantic Color modes (Light, Dark,
 Light High Contrast, Dark High Contrast) and that stays as source data, but the code boundary splits
-them into color scheme and contrast (`COLLECTION_RULES` in `lib/figma-tokens.ts`; the source file
+them into color scheme and contrast (`COLLECTION_RULES` in `packages/token-tools/src/figma-tokens.ts`; the source file
 records `axes` and `modeAxes`). So `Dark High Contrast` is color scheme Dark with contrast High,
 high contrast composes with every style and both schemes, and no combined value is exposed. Setting
 only `contrast="High"` keeps the default Light scheme: Light High Contrast.
@@ -126,7 +126,7 @@ A token's value is picked per collection, each mode independent. For example
 Contrast, and `/300` in Dark High Contrast, and `color/primary/600` itself is a color per hue: Blue
 `#006dce`, Purple `#8933e4`, Orange `#ad5000`, Sky `#007a9b`. So Dark High Contrast with Sky resolves
 to Sky's step 300. `resolveToken(source, key, { 'color-scheme': 'Dark', contrast: 'High', primary: 'Orange' })` in
-`lib/figma-tokens.ts` does this (a combined mode name such as `'semantic-color': 'Dark High Contrast'`
+`packages/token-tools/src/figma-tokens.ts` does this (a combined mode name such as `'semantic-color': 'Dark High Contrast'`
 works too), and the tests compare it with the generated CSS for all 128
 combinations of style, hue, color scheme, contrast, and density, in a CSS cascade simulator and in Chromium. What Button and Icon Button bind to is in `bindings.md`.
 
@@ -188,7 +188,7 @@ Find what changed first, then fetch only that.
 6. `pnpm tokens:import /tmp/new-export.json --out /tmp/figma-review-candidate.json` converts
    the export to a separate v2 review candidate. The output must not exist; the canonical
    `tokens/source.json` path is always refused. Map a new exported collection in
-   `COLLECTION_RULES` or FLOAT family in `PX_FAMILIES` (`lib/figma-tokens.ts`) only when required
+   `COLLECTION_RULES` or FLOAT family in `PX_FAMILIES` (`packages/token-tools/src/figma-tokens.ts`) only when required
    for the export conversion. Code-authored entries supply their units directly.
 7. Review the candidate and drift report, then manually merge only accepted changes into
    `tokens/source.json`. Preserve code-authored additions and existing aliases and identities.
@@ -201,7 +201,7 @@ added Semantic Color variables and the new collection, and nothing else had chan
 86 variables were fetched. That export is now the preserved migration baseline.
 
 `pnpm tokens:drift` with no argument compares the authored source with the committed snapshot.
-`pnpm tokens:check` validates the authored source and checks that `public/tokens.css` is current;
+`pnpm tokens:check` validates the authored source and checks that `packages/tokens/tokens.css` is current;
 it does not compare Figma, so intentional drift does not gate code CI. The plugin still accepts
 v1 and uses `tokens/fixtures/lab.json`; its production v2 upgrade is tracked in
 [HAUX-85](https://linear.app/wearehaux/issue/HAUX-85). This source ownership transition does not

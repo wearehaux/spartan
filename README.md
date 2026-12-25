@@ -21,8 +21,8 @@ pnpm dev
 - `pnpm storybook:build`: static Storybook build
 - `pnpm docs:storybook`: build Storybook and copy it to `public/storybook`, where the docs site serves and embeds it at `/storybook`
 - `pnpm docs:build`: `docs:storybook` plus `pnpm build`, the production build of the docs site
-- `pnpm components:build`: build `packages/components` (`@spartan/components`)
-- `pnpm tokens:build`: generate `public/tokens.css` from Git-authored `tokens/source.json`; it never imports Figma
+- `pnpm components:build`: build `packages/tokens` (`@spartan/tokens`), then `packages/components` (`@spartan/components`), which depends on it
+- `pnpm tokens:build`: generate `packages/tokens/tokens.css` from Git-authored `tokens/source.json`; it never imports Figma
 - `pnpm tokens:check`: validate the authored source and fail when generated CSS is stale
 - `pnpm tokens:drift [export-path]`: compare the authored source with the saved or supplied Figma export without writing files; differences exit 1
 - `pnpm tokens:import [export-path] [--out candidate-path]`: create a review candidate, defaulting to `tokens/figma/import-candidate.json`; refuses existing output files and the canonical source path

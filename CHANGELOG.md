@@ -4,6 +4,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-25
 
+- [Code] Tokens, their CSS and the theme API are now their own package, `@spartan/tokens`, and `@spartan/components` depends on it. Values and exports did not change. Nothing is published yet. (CODE-003, [SDS-225](https://linear.app/wearehaux/issue/SDS-225))
 - [Docs] Public Storybook builds on Vercel always leave out the licensed Central Icons set and fail if it is present. ([SDS-223](https://linear.app/wearehaux/issue/SDS-223))
 - [Process] Spartan will split into a design system repository, which publishes tokens and components to npm, and a docs repository that installs them. Nothing has moved yet. (PRO-010, [SDS-222](https://linear.app/wearehaux/issue/SDS-222))
 

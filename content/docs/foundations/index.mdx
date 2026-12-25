@@ -6,7 +6,7 @@ description: How the Spartan design tokens are organized and generated.
 Spartan tokens are authored in Git in `tokens/source.json`. The source began with 547 verified Figma variables; the shared theme contract now contains 784 definitions while retaining the existing keys and identities. A build generates one stylesheet, `tokens.css`, from the authored source. The stylesheet is never edited by hand, and a build does not re-import Figma. See [Theme ownership](/docs/theming/contract) for Brand/System separation and family recipes.
 
 ```text
-Git-authored tokens/source.json  ->  public/tokens.css
+Git-authored tokens/source.json  ->  packages/tokens/tokens.css
 Figma export  ->  separate review candidate  ->  reviewed edits to the authored source
 ```
 
@@ -41,7 +41,7 @@ Components and your own styles should use semantic and component tokens, not pri
 ## Regenerate
 
 ```sh
-pnpm tokens:build   # authored source.json -> public/tokens.css
+pnpm tokens:build   # authored source.json -> packages/tokens/tokens.css
 pnpm tokens:check   # validates the source and fails if generated CSS is stale
 ```
 
