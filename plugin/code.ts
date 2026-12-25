@@ -1,4 +1,4 @@
-import { validateTokens, isAlias, type TokenSource, type TokenValue } from '../lib/token-contract';
+import { validateTokens, isAlias, type TokenSource, type TokenValue } from '@spartan/token-tools/token-contract';
 type Mapping = { variables: Record<string,string>; collections: Record<string,string> };
 type Row = { key: string; action: string; detail: string };
 const storage = 'spartan-token-map-v1';

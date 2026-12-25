@@ -1,0 +1,40 @@
+{
+  "name": "@spartan/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens and the theme API for the Spartan Design System.",
+  "type": "module",
+  "sideEffects": [
+    "./tokens.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": {
+      "types": "./dist/tokens-json.d.ts",
+      "default": "./dist/tokens.json"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens.css"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node --import tsx scripts/build-json.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@spartan/token-tools": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.3"
+  }
+}

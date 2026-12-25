@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { Browser, Page } from 'playwright-core';
 import type { Server } from 'node:http';
 import { launch, startServer, setAttrs, themeAttrs, parseColor, expectedColor, close } from './harness';
-import type { TokenSourceV2 } from '../lib/figma-tokens';
+import type { TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
 const source: TokenSourceV2 = JSON.parse(readFileSync('tokens/source.json', 'utf8'));
 let browser: Browser, server: Server, base: string;

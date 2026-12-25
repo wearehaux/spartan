@@ -1,4 +1,4 @@
 {
   "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "strict": true, "skipLibCheck": true, "noEmit": true, "types": ["@figma/plugin-typings"] },
-  "include": ["code.ts", "../lib/token-contract.ts"]
+  "include": ["code.ts", "../packages/token-tools/src/token-contract.ts"]
 }

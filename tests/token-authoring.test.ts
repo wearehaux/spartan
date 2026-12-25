@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, symlinkSync, rmSync, cpSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync, symlinkSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { importFigmaExport, renderCSSV2, resolveToken, validateTokensV2, type TokenSourceV2 } from '../lib/figma-tokens';
-import { diffTokenSources } from '../lib/token-drift';
+import { pathToFileURL } from 'node:url';
+import { importFigmaExport, renderCSSV2, resolveToken, validateTokensV2, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
+import { diffTokenSources } from '@spartan/token-tools/token-drift';
 
 const repo = resolve('.');
 const production = () => JSON.parse(readFileSync('tokens/source.json', 'utf8')) as TokenSourceV2;
@@ -90,10 +91,13 @@ test('drift reserves known identities so a replacement token at the old key is r
 function workspace(run: (dir: string) => void) {
   const dir = mkdtempSync(resolve(tmpdir(), 'spartan-authoring-'));
   try {
-    for (const name of ['scripts', 'lib']) cpSync(resolve(repo, name), resolve(dir, name), { recursive: true });
-    symlinkSync(resolve(repo, 'node_modules'), resolve(dir, 'node_modules'), 'dir');
+    for (const name of ['scripts', 'packages/token-tools/src']) cpSync(resolve(repo, name), resolve(dir, name), { recursive: true });
+    writeFileSync(resolve(dir, 'packages/token-tools/package.json'), readFileSync('packages/token-tools/package.json'));
+    // Third-party packages come from the repository, but the token tools must be the copy in this workspace.
+    mkdirSync(resolve(dir, 'node_modules/@spartan'), { recursive: true });
+    for (const name of readdirSync('node_modules')) if (name !== '@spartan') symlinkSync(resolve(repo, 'node_modules', name), resolve(dir, 'node_modules', name));
+    symlinkSync(resolve(dir, 'packages/token-tools'), resolve(dir, 'node_modules/@spartan/token-tools'), 'dir');
     mkdirSync(resolve(dir, 'tokens/figma'), { recursive: true });
-    mkdirSync(resolve(dir, 'public'));
     writeFileSync(resolve(dir, 'package.json'), readFileSync('package.json'));
     writeFileSync(resolve(dir, 'pnpm-workspace.yaml'), 'packages: ["."]\nverifyDepsBeforeRun: false\n');
     writeFileSync(resolve(dir, 'tokens/source.json'), readFileSync('tokens/source.json'));
@@ -103,6 +107,12 @@ function workspace(run: (dir: string) => void) {
 }
 const node = (dir: string, script: string, args: string[] = []) => spawnSync(process.execPath, ['--import', 'tsx', resolve(dir, 'scripts', script), ...args], { cwd: dir, encoding: 'utf8' });
 const success = (result: ReturnType<typeof node>) => assert.equal(result.status, 0, result.stdout + result.stderr);
+
+test('the temporary workspace runs its own copy of the token tools', () => workspace(dir => {
+  const result = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-'], { cwd: dir, encoding: 'utf8', input: "console.log(import.meta.resolve('@spartan/token-tools/figma-tokens'));" });
+  success(result);
+  assert.equal(result.stdout.trim(), pathToFileURL(resolve(realpathSync(dir), 'packages/token-tools/src/figma-tokens.ts')).href);
+}));
 
 test('candidate formatter can be imported by a stdin migration without running the import CLI', () => workspace(dir => {
   const result = spawnSync(process.execPath, ['--import','tsx','--input-type=module','-'], {
@@ -127,7 +137,7 @@ test('real token commands preserve a deliberate edit and unbound token through t
   for (let i = 0; i < 2; i++) {
     execFileSync('pnpm', ['tokens:build'], { cwd: dir, stdio: 'pipe' });
     assert.equal(readFileSync(resolve(dir, 'tokens/source.json'), 'utf8'), original);
-    const css = readFileSync(resolve(dir, 'public/tokens.css'), 'utf8');
+    const css = readFileSync(resolve(dir, 'packages/tokens/tokens.css'), 'utf8');
     assert.match(css, /--sp-prim-space-4: 17px/);
     assert.match(css, /--sp-authored-height: var\(--sp-button-height-base\)/);
     if (i) assert.equal(css, first); else first = css;
@@ -149,7 +159,7 @@ test('Figma import produces a separate review candidate and refuses overwriting 
 
 test('token checks catch stale CSS without treating intended authoring differences as Figma drift', () => workspace(dir => {
   success(node(dir, 'build-tokens.ts'));
-  writeFileSync(resolve(dir, 'public/tokens.css'), 'stale');
+  writeFileSync(resolve(dir, 'packages/tokens/tokens.css'), 'stale');
   const result = node(dir, 'check-tokens.ts');
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /tokens:build/);
@@ -164,7 +174,7 @@ test('explicit drift reports authored changes without mutating authored source, 
   const s = baseline;
   s.tokens.find(t => t.key === 'primitives.space.4')!.values.Value = 17;
   writeFileSync(resolve(dir, 'tokens/source.json'), JSON.stringify(s));
-  const paths = ['tokens/source.json', 'tokens/figma/spartan-ds.export.json', 'public/tokens.css'];
+  const paths = ['tokens/source.json', 'tokens/figma/spartan-ds.export.json', 'packages/tokens/tokens.css'];
   const before = paths.map(p => readFileSync(resolve(dir, p), 'utf8'));
   const drift = node(dir, 'check-figma-drift.ts');
   assert.equal(drift.status, 1, drift.stderr);

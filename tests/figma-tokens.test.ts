@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assignmentFromAttributes, diffExports, hasDrift, importFigmaExport, modeDependencies, renderCSSV2, resolveToken, resolvedCss, validateTokensV2, type FigmaExport, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
+import { assignmentFromAttributes, diffExports, hasDrift, importFigmaExport, modeDependencies, renderCSSV2, resolveToken, resolvedCss, validateTokensV2, type FigmaExport, type Rgba, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
 const snapshot = (): FigmaExport => JSON.parse(readFileSync('tokens/figma/spartan-ds.export.json', 'utf8'));
 const production = (): TokenSourceV2 => JSON.parse(readFileSync('tokens/source.json', 'utf8'));
@@ -24,7 +24,7 @@ test('the Figma snapshot holds the seven collections, modes, and variable counts
 });
 
 test('committed CSS is generated from the Git-authored source', () => {
-  assert.equal(readFileSync('public/tokens.css', 'utf8'), renderCSSV2(production()));
+  assert.equal(readFileSync('packages/tokens/tokens.css', 'utf8'), renderCSSV2(production()));
 });
 
 test('cross-collection alias chains resolve to the values read from Figma in both density modes', () => {

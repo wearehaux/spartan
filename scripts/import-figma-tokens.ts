@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { importFigmaExport } from '../lib/figma-tokens';
+import { importFigmaExport } from '@spartan/token-tools/figma-tokens';
 import { resolve } from 'node:path';
 import { existsSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

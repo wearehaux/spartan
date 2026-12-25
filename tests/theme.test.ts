@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { COLOR_SCHEMES, DENSITIES, HUES, STYLES, THEME_ATTRIBUTES, applyTheme, fromLegacyTheme, readTheme } from '../packages/components/src/theme';
-import type { TokenSourceV2 } from '../lib/figma-tokens';
+import { COLOR_SCHEMES, DENSITIES, HUES, STYLES, THEME_ATTRIBUTES, applyTheme, fromLegacyTheme, readTheme } from '../packages/tokens/src/theme';
+import type { TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
 const source: TokenSourceV2 = JSON.parse(readFileSync('tokens/source.json', 'utf8'));
 // A stand-in element: the API only needs three attribute methods.

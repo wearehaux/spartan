@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderCSSV2, resolveToken, tokenCssName, type TokenSourceV2 } from '../lib/figma-tokens';
-import { validateTokenOwnership } from '../lib/token-ownership';
+import { renderCSSV2, resolveToken, tokenCssName, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
+import { validateTokenOwnership } from '@spartan/token-tools/token-ownership';
 import { durationOf, motionDuration, motionEasing } from '../packages/components/src/components/shared/motion';
 
 const s = JSON.parse(readFileSync('tokens/source.json', 'utf8')) as TokenSourceV2;

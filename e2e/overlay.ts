@@ -1,7 +1,7 @@
 // Shared helpers for the overlay e2e files (dialog, drawer, popover, tooltip, hover card, toast).
 import { readFileSync } from 'node:fs';
 import type { Locator } from 'playwright-core';
-import { resolveToken, type TokenSourceV2 } from '../lib/figma-tokens';
+import { resolveToken, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
 const source: TokenSourceV2 = JSON.parse(readFileSync('tokens/source.json', 'utf8'));
 export const STYLES = ['Atlas', 'Selene', 'Helios', 'Ares'] as const;

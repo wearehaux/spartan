@@ -3,10 +3,10 @@
 // relationships come from it. Resolved colors are never stored here; the Storybook page reads them
 // from the live CSS variables, so the swatches follow whatever the generated CSS produces.
 
-import tokenSource from '../../../../../tokens/source.json';
-import { assignmentFromAttributes, isAlpha, isRef, modeForAxes, tokenCssName, type ModeAssignment, type TokenSourceV2, type TokenV2 } from '../../../../../lib/figma-tokens';
+import { assignmentFromAttributes, isAlpha, isRef, modeForAxes, tokenCssName, type ModeAssignment, type TokenSourceV2, type TokenV2 } from '@spartan/token-tools/figma-tokens';
+import { tokenSource } from '@spartan/token-tools/token-source';
 
-export const SOURCE = tokenSource as unknown as TokenSourceV2;
+export const SOURCE: TokenSourceV2 = tokenSource;
 
 export type SectionId = 'primitives' | 'primary' | 'semantic' | 'component' | 'style';
 

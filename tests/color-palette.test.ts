@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { COLOR_EXCLUSIONS, PAIRINGS, SECTIONS, SOURCE, aliasTrace, buildGroups, colorTokens, contrastRatio, parseCssColor, semanticAttrs, toHex } from '../packages/components/src/foundations/colors/color-model';
-import { resolveToken, tokenCssName, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
+import { resolveToken, tokenCssName, type Rgba, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
-const css = readFileSync('public/tokens.css', 'utf8');
+const css = readFileSync('packages/tokens/tokens.css', 'utf8');
 
 test('the Colors page reads the committed production token source, not a copy', () => {
   assert.deepEqual(SOURCE, JSON.parse(readFileSync('tokens/source.json', 'utf8')));
@@ -26,7 +26,7 @@ test('every production COLOR token is on the page exactly once, or is a document
 test('each shown token names a CSS variable that the generated CSS declares', () => {
   for (const g of buildGroups()) for (const e of g.entries) {
     assert.equal(e.cssVar, tokenCssName(e.token, SOURCE));
-    assert.ok(css.includes(`${e.cssVar}:`), `${e.cssVar} is not declared in public/tokens.css`);
+    assert.ok(css.includes(`${e.cssVar}:`), `${e.cssVar} is not declared in packages/tokens/tokens.css`);
   }
 });
 
