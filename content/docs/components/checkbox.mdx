@@ -89,7 +89,7 @@ Reset restores `defaultChecked` and clears mixed. State restoration uses the com
 
 <ComponentPreview example="checkbox/composition" story="components-checkbox--composition" />
 
-Parts are `row`, `target`, `input`, `control`, `indicator`, `label`, `description` and `error`. The decorative indicator is owned by the checkbox so checked/mixed meaning remains synchronized. Check and minus glyphs are the unchanged 16px SVGs from the inspected Figma Central Icons instances; CSS masks apply the semantic foreground without changing their geometry.
+Parts are `row`, `target`, `input`, `control`, `indicator`, `label`, `description` and `error`. The decorative indicator is owned by the checkbox so checked/mixed meaning remains synchronized. The check and minus glyphs are [Lucide](https://lucide.dev) icons with a 1.5px stroke in a 16px slot; CSS masks apply the semantic foreground.
 
 External `label for` uses the form-associated host ID. `labelled-by`/`described-by` resolve IDs in the host's own document or shadow root, and names update when external label text changes. Chromium element-reference ARIA is tested; engines without that support should use local description/error properties or slots and an explicit name. Actual screen-reader announcements remain a manual check.
 
@@ -120,7 +120,7 @@ HAUX-88 adds 12 unbound Component definitions, bringing the authored contract fr
 
 ## Figma handoff
 
-The live master `35:75` on page `12:21` has 18 variants: Unchecked/Checked/Mixed across Default, Hover, Focus, Error, Disabled and Pressed. It uses a 24px box, 4px primitive radius, 16px nested Central Icons marks and older semantic control/focus bindings. The code contract preserves the existing 20px Selection metric and adopts Style radii plus System roles. The 44px target is implementation anatomy outside the Figma box. Label/message slots, native form behavior and geometry/binding differences require a stable code-to-Figma reconciliation, not a new Figma Done claim.
+The live master `35:75` on page `12:21` has 18 variants: Unchecked/Checked/Mixed across Default, Hover, Focus, Error, Disabled and Pressed. It uses a 24px box, 4px primitive radius, 16px nested Central Icons marks and older semantic control/focus bindings. Code draws Lucide marks instead, so the glyph shapes differ from Figma until a Figma decision. The code contract preserves the existing 20px Selection metric and adopts Style radii plus System roles. The 44px target is implementation anatomy outside the Figma box. Label/message slots, native form behavior and geometry/binding differences require a stable code-to-Figma reconciliation, not a new Figma Done claim.
 
 The exact master reference is configured in Storybook `parameters.design` with `type: 'figma'`. Figma remains Needs verification; no Figma writes are performed in this task. Later work must preserve master identities, variants, instance links and nested icon swaps, then verify bindings/states/themes/resizing/content. HAUX-85 separately gates production v2 imports with preview, identity/alias preservation, disposable-file and repeat-import checks.
 

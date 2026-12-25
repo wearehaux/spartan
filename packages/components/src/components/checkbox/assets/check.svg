@@ -1,5 +1,4 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Selection mark">
-<path id="Vector" d="M4 9.43333L6.68807 12L12 4.66667" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<!-- Lucide "check", ISC license. See THIRD_PARTY_NOTICES.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-2 -2.5 28 28" fill="none" stroke="#000" stroke-width="2.625" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 6 9 17l-5-5"/>
 </svg>
