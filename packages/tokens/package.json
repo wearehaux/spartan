@@ -45,6 +45,7 @@
   },
   "files": [
     "dist",
+    "CHANGELOG.md",
     "tokens.css"
   ],
   "scripts": {

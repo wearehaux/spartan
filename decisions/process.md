@@ -2,6 +2,18 @@
 
 Workflow, Linear structure, agents and releases. Format: [README](README.md).
 
+## PRO-011: Releases publish from `main`, and `dev` merges into it with a merge commit
+
+- **Date:** 2026-12-26
+- **Status:** Proposed
+- **Links:** [SDS-226](https://linear.app/wearehaux/issue/SDS-226), [PRO-010](#pro-010-split-into-a-design-system-repo-and-a-docs-repo), [RELEASING.md](../RELEASING.md)
+
+**Decision.** Changesets collects changes on `dev` and keeps a **Version packages** pull request open. A push to `main` publishes to npm from GitHub Actions with trusted publishing, so no npm token exists. A release pull request from `dev` into `main` uses a merge commit instead of a rebase. The `main` ruleset allows merge commits and no longer requires linear history or an up to date branch. It still requires a pull request and `validate`, and only `dev` may merge.
+
+**Why.** GitHub rewrites every commit when it rebases, so after one release `dev` counts as behind `main` and the next release is blocked. `dev` cannot merge `main` back because it only accepts linear history. A merge commit records what was released and keeps both branches connected.
+
+**Consequences.** `main` shows one merge commit for each release. The branches had already separated before the first release and need joining once. The workflow file name and the `npm` environment are part of the npm setup and cannot be renamed alone.
+
 ## PRO-010: Split into a design system repo and a docs repo
 
 - **Date:** 2026-12-25

@@ -6,6 +6,8 @@ on:
     branches: [main, dev]
   push:
     branches: [main, dev]
+  # The release workflow starts this on the "Version packages" pull request.
+  workflow_dispatch:
 
 permissions:
   contents: read
