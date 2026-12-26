@@ -122,9 +122,10 @@ jobs:
     # Limited to main in the repository settings, and named in the npm trusted publisher.
     environment: npm
     permissions:
-      contents: write # create the tags and releases
+      contents: write # create the tags
       id-token: write # sign in to npm without a token
     outputs:
+      published: ${{ steps.publish.outputs.published }}
       published-packages: ${{ steps.publish.outputs.published-packages }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -142,23 +143,27 @@ jobs:
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          create-github-releases: false
+          push-git-tags: true
 
-  # Its own job, so it can run again if the upload fails after the packages are published.
-  storybook:
+  # Releases cannot change once they are published, so each one is created with its files already attached.
+  # Its own job, so it can run again without publishing to npm again.
+  releases:
     needs: publish
-    if: contains(needs.publish.outputs.published-packages, '@iroshandezilva/spartan-components')
+    if: needs.publish.outputs.published == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # attach a file to the release
+      contents: write # create the releases
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: storybook-static
-      - name: Attach Storybook to the components release
-        run: |
-          version=$(jq -r '.[] | select(.name == "@iroshandezilva/spartan-components") | .version' <<< "$PUBLISHED")
-          gh release upload "@iroshandezilva/spartan-components@$version" storybook-static.tgz --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Create the GitHub Releases
+        run: scripts/create-releases.sh
         env:
           PUBLISHED: ${{ needs.publish.outputs.published-packages }}
           GH_TOKEN: ${{ github.token }}

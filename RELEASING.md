@@ -28,7 +28,7 @@ When a new tokens version is outside the range that components accepts, componen
 
 - **Nothing was published:** fix the cause, then run the failed jobs again from the Actions page.
 - **One package was published:** run the failed jobs again. Versions already on npm are skipped.
-- **Storybook is missing from the release:** run only the `storybook` job again.
+- **A GitHub Release is missing:** run only the `releases` job again. A published release cannot be changed, so each one is created with Storybook already attached.
 - **A bad version is on npm:** release a fix as a new version, then mark the bad one with `npm deprecate`. A version number can never be used twice.
 
 ## Settings this depends on
