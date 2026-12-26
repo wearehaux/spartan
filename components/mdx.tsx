@@ -9,6 +9,7 @@ import { ApiTable } from './docs/api-table';
 import { Change, Changelog, LogEntry, LogMonth } from './docs/changelog';
 import { CodeFence } from './docs/code-block';
 import { Anatomy, ApiRows, Callout, Do, Dont, Frame, Guidance, LiveTable, Notes, PackageFacts, Sample, StyleTiles, Table } from './docs/doc-parts';
+import { Fact, Inside, Lead, Looks, Milestone, Status, Timeline } from './docs/home';
 import { Live } from './docs/live';
 import { Playground } from './docs/playground';
 import { DeltaRule, KeysRule, MotionAxis, MotionTrack, Panel, Panels, SpeechRule } from './docs/panels';
@@ -53,6 +54,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     DeltaRule,
     MotionTrack,
     MotionAxis,
+    // The docs home.
+    Fact,
+    Lead,
+    Looks,
+    Timeline,
+    Milestone,
+    Inside,
+    Status,
     ...components,
   };
 }

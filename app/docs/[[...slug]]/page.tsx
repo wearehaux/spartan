@@ -4,6 +4,7 @@ import { TOCProvider } from 'fumadocs-ui/components/toc';
 import { source } from '@/lib/source';
 import { neighbours } from '@/lib/docs-nav';
 import { getMDXComponents } from '@/components/mdx';
+import { Hero, MadeBy } from '@/components/docs/home';
 import { Feedback, PageHeader, Pager } from '@/components/docs/page-parts';
 import { PageTabs } from '@/components/docs/page-tabs';
 import { PageToc, PageTocMenu } from '@/components/docs/page-toc';
@@ -31,24 +32,28 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const { prev, next } = neighbours(source.pageTree, page.url);
   const split = tabsOf(page);
   const head = (split?.index ?? page).data;
-  const toc = [...(split ? page.data.toc.filter(item => item.depth === 2) : page.data.toc), { title: 'Feedback', url: '#feedback', depth: 2 }];
+  const home = page.slugs.length === 0;
+  const toc = home ? page.data.toc : [...(split ? page.data.toc.filter(item => item.depth === 2) : page.data.toc), { title: 'Feedback', url: '#feedback', depth: 2 }];
   return (
     <TOCProvider toc={toc}>
-      <div className="sp-docs-panel">
+      <main className="sp-docs-panel" data-home={home ? '' : undefined}>
+        {home ? <Hero /> : null}
         <article className="sp-docs-main">
-          <div className="sp-page-top">
-            <PageHeader title={head.title} description={head.description} figma={head.figma} status={head.status} updated={head.updated} />
-            {split ? <PageTabs moved={split.index.data.moved} tabs={split.tabs.map(t => ({ label: t.data.tab!, url: t.url, ids: t.data.toc.map(i => i.url.slice(1)) }))} /> : null}
-          </div>
+          {home ? null : (
+            <div className="sp-page-top">
+              <PageHeader title={head.title} description={head.description} figma={head.figma} status={head.status} updated={head.updated} />
+              {split ? <PageTabs moved={split.index.data.moved} tabs={split.tabs.map(t => ({ label: t.data.tab!, url: t.url, ids: t.data.toc.map(i => i.url.slice(1)) }))} /> : null}
+            </div>
+          )}
           <PageTocMenu />
           <DocsBody className="sp-docs-prose">
             <Body components={getMDXComponents()} />
           </DocsBody>
-          <Feedback title={page.data.title} url={page.url} />
+          {home ? <MadeBy /> : <Feedback title={page.data.title} url={page.url} />}
           {split ? null : <Pager prev={prev} next={next} />}
         </article>
         <PageToc />
-      </div>
+      </main>
     </TOCProvider>
   );
 }
@@ -61,5 +66,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const { slug } = await params;
   const page = source.getPage(slug);
   if (!page) notFound();
-  return { title: page.data.title, description: page.data.description };
+  // The home page's title is the site's name, so it does not repeat after the bar.
+  return { title: page.slugs.length ? page.data.title : { absolute: page.data.title }, description: page.data.description };
 }

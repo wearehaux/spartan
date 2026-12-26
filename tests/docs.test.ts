@@ -165,3 +165,11 @@ test('playground controls and the documented properties match the component sour
     assert.deepEqual([...documented.matchAll(/name: '(\w+)'/g)].map(m => m[1]).sort(), declared, `${name} documented properties`);
   }
 });
+
+test('the docs home counts match the code', async () => {
+  // The page counts component pages; every component folder must have one, and no page may describe a missing one.
+  const names = async (dir: string) => (await readdir(path.join(root, dir), { withFileTypes: true })).filter(e => e.isDirectory() || e.name.endsWith('.mdx')).map(e => e.name.replace('.mdx', '')).filter(n => !['index', 'shared'].includes(n)).sort();
+  assert.deepEqual(await names('content/docs/components'), await names('packages/components/src/components'));
+  const home = await readFile(path.join(root, 'content/docs/index.mdx'), 'utf8');
+  for (const fact of ['components', 'version']) assert.ok(home.includes(`<Fact of="${fact}" />`), fact);
+});

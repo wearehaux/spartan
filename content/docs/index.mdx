@@ -1,28 +1,55 @@
 ---
 icon: House
 title: Spartan Design System
-description: Usage documentation for the Spartan Lit components, design tokens, and Storybook playground.
+description: A design system for SaaS products, with working Web Components, the variables behind them and a Figma library.
 ---
 
-Spartan is a code-owned design system. The components are Lit Web Components, the design tokens are authored in Git and generate the shared stylesheet, and Storybook is the interactive playground. The initial token source preserves the verified Spartan DS Figma variables.
+## What Spartan is
 
-<Callout title="What this site covers">
-This site documents how to use what exists today: the generated tokens, theming modes, and the components that have shipped (`sp-button` and `sp-icon-button`). Pages describe implemented behavior only. Task tracking, project decisions, and workflow documents live in [Linear](https://linear.app/wearehaux/document/spartant-design-system-project-home-5730425b4e0d).
+<Lead>Spartan is a design system for SaaS products. It has working components, the variables behind them and a Figma library to design with.</Lead>
+
+The components are Web Components, so they work with any framework. One file holds every color, size and corner. The components, this site and the Figma library all start from it.
+
+## Four looks
+
+One form in four styles. Color and density change too.
+
+<Looks />
+
+## Why I built it
+
+<Lead>At work and with clients, I always hit limits. Here, the only limits are the ones I set.</Lead>
+
+Spartan is where I show what I know about design systems, and where I keep learning by building one. I build it with AI agents, so it is also a test of where they help, where they need rules and where a designer still has to look.
+
+## What changed
+
+I changed my mind a few times. These are the changes that mattered.
+
+<Timeline>
+<Milestone date="2026-09" title="It started in React">The first version only worked in one framework.</Milestone>
+<Milestone date="2026-10-09" title="Rebuilt as Web Components">The same button now works in any framework.</Milestone>
+<Milestone date="2026-10-13" title="Variables moved to code">With Figma as the source, nobody could see when the two drifted apart. Now one file in the code is the source.</Milestone>
+<Milestone date="2026-12-22" title="Figma or code can go first">Code always came first, and Figma fell behind. Now a component can start on either side, as long as both match at the end.</Milestone>
+</Timeline>
+
+## What is inside
+
+<Inside />
+
+## Where it stands
+
+Spartan is still in progress. This is the state on Dec 26, 2026.
+
+| Part | Status | What that means |
+| --- | --- | --- |
+| Components in code | <Status tone="success">Working</Status> | <Fact of="components" /> components. The first nine had a full review. |
+| Variables and themes | <Status tone="success">Working</Status> | Five settings, in code and in Figma. |
+| Figma library | <Status tone="info">In review</Status> | 69 pages. Button is ready, the rest are drafts. |
+| This site | <Status tone="info">In progress</Status> | Getting a new design. |
+| Install from npm | <Status tone="success">Working</Status> | Version <Fact of="version" /> is public. |
+| Framework guides | <Status tone="neutral">Planned</Status> | HTML, React, Vue and Angular. |
+
+<Callout type="warn" title="Wait before you use it in a product">
+Try the components here, but do not build on them yet. Names and values can still change while the version starts with 0.
 </Callout>
-
-## Start here
-
-- [Getting started](/docs/getting-started): install, load the tokens, and render a first component.
-- [Foundations](/docs/foundations): the token collections, colors, typography, spacing, radii, and density.
-- [Theming](/docs/theming): switch style, color scheme, contrast, hue, and density with mode attributes.
-- [Components](/docs/components): the component reference, starting with [Button](/docs/components/button).
-
-## Where things live
-
-| Need | Go to |
-| --- | --- |
-| Usage guidance, props, accessibility | This site |
-| Try a component with controls and toolbar modes | <StorybookLink>Storybook</StorybookLink> |
-| Token authoring | `tokens/source.json` in the repository |
-| Figma library | [Spartan DS in Figma](https://www.figma.com/design/PhcMPmdpkpgxH3N83SvpBY/Spartan-DS) |
-| Tasks, decisions, workflow | [Linear project](https://linear.app/wearehaux/project/spartant-design-system-b4328c010ac8/overview) |
