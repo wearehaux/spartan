@@ -1,6 +1,6 @@
 # Third-party notices
 
-`@spartan/components` includes icon paths from [Lucide](https://lucide.dev). They are the SVG files in `dist/components/*/assets`, and paths written inside components and templates, such as the Accordion chevron, the close marks in Alert, Toast and Drawer, and the icons in Notifications. Some are cropped, scaled or changed. Lucide is distributed under the license below, which includes the MIT license for the icons derived from Feather.
+`@iroshandezilva/spartan-components` includes icon paths from [Lucide](https://lucide.dev). They are the SVG files in `dist/components/*/assets`, and paths written inside components and templates, such as the Accordion chevron, the close marks in Alert, Toast and Drawer, and the icons in Notifications. Some are cropped, scaled or changed. Lucide is distributed under the license below, which includes the MIT license for the icons derived from Feather.
 
 ## Lucide
 

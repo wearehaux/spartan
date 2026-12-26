@@ -6,7 +6,7 @@
 @source '../lib';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
-@import '@spartan/tokens/tokens.css';
+@import '@iroshandezilva/spartan-tokens/tokens.css';
 @import './docs-shell.css';
 
 /* Fumadocs switches dark styles with the theme value; here that value is the Spartan mode attribute. */

@@ -83,10 +83,10 @@ which current evergreen browsers support; they were verified in Chromium only.
 
 ### Code API and migration
 
-Use `@spartan/components/theme` instead of writing attributes by hand:
+Use `@iroshandezilva/spartan-components/theme` instead of writing attributes by hand:
 
 ```ts
-import { applyTheme, fromLegacyTheme } from '@spartan/components/theme';
+import { applyTheme, fromLegacyTheme } from '@iroshandezilva/spartan-components/theme';
 
 applyTheme(document.documentElement, { style: 'Helios', colorScheme: 'Dark', highContrast: true, hue: 'Purple', density: 'Compact' });
 applyTheme(document.documentElement, { highContrast: false }); // only contrast changes

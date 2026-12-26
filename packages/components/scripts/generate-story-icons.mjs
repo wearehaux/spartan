@@ -2,7 +2,7 @@
 // the style the Figma guideline requires) to static SVG markup for Storybook only.
 // Output is git-ignored and never part of the published package or dist.
 // The licensed package is an optional dependency of the private @spartan/story-icons package, so
-// @spartan/components never lists it. Without it installed (its preinstall needs CENTRAL_LICENSE_KEY), an empty set is written and the stories fall back to a plain icon.
+// @iroshandezilva/spartan-components never lists it. Without it installed (its preinstall needs CENTRAL_LICENSE_KEY), an empty set is written and the stories fall back to a plain icon.
 // Docs site builds (SPARTAN_PUBLIC_BUILD) and hosted builds (Cloudflare sets WORKERS_CI, Vercel sets VERCEL) are public and
 // the license forbids sharing the icons publicly, so they always get the empty set, even when the package is installed. check-public-icons.mjs verifies the built Storybook.
 // Usage: node scripts/generate-story-icons.mjs [output file]

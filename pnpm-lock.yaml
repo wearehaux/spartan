@@ -36,15 +36,15 @@ importers:
       '@figma/plugin-typings':
         specifier: 1.141.0
         version: 1.141.0
-      '@spartan/components':
+      '@iroshandezilva/spartan-components':
         specifier: workspace:*
         version: link:packages/components
+      '@iroshandezilva/spartan-tokens':
+        specifier: workspace:*
+        version: link:packages/tokens
       '@spartan/token-tools':
         specifier: workspace:*
         version: link:packages/token-tools
-      '@spartan/tokens':
-        specifier: workspace:*
-        version: link:packages/tokens
       '@tailwindcss/postcss':
         specifier: ^4.0.0
         version: 4.3.3
@@ -78,7 +78,7 @@ importers:
 
   packages/components:
     dependencies:
-      '@spartan/tokens':
+      '@iroshandezilva/spartan-tokens':
         specifier: workspace:^
         version: link:../tokens
       '@ui-sdk/core':

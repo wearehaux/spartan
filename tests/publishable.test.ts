@@ -63,6 +63,11 @@ for (const dir of PUBLISHED) {
     assert.ok(pkg.description && pkg.keywords.length && pkg.homepage && pkg.bugs.url);
     assert.deepEqual(pkg.repository, { type: 'git', url: 'git+https://github.com/wearehaux/spartan.git', directory: dir });
     assert.deepEqual(pkg.publishConfig, { access: 'public' });
+    assert.match(pkg.name, /^@iroshandezilva\/spartan-/);
+    assert.equal(pkg.private, undefined, 'npm refuses to publish a private package');
+    assert.equal(pkg.license, 'MIT');
+    assert.equal(readFileSync(join(dir, 'LICENSE'), 'utf8'), readFileSync('LICENSE', 'utf8'));
+    assert.ok(readFileSync(join(dir, 'README.md'), 'utf8').includes(`npm install ${pkg.name}\n`));
     for (const file of pkg.files) assert.ok(existsSync(join(dir, file)), `${dir}/${file} is missing`);
   });
 }

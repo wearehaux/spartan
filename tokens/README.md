@@ -24,7 +24,7 @@ Figma export -> separate review candidate -> manually reviewed authoring changes
 | --- | --- | --- |
 | `tokens/source.json` | Canonical production v2 source | Reviewed edits in Git |
 | `packages/tokens/tokens.css` | Generated production CSS | `pnpm tokens:build`; never edit by hand |
-| `packages/tokens/dist/tokens.json` | Token data for package users, without Figma provenance; git-ignored | Built with `@spartan/tokens`, for example by `pnpm components:build` |
+| `packages/tokens/dist/tokens.json` | Token data for package users, without Figma provenance; git-ignored | Built with `@iroshandezilva/spartan-tokens`, for example by `pnpm components:build` |
 | `tokens/figma/spartan-ds.export.json` | Read-only migration provenance and comparison snapshot | Explicitly reviewed snapshot refresh |
 | `tokens/figma/import-candidate.json` | Default temporary Figma review candidate | Explicit import only; not consumed by builds |
 | `tokens/fixtures/lab.json` | Isolated v1 fixture for the current Figma plugin | Plugin development; not the production source |

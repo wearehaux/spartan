@@ -2,6 +2,10 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-26
+
+- [Code] The packages are now `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, licensed under MIT, with a README each. Both are at `0.1.0` and no longer marked private. Nothing is published yet. (CODE-005, package names awaiting confirmation, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
+
 ## 2026-12-25
 
 - [Docs] The docs site is now static files on Cloudflare: https://spartan-docs.iroshandezilva.workers.dev. Storybook no longer has its own site; the docs serve a copy at `/storybook`. The Vercel sites stay online until they are retired. (DOC-003, [SDS-229](https://linear.app/wearehaux/issue/SDS-229))
