@@ -4,7 +4,8 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-26
 
-- [Code] The packages are now `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, licensed under MIT, with a README each. Both are at `0.1.0` and no longer marked private. Nothing is published yet. (CODE-005, package names awaiting confirmation, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
+- [Code] First npm release: `@iroshandezilva/spartan-components@0.1.0` and `@iroshandezilva/spartan-tokens@0.1.0`. The docs now show `npm install`. (CODE-005, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
+- [Code] The packages are now `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, licensed under MIT, with a README each. Both are at `0.1.0` and no longer marked private. (CODE-005, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
 
 ## 2026-12-25
 

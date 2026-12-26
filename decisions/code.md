@@ -5,7 +5,7 @@ Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 ## CODE-005: npm names under @iroshandezilva, and the MIT license
 
 - **Date:** 2026-12-26
-- **Status:** Proposed. Iroshan chose the scope and the license; the two package names wait for confirmation.
+- **Status:** Accepted
 - **Links:** [SDS-226](https://linear.app/wearehaux/issue/SDS-226), [PRO-010](process.md), [LICENSE](../LICENSE)
 
 **Decision.** The published packages are `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, both starting at `0.1.0`. They replace the temporary names `@spartan/components` and `@spartan/tokens`. The private packages keep the `@spartan` scope because they never reach npm. The repository and both packages use the MIT license, and each package ships its own copy of `LICENSE` and a README. `tests/publishable.test.ts` enforces this.
