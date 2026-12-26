@@ -1,0 +1,45 @@
+<!-- layout: block -->
+<!-- demo
+tap tbody tr:nth-of-type(1) sp-checkbox >>> [role=checkbox]
+beat 1
+tap tbody tr:nth-of-type(2) sp-checkbox >>> [role=checkbox]
+beat 1
+tap tbody tr:nth-of-type(3) sp-checkbox >>> [role=checkbox]
+beat 2
+-->
+<div style="overflow:auto;max-inline-size:100%;margin-inline:auto;inline-size:max-content" onchange="
+  const all = this.querySelector('[data-all]');
+  const items = [...this.querySelectorAll('[data-item]')];
+  if (event.target === all) items.forEach(item => (item.checked = all.checked));
+  else {
+    all.checked = items.every(item => item.checked);
+    all.indeterminate = items.some(item => item.checked) && !all.checked;
+  }
+">
+  <table style="border-collapse:collapse;text-align:start">
+    <thead>
+      <tr>
+        <th><sp-checkbox data-all aria-label="Select all rows"></sp-checkbox></th>
+        <th style="padding-inline:16px;text-align:start">Name</th>
+        <th style="padding-inline:16px;text-align:start">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><sp-checkbox data-item aria-label="Select Sarah Chen"></sp-checkbox></td>
+        <td style="padding-inline:16px">Sarah Chen</td>
+        <td style="padding-inline:16px;color:var(--sp-color-foreground-muted)">Owner</td>
+      </tr>
+      <tr>
+        <td><sp-checkbox data-item aria-label="Select Marcus Rodriguez"></sp-checkbox></td>
+        <td style="padding-inline:16px">Marcus Rodriguez</td>
+        <td style="padding-inline:16px;color:var(--sp-color-foreground-muted)">Admin</td>
+      </tr>
+      <tr>
+        <td><sp-checkbox data-item aria-label="Select Priya Patel"></sp-checkbox></td>
+        <td style="padding-inline:16px">Priya Patel</td>
+        <td style="padding-inline:16px;color:var(--sp-color-foreground-muted)">Member</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

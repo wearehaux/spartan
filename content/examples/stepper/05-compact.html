@@ -1,0 +1,19 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-stepper:nth-of-type(2) >>> li[data-value=review] button
+beat 2
+tap sp-stepper:nth-of-type(2) >>> li[data-value=cart] button
+beat 2
+-->
+<sp-stepper label="Checkout" compact current="shipping">
+  <sp-step value="cart" label="Cart"></sp-step>
+  <sp-step value="shipping" label="Shipping"></sp-step>
+  <sp-step value="payment" label="Payment"></sp-step>
+  <sp-step value="review" label="Review"></sp-step>
+</sp-stepper>
+<sp-stepper label="Checkout, clickable" compact clickable current="payment">
+  <sp-step value="cart" label="Cart"></sp-step>
+  <sp-step value="shipping" label="Shipping"></sp-step>
+  <sp-step value="payment" label="Payment"></sp-step>
+  <sp-step value="review" label="Review"></sp-step>
+</sp-stepper>

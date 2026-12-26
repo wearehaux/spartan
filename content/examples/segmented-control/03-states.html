@@ -1,0 +1,28 @@
+<!-- layout: column -->
+<div style="display:grid;gap:16px;justify-items:start">
+  <sp-segmented-control aria-label="Nothing checked">
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-segmented-control aria-label="Checked" value="grid">
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-segmented-control aria-label="One option disabled" value="list">
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid" disabled></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-segmented-control aria-label="Disabled" value="grid" disabled>
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-segmented-control label="Invalid" description="Pick how the list is shown" error="Choose a view to continue">
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+  </sp-segmented-control>
+</div>

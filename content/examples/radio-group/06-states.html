@@ -1,0 +1,19 @@
+<!-- layout: block -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;align-items:start">
+  <sp-radio-group label="Empty">
+    <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+  </sp-radio-group>
+  <sp-radio-group label="Selected" value="pro">
+    <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+  </sp-radio-group>
+  <sp-radio-group label="Invalid" value="basic" error="Review your plan">
+    <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+  </sp-radio-group>
+  <sp-radio-group label="Disabled" value="basic" disabled>
+    <sp-radio-group-item value="basic" label="Basic" description="For personal projects"></sp-radio-group-item>
+    <sp-radio-group-item value="pro" label="Pro" description="For growing teams"></sp-radio-group-item>
+  </sp-radio-group>
+</div>

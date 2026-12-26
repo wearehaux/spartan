@@ -2,9 +2,9 @@ import { createServer, type Server } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright-core';
-import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '../lib/figma-tokens';
+import { resolveToken, type ModeAssignment, type Rgba, type TokenSourceV2 } from '@spartan/token-tools/figma-tokens';
 
-const ROOT = join(process.cwd(), 'packages/components/storybook-static');
+const ROOT = process.env.SB_STATIC ?? join(process.cwd(), 'packages/components/storybook-static');
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
 export async function startServer(): Promise<{ server: Server; base: string }> {
@@ -41,6 +41,11 @@ export async function openCanvas(browser: Browser, base: string, story = 'compon
 
 export const setMarkup = (page: Page, html: string) => page.evaluate(html => { document.getElementById('storybook-root')!.innerHTML = html; }, html).then(() => page.waitForTimeout(50));
 
+// Setting attributes on the document root, and the combined theme names split into the two settings
+// the code API exposes: 'Dark High Contrast' is color scheme Dark with high contrast on.
+export const themeAttrs = (theme: string): Record<string, string> => ({ 'color-scheme': theme.replace(' High Contrast', ''), contrast: theme.endsWith('High Contrast') ? 'High' : 'Normal' });
+export const setAttrs = (page: Page, attrs: Record<string, string>) => page.evaluate(attrs => { for (const [k, v] of Object.entries(attrs)) document.documentElement.setAttribute(`data-sp-mode-${k}`, v); }, attrs);
+
 // ---- expected colors, from the generated token source ----
 
 export const channel = (n: number) => Math.round(n * 255);
@@ -62,3 +67,18 @@ export function expectedColor(source: TokenSourceV2, key: string, assign: ModeAs
 export function close(a: { r: number; g: number; b: number; a: number }, b: { r: number; g: number; b: number; a: number }, tol = 1) {
   return Math.abs(a.r - b.r) <= tol && Math.abs(a.g - b.g) <= tol && Math.abs(a.b - b.b) <= tol && Math.abs(a.a - b.a) <= 0.01;
 }
+
+// Chromium serializes colors in custom properties as hex while the generator writes rgb(), so
+// both sides are compared as eight-digit hex.
+const hex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+const COLOR = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
+// Chromium also drops the leading zero of a unitless decimal (0.58 becomes .58).
+export const canon = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/(^|[\s,(])\.(\d)/g, '$10.$2').replace(COLOR, c => {
+  if (c.startsWith('#')) {
+    const d = c.slice(1);
+    const full = d.length <= 4 ? [...d].map(x => x + x).join('') : d;
+    return '#' + full.padEnd(8, 'f').toLowerCase();
+  }
+  const n = (c.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+  return '#' + hex(n[0]) + hex(n[1]) + hex(n[2]) + hex((n[3] ?? 1) * 255);
+});

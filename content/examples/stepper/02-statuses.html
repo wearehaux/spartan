@@ -1,0 +1,15 @@
+<!-- layout: block -->
+<div style="display:grid;gap:32px;inline-size:100%;max-inline-size:40rem;margin-inline:auto">
+  <sp-stepper label="Setup" orientation="vertical" current="plan" style="justify-self:center">
+    <sp-step value="account" label="Account"></sp-step>
+    <sp-step value="profile" label="Profile" status="error"></sp-step>
+    <sp-step value="plan" label="Plan"></sp-step>
+    <sp-step value="billing" label="Billing" optional></sp-step>
+    <sp-step value="review" label="Review"></sp-step>
+  </sp-stepper>
+  <sp-stepper label="Setup, error on the current step" current="b">
+    <sp-step value="a" label="Account"></sp-step>
+    <sp-step value="b" label="Payment" status="error"></sp-step>
+    <sp-step value="c" label="Review"></sp-step>
+  </sp-stepper>
+</div>

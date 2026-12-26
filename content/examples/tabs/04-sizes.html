@@ -1,0 +1,17 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-tabs:nth-of-type(1) >>> ui-tabs-tab[value=password] button
+beat 2
+tap sp-tabs:nth-of-type(2) >>> ui-tabs-tab[value=password] button
+beat 2
+-->
+<sp-tabs label="Base" size="base" value="account">
+  <sp-tab value="account" label="Account">Manage your profile and the email you sign in with.</sp-tab>
+  <sp-tab value="password" label="Password">Choose a new password and review active sessions.</sp-tab>
+  <sp-tab value="notifications" label="Notifications">Pick which updates reach your inbox.</sp-tab>
+</sp-tabs>
+<sp-tabs label="Small" size="sm" variant="pill" value="account">
+  <sp-tab value="account" label="Account">Manage your profile and the email you sign in with.</sp-tab>
+  <sp-tab value="password" label="Password">Choose a new password and review active sessions.</sp-tab>
+  <sp-tab value="notifications" label="Notifications">Pick which updates reach your inbox.</sp-tab>
+</sp-tabs>

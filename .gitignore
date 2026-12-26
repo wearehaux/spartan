@@ -29,3 +29,17 @@ plugin/dist/
 .pnpm-store/
 .vercel
 .env*
+
+# Storybook copied into the docs site by `pnpm docs:storybook`
+public/storybook/
+
+# Audit captures
+doc/audits/*.json
+
+# Generated Figma migration candidate; never a build input
+tokens/figma/import-candidate.json
+.previews-check/
+.e2e-rerun.json
+
+# Local Cloudflare state
+.wrangler/

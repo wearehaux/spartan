@@ -1,0 +1,11 @@
+<!-- demo
+tap sp-button >>> [part=button]
+beat 9
+-->
+<sp-toaster></sp-toaster>
+<sp-button variant="secondary" onclick="
+  const q = this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue;
+  q.loading('Uploading report 0%', { id: 'report-upload' });
+  setTimeout(() => q.update('report-upload', { title: 'Uploading report 60%' }), 2500);
+  setTimeout(() => q.update('report-upload', { title: 'Report uploaded', tone: 'success', duration: 3000 }), 5000)
+">Upload report</sp-button>

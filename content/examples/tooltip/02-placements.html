@@ -1,0 +1,20 @@
+<!-- demo
+point sp-tooltip:nth-of-type(1) sp-button
+beat 3
+away
+point sp-tooltip:nth-of-type(4) sp-button
+beat 3
+away
+point sp-tooltip:nth-of-type(7) sp-button
+beat 3
+-->
+<div style="display:grid;grid-template-columns:repeat(4,max-content);gap:48px 56px;justify-content:center">
+  <sp-tooltip content="top" placement="top"><sp-button variant="secondary">top</sp-button></sp-tooltip>
+  <sp-tooltip content="bottom" placement="bottom"><sp-button variant="secondary">bottom</sp-button></sp-tooltip>
+  <sp-tooltip content="left" placement="left"><sp-button variant="secondary">left</sp-button></sp-tooltip>
+  <sp-tooltip content="right" placement="right"><sp-button variant="secondary">right</sp-button></sp-tooltip>
+  <sp-tooltip content="top-start" placement="top-start"><sp-button variant="secondary">top-start</sp-button></sp-tooltip>
+  <sp-tooltip content="bottom-end" placement="bottom-end"><sp-button variant="secondary">bottom-end</sp-button></sp-tooltip>
+  <sp-tooltip content="left-start" placement="left-start"><sp-button variant="secondary">left-start</sp-button></sp-tooltip>
+  <sp-tooltip content="right-end" placement="right-end"><sp-button variant="secondary">right-end</sp-button></sp-tooltip>
+</div>

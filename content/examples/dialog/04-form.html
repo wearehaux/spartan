@@ -1,0 +1,22 @@
+<!-- demo
+tap sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog sp-input
+beat 1
+type sp-dialog sp-input >>> input :: Shipping updates
+beat 2
+tap sp-dialog sp-button[data-dialog-close]
+beat 2
+-->
+<sp-dialog>
+  <sp-button slot="trigger" variant="secondary">New article</sp-button>
+  <span slot="title">New article</span>
+  <span slot="description">Save it as a draft or publish it now.</span>
+  <form method="dialog" style="display:grid;gap:16px">
+    <sp-input label="Title" name="title" placeholder="Release notes" required></sp-input>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <sp-button type="button" variant="ghost" data-dialog-close>Cancel</sp-button>
+      <sp-button type="submit" variant="secondary" value="draft">Save draft</sp-button>
+      <sp-button type="submit" value="published">Publish</sp-button>
+    </div>
+  </form>
+</sp-dialog>

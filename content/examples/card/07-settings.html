@@ -1,0 +1,18 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-switch:nth-of-type(2) >>> [role=switch]
+beat 2
+tap sp-switch:nth-of-type(1) >>> [role=switch]
+beat 2
+-->
+<sp-card variant="outline" heading-level="2">
+  <span slot="title">Notifications</span>
+  <span slot="description">Choose what reaches your inbox.</span>
+  <div style="display:grid;gap:12px">
+    <sp-switch label="Product updates" checked></sp-switch>
+    <sp-switch label="Weekly digest"></sp-switch>
+    <sp-switch label="Security alerts" checked></sp-switch>
+  </div>
+  <sp-button slot="footer" size="sm">Save changes</sp-button>
+  <sp-button slot="footer" size="sm" variant="ghost">Cancel</sp-button>
+</sp-card>

@@ -1,0 +1,23 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-segmented-control:nth-of-type(1) >>> ui-segmented-control-item[value=grid]
+beat 1
+tap sp-segmented-control:nth-of-type(2) >>> ui-segmented-control-item[value=dark]
+beat 2
+-->
+<div style="display:grid;gap:16px;justify-items:start">
+  <sp-segmented-control aria-label="Layout" value="list">
+    <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option>
+    <sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option>
+    <sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
+    <svg slot="icon-list" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h10M9 12h10M9 18h10M5 6h.01M5 12h.01M5 18h.01" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+    <svg slot="icon-grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+    <svg slot="icon-board" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM15 4h5v10h-5z" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+  </sp-segmented-control>
+  <sp-segmented-control aria-label="Theme" value="light" size="sm">
+    <sp-segmented-control-option value="light" label="Light" icon-only></sp-segmented-control-option>
+    <sp-segmented-control-option value="dark" label="Dark" icon-only></sp-segmented-control-option>
+    <svg slot="icon-light" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+    <svg slot="icon-dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+  </sp-segmented-control>
+</div>

@@ -1,0 +1,23 @@
+<!-- layout: column -->
+<!-- demo
+point sp-hover-card a
+beat 4
+away
+beat 1
+-->
+<div style="line-height:1.7;padding-bottom:200px">
+  Read the
+  <sp-hover-card arrow placement="bottom-start">
+    <a href="#release-notes">release notes</a>
+    <div slot="content" style="display:grid;gap:12px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <sp-badge>Changelog</sp-badge>
+        <span style="color:var(--sp-color-foreground-muted)">docs.example.com</span>
+      </div>
+      <strong>What is new in version 4.2</strong>
+      <span>A summary of what changed, what was fixed and what to expect next, with links to the full changelog.</span>
+      <sp-button size="sm" variant="secondary">Open release notes</sp-button>
+    </div>
+  </sp-hover-card>
+  before upgrading.
+</div>

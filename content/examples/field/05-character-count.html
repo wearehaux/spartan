@@ -1,0 +1,11 @@
+<!-- layout: column -->
+<!-- demo
+type sp-field:nth-of-type(2) sp-input >>> input :: !!
+beat 3
+-->
+<sp-field label="Bio" description="A short introduction for your profile." counter>
+  <sp-textarea name="bio" maxlength="60" value="Product designer building calm tools for busy teams."></sp-textarea>
+</sp-field>
+<sp-field label="Status" description="A soft limit: you can type past it, and the field turns invalid." counter maxlength="24">
+  <sp-input name="status" value="Heads down on the launch"></sp-input>
+</sp-field>

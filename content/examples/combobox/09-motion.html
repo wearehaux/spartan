@@ -1,0 +1,28 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-combobox:nth-of-type(2) >>> input
+until sp-combobox:nth-of-type(2) >>> ui-combobox-item[value=fr]
+beat 1
+tap sp-combobox:nth-of-type(2) >>> ui-combobox-item[value=fr]
+beat 1
+tap sp-combobox:nth-of-type(2) >>> ui-combobox-item[value=jp]
+beat 2
+key sp-combobox:nth-of-type(2) >>> input :: Escape
+beat 2
+-->
+<sp-combobox label="Open me" value="nuxt">
+  <sp-combobox-item value="next">Next.js</sp-combobox-item>
+  <sp-combobox-item value="sveltekit">SvelteKit</sp-combobox-item>
+  <sp-combobox-item value="nuxt">Nuxt</sp-combobox-item>
+  <sp-combobox-item value="remix" disabled>Remix</sp-combobox-item>
+  <sp-combobox-item value="astro">Astro</sp-combobox-item>
+  <sp-combobox-item value="solidstart">SolidStart</sp-combobox-item>
+</sp-combobox>
+<sp-combobox label="Add chips" placeholder="Add countries" multiple>
+  <sp-combobox-item value="ar">Argentina</sp-combobox-item>
+  <sp-combobox-item value="au">Australia</sp-combobox-item>
+  <sp-combobox-item value="ca">Canada</sp-combobox-item>
+  <sp-combobox-item value="fr">France</sp-combobox-item>
+  <sp-combobox-item value="de" keywords="deutschland">Germany</sp-combobox-item>
+  <sp-combobox-item value="jp" keywords="nippon">Japan</sp-combobox-item>
+</sp-combobox>

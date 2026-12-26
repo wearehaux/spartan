@@ -1,0 +1,58 @@
+<!-- layout: block -->
+<!-- demo
+type sp-input >>> input ::  King
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="max-inline-size:960px;min-inline-size:0">
+  <sp-form-layout>
+    <sp-form-section heading="Profile" description="How you appear to teammates across the workspace.">
+      <sp-field label="Display name" description="Shown on your profile and in mentions." required>
+        <sp-input name="display-name" value="Ada Lovelace" autocomplete="name"></sp-input>
+      </sp-field>
+      <sp-field label="Username" description="Letters, numbers and dashes." counter>
+        <sp-input name="username" value="ada" maxlength="39" autocomplete="username"></sp-input>
+      </sp-field>
+      <sp-field label="Bio" optional counter>
+        <sp-textarea name="bio" maxlength="160" value="Analyst. Writes notes longer than the programs."></sp-textarea>
+      </sp-field>
+      <sp-field label="Timezone" description="Used for reminders and digests.">
+        <sp-select name="timezone" value="utc">
+          <sp-select-item value="utc">UTC</sp-select-item>
+          <sp-select-item value="cet">Central European Time</sp-select-item>
+          <sp-select-item value="pt">Pacific Time</sp-select-item>
+        </sp-select>
+      </sp-field>
+    </sp-form-section>
+    <sp-form-section heading="Notifications" description="Choose what we email you about. Security alerts are always on.">
+      <sp-fieldset legend="Email me about" description="Sent to ada@example.com">
+        <sp-field label="Product updates" description="New features and improvements, about once a month." orientation="horizontal">
+          <sp-switch name="updates" checked></sp-switch>
+        </sp-field>
+        <sp-field label="Comments and mentions" description="When someone replies to you or mentions you." orientation="horizontal">
+          <sp-switch name="mentions" checked></sp-switch>
+        </sp-field>
+        <sp-field label="Security alerts" description="New sign-ins and password changes." orientation="horizontal" disabled>
+          <sp-switch name="security" checked></sp-switch>
+        </sp-field>
+      </sp-fieldset>
+      <sp-field label="Digest" description="A summary of activity you missed.">
+        <sp-radio-group name="digest" value="weekly">
+          <sp-radio-group-item value="daily" label="Daily"></sp-radio-group-item>
+          <sp-radio-group-item value="weekly" label="Weekly"></sp-radio-group-item>
+          <sp-radio-group-item value="never" label="Never"></sp-radio-group-item>
+        </sp-radio-group>
+      </sp-field>
+    </sp-form-section>
+    <sp-form-section heading="Danger zone" description="These actions cannot be undone." tone="danger">
+      <sp-field label="Transfer ownership" description="Give another admin full control of this workspace." orientation="horizontal">
+        <sp-button type="button" variant="secondary">Transfer</sp-button>
+      </sp-field>
+      <sp-field label="Delete workspace" description="Removes every project, file and member permanently." orientation="horizontal">
+        <sp-button type="button" variant="danger">Delete workspace</sp-button>
+      </sp-field>
+    </sp-form-section>
+    <span slot="status">Changes are saved when you press Save</span>
+    <sp-button slot="actions" type="reset" variant="secondary">Cancel</sp-button>
+    <sp-button slot="actions" type="submit">Save changes</sp-button>
+  </sp-form-layout>
+</form>

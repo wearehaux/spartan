@@ -1,0 +1,19 @@
+<!-- layout: column -->
+<!-- demo
+point sp-slider:nth-of-type(1) >>> ui-slider-thumb
+focus sp-slider:nth-of-type(1) >>> ui-slider-thumb input
+key sp-slider:nth-of-type(1) >>> ui-slider-thumb input :: ArrowRight
+key sp-slider:nth-of-type(1) >>> ui-slider-thumb input :: ArrowRight
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-slider label="Speed" name="speed" value="30" show-value></sp-slider>
+  <sp-slider label="Price" name="price" range value="200/800" max="1000" step="10" show-value></sp-slider>
+  <fieldset disabled style="border:0;padding:0;margin:0">
+    <sp-slider label="Locked" name="locked" value="5"></sp-slider>
+  </fieldset>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

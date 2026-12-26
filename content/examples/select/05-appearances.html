@@ -1,0 +1,29 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-select:nth-of-type(3) >>> [part=trigger]
+until sp-select:nth-of-type(3) >>> ui-select-item[value=billing]
+beat 1
+tap sp-select:nth-of-type(3) >>> ui-select-item[value=billing]
+beat 3
+-->
+<sp-select label="Default" appearance="default" value="viewer">
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Outlined" appearance="outlined" value="viewer">
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>
+<sp-select label="Filled" appearance="filled" value="viewer">
+  <sp-select-item value="viewer">Viewer</sp-select-item>
+  <sp-select-item value="editor">Editor</sp-select-item>
+  <sp-select-item value="admin">Admin</sp-select-item>
+  <sp-select-item value="owner" disabled>Owner</sp-select-item>
+  <sp-select-item value="billing">Billing</sp-select-item>
+</sp-select>

@@ -1,0 +1,15 @@
+<!-- demo
+tap sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog sp-button[data-dialog-close]
+beat 3
+tap sp-dialog sp-button[data-dialog-close]
+beat 2
+-->
+<sp-button variant="ghost">A control on the page</sp-button>
+<sp-dialog non-modal>
+  <sp-button slot="trigger" variant="secondary">Notes</sp-button>
+  <span slot="title">Meeting notes</span>
+  <span slot="description">The page stays usable while this is open.</span>
+  <sp-textarea label="Notes" rows="3" placeholder="Call the printer about the new brochures."></sp-textarea>
+  <sp-button slot="footer" data-dialog-close>Done</sp-button>
+</sp-dialog>

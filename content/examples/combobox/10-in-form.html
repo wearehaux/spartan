@@ -1,0 +1,30 @@
+<!-- layout: column -->
+<!-- demo
+type sp-combobox:nth-of-type(1) >>> input :: nu
+until sp-combobox:nth-of-type(1) >>> ui-combobox-item[value=nuxt]
+beat 1
+tap sp-combobox:nth-of-type(1) >>> ui-combobox-item[value=nuxt]
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-combobox label="Framework" name="framework" required>
+    <sp-combobox-item value="next">Next.js</sp-combobox-item>
+    <sp-combobox-item value="sveltekit">SvelteKit</sp-combobox-item>
+    <sp-combobox-item value="nuxt">Nuxt</sp-combobox-item>
+    <sp-combobox-item value="remix" disabled>Remix</sp-combobox-item>
+    <sp-combobox-item value="astro">Astro</sp-combobox-item>
+    <sp-combobox-item value="solidstart">SolidStart</sp-combobox-item>
+  </sp-combobox>
+  <sp-combobox label="Also uses" name="also" multiple value="astro">
+    <sp-combobox-item value="next">Next.js</sp-combobox-item>
+    <sp-combobox-item value="sveltekit">SvelteKit</sp-combobox-item>
+    <sp-combobox-item value="nuxt">Nuxt</sp-combobox-item>
+    <sp-combobox-item value="remix" disabled>Remix</sp-combobox-item>
+    <sp-combobox-item value="astro">Astro</sp-combobox-item>
+    <sp-combobox-item value="solidstart">SolidStart</sp-combobox-item>
+  </sp-combobox>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

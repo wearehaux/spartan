@@ -1,0 +1,40 @@
+<!-- demo
+tap sp-drawer:nth-of-type(1) > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer:nth-of-type(1) sp-button[data-sp-drawer-close]
+beat 3
+tap sp-drawer:nth-of-type(1) sp-button[data-sp-drawer-close]
+beat 1
+tap sp-drawer:nth-of-type(4) > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer:nth-of-type(4) sp-button[data-sp-drawer-close]
+beat 3
+tap sp-drawer:nth-of-type(4) sp-button[data-sp-drawer-close]
+beat 1
+-->
+<sp-drawer side="start">
+  <sp-button slot="trigger" variant="secondary">Start</sp-button>
+  <span slot="title">Start side</span>
+  <span slot="description">Follows the writing direction: the left edge in left to right text.</span>
+  <div slot="body">Navigation, filters or a list of recent items.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>
+<sp-drawer side="end">
+  <sp-button slot="trigger" variant="secondary">End</sp-button>
+  <span slot="title">End side</span>
+  <span slot="description">The default: the right edge in left to right text.</span>
+  <div slot="body">A details panel or an edit form.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>
+<sp-drawer side="top">
+  <sp-button slot="trigger" variant="secondary">Top</sp-button>
+  <span slot="title">Top sheet</span>
+  <span slot="description">Slides down from the top edge.</span>
+  <div slot="body">An announcement or a search panel.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>
+<sp-drawer side="bottom">
+  <sp-button slot="trigger" variant="secondary">Bottom</sp-button>
+  <span slot="title">Bottom sheet</span>
+  <span slot="description">Slides up from the bottom edge and shows a grip.</span>
+  <div slot="body">Filters or actions on a phone.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>

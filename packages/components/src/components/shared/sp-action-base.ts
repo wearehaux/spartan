@@ -62,7 +62,18 @@ export abstract class SpActionBase extends LitElement {
 
   formDisabledCallback(disabled: boolean) {
     this.#formDisabled = disabled;
-    this.requestUpdate();
+    // Reflecting our own disabled attribute can invoke this callback during
+    // Lit's update. Requesting another update synchronously is then swallowed,
+    // leaving the native button stale when the attribute is removed.
+    queueMicrotask(() => this.requestUpdate());
+  }
+
+  protected override async getUpdateComplete(): Promise<boolean> {
+    let complete = await super.getUpdateComplete();
+    // Include a render queued by formDisabledCallback during the first render.
+    // Consumers can safely focus or activate immediately after updateComplete.
+    while (this.isUpdatePending) complete = await super.getUpdateComplete();
+    return complete;
   }
 
   protected handleClick(event: Event) {
@@ -73,7 +84,9 @@ export abstract class SpActionBase extends LitElement {
     }
     const form = this.#internals.form;
     if (!form) return;
-    if (this.type === 'reset') form.reset();
+    // Form-associated controls named/id'd reset or requestSubmit can shadow
+    // instance methods. Invoke the native methods without named-property lookup.
+    if (this.type === 'reset') HTMLFormElement.prototype.reset.call(form);
     else if (this.type === 'submit') this.#submit(form);
   }
 
@@ -89,7 +102,7 @@ export abstract class SpActionBase extends LitElement {
     }
     form.append(proxy);
     try {
-      form.requestSubmit(proxy);
+      HTMLFormElement.prototype.requestSubmit.call(form, proxy);
     } finally {
       proxy.remove();
     }

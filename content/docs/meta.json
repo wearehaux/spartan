@@ -1,10 +1,11 @@
 {
-  "title": "Spartan Lab",
+  "title": "Spartan Design System",
   "pages": [
     "index",
-    "project",
-    "architecture",
-    "sync",
-    "development"
+    "getting-started",
+    "theming",
+    "foundations",
+    "components",
+    "templates"
   ]
 }

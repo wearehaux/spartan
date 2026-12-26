@@ -1,0 +1,8 @@
+<!-- demo
+tap sp-profile-menu >>> [part=trigger]
+until sp-profile-menu >>> sp-dropdown-menu >>> ui-menu-radio-item[value=harbor]
+beat 1
+tap sp-profile-menu >>> sp-dropdown-menu >>> ui-menu-radio-item[value=harbor]
+beat 3
+-->
+<sp-profile-menu animate name="Avery Chen" email="avery@example.com" workspaces='[{"id":"northwind","name":"Northwind Studio","description":"Team plan, 12 members"},{"id":"harbor","name":"Harbor Labs","description":"Business plan, 48 members"},{"id":"personal","name":"Personal","description":"Starter plan"}]'></sp-profile-menu>

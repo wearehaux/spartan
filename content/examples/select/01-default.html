@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-select >>> [part=trigger]
+until sp-select >>> ui-select-item[value=pro]
+beat 1
+tap sp-select >>> ui-select-item[value=pro]
+beat 3
+-->
+<sp-select label="Plan" name="plan" placeholder="Choose a plan">
+  <sp-select-item value="free">Free</sp-select-item>
+  <sp-select-item value="pro">Pro</sp-select-item>
+  <sp-select-item value="business">Business</sp-select-item>
+  <sp-select-item value="enterprise" disabled>Enterprise</sp-select-item>
+</sp-select>

@@ -1,0 +1,22 @@
+<!-- layout: block -->
+<!-- demo
+tap sp-comments >>> [data-id=c2] .reaction
+beat 1
+tap sp-comments >>> [data-id=c2] .reply
+beat 1
+type sp-comments >>> sp-textarea >>> textarea :: Looks great, shipping it today.
+beat 1
+tap sp-comments >>> .send
+call sp-comments :: add({"id":"c4","author":{"name":"Alex Rivera"},"time":"0s","body":"Looks great, shipping it today."}, "c2")
+beat 3
+-->
+<sp-comments animate label="Comments on Pricing page refresh" style="inline-size:34rem;max-inline-size:100%"
+  current-user='{"name":"Alex Rivera"}'
+  people='[{"id":"u1","name":"Maya Chen","description":"Product lead"},{"id":"u2","name":"Jonas Weber","description":"Billing engineer"},{"id":"u3","name":"Priya Natarajan","description":"Design"},{"id":"u4","name":"Leo Martins","description":"Finance"}]'
+  items='[
+    {"id":"c1","author":{"name":"Maya Chen"},"time":"-3h","body":"Annual plans should show the discount next to the monthly price. @Leo Martins can you confirm the 15% figure?","reactions":[{"emoji":"👍","count":3,"reacted":true},{"emoji":"👀","count":1}],
+     "replies":[{"id":"c1r1","author":{"name":"Leo Martins"},"time":"-2h","body":"Confirmed. Finance signed off on 15% for this quarter.","reactions":[{"emoji":"🎉","count":2}]},
+                {"id":"c1r2","author":{"name":"Jonas Weber"},"time":"-90m","body":"Proration needs a follow-up ticket, I will open one.","edited":true}]},
+    {"id":"c2","author":{"name":"Priya Natarajan"},"time":"-40m","body":"Updated the plan cards. The toggle now sits above the grid.","reactions":[{"emoji":"🚀","count":1}]},
+    {"id":"c3","author":{"name":"Ana Souza"},"time":"-12m","body":"","deleted":true}
+  ]'></sp-comments>

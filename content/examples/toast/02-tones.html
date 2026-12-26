@@ -1,0 +1,29 @@
+<!-- demo
+tap sp-button:nth-of-type(1) >>> [part=button]
+beat 2
+call sp-toaster :: queue.dismiss()
+tap sp-button:nth-of-type(2) >>> [part=button]
+beat 2
+call sp-toaster :: queue.dismiss()
+tap sp-button:nth-of-type(3) >>> [part=button]
+beat 2
+call sp-toaster :: queue.dismiss()
+tap sp-button:nth-of-type(4) >>> [part=button]
+beat 2
+call sp-toaster :: queue.dismiss()
+tap sp-button:nth-of-type(5) >>> [part=button]
+beat 2
+call sp-toaster :: queue.dismiss()
+tap sp-button:nth-of-type(6) >>> [part=button]
+beat 3
+call sp-toaster :: queue.dismiss()
+-->
+<sp-toaster></sp-toaster>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center">
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.neutral('Draft autosaved', { description: 'Last saved a few seconds ago.' })">Neutral</sp-button>
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.info('New comment', { description: 'Ada replied to your estimate.' })">Info</sp-button>
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.success('Invoice sent', { description: 'Acme Inc. will receive it shortly.' })">Success</sp-button>
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.warning('Storage almost full', { description: 'You have used 92% of your plan.' })">Warning</sp-button>
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.danger('Payment failed', { description: 'Your card was declined.' })">Danger</sp-button>
+  <sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.loading('Importing contacts', { description: 'This can take a minute.', duration: 6000 })">Loading</sp-button>
+</div>

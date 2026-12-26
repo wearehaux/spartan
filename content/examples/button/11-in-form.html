@@ -1,0 +1,11 @@
+<!-- demo
+type sp-input >>> input ::  final
+beat 1
+tap sp-button[type=reset] >>> button
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+  <sp-input style="inline-size:240px" label="Report name" name="report" value="Quarterly report"></sp-input>
+  <sp-button type="submit" name="intent" value="save">Submit</sp-button>
+  <sp-button type="reset" variant="secondary">Reset</sp-button>
+</form>

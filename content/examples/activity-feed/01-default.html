@@ -1,0 +1,16 @@
+<!-- layout: block -->
+<!-- demo
+point sp-activity-feed
+beat 1
+call sp-activity-feed :: push({"id":"a0","time":"0s","actor":{"name":"Alex Rivera"},"icon":"comment","text":"**Alex Rivera** commented on **Pricing page refresh**"})
+beat 2
+call sp-activity-feed :: push({"id":"a00","time":"0s","icon":"status","text":"**Priya Natarajan** moved **Annual plan discount** to **In review**"})
+beat 3
+-->
+<sp-activity-feed animate has-more style="inline-size:34rem;max-inline-size:100%" items='[
+  {"id":"a1","time":"-6m","actor":{"name":"Maya Chen"},"icon":"comment","text":"**Maya Chen** commented on **Q3 roadmap**","detail":"Moving the billing migration to week 32 so finance can review."},
+  {"id":"a2","time":"-50m","actor":{"name":"Jonas Weber"},"icon":"status","text":"**Jonas Weber** moved **Invoice export** to **Done**"},
+  {"id":"a3","time":"-1d","icon":"upload","text":"**Priya Natarajan** uploaded **pricing-v4.fig**"},
+  {"id":"a4","time":"-1d","actor":{"name":"Leo Martins"},"icon":"member","text":"**Leo Martins** added **Ana Souza** to **Growth team**"},
+  {"id":"a5","time":"-3d","icon":"create","text":"**Sam Okafor** created the project **Annual plan discount**"}
+]'></sp-activity-feed>

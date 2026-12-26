@@ -1,0 +1,6 @@
+<!-- demo
+tap sp-button >>> [part=button]
+beat 6
+-->
+<sp-toaster></sp-toaster>
+<sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.success('Settings saved', { description: 'Your changes are live for the whole workspace.' })">Save settings</sp-button>

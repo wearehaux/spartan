@@ -1,0 +1,22 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-segmented-control:nth-of-type(1) >>> ui-segmented-control-item[value=dark]
+beat 1
+tap sp-segmented-control:nth-of-type(2) >>> ui-segmented-control-item[value=compact]
+beat 2
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px;justify-items:start">
+  <sp-segmented-control label="Theme" name="theme" required>
+    <sp-segmented-control-option value="light" label="Light"></sp-segmented-control-option>
+    <sp-segmented-control-option value="dark" label="Dark"></sp-segmented-control-option>
+    <sp-segmented-control-option value="system" label="System"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-segmented-control label="Density" name="density" value="comfortable">
+    <sp-segmented-control-option value="compact" label="Compact"></sp-segmented-control-option>
+    <sp-segmented-control-option value="comfortable" label="Comfortable"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

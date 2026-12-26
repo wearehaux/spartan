@@ -1,0 +1,9 @@
+<!-- demo
+tap sp-button >>> [part=button]
+until sp-toaster >>> ui-toast-close button
+beat 4
+tap sp-toaster >>> ui-toast-close button
+beat 2
+-->
+<sp-toaster></sp-toaster>
+<sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.danger('Payment failed', { description: 'Your card was declined.', duration: Infinity })">Charge card</sp-button>

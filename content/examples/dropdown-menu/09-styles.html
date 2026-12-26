@@ -1,0 +1,62 @@
+<!-- demo
+tap .sp-preview-canvas [data-sp-mode-style=Helios] sp-dropdown-menu-trigger >>> [part=button]
+until .sp-preview-canvas [data-sp-mode-style=Helios] sp-dropdown-menu >>> [value=billing]
+beat 3
+tap .sp-preview-canvas [data-sp-mode-style=Helios] sp-dropdown-menu >>> [value=billing]
+beat 1
+tap .sp-preview-canvas [data-sp-mode-style=Ares] sp-dropdown-menu-trigger >>> [part=button]
+until .sp-preview-canvas [data-sp-mode-style=Ares] sp-dropdown-menu >>> [value=billing]
+beat 3
+tap .sp-preview-canvas [data-sp-mode-style=Ares] sp-dropdown-menu >>> [value=billing]
+beat 1
+-->
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+  <div data-sp-mode-style="Atlas">
+    <sp-dropdown-menu>
+      <sp-dropdown-menu-trigger>Atlas</sp-dropdown-menu-trigger>
+      <sp-dropdown-menu-content>
+        <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+        <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+        <sp-dropdown-menu-item value="delete" variant="destructive">Delete account</sp-dropdown-menu-item>
+      </sp-dropdown-menu-content>
+    </sp-dropdown-menu>
+  </div>
+  <div data-sp-mode-style="Selene">
+    <sp-dropdown-menu>
+      <sp-dropdown-menu-trigger>Selene</sp-dropdown-menu-trigger>
+      <sp-dropdown-menu-content>
+        <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+        <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+        <sp-dropdown-menu-item value="delete" variant="destructive">Delete account</sp-dropdown-menu-item>
+      </sp-dropdown-menu-content>
+    </sp-dropdown-menu>
+  </div>
+  <div data-sp-mode-style="Helios">
+    <sp-dropdown-menu>
+      <sp-dropdown-menu-trigger>Helios</sp-dropdown-menu-trigger>
+      <sp-dropdown-menu-content>
+        <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+        <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+        <sp-dropdown-menu-item value="delete" variant="destructive">Delete account</sp-dropdown-menu-item>
+      </sp-dropdown-menu-content>
+    </sp-dropdown-menu>
+  </div>
+  <div data-sp-mode-style="Ares">
+    <sp-dropdown-menu>
+      <sp-dropdown-menu-trigger>Ares</sp-dropdown-menu-trigger>
+      <sp-dropdown-menu-content>
+        <sp-dropdown-menu-item value="profile">Profile</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="billing">Billing</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="team" disabled>Team</sp-dropdown-menu-item>
+        <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+        <sp-dropdown-menu-item value="delete" variant="destructive">Delete account</sp-dropdown-menu-item>
+      </sp-dropdown-menu-content>
+    </sp-dropdown-menu>
+  </div>
+</div>

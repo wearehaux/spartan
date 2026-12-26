@@ -1,0 +1,17 @@
+<!-- demo
+tap sp-dialog > sp-button[slot=trigger] >>> [part=button]
+until sp-dialog sp-input
+beat 1
+type sp-dialog sp-input >>> input :: Roadmap review
+beat 2
+tap sp-dialog sp-button[data-dialog-close="save"]
+beat 2
+-->
+<sp-dialog>
+  <sp-button slot="trigger" variant="secondary">Rename chat</sp-button>
+  <span slot="title">Rename chat</span>
+  <span slot="description">Pick a name that helps you find this conversation later.</span>
+  <sp-input label="Chat name" placeholder="Quarterly planning"></sp-input>
+  <sp-button slot="footer" variant="secondary" data-dialog-close>Cancel</sp-button>
+  <sp-button slot="footer" data-dialog-close="save">Save</sp-button>
+</sp-dialog>

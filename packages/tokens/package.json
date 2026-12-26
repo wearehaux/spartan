@@ -1,0 +1,60 @@
+{
+  "name": "@iroshandezilva/spartan-tokens",
+  "version": "0.1.0",
+  "description": "Design tokens and the theme API for the Spartan Design System.",
+  "keywords": [
+    "spartan",
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "theming"
+  ],
+  "license": "MIT",
+  "author": "Iroshan De Zilva",
+  "homepage": "https://spartan-docs.iroshandezilva.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wearehaux/spartan.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/wearehaux/spartan/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./tokens.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": {
+      "types": "./dist/tokens-json.d.ts",
+      "default": "./dist/tokens.json"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens.css"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node --import tsx scripts/build-json.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@spartan/token-tools": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.3"
+  }
+}

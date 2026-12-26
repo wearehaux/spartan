@@ -1,0 +1,9 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-date-picker >>> [part=trigger]
+until sp-date-picker >>> ui-calendar-day[value="2026-10-08"]
+beat 1
+tap sp-date-picker >>> ui-calendar-day[value="2026-10-08"]
+beat 3
+-->
+<sp-date-picker label="Delivery" description="Between October 5 and November 20" min="2026-10-05" max="2026-11-20" value="2026-10-16" today="2026-10-16" locale="en-US"></sp-date-picker>

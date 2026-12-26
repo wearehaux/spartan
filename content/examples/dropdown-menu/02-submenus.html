@@ -1,0 +1,31 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> ui-menu-sub-trigger
+beat 1
+point sp-dropdown-menu >>> ui-menu-sub-trigger
+until sp-dropdown-menu >>> [value=email]
+beat 1
+point sp-dropdown-menu >>> ui-menu-sub-content ui-menu-sub-trigger
+until sp-dropdown-menu >>> [value=link]
+beat 2
+tap sp-dropdown-menu >>> [value=link]
+beat 2
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>Invite</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-sub>
+      <sp-dropdown-menu-sub-trigger>Invite users</sp-dropdown-menu-sub-trigger>
+      <sp-dropdown-menu-sub-content>
+        <sp-dropdown-menu-item value="email">Email</sp-dropdown-menu-item>
+        <sp-dropdown-menu-item value="message">Message</sp-dropdown-menu-item>
+        <sp-dropdown-menu-sub>
+          <sp-dropdown-menu-sub-trigger>More</sp-dropdown-menu-sub-trigger>
+          <sp-dropdown-menu-sub-content>
+            <sp-dropdown-menu-item value="link">Copy invite link</sp-dropdown-menu-item>
+          </sp-dropdown-menu-sub-content>
+        </sp-dropdown-menu-sub>
+      </sp-dropdown-menu-sub-content>
+    </sp-dropdown-menu-sub>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

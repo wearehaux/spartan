@@ -1,0 +1,23 @@
+<!-- layout: block -->
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;width:100%">
+  <sp-card>
+    <span slot="title">Default</span>
+    <p style="margin:0">Static container.</p>
+  </sp-card>
+  <sp-card interactive>
+    <button slot="title" type="button">Interactive</button>
+    <p style="margin:0">Hover and press tint the whole card.</p>
+  </sp-card>
+  <sp-card selected>
+    <span slot="title">Selected</span>
+    <p style="margin:0">System selection ring.</p>
+  </sp-card>
+  <sp-card interactive selected>
+    <button slot="title" type="button" aria-pressed="true">Selected and interactive</button>
+    <p style="margin:0">A toggle card: aria-pressed is on the button.</p>
+  </sp-card>
+  <sp-card interactive>
+    <button slot="title" type="button" disabled>Archived project</button>
+    <p style="margin:0">The target is disabled, so the card does not react.</p>
+  </sp-card>
+</div>

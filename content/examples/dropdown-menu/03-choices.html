@@ -1,0 +1,26 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> [value=status]
+beat 1
+tap sp-dropdown-menu >>> [value=activity]
+beat 1
+tap sp-dropdown-menu >>> [value=right]
+beat 2
+tap sp-dropdown-menu >>> [value=status]
+beat 2
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>View</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content>
+    <sp-dropdown-menu-label>Panels</sp-dropdown-menu-label>
+    <sp-dropdown-menu-checkbox-item checked stay-open value="status">Status bar</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-checkbox-item indeterminate stay-open value="activity">Activity</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-checkbox-item disabled value="console">Console</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-radio-group label="Panel position" value="bottom">
+      <sp-dropdown-menu-radio-item value="top" stay-open>Top</sp-dropdown-menu-radio-item>
+      <sp-dropdown-menu-radio-item value="bottom" stay-open>Bottom</sp-dropdown-menu-radio-item>
+      <sp-dropdown-menu-radio-item value="right" stay-open>Right</sp-dropdown-menu-radio-item>
+    </sp-dropdown-menu-radio-group>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

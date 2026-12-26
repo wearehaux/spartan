@@ -1,0 +1,16 @@
+<!-- demo
+point section > sp-hover-card a
+beat 3
+away
+point section div sp-hover-card a
+beat 3
+away
+beat 1
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;justify-items:start;padding:24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-hover-card arrow placement="bottom-start"><a href="#dark" style="color:inherit">Dark</a><span slot="content">The card follows the color scheme and contrast.</span></sp-hover-card>
+  <div dir="ltr" data-sp-mode-style="Ares" data-sp-mode-density="Relaxed" data-sp-mode-color-scheme="Light" data-sp-mode-contrast="Normal" style="padding:16px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+    <sp-hover-card placement="bottom-start"><a href="#light" style="color:inherit">Light</a><span slot="content">Nested Ares, Light, LTR.</span></sp-hover-card>
+  </div>
+</section>

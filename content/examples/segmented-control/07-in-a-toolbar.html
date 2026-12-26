@@ -1,0 +1,13 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-segmented-control >>> ui-segmented-control-item[value=month]
+beat 2
+-->
+<div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+  <sp-segmented-control aria-label="Range" size="sm" value="week">
+    <sp-segmented-control-option value="day" label="Day"></sp-segmented-control-option>
+    <sp-segmented-control-option value="week" label="Week"></sp-segmented-control-option>
+    <sp-segmented-control-option value="month" label="Month"></sp-segmented-control-option>
+  </sp-segmented-control>
+  <sp-button size="sm" variant="secondary">Export</sp-button>
+</div>

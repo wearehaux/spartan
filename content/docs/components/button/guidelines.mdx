@@ -1,0 +1,207 @@
+---
+title: Button guidelines
+description: When to use a button, which variant to pick, where it goes and how to write its label.
+tab: Guidelines
+---
+
+## When to use
+
+Use a button when selecting it does something: save, send, delete or open a dialog. For anything else, pick the component that matches the job.
+
+<LiveTable
+  label="When to use"
+  head={['If someone needs to', 'Use', 'Looks like']}
+  widths={['57%', '18%', '25%']}
+  rows={[
+    ['Save, send, create or delete something', <strong>Button</strong>, <sp-button size="sm">Send payment</sp-button>],
+    ['Go to another page or website', <strong>Link</strong>, <span className="sp-link-sample">View invoice</span>],
+    ['Repeat a familiar action where space is tight', <strong>Icon button</strong>, <sp-icon-button size="sm" variant="secondary" label="Add"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 12h14M12 5v14" /></svg></sp-icon-button>],
+    ['Turn a view or format on and off', <strong>Toggle</strong>, <sp-toggle size="sm" value="on" pressed>Show grid</sp-toggle>],
+    ['Offer two or more related actions together', <strong>Button group</strong>, 'In Figma, not in code yet'],
+  ]}
+/>
+
+## Anatomy
+
+A button is a container with a label. Icons are optional.
+
+<Anatomy
+  parts={[
+    { name: 'Container', text: 'Takes the click, focus and hover. Its fill shows the variant.', x: 0, y: 50, from: 'left' },
+    { name: 'Leading icon, optional', text: 'Shows what the action does.', x: 12, y: 28, from: 'top' },
+    { name: 'Label', text: 'Says what happens. Always present, even next to an icon.', x: 50, y: 72, from: 'bottom' },
+    { name: 'Trailing icon, optional', text: 'Only for moving forward, such as an arrow.', x: 88, y: 28, from: 'top' },
+  ]}
+>
+  <sp-button>
+    <svg slot="start" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 12h14M12 5v14" /></svg>
+    Create project
+    <svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+  </sp-button>
+</Anatomy>
+
+## Emphasis
+
+The variant sets how loud a button is. Use one loud button in an area and keep the rest quiet.
+
+<LiveTable
+  label="Variants by emphasis"
+  head={['Everyday, loudest first', 'What it is for', 'Where it goes']}
+  widths={['24%', '48%', '28%']}
+  rows={[
+    [<sp-button size="sm">Primary</sp-button>, 'The main action of an area.', 'One per area'],
+    [<sp-button size="sm" variant="secondary">Secondary</sp-button>, 'The common alternative to Primary.', 'Next to Primary, or alone'],
+    [<sp-button size="sm" variant="ghost">Ghost</sp-button>, 'A quiet action that repeats.', 'Toolbars and cards'],
+    [<sp-button size="sm" variant="dashed">Dashed</sp-button>, 'Adds a new item.', 'The end of a list'],
+    { divider: ['Risky actions', 'What it is for', 'Where it goes'] },
+    [<sp-button size="sm" variant="danger">Danger</sp-button>, 'Removes or cancels something for good.', 'Confirmation dialogs'],
+    [<sp-button size="sm" variant="danger-subtle">Danger Subtle</sp-button>, 'Starts a removal that is confirmed later.', 'Settings and detail pages'],
+    [<sp-button size="sm" variant="warning">Warning</sp-button>, 'Confirms a step that carries a risk.', 'Confirmation dialogs'],
+  ]}
+/>
+
+### Use one Primary per area
+
+One Primary tells people what to do next.
+
+<Guidance>
+  <Do note="Pair one Primary with a quieter button.">
+    <div className="sp-scene"><strong>Send $240 to Acme?</strong><span>The payment arrives tomorrow.</span><div data-end=""><sp-button size="sm" variant="secondary">Cancel</sp-button><sp-button size="sm">Send payment</sp-button></div></div>
+  </Do>
+  <Dont note="Two Primary buttons compete, so neither stands out.">
+    <div className="sp-scene"><strong>Send $240 to Acme?</strong><span>The payment arrives tomorrow.</span><div data-end=""><sp-button size="sm">Schedule</sp-button><sp-button size="sm">Send payment</sp-button></div></div>
+  </Dont>
+</Guidance>
+
+### Keep Danger for actions that destroy something
+
+Used anywhere else, red loses its meaning.
+
+<Guidance>
+  <Do note="Use Danger when the action deletes, with a clear label.">
+    <div className="sp-scene"><strong>Delete this project?</strong><span>You cannot undo this.</span><div data-end=""><sp-button size="sm" variant="secondary">Cancel</sp-button><sp-button size="sm" variant="danger">Delete project</sp-button></div></div>
+  </Do>
+  <Dont note="Do not use Danger to make a normal action stand out.">
+    <div className="sp-scene"><strong>Invite your team</strong><span>They get an email with a link.</span><div data-end=""><sp-button size="sm" variant="secondary">Skip</sp-button><sp-button size="sm" variant="danger">Send invites</sp-button></div></div>
+  </Dont>
+</Guidance>
+
+### Use Ghost for actions that repeat
+
+Quiet buttons keep the content in front.
+
+<Guidance>
+  <Do note="Use Ghost for the same action on every row.">
+    <div className="sp-scene" data-rows=""><div>Acme Inc.<sp-button size="sm" variant="ghost">Edit</sp-button></div><div>Northwind<sp-button size="sm" variant="ghost">Edit</sp-button></div><div>Globex<sp-button size="sm" variant="ghost">Edit</sp-button></div></div>
+  </Do>
+  <Dont note="A column of Primary buttons hides the data.">
+    <div className="sp-scene" data-rows=""><div>Acme Inc.<sp-button size="sm">Edit</sp-button></div><div>Northwind<sp-button size="sm">Edit</sp-button></div><div>Globex<sp-button size="sm">Edit</sp-button></div></div>
+  </Dont>
+</Guidance>
+
+## Size and placement
+
+Base is the default. Small goes in toolbars, tables and tight panels.
+
+### Match the size to the space
+
+<Guidance>
+  <Do note="Use Small inside table rows.">
+    <div className="sp-scene" data-rows=""><div>Invoice 1042<sp-button size="sm" variant="secondary">Review</sp-button></div><div>Invoice 1043<sp-button size="sm" variant="secondary">Review</sp-button></div><div>Invoice 1044<sp-button size="sm" variant="secondary">Review</sp-button></div></div>
+  </Do>
+  <Dont note="Base stretches every row and shows less data.">
+    <div className="sp-scene" data-rows=""><div>Invoice 1042<sp-button variant="secondary">Review</sp-button></div><div>Invoice 1043<sp-button variant="secondary">Review</sp-button></div><div>Invoice 1044<sp-button variant="secondary">Review</sp-button></div></div>
+  </Dont>
+</Guidance>
+
+### Follow the reading flow
+
+The Primary button sits where people finish reading.
+
+<Guidance>
+  <Do note="In dialogs and side panels, align right with Primary last.">
+    <div className="sp-scene"><strong>Publish changes?</strong><span>Everyone on the team sees them.</span><div data-end=""><sp-button size="sm" variant="secondary">Cancel</sp-button><sp-button size="sm">Publish</sp-button></div></div>
+  </Do>
+  <Do note="On full pages and forms, align left with Primary first.">
+    <div className="sp-scene"><sp-input size="sm" label="Company name"></sp-input><div><sp-button size="sm">Save changes</sp-button><sp-button size="sm" variant="secondary">Cancel</sp-button></div></div>
+  </Do>
+</Guidance>
+
+## Icons
+
+Add an icon only when it makes the action faster to recognize. Keep the trailing arrow for moving forward.
+
+<Guidance>
+  <Do note="Use an icon that shows what the action does.">
+    <div className="sp-stack"><sp-button><svg slot="start" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 12h14M12 5v14" /></svg>New project</sp-button><sp-button variant="secondary">Next step<svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></sp-button></div>
+  </Do>
+  <Dont note="Do not add icons that contradict the label.">
+    <div className="sp-stack"><sp-button variant="danger"><svg slot="start" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 12h14M12 5v14" /></svg>Delete project</sp-button><sp-button variant="secondary">Save<svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></sp-button></div>
+  </Dont>
+</Guidance>
+
+## Labels
+
+A label says what happens when someone selects the button.
+
+<LiveTable
+  label="Label rules"
+  head={['Rule', 'Write', 'Avoid']}
+  tones={[undefined, 'success', 'danger']}
+  widths={['43%', '24%', '33%']}
+  rows={[
+    [<><strong>Start with a verb</strong><p>Add a noun when the verb is not enough.</p></>, <sp-button size="sm">Send payment</sp-button>, <sp-button size="sm">Payment</sp-button>],
+    [<><strong>Use sentence case</strong><p>Capitalize the first word and proper nouns.</p></>, <sp-button size="sm">Save changes</sp-button>, <sp-button size="sm">SAVE CHANGES</sp-button>],
+    [<><strong>Keep it to two or three words</strong><p>Put the details in the text above the button.</p></>, <sp-button size="sm">Reset password</sp-button>, <sp-button size="sm">Send a password reset email</sp-button>],
+    [<><strong>Repeat the action in dialogs</strong><p>People can answer without rereading the question.</p></>, <sp-button size="sm" variant="danger">Delete card</sp-button>, <sp-button size="sm" variant="danger">Yes</sp-button>],
+  ]}
+/>
+
+## Accessibility
+
+The button works with a keyboard and a screen reader without extra code.
+
+<LiveTable
+  label="Keyboard"
+  head={['Key', 'What it does']}
+  headless
+  widths={['20%', '80%']}
+  rows={[
+    [<sp-kbd size="sm">Tab</sp-kbd>, 'Moves focus to the button and shows the focus ring.'],
+    [<span className="sp-keys"><sp-kbd size="sm">Enter</sp-kbd><sp-kbd size="sm">Space</sp-kbd></span>, 'Presses the button.'],
+  ]}
+/>
+
+<Notes>
+
+- **Loading** stays focusable, so people do not lose their place.
+- **Icon only** has no visible label. Use [Icon Button](/docs/components/icon-button) and give it a name.
+- **Navigation** needs a link, not a button, so people can open it in a new tab.
+
+</Notes>
+
+### Explain instead of disabling
+
+A disabled button cannot be focused and does not say what is missing.
+
+<Guidance>
+  <Do note="Keep the button active and show what to fix.">
+    <div className="sp-scene"><sp-input size="sm" label="Card name" error="Enter a card name to continue."></sp-input><div><sp-button size="sm">Continue</sp-button></div></div>
+  </Do>
+  <Dont note="Do not disable the button without saying why.">
+    <div className="sp-scene"><sp-input size="sm" label="Card name"></sp-input><div><sp-button size="sm" disabled>Continue</sp-button></div></div>
+  </Dont>
+</Guidance>
+
+## Right to left [#direction]
+
+Icons swap sides with the reading direction. Flip arrows yourself. Logos and check marks stay as they are.
+
+<Guidance>
+  <Sample caption="Left to right">
+    <div dir="ltr"><sp-button>Continue<svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></sp-button></div>
+  </Sample>
+  <Sample caption="Right to left">
+    <div dir="rtl"><sp-button>Continue<svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg></sp-button></div>
+  </Sample>
+</Guidance>

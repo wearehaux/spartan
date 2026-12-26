@@ -1,0 +1,16 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-combobox >>> input
+until sp-combobox >>> ui-combobox-item[value=feature]
+beat 1
+tap sp-combobox >>> ui-combobox-item[value=feature]
+beat 2
+key sp-combobox >>> input :: Escape
+beat 2
+-->
+<sp-combobox label="Labels" name="labels" multiple max-selected="3" value="bug,design">
+  <sp-combobox-item value="bug">Bug</sp-combobox-item>
+  <sp-combobox-item value="feature">Feature</sp-combobox-item>
+  <sp-combobox-item value="design">Design</sp-combobox-item>
+  <sp-combobox-item value="docs">Documentation</sp-combobox-item>
+</sp-combobox>

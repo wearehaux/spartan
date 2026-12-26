@@ -1,0 +1,12 @@
+<!-- demo
+tap sp-stepper >>> li[data-value=workspace] button
+beat 2
+tap sp-stepper >>> li[data-value=team] button
+beat 2
+-->
+<sp-stepper label="Onboarding" orientation="vertical" clickable current="verify">
+  <sp-step value="account" label="Create your account" description="Your name, work email and a password."></sp-step>
+  <sp-step value="verify" label="Verify your email" description="Enter the six digit code we sent you."></sp-step>
+  <sp-step value="workspace" label="Set up your workspace" description="Name it and choose where its data lives."></sp-step>
+  <sp-step value="team" label="Invite your team" description="Add teammates now, or do it later from Settings." optional></sp-step>
+</sp-stepper>

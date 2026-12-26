@@ -1,0 +1,16 @@
+<!-- layout: block -->
+<div style="display:grid;gap:16px;justify-items:center">
+  <sp-card orientation="horizontal" style="inline-size:640px;max-inline-size:100%">
+    <div slot="media" style="aspect-ratio:16/9;background:linear-gradient(135deg,#7c8cf8,#2dd4bf)"></div>
+    <span slot="title">Horizontal</span>
+    <span slot="description">Media at the inline-start edge.</span>
+    <p style="margin:0">The media fills the full height of the card and is cropped to fit.</p>
+    <sp-button slot="footer" size="sm">Read more</sp-button>
+  </sp-card>
+  <sp-card style="inline-size:320px;max-inline-size:100%">
+    <div slot="media" style="aspect-ratio:16/9;background:linear-gradient(135deg,#7c8cf8,#2dd4bf)"></div>
+    <span slot="title">Vertical</span>
+    <span slot="description">Media above the body.</span>
+    <p style="margin:0">The default orientation.</p>
+  </sp-card>
+</div>

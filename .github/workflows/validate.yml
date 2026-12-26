@@ -1,6 +1,7 @@
 name: validate
 
 on:
+  # Validate code changes into dev and releases into main.
   pull_request:
     branches: [main, dev]
   push:
@@ -14,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The job name is the status check that the "main protection" ruleset requires.
+  # The job name is the status check that the "main protection" ruleset requires on main.
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,7 +43,8 @@ jobs:
       # fallback icon and the Icons panel tests skip themselves.
       - run: pnpm install --frozen-lockfile
 
-      - name: Tokens are current
+      # Figma drift is a separate reconciliation command, not a code CI gate.
+      - name: Authored tokens are valid and generated CSS is current
         run: pnpm tokens:check
 
       - name: Typecheck

@@ -1,0 +1,9 @@
+<!-- layout: block -->
+<!-- demo
+tap sp-invoice-list >>> sp-select >>> [part=trigger]
+until sp-invoice-list >>> sp-select >>> ui-select-item[value=paid]
+beat 1
+tap sp-invoice-list >>> sp-select >>> ui-select-item[value=paid]
+beat 3
+-->
+<sp-invoice-list animate style="inline-size:100%" invoices='[{"id":"in_1046","number":"INV-1046","date":"2026-11-01","amount":228,"status":"due"},{"id":"in_1045","number":"INV-1045","date":"2026-10-01","amount":228,"status":"paid"},{"id":"in_1044","number":"INV-1044","date":"2026-09-01","amount":196.5,"status":"paid"},{"id":"in_1043","number":"INV-1043","date":"2026-08-01","amount":196.5,"status":"refunded"},{"id":"in_1042","number":"INV-1042","date":"2026-07-01","amount":144,"status":"paid"}]'></sp-invoice-list>

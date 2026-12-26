@@ -1,0 +1,9 @@
+<!-- demo
+tap sp-button >>> [part=button]
+until sp-toaster >>> ui-toast-action button
+beat 3
+tap sp-toaster >>> ui-toast-action button
+beat 2
+-->
+<sp-toaster></sp-toaster>
+<sp-button variant="secondary" onclick="this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.info('Message archived', { description: 'Moved to the archive.', action: { label: 'Undo' } })">Archive message</sp-button>

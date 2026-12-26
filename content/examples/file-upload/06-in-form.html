@@ -1,0 +1,12 @@
+<!-- layout: column -->
+<!-- demo
+point sp-file-upload >>> [part=dropzone]
+beat 4
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-file-upload name="attachments" label="Attachments" multiple required></sp-file-upload>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Send</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>

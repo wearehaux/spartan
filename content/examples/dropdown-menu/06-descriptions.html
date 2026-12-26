@@ -1,0 +1,15 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> [part=description]
+beat 4
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>Workspace</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content label="Workspace actions">
+    <sp-dropdown-menu-item description="Only members can view this">Private workspace</sp-dropdown-menu-item>
+    <sp-dropdown-menu-item inset>
+      Public workspace
+      <span slot="description">Anyone with the link can view this workspace.</span>
+    </sp-dropdown-menu-item>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

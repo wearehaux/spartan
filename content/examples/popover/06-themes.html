@@ -1,0 +1,21 @@
+<!-- demo
+tap section sp-popover > sp-button >>> [part=button]
+until section sp-popover [slot=content]
+beat 3
+tap section sp-popover sp-button[data-popover-close]
+beat 2
+-->
+<section dir="rtl" data-sp-mode-style="Helios" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" data-sp-mode-density="Compact" style="display:grid;gap:16px;justify-items:start;padding:24px;border-radius:12px;background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
+  <p dir="ltr" style="margin:0">Helios, Compact, Dark, High contrast, RTL</p>
+  <sp-popover label="Share this document" arrow placement="bottom-start">
+    <sp-button>Share</sp-button>
+    <div slot="content" style="display:grid;gap:12px">
+      <strong>Share this document</strong>
+      <span>Anyone with the link can view it.</span>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <sp-button variant="secondary" data-popover-close>Cancel</sp-button>
+        <sp-button data-popover-close>Copy link</sp-button>
+      </div>
+    </div>
+  </sp-popover>
+</section>

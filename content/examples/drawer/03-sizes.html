@@ -1,0 +1,33 @@
+<!-- demo
+tap sp-drawer:nth-of-type(1) > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer:nth-of-type(1) sp-button[data-sp-drawer-close]
+beat 3
+tap sp-drawer:nth-of-type(1) sp-button[data-sp-drawer-close]
+beat 1
+tap sp-drawer:nth-of-type(3) > sp-button[slot=trigger] >>> [part=button]
+until sp-drawer:nth-of-type(3) sp-button[data-sp-drawer-close]
+beat 3
+tap sp-drawer:nth-of-type(3) sp-button[data-sp-drawer-close]
+beat 1
+-->
+<sp-drawer size="small">
+  <sp-button slot="trigger" variant="secondary">Small</sp-button>
+  <span slot="title">Small drawer</span>
+  <span slot="description">420px wide.</span>
+  <div slot="body">Quick details or a short form.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>
+<sp-drawer size="medium">
+  <sp-button slot="trigger" variant="secondary">Medium</sp-button>
+  <span slot="title">Medium drawer</span>
+  <span slot="description">640px wide.</span>
+  <div slot="body">A form with a handful of fields.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>
+<sp-drawer size="large">
+  <sp-button slot="trigger" variant="secondary">Large</sp-button>
+  <span slot="title">Large drawer</span>
+  <span slot="description">860px wide, capped to the window.</span>
+  <div slot="body">A record with several sections.</div>
+  <sp-button slot="footer" data-sp-drawer-close>Done</sp-button>
+</sp-drawer>

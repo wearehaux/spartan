@@ -1,0 +1,14 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-alert:nth-of-type(2) >>> [part=dismiss]
+beat 3
+-->
+<sp-alert tone="info" variant="soft">
+  <span slot="title">New invoices are ready</span>
+  Download them from Billing before the end of the month.
+  <sp-button slot="actions" size="sm" variant="secondary">View invoices</sp-button>
+</sp-alert>
+<sp-alert tone="warning" variant="soft" dismissible>
+  <span slot="title">Storage almost full</span>
+  You have used 92% of your plan.
+</sp-alert>

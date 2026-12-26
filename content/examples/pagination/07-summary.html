@@ -1,0 +1,14 @@
+<!-- layout: block -->
+<div style="display:grid;gap:12px;inline-size:100%;max-inline-size:36rem;margin-inline:auto">
+  <table cellpadding="8" style="border-collapse:collapse;inline-size:100%;color:var(--sp-color-foreground-default);font-family:var(--sp-font-family-body)">
+    <caption style="text-align:start;padding-block-end:8px;color:var(--sp-color-foreground-muted)">Accounts</caption>
+    <tbody>
+      <tr style="border-block-start:1px solid var(--sp-color-border-default)"><td>Account 021</td><td>Free</td></tr>
+      <tr style="border-block-start:1px solid var(--sp-color-border-default)"><td>Account 022</td><td>Team</td></tr>
+      <tr style="border-block-start:1px solid var(--sp-color-border-default)"><td>Account 023</td><td>Business</td></tr>
+    </tbody>
+  </table>
+  <sp-pagination label="Accounts" total="245" page-size="10" page="3" first-last>
+    <span slot="summary">21 to 30 of 245</span>
+  </sp-pagination>
+</div>

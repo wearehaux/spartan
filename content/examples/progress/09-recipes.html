@@ -1,0 +1,15 @@
+<!-- layout: column -->
+<div style="display:flex;align-items:center;gap:12px">
+  <sp-progress label="quarterly-report-final.pdf" description="Uploading, 3.2 MB of 5 MB" value="64" show-value size="sm" style="flex:1 1 0"></sp-progress>
+  <sp-button variant="ghost" size="sm" aria-label="Cancel upload of quarterly-report-final.pdf">Cancel</sp-button>
+</div>
+<div style="display:grid;gap:12px;padding:16px;border:1px solid var(--sp-color-border-default);border-radius:var(--sp-surface-radius);background:var(--sp-color-surface-default)">
+  <sp-progress label="Storage" value="92" tone="warning" show-value description="You have used 9.2 GB of 10 GB. New uploads stop at 100%."></sp-progress>
+  <sp-progress label="Seats" value="8" max="10" tone="neutral" show-value description="8 of 10 seats in use"></sp-progress>
+  <sp-progress label="API requests" value="1250" max="1000" tone="danger" show-value description="Over the monthly limit. Requests are rate limited."></sp-progress>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+  <sp-button><sp-progress slot="start" shape="circular" size="sm" tone="current" aria-label="Uploading" value="40"></sp-progress>Uploading</sp-button>
+  <sp-button variant="secondary"><sp-progress slot="start" shape="circular" size="sm" tone="current" aria-label="Working" indeterminate></sp-progress>Working</sp-button>
+  <span style="display:inline-flex;align-items:center;gap:8px"><sp-progress shape="circular" size="sm" aria-label="Onboarding 3 of 5 steps" value="3" max="5"></sp-progress><span aria-hidden="true">Onboarding</span></span>
+</div>

@@ -1,0 +1,32 @@
+<!-- demo
+tap sp-dropdown-menu-trigger >>> [part=button]
+until sp-dropdown-menu >>> ui-menu-sub-trigger
+beat 1
+point sp-dropdown-menu >>> ui-menu-sub-trigger
+until sp-dropdown-menu >>> ui-menu-sub-content ui-menu-checkbox-item
+beat 2
+tap sp-dropdown-menu >>> ui-menu-sub-content ui-menu-checkbox-item:nth-of-type(2)
+beat 2
+-->
+<sp-dropdown-menu>
+  <sp-dropdown-menu-trigger>View settings</sp-dropdown-menu-trigger>
+  <sp-dropdown-menu-content size="base">
+    <span slot="header">View settings</span>
+    <sp-dropdown-menu-sub>
+      <sp-dropdown-menu-sub-trigger>Visible attributes</sp-dropdown-menu-sub-trigger>
+      <sp-dropdown-menu-sub-content>
+        <sp-dropdown-menu-checkbox-item checked stay-open>Name</sp-dropdown-menu-checkbox-item>
+        <sp-dropdown-menu-checkbox-item stay-open>Status</sp-dropdown-menu-checkbox-item>
+        <sp-dropdown-menu-checkbox-item stay-open>Owner</sp-dropdown-menu-checkbox-item>
+      </sp-dropdown-menu-sub-content>
+    </sp-dropdown-menu-sub>
+    <sp-dropdown-menu-checkbox-item checked>All records</sp-dropdown-menu-checkbox-item>
+    <sp-dropdown-menu-item>
+      Create view
+      <sp-dropdown-menu-shortcut slot="shortcut">⌘ K</sp-dropdown-menu-shortcut>
+    </sp-dropdown-menu-item>
+    <sp-dropdown-menu-separator></sp-dropdown-menu-separator>
+    <sp-dropdown-menu-item variant="destructive">Delete view</sp-dropdown-menu-item>
+    <span slot="footer">Changes apply to this view</span>
+  </sp-dropdown-menu-content>
+</sp-dropdown-menu>

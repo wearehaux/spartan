@@ -1,0 +1,26 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-checkbox[data-item]:nth-of-type(1) >>> [role=checkbox]
+beat 1
+tap sp-checkbox[data-all] >>> [role=checkbox]
+beat 2
+tap sp-checkbox[data-item]:nth-of-type(2) >>> [role=checkbox]
+beat 2
+-->
+<fieldset style="border:0;padding:0;margin:0;min-inline-size:0" onchange="
+  const all = this.querySelector('[data-all]');
+  const items = [...this.querySelectorAll('[data-item]')];
+  if (event.target === all) items.forEach(item => (item.checked = all.checked));
+  else {
+    all.checked = items.every(item => item.checked);
+    all.indeterminate = items.some(item => item.checked) && !all.checked;
+  }
+">
+  <legend>Email notifications</legend>
+  <sp-checkbox data-all label="Select all" description="A mixed parent reflects some selected children"></sp-checkbox>
+  <div style="display:grid;margin-inline-start:var(--sp-checkbox-target-size)">
+    <sp-checkbox data-item label="Mentions"></sp-checkbox>
+    <sp-checkbox data-item label="Comments"></sp-checkbox>
+    <sp-checkbox data-item label="Billing alerts"></sp-checkbox>
+  </div>
+</fieldset>

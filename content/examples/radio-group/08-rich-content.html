@@ -1,0 +1,11 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-radio-group >>> ui-radio[value=basic]
+beat 3
+-->
+<sp-radio-group label="Rich option content" value="pro">
+  <span slot="label-basic"><strong>Basic</strong> (free)</span>
+  <span slot="description-basic">Includes <em>one</em> project.</span>
+  <sp-radio-group-item value="basic"></sp-radio-group-item>
+  <sp-radio-group-item value="pro" label="Pro" description="Plain text options need no slots"></sp-radio-group-item>
+</sp-radio-group>

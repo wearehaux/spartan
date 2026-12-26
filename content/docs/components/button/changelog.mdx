@@ -1,0 +1,57 @@
+---
+title: Button changelog
+description: What changed in Button, newest first, in code, Figma and the docs.
+tab: Changelog
+---
+
+What changed in Button, newest first. Each entry names the area it touches: Code, Figma or Docs.
+
+<Changelog>
+<LogMonth>
+
+## December 2026
+
+<LogEntry date="2026-12-26" title="New package name">
+<Change type="Breaking" area="Code" source="#59">Import the button from `@iroshandezilva/spartan-components` instead of `@spartan/components`.</Change>
+</LogEntry>
+<LogEntry date="2026-12-23" title="Flattened icons">
+<Change type="Changed" area="Figma" source="FIG-012">Icons use the flattened Central Icons set. Small icons draw slightly thinner.</Change>
+<Change type="Fixed" area="Figma" source="TOK-004">Figma code syntax now shows the same variable names as the generated CSS.</Change>
+</LogEntry>
+<LogEntry date="2026-12-22" title="One page for the component">
+<Change type="Changed" area="Figma" source="FIG-008">The page is now called Button instead of Docs / Button.</Change>
+</LogEntry>
+<LogEntry date="2026-12-21" title="One home for the master">
+<Change type="Changed" area="Figma" source="FIG-006">The main component moved onto its documentation page. Existing instances stay linked.</Change>
+</LogEntry>
+<LogEntry date="2026-12-09" title="Figma documentation">
+<Change type="Added" area="Figma" source="FIG-004">Documentation page with anatomy, states, modes, examples in context and ready-made groups.</Change>
+</LogEntry>
+<LogEntry date="2026-12-04" title="Press motion and live previews">
+<Change type="Added" area="Code" source="#36">Buttons scale slightly when pressed, and colors ease on hover. Reduced motion turns the scale off.</Change>
+<Change type="Changed" area="Code" source="#36">The native button now sits inside a `ui-button` wrapper. The look and the API do not change.</Change>
+<Change type="Changed" area="Docs" source="#36">Live previews replace the Storybook embeds, with a new density example.</Change>
+</LogEntry>
+
+</LogMonth>
+<LogMonth>
+
+## October 2026
+
+<LogEntry date="2026-10-13" title="Theme contract">
+<Change type="Added" area="Code" source="#26">Variables for the focus ring width, offset, radius and color.</Change>
+<Change type="Added" area="Code" source="#26">The focus ring uses the system highlight color in forced colors mode.</Change>
+<Change type="Changed" area="Code" source="#26">Text and icon sizes come from Button variables instead of shared density variables.</Change>
+<Change type="Fixed" area="Code" source="#26">A button becomes active again when the disabled attribute is removed.</Change>
+<Change type="Fixed" area="Code" source="#26">Loading buttons now also set `aria-disabled`.</Change>
+</LogEntry>
+<LogEntry date="2026-10-09" title="First release">
+<Change type="Breaking" area="Code" source="#21">The shape property is removed. The Helios style gives you the pill shape.</Change>
+<Change type="Added" area="Code" source="#21">Right to left support, and labels that truncate when space runs out.</Change>
+<Change type="Changed" area="Code" source="#21">Style controls the colors, borders and corner radius. Buttons no longer have a shadow.</Change>
+<Change type="Added" area="Docs" source="#22">The Button page in the documentation.</Change>
+<Change type="Added" area="Code" source="#5">First version of `sp-button` in Lit, with variants, sizes, states and form support.</Change>
+</LogEntry>
+
+</LogMonth>
+</Changelog>

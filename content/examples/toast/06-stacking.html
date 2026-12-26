@@ -1,0 +1,21 @@
+<!-- demo
+tap sp-button >>> [part=button]
+beat 1
+tap sp-button >>> [part=button]
+beat 1
+tap sp-button >>> [part=button]
+beat 1
+tap sp-button >>> [part=button]
+beat 2
+point sp-toaster >>> ui-toast
+beat 4
+away
+call sp-toaster :: queue.dismiss()
+beat 1
+-->
+<sp-toaster limit="3"></sp-toaster>
+<sp-button variant="secondary" onclick="
+  const clients = ['Acme Inc.', 'Northwind', 'Globex', 'Initech'];
+  this.n = ((this.n ?? -1) + 1) % clients.length;
+  this.closest('.sp-preview-canvas').querySelector('sp-toaster').queue.info('Invoice sent to ' + clients[this.n], { description: 'Net 30, due 14 March.', duration: 20000 })
+">Send invoice</sp-button>

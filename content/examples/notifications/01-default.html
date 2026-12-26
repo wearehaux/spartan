@@ -1,0 +1,15 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-notifications >>> .mark-read
+beat 1
+call sp-notifications :: push({"id":"n0","actor":{"name":"Sam Okafor"},"action":"shared","target":{"label":"Usage dashboard"},"time":"0s"})
+beat 2
+tap sp-notifications >>> .mark-all
+beat 3
+-->
+<sp-notifications animate style="inline-size:26rem;max-inline-size:100%" items='[
+  {"id":"n1","actor":{"name":"Maya Chen"},"action":"mentioned you in","target":{"label":"Q3 roadmap","href":"#"},"excerpt":"Can you confirm the billing migration date before Friday?","time":"-4m","mention":true},
+  {"id":"n2","actor":{"name":"Jonas Weber"},"action":"invited you to","target":{"label":"Growth team","href":"#"},"time":"-38m","kind":"invite"},
+  {"id":"n3","actor":{"name":"Priya Natarajan"},"action":"assigned you","target":{"label":"Invoice export fails for EU accounts","href":"#"},"time":"-2h"},
+  {"id":"n4","actor":{"name":"Leo Martins"},"action":"commented on","target":{"label":"Pricing page refresh","href":"#"},"time":"-1d","read":true}
+]'></sp-notifications>

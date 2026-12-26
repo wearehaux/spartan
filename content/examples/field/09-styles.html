@@ -1,0 +1,51 @@
+<!-- layout: block -->
+<div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <section data-sp-mode-style="Atlas" style="display:grid;gap:16px;min-inline-size:0">
+    <strong>Atlas</strong>
+    <sp-field label="Atlas name" description="Shown on your profile." required>
+      <sp-input name="n"></sp-input>
+    </sp-field>
+    <sp-field label="Handle" error="That handle is taken." counter maxlength="20">
+      <sp-input name="h" value="ada-lovelace"></sp-input>
+    </sp-field>
+    <sp-field label="Public profile" description="Anyone with the link can see it." orientation="horizontal">
+      <sp-switch name="p" checked></sp-switch>
+    </sp-field>
+  </section>
+  <section data-sp-mode-style="Selene" style="display:grid;gap:16px;min-inline-size:0">
+    <strong>Selene</strong>
+    <sp-field label="Selene name" description="Shown on your profile." required>
+      <sp-input name="n"></sp-input>
+    </sp-field>
+    <sp-field label="Handle" error="That handle is taken." counter maxlength="20">
+      <sp-input name="h" value="ada-lovelace"></sp-input>
+    </sp-field>
+    <sp-field label="Public profile" description="Anyone with the link can see it." orientation="horizontal">
+      <sp-switch name="p" checked></sp-switch>
+    </sp-field>
+  </section>
+  <section data-sp-mode-style="Helios" style="display:grid;gap:16px;min-inline-size:0">
+    <strong>Helios</strong>
+    <sp-field label="Helios name" description="Shown on your profile." required>
+      <sp-input name="n"></sp-input>
+    </sp-field>
+    <sp-field label="Handle" error="That handle is taken." counter maxlength="20">
+      <sp-input name="h" value="ada-lovelace"></sp-input>
+    </sp-field>
+    <sp-field label="Public profile" description="Anyone with the link can see it." orientation="horizontal">
+      <sp-switch name="p" checked></sp-switch>
+    </sp-field>
+  </section>
+  <section data-sp-mode-style="Ares" style="display:grid;gap:16px;min-inline-size:0">
+    <strong>Ares</strong>
+    <sp-field label="Ares name" description="Shown on your profile." required>
+      <sp-input name="n"></sp-input>
+    </sp-field>
+    <sp-field label="Handle" error="That handle is taken." counter maxlength="20">
+      <sp-input name="h" value="ada-lovelace"></sp-input>
+    </sp-field>
+    <sp-field label="Public profile" description="Anyone with the link can see it." orientation="horizontal">
+      <sp-switch name="p" checked></sp-switch>
+    </sp-field>
+  </section>
+</div>

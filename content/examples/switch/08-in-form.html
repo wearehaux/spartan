@@ -1,0 +1,12 @@
+<!-- layout: column -->
+<!-- demo
+tap sp-switch >>> [role=switch]
+beat 3
+-->
+<form onsubmit="event.preventDefault()" style="display:grid;gap:16px">
+  <sp-switch label="Share across devices" name="sharing" value="enabled" required></sp-switch>
+  <div style="display:flex;gap:12px">
+    <sp-button type="submit">Save</sp-button>
+    <sp-button type="reset" variant="secondary">Reset</sp-button>
+  </div>
+</form>
