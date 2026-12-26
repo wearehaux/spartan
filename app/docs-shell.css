@@ -287,7 +287,7 @@ body { background: var(--sp-color-background-default); }
 
 /* ---- Tables ---- */
 .sp-table { margin: 0 0 16px; overflow-x: auto; border: 1px solid var(--sp-color-border-subtle); border-radius: 12px; }
-.sp-table > table { display: table; width: 100%; min-width: 560px; margin: 0; border-collapse: collapse; }
+.sp-table > table { display: table; background: none; width: 100%; min-width: 560px; margin: 0; border-collapse: collapse; }
 .sp-table :is(th, td) { padding: 12px 16px; border: 0; border-bottom: 1px solid var(--sp-color-border-subtle); background: none; color: var(--sp-color-foreground-muted); font-size: var(--sp-font-size-body); font-weight: 400; line-height: 21px; text-align: start; vertical-align: middle; }
 .sp-table :is(thead, .sp-table-divider) th { padding-block: 10px; background: var(--sp-color-surface-muted); font-size: var(--sp-font-size-caption); font-weight: 500; line-height: 18px; white-space: nowrap; }
 .sp-table tr:last-child > * { border-bottom: 0; }
@@ -535,3 +535,99 @@ body { background: var(--sp-color-background-default); }
   .sp-docs-drawer { animation-name: sp-docs-fade; }
   @keyframes sp-tm-fade { from { opacity: 0; } }
 }
+
+/* ---- Docs home: the hero across the panel, then the article ---- */
+.sp-docs-panel[data-home] { row-gap: 56px; padding-top: 68px; }
+.sp-hero { container: hero / inline-size; position: relative; grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: flex-end; height: 620px; overflow: hidden; border-radius: 12px; background: var(--sp-color-primary-default); color: var(--sp-color-primary-foreground); }
+.sp-hero-field, .sp-hero-helmet { position: absolute; background: currentColor; pointer-events: none; }
+.sp-hero-field { top: 9.5px; right: -0.49px; width: 841.49px; height: 601.84px; mask: url('/home/dot-field.svg') center / 100% 100% no-repeat; }
+.sp-hero-helmet { top: 60px; right: 76px; width: 350px; height: 500px; mask: url('/home/dot-helmet.svg') center / 100% 100% no-repeat; }
+.sp-hero-copy { position: relative; display: flex; flex-direction: column; gap: 24px; width: 520px; max-width: 100%; box-sizing: border-box; margin: 0 0 56px 65px; }
+.sp-hero h1 { margin: 0; color: inherit; font-size: 96px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+.sp-hero-copy > p { max-width: 440px; margin: 0; font-size: 20px; line-height: 30px; letter-spacing: -0.01em; }
+.sp-hero-copy > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-hero-copy a { display: inline-flex; align-items: center; height: var(--sp-button-height-base); box-sizing: border-box; padding: 0 calc(var(--sp-button-outer-padding-x-base) + var(--sp-button-label-padding-x-base)); border: var(--sp-style-button-border-width) solid var(--sp-style-button-secondary-border-default); border-radius: var(--sp-style-button-radius); background: var(--sp-style-button-secondary-background-default); color: var(--sp-style-button-secondary-foreground-default); font-size: 16px; font-weight: 500; line-height: 24px; text-decoration: none; transition: background-color var(--docs-fast) ease-out; }
+@media (hover: hover) and (pointer: fine) { .sp-hero-copy a:hover { background: var(--sp-style-button-secondary-background-hover); } }
+.sp-hero :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sp-hero-copy a:focus-visible { outline-color: var(--sp-color-primary-foreground); }
+.sp-brand-color { position: absolute; right: 24px; bottom: 40px; display: grid; gap: 6px; padding: 16px 16px 10px; border-radius: 12px; background: var(--sp-color-primary-default); font-size: var(--sp-font-size-caption); font-weight: 500; line-height: 18px; }
+/* Each target is 36px; the circle inside it is 24px, or 28px with a thicker ring when it is selected. */
+.sp-brand-color [role='radiogroup'] { display: flex; margin: 0 -6px; }
+.sp-brand-color button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.sp-brand-color button::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--sp-color-primary-default); box-shadow: 0 0 0 1.5px var(--sp-color-primary-foreground); }
+.sp-brand-color button[aria-checked='true']::before { box-shadow: 0 0 0 4px var(--sp-color-primary-foreground); }
+
+[data-home] .sp-docs-main { gap: 64px; }
+[data-home] .sp-docs-prose > h2:not(:first-child) { margin-top: 64px; }
+[data-home] .sp-docs-prose > h2:has(+ .sp-lead) { margin-bottom: 16px; }
+.sp-docs-prose > .sp-lead { max-width: none; color: var(--docs-ink); font-size: 20px; line-height: 30px; letter-spacing: -0.01em; }
+.sp-docs-prose > .sp-lead + p { max-width: 640px; }
+[data-home] .sp-docs-prose > :last-child { margin-bottom: 0; }
+
+.sp-looks, .sp-link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.sp-looks figure { display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--sp-color-border-subtle); border-radius: 16px; }
+.sp-look { display: grid; gap: 12px; padding: var(--sp-density-surface-padding); background: var(--sp-color-surface-default); color: var(--sp-color-foreground-muted); font-size: var(--sp-font-size-body); line-height: 21px; }
+.sp-look > div { display: flex; align-items: center; gap: 8px; }
+.sp-look strong { color: var(--sp-color-foreground-default); font-size: 20px; font-weight: 600; line-height: 24px; letter-spacing: -0.02em; }
+.sp-look p { margin: 0; }
+.sp-looks figcaption { display: grid; gap: 4px; margin: 0; padding: 16px; font-size: var(--sp-font-size-caption); line-height: 18px; }
+.sp-looks figcaption strong { color: var(--docs-ink); font-size: var(--sp-font-size-body); font-weight: 500; line-height: 21px; }
+
+.sp-timeline { margin: 0; padding: 0; list-style: none; }
+.sp-timeline > li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; padding: 20px 0 24px; border-bottom: 1px solid var(--sp-color-border-subtle); }
+.sp-timeline h3 { margin: 0 0 16px; color: var(--docs-ink); font-size: var(--sp-font-size-body-large); font-weight: 500; line-height: 24px; }
+
+.sp-link-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding-bottom: 16px; border: 1px solid var(--sp-color-border-subtle); border-radius: 16px; color: var(--sp-color-foreground-muted); text-decoration: none; transition: border-color var(--docs-fast) ease-out; }
+@media (hover: hover) and (pointer: fine) { .sp-link-card:hover { border-color: var(--sp-color-border-strong); } }
+.sp-link-card > :not(.sp-link-card-preview) { padding-inline: 16px; }
+.sp-link-card > strong { padding-block: 16px 4px; color: var(--docs-ink); font-weight: 500; }
+.sp-link-card-preview { display: flex; align-items: center; justify-content: center; gap: 8px; height: 148px; background: var(--sp-color-surface-muted); color: var(--docs-ink); }
+.sp-link-card-preview:has(sp-badge) { gap: 12px; }
+.sp-hue-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--sp-color-primary-default); }
+
+.sp-docs-badge[data-tone]::before { content: none; }
+.sp-docs-badge[data-tone='success'] { background: var(--sp-color-success-surface); color: var(--sp-color-success-text); }
+.sp-docs-badge[data-tone='info'] { background: var(--sp-color-information-surface); color: var(--sp-color-information-text); }
+[data-home] .sp-table > table { min-width: 0; }
+[data-home] .sp-table th:first-child { width: 184px; }
+[data-home] .sp-table th:nth-child(2) { width: 124px; }
+
+.sp-made-by { display: flex; align-items: center; gap: 8px; }
+.sp-made-by p { display: grid; gap: 4px; margin: 0 auto 0 0; color: var(--sp-color-foreground-muted); font-size: var(--sp-font-size-caption); line-height: 18px; }
+.sp-made-by strong { color: var(--docs-ink); font-size: var(--sp-font-size-body); font-weight: 500; line-height: 21px; }
+[data-home] .sp-pager-card { grid-column: 1 / -1; }
+
+/* The hero keeps its Figma size at 1028px and scales the helmet down as the panel narrows; on a phone it stacks. */
+@container hero (max-width: 960px) {
+  /* The copy sits closer to the dots here, so they fade out before they reach it. */
+  .sp-hero-field { mask: url('/home/dot-field.svg') center / 100% 100% no-repeat, linear-gradient(to right, transparent 52%, #000 76%); mask-composite: intersect; }
+  .sp-hero-helmet { top: 48px; right: 40px; width: 280px; height: 400px; }
+  .sp-hero-copy { width: 400px; margin-inline-start: 40px; }
+  .sp-hero h1 { font-size: 80px; }
+}
+@container hero (max-width: 640px) {
+  /* The copy is below the helmet here, so the dots fade out before they reach it. */
+  .sp-hero-field { mask: url('/home/dot-field.svg') center / 100% 100% no-repeat, linear-gradient(#000 40%, transparent 58%); mask-composite: intersect; }
+  .sp-hero-helmet { top: 32px; right: calc(50% - 98px); width: 196px; height: 280px; }
+  .sp-hero-copy { width: auto; margin: 0; padding: 0 20px 20px; gap: 16px; }
+  .sp-hero h1 { font-size: 64px; }
+  .sp-hero-copy > p { font-size: 18px; line-height: 27px; }
+  .sp-brand-color { position: relative; right: auto; bottom: auto; justify-self: start; padding: 0 20px 12px; background: none; }
+}
+@media (max-width: 1199px) { .sp-docs-panel[data-home] { row-gap: 40px; padding-top: 40px; } }
+@media (max-width: 960px) {
+  [data-home] .sp-table th:first-child { width: 30%; }
+  [data-home] .sp-table th:nth-child(2) { width: 96px; }
+  [data-home] .sp-table sp-badge { white-space: nowrap; }
+  [data-home] .sp-table :is(th, td) { padding-inline: 12px 0; }
+  [data-home] .sp-table :is(th, td):last-child { padding-inline-end: 12px; }
+}
+@media (max-width: 767px) {
+  .sp-docs-panel[data-home] { row-gap: 32px; padding-top: 16px; }
+  .sp-hero { height: 660px; }
+  [data-home] .sp-docs-main { gap: 48px; }
+  [data-home] .sp-docs-prose > h2:not(:first-child) { margin-top: 48px; }
+  .sp-timeline > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sp-timeline h3 { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-hero a, .sp-link-card { transition: none; } }

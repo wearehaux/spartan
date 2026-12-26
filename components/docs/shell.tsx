@@ -21,8 +21,8 @@ import { SettingsMenu } from './settings-menu';
 
 function Brand() {
   return (
-    <Link href="/docs" className="sp-docs-brand" aria-label="Spartan Design System, documentation home">
-      <span>Spartan</span>
+    <Link href="/docs" className="sp-docs-brand">
+      <span>Spartan</span>{' '}
       <small>Design System</small>
     </Link>
   );
