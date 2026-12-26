@@ -5,10 +5,7 @@ import { source } from '@/lib/source';
 import { neighbours } from '@/lib/docs-nav';
 import { getMDXComponents } from '@/components/mdx';
 import { PageHeader, Pager } from '@/components/docs/page-parts';
-import { RailToc } from '@/components/docs/rail-toc';
-
-/** The section name above the title: the library, or Getting started for the shared pages. */
-const eyebrowFor = (url: string) => (url.startsWith('/docs/components') ? 'Components' : url.startsWith('/docs/templates') ? 'Templates' : 'Getting started');
+import { PageToc, PageTocMenu } from '@/components/docs/page-toc';
 
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
@@ -18,14 +15,17 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const { prev, next } = neighbours(source.pageTree, page.url);
   return (
     <TOCProvider toc={page.data.toc}>
-      <article className="sp-docs-main">
-        <PageHeader eyebrow={eyebrowFor(page.url)} title={page.data.title} description={page.data.description} figma={page.data.figma} />
-        <DocsBody className="sp-docs-prose">
-          <Body components={getMDXComponents()} />
-        </DocsBody>
-        <Pager prev={prev} next={next} />
-      </article>
-      <RailToc />
+      <div className="sp-docs-panel">
+        <article className="sp-docs-main">
+          <PageHeader title={page.data.title} description={page.data.description} figma={page.data.figma} status={page.data.status} updated={page.data.updated} />
+          <PageTocMenu />
+          <DocsBody className="sp-docs-prose">
+            <Body components={getMDXComponents()} />
+          </DocsBody>
+          <Pager prev={prev} next={next} />
+        </article>
+        <PageToc />
+      </div>
     </TOCProvider>
   );
 }

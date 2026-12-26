@@ -1,1 +1,1 @@
-{ "title": "Templates", "root": true, "pages": ["index", "activity-feed", "banner", "chart-card", "comments", "empty-state", "invoice-list", "notifications", "onboarding-checklist", "plan-picker", "profile-menu", "search-input", "stat-cards", "usage-limit"] }
+{ "title": "Templates", "icon": "LayoutTemplate", "pages": ["activity-feed", "banner", "chart-card", "comments", "empty-state", "invoice-list", "notifications", "onboarding-checklist", "plan-picker", "profile-menu", "search-input", "stat-cards", "usage-limit"] }

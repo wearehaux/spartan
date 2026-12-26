@@ -1,20 +1,35 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Figma } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import type { NavPage } from '@/lib/docs-nav';
 
-/** The page header: the section as an eyebrow, the title with a Figma component link at the right, then the description. */
-export function PageHeader({ eyebrow, title, description, figma }: { eyebrow?: string; title: string; description?: string; figma?: string }) {
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+/** The page header: the title, then the Figma link, status and date at the right, then the intro. Each fact is optional. */
+export function PageHeader({ title, description, figma, status, updated }: { title: string; description?: string; figma?: string; status?: string; updated?: Date }) {
   return (
     <header className="sp-page-head">
-      {eyebrow ? <p className="sp-page-eyebrow">{eyebrow}</p> : null}
       <div className="sp-page-title-row">
         <h1>{title}</h1>
-        {figma ? (
-          <a className="sp-figma-link" href={figma} target="_blank" rel="noreferrer">
-            <Figma aria-hidden />
-            Figma component
-            <ArrowUpRight aria-hidden />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+        {figma || status || updated ? (
+          <div className="sp-page-meta">
+            {figma ? (
+              <a className="sp-docs-button" href={figma} target="_blank" rel="noreferrer">
+                Open in Figma
+                <ArrowUpRight aria-hidden />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : null}
+            {status ? (
+              <span className="sp-docs-badge" data-status={status}>
+                {status}
+              </span>
+            ) : null}
+            {updated ? (
+              <span>
+                Last updated <time dateTime={updated.toISOString().slice(0, 10)}>{dateFormat.format(updated)}</time>
+              </span>
+            ) : null}
+          </div>
         ) : null}
       </div>
       {description ? <p className="sp-page-desc">{description}</p> : null}
@@ -22,34 +37,22 @@ export function PageHeader({ eyebrow, title, description, figma }: { eyebrow?: s
   );
 }
 
-type Neighbour = { name: React.ReactNode; url: string } | null;
-
 /** Previous and Next cards at the bottom of the page. An empty side keeps its space so the other card stays on its side. */
-export function Pager({ prev, next }: { prev: Neighbour; next: Neighbour }) {
+export function Pager({ prev, next }: { prev: NavPage | null; next: NavPage | null }) {
   return (
     <nav className="sp-pager" aria-label="Pager">
       {prev ? (
         <Link href={prev.url} rel="prev" className="sp-pager-card">
-          <span className="sp-pager-dir">
-            <ArrowLeft aria-hidden />
-            Previous
-          </span>
-          <span className="sp-pager-name">{prev.name}</span>
+          <span>Previous</span>
+          <strong>{prev.label}</strong>
         </Link>
-      ) : (
-        <span />
-      )}
+      ) : null}
       {next ? (
         <Link href={next.url} rel="next" className="sp-pager-card" data-side="next">
-          <span className="sp-pager-dir">
-            Next
-            <ArrowRight aria-hidden />
-          </span>
-          <span className="sp-pager-name">{next.name}</span>
+          <span>Next</span>
+          <strong>{next.label}</strong>
         </Link>
-      ) : (
-        <span />
-      )}
+      ) : null}
     </nav>
   );
 }

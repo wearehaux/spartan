@@ -1,54 +1,42 @@
 import type * as PageTree from 'fumadocs-core/page-tree';
 
 /**
- * How the docs sidebar and pager read the page tree. Components and Templates are two libraries: each is a `root: true`
- * folder in content/docs. Everything else at the top of the tree (Introduction, Installation, Theming, Foundations) is
- * shared and shows under both. Pure functions over the tree, so the server (pager) and the client (sidebar) agree.
+ * How the docs sidebar and pager read the page tree. The tree is the single source: order, titles and icons come from
+ * the meta.json files and page frontmatter in content/docs. Each top-level folder is a section with an Overview page
+ * (its index) and its other pages. Pure functions, so the server (pager) and the client (sidebar) agree.
  */
-export type Library = { key: 'components' | 'templates'; title: string; url: string };
-export const LIBRARIES: readonly Library[] = [
-  { key: 'components', title: 'Components', url: '/docs/components' },
-  { key: 'templates', title: 'Templates', url: '/docs/templates' },
-];
+export type NavPage = { label: React.ReactNode; url: string };
+export type NavSection = NavPage & { icon?: React.ReactNode; pages: NavPage[] };
 
-/** The shared Getting started group, in the order the design lists it. A folder here expands to its pages when it is open. */
-export const SHARED_ITEMS = [
-  { label: 'Introduction', url: '/docs', icon: 'book' },
-  { label: 'Installation', url: '/docs/getting-started', icon: 'install' },
-  { label: 'Theming', url: '/docs/theming', icon: 'theme' },
-  { label: 'Foundations', url: '/docs/foundations', icon: 'layers' },
-] as const;
+const OVERVIEW = 'Overview';
 
-const isRoot = (n: PageTree.Node): n is PageTree.Folder => n.type === 'folder' && !!n.root;
+/** A nested folder counts as one page: its index. */
+const toPages = (nodes: PageTree.Node[]): PageTree.Item[] => nodes.flatMap(n => (n.type === 'page' ? [n] : n.type === 'folder' && n.index ? [n.index] : []));
 
-/** The library a page belongs to, or null for the shared pages. The first library is the fallback for those. */
-export function libraryOf(pathname: string): Library | null {
-  return LIBRARIES.find(l => pathname === l.url || pathname.startsWith(`${l.url}/`)) ?? null;
+export function navSections(tree: PageTree.Root): NavSection[] {
+  return tree.children.flatMap((node): NavSection[] => {
+    if (node.type === 'page') return [{ label: OVERVIEW, url: node.url, icon: node.icon, pages: [] }];
+    if (node.type !== 'folder' || !node.index) return [];
+    const { index } = node;
+    const rest = toPages(node.children).filter(p => p.url !== index.url);
+    return [{ label: node.name, url: index.url, icon: node.icon, pages: [{ label: OVERVIEW, url: index.url }, ...rest.map(p => ({ label: p.name, url: p.url }))] }];
+  });
 }
 
-/** The root folder of a library in the page tree. */
-export const libraryFolder = (tree: PageTree.Root, library: Library) =>
-  tree.children.filter(isRoot).find(f => f.children.some(c => c.type === 'page' && c.url.startsWith(library.url)));
+/** True for a section's own pages. The docs home has no pages below it, so it only matches itself. */
+export const inSection = (section: NavSection, pathname: string) =>
+  pathname === section.url || (section.pages.length > 0 && pathname.startsWith(`${section.url}/`));
 
-/** A folder or page node in the shared group, by its URL. */
-export const sharedNode = (tree: PageTree.Root, url: string) =>
-  tree.children.find(n => (n.type === 'page' && n.url === url) || (n.type === 'folder' && !n.root && n.index?.url === url));
-
-/** Every page of a node list in reading order: a folder gives its index, then its children. */
-function flatten(nodes: PageTree.Node[]): PageTree.Item[] {
-  return nodes.flatMap(n => (n.type === 'page' ? [n] : n.type === 'folder' ? [...(n.index ? [n.index] : []), ...flatten(n.children)] : []));
-}
-
-/** The pages of one library, for the sidebar count and the pager. */
-export const libraryPages = (tree: PageTree.Root, library: Library) => {
-  const folder = libraryFolder(tree, library);
-  return folder ? flatten(folder.children) : [];
-};
-
-/** The page before and after a URL: within its library, or within the shared group for the shared pages. */
-export function neighbours(tree: PageTree.Root, pathname: string): { prev: PageTree.Item | null; next: PageTree.Item | null } {
-  const library = libraryOf(pathname);
-  const list = library ? libraryPages(tree, library) : flatten(tree.children.filter(n => !isRoot(n)));
-  const i = list.findIndex(p => p.url === pathname);
-  return { prev: i > 0 ? list[i - 1] : null, next: i >= 0 && i < list.length - 1 ? list[i + 1] : null };
+/** The page before and after a URL, in sidebar order. An Overview of another section is named after that section. */
+export function neighbours(tree: PageTree.Root, pathname: string): { prev: NavPage | null; next: NavPage | null } {
+  const sections = navSections(tree);
+  const list = sections.flatMap(section => (section.pages.length ? section.pages : [section]).map(page => ({ section, page })));
+  const i = list.findIndex(entry => entry.page.url === pathname);
+  if (i < 0) return { prev: null, next: null };
+  const name = (entry: (typeof list)[number] | undefined): NavPage | null => {
+    if (!entry) return null;
+    const { section, page } = entry;
+    return section !== list[i].section && page.url === section.url ? { label: section.label, url: page.url } : page;
+  };
+  return { prev: name(list[i - 1]), next: name(list[i + 1]) };
 }

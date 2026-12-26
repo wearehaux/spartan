@@ -4,9 +4,9 @@ import { useSyncExternalStore } from "react";
 import { DEFAULTS, THEME_KEY, type SiteTheme } from "@/lib/docs-theme";
 
 /**
- * The docs site's own theme, set from the Theme menu in the top bar, after designme.dev. Style, hue, density and contrast are the Spartan
+ * The docs site's own theme, set from the Settings menu in the sidebar, after designme.dev. Style, hue, density and contrast are the Spartan
  * theme attributes on <html>, so the whole page (sidebar, text, every live preview that has not been given its own
- * setting) follows. The color scheme is the sun and moon toggle Fumadocs already has; it writes the same attribute family.
+ * setting) follows. The color scheme is set in the same menu through Fumadocs' theme provider; it writes the same attribute family.
  *
  * The choice is remembered per visitor. THEME_SCRIPT applies it before first paint so the page does not flash Atlas Blue.
  */

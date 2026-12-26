@@ -38,6 +38,8 @@ body {
   font-family: var(--font-sans), var(--sp-font-family-body), system-ui, sans-serif;
   letter-spacing: var(--sp-font-tracking-body);
 }
+/* Fumadocs switches code colors on a .dark class, which this site does not use. */
+[data-sp-mode-color-scheme='Dark'] :is(.shiki code, code.shiki) span { color: var(--shiki-dark); font-style: var(--shiki-dark-font-style); }
 code, pre, kbd { font-family: var(--font-mono), var(--sp-font-family-code), ui-monospace, monospace; }
 h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 :focus-visible { outline-color: var(--sp-color-focus-ring-default); }
@@ -55,6 +57,9 @@ h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 .sp-swatch > div { height: 56px; border-bottom: 1px solid var(--color-fd-border); }
 .sp-swatch p { margin: 0; padding: 8px 10px; }
 .sp-swatch code { display: block; font-size: 11px; overflow-wrap: anywhere; }
+
+/* A long inline selector wraps instead of widening the page on a phone. */
+.prose :not(pre) > code { overflow-wrap: anywhere; }
 
 /* Responsive tables scroll instead of widening the page */
 .prose table { display: block; overflow-x: auto; }

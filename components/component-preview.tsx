@@ -12,7 +12,7 @@ import { SegTabs } from './docs/seg-tabs';
 type Example = { id: string; component: string; name: string; label: string; layout: 'row' | 'column' | 'block'; code: string; demo?: DemoStep[] };
 const all = examples as Example[];
 
-// The page theme (style, hue, density, contrast, color scheme) comes from the Theme menu in the top bar and reaches the
+// The page theme (style, hue, density, contrast, color scheme) comes from the Settings menu in the sidebar and reaches the
 // stage through the attributes on <html>, so a preview has no theme controls of its own. Only the reading direction stays here:
 // it is a property of the example, not of the site.
 type Settings = { dir: 'ltr' | 'rtl' };
