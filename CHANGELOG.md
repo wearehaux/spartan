@@ -4,6 +4,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-26
 
+- [Process] GitHub will publish both packages to npm, with a changelog, tag and GitHub Release for each. Contributing and release guides are added. (PRO-011, awaiting confirmation, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
 - [Docs] The docs site has a new shell after the Figma design: a sidebar, a content panel, a page header and a Settings menu. The Button page is the template for component pages, with Examples, Code, Guidelines and Changelog tabs and a live playground. The other pages keep their content for now. (DOC-002, awaiting confirmation, [SDS-230](https://linear.app/wearehaux/issue/SDS-230))
 - [Code] First npm release: `@iroshandezilva/spartan-components@0.1.0` and `@iroshandezilva/spartan-tokens@0.1.0`. The docs now show `npm install`. (CODE-005, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
 - [Code] The packages are now `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, licensed under MIT, with a README each. Both are at `0.1.0` and no longer marked private. (CODE-005, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))
