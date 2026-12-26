@@ -56,7 +56,7 @@ Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>
 
 ## Branches
 
-`dev` is the default branch and the target for feature pull requests. `main` only receives release pull requests from `dev`; see `AGENTS.md`. Both are protected by rulesets and take pull requests only. The `validate` workflow runs on pull requests and pushes to both branches. Run `pnpm tokens:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm test:stories` locally before opening a pull request into `dev`. Figma drift is a separate reconciliation check and does not gate code CI.
+`dev` is the default branch and the target for feature pull requests. `main` only receives release pull requests from `dev`; see [RELEASING.md](RELEASING.md). [CONTRIBUTING.md](CONTRIBUTING.md) explains how to make a change. Both branches are protected by rulesets and take pull requests only. The `validate` workflow runs on pull requests and pushes to both branches. Run `pnpm tokens:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, and `pnpm test:stories` locally before opening a pull request into `dev`. Figma drift is a separate reconciliation check and does not gate code CI.
 
 ## Documentation site
 
