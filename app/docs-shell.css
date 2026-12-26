@@ -240,7 +240,6 @@ body { background: var(--sp-color-background-default); }
 .sp-install-panel button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--docs-ink); font-family: inherit; font-size: var(--sp-font-size-body); cursor: pointer; }
 .sp-install-panel button svg { width: 16px; height: 16px; }
 .sp-install-panel button:focus-visible { outline: 2px solid var(--sp-color-focus-ring-default); outline-offset: -2px; }
-.sp-install-panel small { display: block; margin-top: 4px; padding: 8px; border-top: 1px solid var(--sp-color-border-subtle); color: var(--sp-color-foreground-muted); font-size: var(--sp-font-size-caption); line-height: 18px; }
 @media (hover: hover) and (pointer: fine) { .sp-install-panel button:hover, .sp-install-menu:hover { background: var(--docs-selected); } }
 /* On a wide page the install control sits on the section heading's line. */
 @media (min-width: 768px) { .sp-install { position: absolute; inset-block-start: -44px; inset-inline-end: 0; margin: 0; } }

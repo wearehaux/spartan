@@ -71,7 +71,6 @@ export function InstallControl() {
         <CopyButton className="sp-install-prompt" label="Copy install prompt" text={() => prompt(command)}>
           Copy install prompt
         </CopyButton>
-        <small>The package is not on npm yet.</small>
       </div>
     </div>
   );
