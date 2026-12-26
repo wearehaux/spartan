@@ -1,4 +1,4 @@
-// The shape of @spartan/tokens/tokens.json: the authored tokens without their Figma provenance.
+// The shape of @iroshandezilva/spartan-tokens/tokens.json: the authored tokens without their Figma provenance.
 
 export type TokenColor = { r: number; g: number; b: number; a: number };
 /** Points at another token by its key. */

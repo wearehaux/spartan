@@ -9,27 +9,27 @@ const source = () => validateTokensV2(JSON.parse(readFileSync('tokens/source.jso
 const read = (p: string) => readFileSync(new URL(`../packages/components/src/components/${p}`, import.meta.url), 'utf8');
 
 test('package exports resolve to built JavaScript, types, and the generated token CSS', () => {
-  const pkg = JSON.parse(readFileSync(require.resolve('@spartan/components/package.json'), 'utf8'));
+  const pkg = JSON.parse(readFileSync(require.resolve('@iroshandezilva/spartan-components/package.json'), 'utf8'));
   for (const [entry, target] of Object.entries<any>(pkg.exports)) {
     if (typeof target === 'object') {
-      assert.ok(require.resolve(`@spartan/components${entry.slice(1)}`), entry);
+      assert.ok(require.resolve(`@iroshandezilva/spartan-components${entry.slice(1)}`), entry);
       readFileSync(new URL(target.types, new URL('../packages/components/', import.meta.url)));
     }
   }
-  assert.equal(readFileSync(require.resolve('@spartan/components/tokens.css'), 'utf8'), renderCSSV2(source()));
+  assert.equal(readFileSync(require.resolve('@iroshandezilva/spartan-components/tokens.css'), 'utf8'), renderCSSV2(source()));
 });
 
 test('consumer import registers all elements once and keeps their public properties', async () => {
-  const { SpButton, SpIconButton, SpInput, SpTextarea, SpCheckbox, SpRadioGroup, SpRadioGroupItem, SpSwitch, SpSelect, SpSelectItem, SpSelectGroup, SpSelectLabel, SpSelectSeparator } = await import('@spartan/components');
-  await import('@spartan/components/button');
-  await import('@spartan/components/icon-button');
-  await import('@spartan/components/input');
-  await import('@spartan/components/textarea');
-  await import('@spartan/components/checkbox');
-  await import('@spartan/components/radio-group');
-  await import('@spartan/components/switch');
-  await import('@spartan/components/select');
-  const menu = await import('@spartan/components/dropdown-menu');
+  const { SpButton, SpIconButton, SpInput, SpTextarea, SpCheckbox, SpRadioGroup, SpRadioGroupItem, SpSwitch, SpSelect, SpSelectItem, SpSelectGroup, SpSelectLabel, SpSelectSeparator } = await import('@iroshandezilva/spartan-components');
+  await import('@iroshandezilva/spartan-components/button');
+  await import('@iroshandezilva/spartan-components/icon-button');
+  await import('@iroshandezilva/spartan-components/input');
+  await import('@iroshandezilva/spartan-components/textarea');
+  await import('@iroshandezilva/spartan-components/checkbox');
+  await import('@iroshandezilva/spartan-components/radio-group');
+  await import('@iroshandezilva/spartan-components/switch');
+  await import('@iroshandezilva/spartan-components/select');
+  const menu = await import('@iroshandezilva/spartan-components/dropdown-menu');
   assert.equal(customElements.get('sp-dropdown-menu'), menu.SpDropdownMenu);
   assert.equal(customElements.get('sp-dropdown-menu-radio-item'), menu.SpDropdownMenuRadioItem);
   assert.equal(customElements.get('sp-dropdown-menu-sub-content'), menu.SpDropdownMenuSubContent);

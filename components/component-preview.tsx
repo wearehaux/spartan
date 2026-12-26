@@ -50,7 +50,7 @@ const useSettings = () => useSyncExternalStore(store.subscribe, store.get, () =>
 
 // The component library registers every sp-* element. It is loaded once, in the browser only.
 let library: Promise<unknown> | undefined;
-const loadLibrary = () => (library ??= import('@spartan/components'));
+const loadLibrary = () => (library ??= import('@iroshandezilva/spartan-components'));
 
 // One demo plays at a time on a page. Popups are exclusive: a menu that one demo opens closes the menu another demo has
 // open, so two demos side by side would break each other. The preview playing holds the turn; previews on screen that

@@ -2,6 +2,18 @@
 
 Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 
+## CODE-005: npm names under @iroshandezilva, and the MIT license
+
+- **Date:** 2026-12-26
+- **Status:** Proposed. Iroshan chose the scope and the license; the two package names wait for confirmation.
+- **Links:** [SDS-226](https://linear.app/wearehaux/issue/SDS-226), [PRO-010](process.md), [LICENSE](../LICENSE)
+
+**Decision.** The published packages are `@iroshandezilva/spartan-components` and `@iroshandezilva/spartan-tokens`, both starting at `0.1.0`. They replace the temporary names `@spartan/components` and `@spartan/tokens`. The private packages keep the `@spartan` scope because they never reach npm. The repository and both packages use the MIT license, and each package ships its own copy of `LICENSE` and a README. `tests/publishable.test.ts` enforces this.
+
+**Why.** Iroshan owns the `@iroshandezilva` scope. It is a personal scope that can hold other work, so the names include `spartan`. MIT is short, well known and allows commercial use.
+
+**Consequences.** Older decisions and changelog entries keep the temporary names. A published name cannot be reused or renamed, so changing it later means a new package and a deprecation. The Lucide and Feather notices still ship with the components.
+
 ## CODE-004: Shipped icons are Lucide, and the licensed icon package is Storybook tooling only
 
 - **Date:** 2026-12-25

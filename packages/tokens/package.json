@@ -1,7 +1,6 @@
 {
-  "name": "@spartan/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@iroshandezilva/spartan-tokens",
+  "version": "0.1.0",
   "description": "Design tokens and the theme API for the Spartan Design System.",
   "keywords": [
     "spartan",
@@ -10,6 +9,8 @@
     "css-variables",
     "theming"
   ],
+  "license": "MIT",
+  "author": "Iroshan De Zilva",
   "homepage": "https://spartan-docs.iroshandezilva.workers.dev",
   "repository": {
     "type": "git",

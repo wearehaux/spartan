@@ -17,7 +17,7 @@ const escapes = (file: string, text: string, root: string) =>
     return target !== root && !target.startsWith(root + sep);
   });
 /** Workspace packages the text imports. */
-const workspaceImports = (text: string) => [...text.matchAll(/['"](@spartan\/[a-z-]+)/g)].map(m => m[1]);
+const workspaceImports = (text: string) => [...text.matchAll(/['"](@(?:spartan|iroshandezilva)\/[a-z-]+)/g)].map(m => m[1]);
 
 const packages = {
   'packages/components': ['src', '.storybook', 'scripts'],
@@ -31,7 +31,7 @@ test('the boundary check recognizes every way a file can leave its package', () 
   for (const text of ["import x from '../../../../../tokens/source.json';", "await import('../../../../tokens/src/theme.js')", "new URL('../../../../../public/tokens.css', import.meta.url)", "@import '../../../../tokens/tokens.css';", 'src: url(../../../../fonts/a.woff2)'])
     assert.equal(escapes(file, text, root).length, 1, text);
   assert.deepEqual(escapes(join(root, 'package.json'), '"build": "cp ../../public/tokens.css dist/tokens.css"', root), ['../../public/tokens.css']);
-  assert.deepEqual(escapes(file, "import a from '../../theme.js'; import b from './color-palette.js'; export * from '@spartan/tokens/theme'; // see ...", root), []);
+  assert.deepEqual(escapes(file, "import a from '../../theme.js'; import b from './color-palette.js'; export * from '@iroshandezilva/spartan-tokens/theme'; // see ...", root), []);
 });
 
 for (const [dir, folders] of Object.entries(packages)) {

@@ -14,8 +14,8 @@ The buttons in these previews fire real toasts: press one yourself, or press Rep
 ## Usage
 
 ```ts
-import '@spartan/components/tokens.css';
-import { toast } from '@spartan/components/toast';
+import '@iroshandezilva/spartan-components/tokens.css';
+import { toast } from '@iroshandezilva/spartan-components/toast';
 ```
 
 Place one region near the root of the page, then call `toast` wherever you need it.
@@ -32,7 +32,7 @@ toast.success({ title: 'Invoice sent', description: 'Acme Inc. will receive it s
 The shared `toast` queue is private to Spartan: it has its own overlay registry, so an app that also mounts ui-sdk's host never shows a toast twice. Give a second region its own queue with `createToaster()` and the `toaster` property. Two regions on one queue would show every toast twice. On a server every call does nothing and returns an empty string, so the package is safe to import in server rendering.
 
 ```js
-import { createToaster } from '@spartan/components/toast';
+import { createToaster } from '@iroshandezilva/spartan-components/toast';
 const settingsToaster = createToaster({ duration: 3000 });
 document.querySelector('#settings-toaster').toaster = settingsToaster;
 ```

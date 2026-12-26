@@ -1,7 +1,6 @@
 {
-  "name": "@spartan/components",
+  "name": "@iroshandezilva/spartan-components",
   "version": "0.1.0",
-  "private": true,
   "description": "Accessible, themeable Lit web components for the Spartan Design System.",
   "keywords": [
     "spartan",
@@ -11,6 +10,8 @@
     "lit",
     "ui-components"
   ],
+  "license": "MIT",
+  "author": "Iroshan De Zilva",
   "homepage": "https://spartan-docs.iroshandezilva.workers.dev",
   "repository": {
     "type": "git",
@@ -507,7 +508,7 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
-    "tokens:dist": "pnpm --filter @spartan/tokens build",
+    "tokens:dist": "pnpm --filter @iroshandezilva/spartan-tokens build",
     "build": "pnpm tokens:dist && rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-tokens.mjs && node scripts/copy-assets.mjs",
     "typecheck": "pnpm tokens:dist && pnpm icons:generate && tsc --noEmit",
     "storybook": "pnpm tokens:dist && pnpm icons:generate && storybook dev --port ${PORT:-6006} --host 127.0.0.1 --no-open",
@@ -516,7 +517,7 @@
     "test:stories": "pnpm tokens:dist && pnpm icons:generate && vitest run --project storybook"
   },
   "dependencies": {
-    "@spartan/tokens": "workspace:^",
+    "@iroshandezilva/spartan-tokens": "workspace:^",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/web": "0.1.0-beta.17",
     "lit": "3.3.3"

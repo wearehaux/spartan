@@ -21,7 +21,7 @@ pnpm dev
 - `pnpm storybook:build`: static Storybook build
 - `pnpm docs:storybook`: build Storybook and copy it to `public/storybook`, where the docs site serves and embeds it at `/storybook`
 - `pnpm docs:build`: `docs:storybook` plus `pnpm build` and the Cloudflare rules, the production build of the docs site in `out/`
-- `pnpm components:build`: build `packages/tokens` (`@spartan/tokens`), then `packages/components` (`@spartan/components`), which depends on it
+- `pnpm components:build`: build `packages/tokens` (`@iroshandezilva/spartan-tokens`), then `packages/components` (`@iroshandezilva/spartan-components`), which depends on it
 - `pnpm tokens:build`: generate `packages/tokens/tokens.css` from Git-authored `tokens/source.json`; it never imports Figma
 - `pnpm tokens:check`: validate the authored source and fail when generated CSS is stale
 - `pnpm tokens:drift [export-path]`: compare the authored source with the saved or supplied Figma export without writing files; differences exit 1
@@ -92,4 +92,4 @@ family Style recipes, local Appearance, and named Density roles. Review the live
 **Foundations / Theme contract** fixture in Storybook. Production component adoption
 and Figma synchronization retain their separate issue evidence.
 
-Style (Atlas, Selene, Helios, Ares), color scheme (Light, Dark), **high contrast** (on or off), brand hue, and density are five independent settings. High contrast is a boolean that composes with every style and both color schemes, not a theme value. Set them with `applyTheme` from `@spartan/components/theme`, or with the `data-sp-mode-*` attributes. Storybook has a control for each, including a High contrast switch, and they are Storybook globals, so a shared link reproduces them. See `tokens/figma/README.md` for the attributes, the migration from the earlier combined theme values, and how the CSS composes them.
+Style (Atlas, Selene, Helios, Ares), color scheme (Light, Dark), **high contrast** (on or off), brand hue, and density are five independent settings. High contrast is a boolean that composes with every style and both color schemes, not a theme value. Set them with `applyTheme` from `@iroshandezilva/spartan-components/theme`, or with the `data-sp-mode-*` attributes. Storybook has a control for each, including a High contrast switch, and they are Storybook globals, so a shared link reproduces them. See `tokens/figma/README.md` for the attributes, the migration from the earlier combined theme values, and how the CSS composes them.
