@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+import { PlainCode } from './code-block';
 import { SegTabs } from './seg-tabs';
 
 export type CodeTab = { label: string; lang: string; code: string };
@@ -38,7 +38,7 @@ export function CodeTabs({ tabs }: { tabs: CodeTab[] }) {
         </button>
       </div>
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={tabs.length > 1 ? `${base}-tab-${current.label}` : undefined} className="sp-code-body">
-        <DynamicCodeBlock lang={current.lang} code={current.code} codeblock={{ allowCopy: false }} />
+        <PlainCode lang={current.lang} code={current.code} />
       </div>
     </figure>
   );

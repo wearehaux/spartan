@@ -4,11 +4,24 @@ import { TOCProvider } from 'fumadocs-ui/components/toc';
 import { source } from '@/lib/source';
 import { neighbours } from '@/lib/docs-nav';
 import { getMDXComponents } from '@/components/mdx';
-import { PageHeader, Pager } from '@/components/docs/page-parts';
-import { RailToc } from '@/components/docs/rail-toc';
+import { Feedback, PageHeader, Pager } from '@/components/docs/page-parts';
+import { PageTabs } from '@/components/docs/page-tabs';
+import { PageToc, PageTocMenu } from '@/components/docs/page-toc';
 
-/** The section name above the title: the library, or Getting started for the shared pages. */
-const eyebrowFor = (url: string) => (url.startsWith('/docs/components') ? 'Components' : url.startsWith('/docs/templates') ? 'Templates' : 'Getting started');
+type DocsPage = NonNullable<ReturnType<typeof source.getPage>>;
+
+/** A folder whose index has a `tab` is one page over several routes. Tabs with no page yet are left out. */
+function tabsOf(page: DocsPage): { index: DocsPage; tabs: DocsPage[] } | null {
+  if (!page.data.tab) return null;
+  const parent = source.getPage(page.slugs.slice(0, -1));
+  const index = parent?.data.tab ? parent : page;
+  const order = ['Examples', 'Code', 'Guidelines', 'Changelog'];
+  const tabs = source
+    .getPages()
+    .filter(p => p.data.tab && (p.url === index.url || p.url.startsWith(`${index.url}/`)))
+    .sort((a, b) => order.indexOf(a.data.tab!) - order.indexOf(b.data.tab!));
+  return { index, tabs };
+}
 
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
@@ -16,16 +29,26 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   if (!page) notFound();
   const Body = page.data.body;
   const { prev, next } = neighbours(source.pageTree, page.url);
+  const split = tabsOf(page);
+  const head = (split?.index ?? page).data;
+  const toc = [...(split ? page.data.toc.filter(item => item.depth === 2) : page.data.toc), { title: 'Feedback', url: '#feedback', depth: 2 }];
   return (
-    <TOCProvider toc={page.data.toc}>
-      <article className="sp-docs-main">
-        <PageHeader eyebrow={eyebrowFor(page.url)} title={page.data.title} description={page.data.description} figma={page.data.figma} />
-        <DocsBody className="sp-docs-prose">
-          <Body components={getMDXComponents()} />
-        </DocsBody>
-        <Pager prev={prev} next={next} />
-      </article>
-      <RailToc />
+    <TOCProvider toc={toc}>
+      <div className="sp-docs-panel">
+        <article className="sp-docs-main">
+          <div className="sp-page-top">
+            <PageHeader title={head.title} description={head.description} figma={head.figma} status={head.status} updated={head.updated} />
+            {split ? <PageTabs moved={split.index.data.moved} tabs={split.tabs.map(t => ({ label: t.data.tab!, url: t.url, ids: t.data.toc.map(i => i.url.slice(1)) }))} /> : null}
+          </div>
+          <PageTocMenu />
+          <DocsBody className="sp-docs-prose">
+            <Body components={getMDXComponents()} />
+          </DocsBody>
+          <Feedback title={page.data.title} url={page.url} />
+          {split ? null : <Pager prev={prev} next={next} />}
+        </article>
+        <PageToc />
+      </div>
     </TOCProvider>
   );
 }

@@ -1,14 +1,15 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
-import { Check, ChevronDown, Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { ArrowUpRight, Check, Monitor, Moon, Settings, Sun } from 'lucide-react';
 import { useTheme } from 'fumadocs-ui/provider/base';
+import { githubUrl, issuesUrl } from '@/lib/docs-site';
 import { DENSITIES, HUES, STYLES, type SiteTheme } from '@/lib/docs-theme';
 import { apply, siteTheme, useSiteTheme } from '../docs-theme';
 
 /**
- * The Theme menu in the top bar, after the Paper "Theme dropdown". Four stacked cards: Appearance, Primary color, Style,
- * Density and contrast. Every choice applies to the whole site at once through the same store as before (siteTheme), so
+ * The Settings menu at the foot of the sidebar. Stacked cards: Appearance, Primary color, Style, Density and contrast,
+ * then the project links. Every choice applies to the whole site at once through the same store as before (siteTheme), so
  * the data-sp-mode-* attributes and the saved choice are unchanged. Each card is a radio group with arrow-key movement;
  * High contrast is a switch. Escape or a click outside closes the panel and returns focus to the button.
  */
@@ -84,7 +85,7 @@ function Specimen({ style }: { style: SiteTheme['style'] }) {
   );
 }
 
-export function ThemeMenu() {
+export function SettingsMenu() {
   const t = useSiteTheme();
   const { theme: scheme, setTheme } = useTheme();
   // The saved color scheme is unknown until the client has mounted, so nothing is shown as selected before that.
@@ -129,12 +130,12 @@ export function ThemeMenu() {
 
   return (
     <div className="sp-tm" ref={rootRef}>
-      <button ref={buttonRef} type="button" className="sp-tm-trigger" aria-label="Theme" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(o => !o)}>
-        <Palette aria-hidden />
-        <ChevronDown aria-hidden className="sp-tm-chevron" />
+      <button ref={buttonRef} type="button" className="sp-docs-nav-item" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(o => !o)}>
+        <Settings aria-hidden />
+        <span>Settings</span>
       </button>
       {open ? (
-        <div id={panelId} role="dialog" aria-label="Theme" className="sp-tm-panel">
+        <div id={panelId} role="dialog" aria-label="Settings" className="sp-tm-panel">
           <Card title="Appearance" id={ids.scheme}>
             <RadioGroup label="Appearance" value={(mounted ? (scheme ?? 'system') : '') as 'light'} options={SCHEMES.map(s => s.value)} onChange={setTheme} className="sp-tm-seg sp-tm-seg-wide">
               {(value, props) => {
@@ -200,6 +201,17 @@ export function ThemeMenu() {
                 <span />
               </button>
             </div>
+          </section>
+
+          <section className="sp-tm-card sp-tm-links" aria-label="Project links">
+            <a href={githubUrl} target="_blank" rel="noreferrer">
+              GitHub
+              <ArrowUpRight aria-hidden />
+            </a>
+            <a href={issuesUrl} target="_blank" rel="noreferrer">
+              Report an issue
+              <ArrowUpRight aria-hidden />
+            </a>
           </section>
         </div>
       ) : null}

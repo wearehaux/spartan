@@ -1,18 +1,19 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
-import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
-import { ExternalLink, MousePointer2, RotateCcw, Square } from 'lucide-react';
+import { BookOpen, ChevronDown, MousePointer2, RotateCcw, Square } from 'lucide-react';
 import examples from '@/lib/examples.generated.json';
 import type { DemoStep } from '@/lib/preview-demo';
 import { autoDemo, BEAT, playDemo, type DemoRun } from './preview-demo-runner';
 import { storybookUrl } from './storybook-embed';
+import { CopyButton, PlainCode } from './docs/code-block';
+import { loadLibrary, showState, type PreviewState } from './docs/live';
 import { SegTabs } from './docs/seg-tabs';
 
 type Example = { id: string; component: string; name: string; label: string; layout: 'row' | 'column' | 'block'; code: string; demo?: DemoStep[] };
 const all = examples as Example[];
 
-// The page theme (style, hue, density, contrast, color scheme) comes from the Theme menu in the top bar and reaches the
+// The page theme (style, hue, density, contrast, color scheme) comes from the Settings menu in the sidebar and reaches the
 // stage through the attributes on <html>, so a preview has no theme controls of its own. Only the reading direction stays here:
 // it is a property of the example, not of the site.
 type Settings = { dir: 'ltr' | 'rtl' };
@@ -47,10 +48,6 @@ const store = {
   },
 };
 const useSettings = () => useSyncExternalStore(store.subscribe, store.get, () => DEFAULTS);
-
-// The component library registers every sp-* element. It is loaded once, in the browser only.
-let library: Promise<unknown> | undefined;
-const loadLibrary = () => (library ??= import('@iroshandezilva/spartan-components'));
 
 // One demo plays at a time on a page. Popups are exclusive: a menu that one demo opens closes the menu another demo has
 // open, so two demos side by side would break each other. The preview playing holds the turn; previews on screen that
@@ -103,10 +100,9 @@ function Segmented<T extends string>({ label, value, options, onChange }: { labe
 }
 
 /**
- * A live example on a themed stage, after the NI docs and designme.dev: a header with the title and the theme
- * controls, a quiet stage with the real components, a footer with the variant tabs and the code actions, then
- * the exact HTML that rendered. `component="switch"` shows every example of that component as tabs;
- * `example="switch/states"` shows one.
+ * A live example, after the Figma Preview part: the real components on a quiet stage, then a bar with Show code, the demo
+ * controls and Copy code. `component="switch"` shows every example of that component as tabs, with a reading direction
+ * control; `example="switch/states"` shows one.
  */
 export function ComponentPreview({ component, example, title, description, story, facts }: { component?: string; example?: string; title?: string; description?: string; story?: string; facts?: string[] }) {
   const list = example ? all.filter(e => e.id === example) : all.filter(e => e.component === component);
@@ -134,6 +130,9 @@ export function ComponentPreview({ component, example, title, description, story
   }, []);
 
   const current0 = list[Math.min(active, list.length - 1)];
+  useEffect(() => {
+    if (ready) stageRef.current?.querySelectorAll<HTMLElement>('[data-state]').forEach(el => void showState(el, el.dataset.state as PreviewState));
+  }, [ready, current0?.id, run]);
   const demo = current0?.demo;
   const hasDemo = !!demo?.length;
 
@@ -220,78 +219,82 @@ export function ComponentPreview({ component, example, title, description, story
   const heading = title ?? (example ? current.label : undefined);
 
   const stageAttrs = { dir: s.dir };
+  // `data-state` only tells this page which state to show; it is not part of the example's code.
+  const code = current.code.replace(/ data-state="[^"]*"/g, '');
 
   return (
     <figure className="sp-preview not-prose" ref={figureRef}>
-      <div className="sp-preview-head">
-        {list.length > 1 ? (
-          <SegTabs label="Examples" idBase={base} tabs={list.map(e => ({ id: e.id, label: e.label }))} value={current.id} onChange={id => setActive(Math.max(0, list.findIndex(e => e.id === id)))} />
-        ) : heading || description ? (
-          <div className="sp-preview-title">
-            {heading ? <p className="sp-preview-name">{heading}</p> : null}
-            {description ? <p className="sp-preview-desc">{description}</p> : null}
-          </div>
-        ) : (
-          <span />
-        )}
-        <div className="sp-preview-actions">
-            <button
-              type="button"
-              aria-pressed={playing}
-              title={playing ? 'Stop the demo' : 'Watch a pointer use this example'}
-              onClick={() => {
-                if (playing) {
-                  tookOver.current = true;
-                  setPlaying(false);
-                } else {
-                  tookOver.current = false;
-                  turn.claim(self.current, true);
-                  setRun(r => r + 1);
-                  setPlaying(true);
-                }
-              }}
-            >
-              {playing ? <Square aria-hidden /> : <MousePointer2 aria-hidden />}
-              <span>{playing ? 'Stop' : 'Animate'}</span>
-            </button>
+      {component || heading !== current.label || description ? (
+        <div className="sp-preview-head">
+          {list.length > 1 ? (
+            <SegTabs label="Examples" idBase={base} tabs={list.map(e => ({ id: e.id, label: e.label }))} value={current.id} onChange={id => setActive(Math.max(0, list.findIndex(e => e.id === id)))} />
+          ) : heading || description ? (
+            <div className="sp-preview-title">
+              {heading ? <p className="sp-preview-name">{heading}</p> : null}
+              {description ? <p className="sp-preview-desc">{description}</p> : null}
+            </div>
+          ) : (
+            <span />
+          )}
           <Segmented label="Direction" value={s.dir} onChange={v => store.set({ dir: v })} options={[{ value: 'ltr', label: 'LTR' }, { value: 'rtl', label: 'RTL' }]} />
-          {story ? (
-            <a href={storybookUrl(`?path=/story/${encodeURIComponent(story)}`)} target="_blank" rel="noreferrer">
-              <span>Storybook</span>
-              <ExternalLink aria-hidden />
-            </a>
-          ) : null}
         </div>
-      </div>
+      ) : null}
 
       <div className="sp-preview-stage" ref={stageRef} data-playing={playing ? '' : undefined} {...stageAttrs} role={list.length > 1 ? 'tabpanel' : undefined} id={`${base}-panel`} aria-labelledby={list.length > 1 ? `${base}-tab-${current.id}` : undefined} data-ready={ready ? '' : undefined}>
         <div key={`${current.id}-${run}`} className="sp-preview-canvas" data-layout={current.layout} dangerouslySetInnerHTML={{ __html: current.code }} />
       </div>
 
+      {facts?.length ? (
+        <ul className="sp-preview-facts" aria-label="Motion">
+          {facts.map(f => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      ) : null}
+
       <div className="sp-preview-foot">
-        {facts?.length ? (
-          <ul className="sp-preview-facts" aria-label="Motion">
-            {facts.map(f => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        ) : (
-          <span />
-        )}
+        <button type="button" className="sp-preview-show" aria-expanded={showCode} aria-controls={`${base}-code`} onClick={() => setShowCode(v => !v)}>
+          <ChevronDown aria-hidden />
+          {showCode ? 'Hide code' : 'Show code'}
+        </button>
         <div className="sp-preview-actions">
-          <button type="button" onClick={() => setRun(r => r + 1)}>
+          <button
+            type="button"
+            className="sp-icon-control"
+            aria-pressed={playing}
+            aria-label="Demo"
+            title={playing ? 'Stop the demo' : 'Watch a pointer use this example'}
+            onClick={() => {
+              if (playing) {
+                tookOver.current = true;
+                setPlaying(false);
+              } else {
+                tookOver.current = false;
+                turn.claim(self.current, true);
+                setRun(r => r + 1);
+                setPlaying(true);
+              }
+            }}
+          >
+            {playing ? <Square aria-hidden /> : <MousePointer2 aria-hidden />}
+          </button>
+          <button type="button" className="sp-icon-control" aria-label="Replay entrance" title="Replay entrance" onClick={() => setRun(r => r + 1)}>
             <RotateCcw aria-hidden />
-            <span>Replay entrance</span>
           </button>
-          <button type="button" className="sp-preview-show" aria-expanded={showCode} aria-controls={`${base}-code`} onClick={() => setShowCode(v => !v)}>
-            <span>{showCode ? 'Hide code' : 'Show code'}</span>
-          </button>
+          {story ? (
+            <a className="sp-icon-control" href={storybookUrl(`?path=/story/${encodeURIComponent(story)}`)} target="_blank" rel="noreferrer" aria-label="Open in Storybook" title="Open in Storybook">
+              <BookOpen aria-hidden />
+            </a>
+          ) : null}
+          <CopyButton className="sp-docs-button" label="Copy code" text={code}>
+            Copy code
+          </CopyButton>
         </div>
       </div>
 
       <div id={`${base}-code`} className="sp-preview-code" data-open={showCode ? '' : undefined} inert={!showCode}>
         <div>
-          <DynamicCodeBlock lang="html" code={current.code} />
+          <PlainCode code={code} />
         </div>
       </div>
     </figure>
