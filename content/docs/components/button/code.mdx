@@ -1,0 +1,168 @@
+---
+title: Button code
+description: Import, properties, slots, states, forms and theming for sp-button.
+tab: Code
+---
+
+## Import
+
+Load the tokens once in your app, then import the button where you use it.
+
+```ts title="main.ts"
+import '@iroshandezilva/spartan-components/tokens.css';
+import '@iroshandezilva/spartan-components/button';
+```
+
+<PackageFacts tag="sp-button" />
+
+## Usage
+
+Put the label between the tags. Without attributes you get a Primary button in the Base size.
+
+<Frame>
+  <sp-button>Save</sp-button>
+  <sp-button variant="secondary" size="sm">Cancel</sp-button>
+  <sp-button variant="danger" loading>Deleting</sp-button>
+</Frame>
+
+```html title="index.html"
+<sp-button>Save</sp-button>
+<sp-button variant="secondary" size="sm">Cancel</sp-button>
+<sp-button variant="danger" loading>Deleting</sp-button>
+```
+
+## Properties
+
+Each property has an attribute with the same name.
+
+<ApiRows
+  label="Properties"
+  head={['Property', 'Description and type', 'Default']}
+  rows={[
+    { name: 'variant', text: 'Sets the visual emphasis.', type: "'primary' | 'secondary' | 'ghost' | 'dashed' | 'danger' | 'danger-subtle' | 'warning'", value: "'primary'" },
+    { name: 'size', text: 'Sets the height, padding and text size. Density changes each one.', type: "'sm' | 'base'", value: "'base'" },
+    { name: 'type', text: 'Sets what the button does inside a form.', type: "'button' | 'submit' | 'reset'", value: "'button'" },
+    { name: 'disabled', text: 'Blocks interaction and takes the button out of the tab order.', type: 'boolean', value: 'false' },
+    { name: 'loading', text: 'Shows a spinner, hides the content and ignores activation. The button stays focusable.', type: 'boolean', value: 'false' },
+    { name: 'name', text: 'Sent with the form when this button submits it.', type: 'string', value: "''" },
+    { name: 'value', text: 'Sent with the form when this button submits it.', type: 'string', value: "''" },
+  ]}
+/>
+
+The read-only `form` getter returns the form the button belongs to, or `null`.
+
+## Slots and parts [#slots]
+
+An icon slot takes no space until you fill it. Any inline SVG or image fits.
+
+<Frame>
+  <sp-button><svg slot="start" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5v14" /></svg>Add member</sp-button>
+  <sp-button variant="secondary">Next step<svg slot="end" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg></sp-button>
+</Frame>
+
+```html title="icons.html"
+<sp-button>
+  <svg slot="start" aria-hidden="true" viewBox="0 0 24 24"> <!-- [!code highlight] -->
+    <path d="M12 5v14M5 12h14" stroke="currentColor" />
+  </svg>
+  Add member
+</sp-button>
+```
+
+<ApiRows
+  label="Slots and parts"
+  head={['Name', 'Description and kind']}
+  rows={[
+    { name: 'default', text: 'The button label.', type: 'Slot' },
+    { name: 'start', text: 'Icon before the label. Called Left icon in Figma.', type: 'Slot' },
+    { name: 'end', text: 'Icon after the label. Called Right icon in Figma.', type: 'Slot' },
+    { name: 'button', text: 'The native button element. Style it with ::part(button).', type: 'CSS part' },
+  ]}
+/>
+
+## States
+
+Most Figma states come from the browser. You only set Disabled and Loading.
+
+<LiveTable
+  label="States"
+  head={['Figma state', 'In code', 'Preview']}
+  widths={['20%', '59%', '21%']}
+  rows={[
+    [<strong>Default</strong>, 'No state applied.', <sp-button size="sm">Save</sp-button>],
+    [<strong>Hover</strong>, ':hover, on devices that support hover.', <sp-button size="sm" data-state="hover">Save</sp-button>],
+    [<strong>Pressed</strong>, ':active', <sp-button size="sm" data-state="active">Save</sp-button>],
+    [<strong>Focus</strong>, ':focus-visible. A 2px ring, 4px outside the border.', <sp-button size="sm" data-state="focus-visible">Save</sp-button>],
+    [<strong>Disabled</strong>, 'The disabled attribute, or a parent fieldset that is disabled.', <sp-button size="sm" disabled>Save</sp-button>],
+    [<strong>Loading</strong>, 'The loading attribute.', <sp-button size="sm" loading>Save</sp-button>],
+  ]}
+/>
+
+## Forms
+
+Submit and reset act on the closest form, like a native button.
+
+```html title="form.html"
+<form>
+  <input name="email" aria-label="Email" />
+  <sp-button type="submit" name="intent" value="save">Submit</sp-button>
+  <sp-button type="reset" variant="secondary">Reset</sp-button>
+</form>
+```
+
+## Theming [#theme-contract]
+
+Style sets the corner radius and state colors. Density sets the heights. Both follow the nearest parent, so you can change one part of a page. See [Theme ownership](/docs/theming/contract).
+
+<StyleTiles>
+  <sp-button>Save</sp-button>
+</StyleTiles>
+
+```html title="theme.html"
+<div data-sp-mode-style="Helios" data-sp-mode-density="Compact">
+  <sp-button>Save</sp-button>
+</div>
+```
+
+<ApiRows
+  label="Focus ring variables"
+  head={['Variable', 'What it sets', 'Value']}
+  rows={[
+    { name: '--sp-button-focus-width', text: 'Ring thickness.', value: '2px' },
+    { name: '--sp-button-focus-offset', text: 'Gap between the border and the ring.', value: '4px' },
+    { name: '--sp-button-focus-radius', text: 'Ring corner radius.', value: 'From Style' },
+    { name: '--sp-button-focus-color', text: 'Ring color. It does not follow the brand hue.', value: 'System focus' },
+  ]}
+/>
+
+## Density
+
+Text and icon sizes also come from the density. See [Density](/docs/foundations/density).
+
+| Size | Relaxed height | Relaxed text | Compact height | Compact text |
+| --- | --- | --- | --- | --- |
+| Base | 40px | 15px / 22px | 32px | 14px / 20px |
+| Small | 32px | 14px / 20px | 28px | 13px / 18px |
+
+The Figma Base button shows 16px / 24px text. The code keeps the density values on purpose.
+
+<ComponentPreview example="button/density" story="components-button--density" />
+
+## Accessibility
+
+The component renders a native button, so most of this works without extra code.
+
+<Notes>
+
+- **Name** comes from the label. Add `aria-hidden="true"` to icons so they are not read twice.
+- **Loading** sets `aria-busy` and `aria-disabled`, and keeps focus.
+- **Reduced motion** stops the loading animation.
+- **High contrast** works through the tokens. Contrast ratios are not measured yet.
+- **Forced colors** use the system highlight color for the focus ring.
+
+</Notes>
+
+## Links
+
+- <StorybookLink story="components-button--playground">Button in Storybook</StorybookLink>
+- [Token bindings](https://github.com/iroshandezilva/spartan/blob/dev/tokens/figma/bindings.md)

@@ -104,7 +104,7 @@ function SidebarBody() {
                   <ul className="sp-docs-nav-sub">
                     {section.pages.map(page => (
                       <li key={page.url}>
-                        <SubLink href={page.url} active={pathname === page.url}>
+                        <SubLink href={page.url} active={pathname === page.url || (page.url !== section.url && pathname.startsWith(`${page.url}/`))}>
                           {page.label}
                         </SubLink>
                       </li>

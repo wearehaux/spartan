@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { NavPage } from '@/lib/docs-nav';
+import { issuesUrl } from '@/lib/docs-site';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
@@ -34,6 +35,26 @@ export function PageHeader({ title, description, figma, status, updated }: { tit
       </div>
       {description ? <p className="sp-page-desc">{description}</p> : null}
     </header>
+  );
+}
+
+/** The site is static, so an answer opens a GitHub issue that already names the page. Nothing is sent until it is posted. */
+export function Feedback({ title, url }: { title: string; url: string }) {
+  const issue = (answer: 'Yes' | 'No') =>
+    `${issuesUrl}?${new URLSearchParams({ title: `Docs feedback: ${title}`, body: `Page: ${url}\nWas this page helpful? ${answer}\n\nWhat ${answer === 'Yes' ? 'helped' : 'was missing or wrong'}:\n` })}`;
+  return (
+    <section className="sp-feedback" aria-labelledby="feedback">
+      <div>
+        <h2 id="feedback">Was this page helpful?</h2>
+        {(['Yes', 'No'] as const).map(answer => (
+          <a key={answer} className="sp-docs-button" href={issue(answer)} target="_blank" rel="noreferrer">
+            {answer}
+            <span className="sr-only">, opens GitHub in a new tab</span>
+          </a>
+        ))}
+      </div>
+      <p>Your answer opens a GitHub issue, where you can add details.</p>
+    </section>
   );
 }
 

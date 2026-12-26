@@ -1,5 +1,4 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { Callout } from 'fumadocs-ui/components/callout';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { Scale, Swatches } from './swatches';
@@ -7,11 +6,18 @@ import { StorybookEmbed, StorybookLink } from './storybook-embed';
 import { ComponentPreview } from './component-preview';
 import { CodeTabs } from './docs/code-tabs';
 import { ApiTable } from './docs/api-table';
+import { Change, Changelog, LogEntry, LogMonth } from './docs/changelog';
+import { CodeFence } from './docs/code-block';
+import { Anatomy, ApiRows, Callout, Do, Dont, Frame, Guidance, LiveTable, Notes, PackageFacts, Sample, StyleTiles, Table } from './docs/doc-parts';
+import { Live } from './docs/live';
+import { Playground } from './docs/playground';
 import { DeltaRule, KeysRule, MotionAxis, MotionTrack, Panel, Panels, SpeechRule } from './docs/panels';
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     ...defaultMdxComponents,
+    pre: CodeFence,
+    table: Table,
     Callout,
     Tab,
     Tabs,
@@ -21,6 +27,23 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     StorybookLink,
     ComponentPreview,
     // The component and template page kit: usage code tabs, the API table, and the Accessibility and Motion cards.
+    Playground,
+    PackageFacts,
+    ApiRows,
+    Live,
+    LiveTable,
+    Guidance,
+    Do,
+    Dont,
+    Sample,
+    Anatomy,
+    Frame,
+    StyleTiles,
+    Notes,
+    Changelog,
+    LogMonth,
+    LogEntry,
+    Change,
     CodeTabs,
     ApiTable,
     Panels,

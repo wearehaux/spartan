@@ -38,8 +38,6 @@ body {
   font-family: var(--font-sans), var(--sp-font-family-body), system-ui, sans-serif;
   letter-spacing: var(--sp-font-tracking-body);
 }
-/* Fumadocs switches code colors on a .dark class, which this site does not use. */
-[data-sp-mode-color-scheme='Dark'] :is(.shiki code, code.shiki) span { color: var(--shiki-dark); font-style: var(--shiki-dark-font-style); }
 code, pre, kbd { font-family: var(--font-mono), var(--sp-font-family-code), ui-monospace, monospace; }
 h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 :focus-visible { outline-color: var(--sp-color-focus-ring-default); }
@@ -61,17 +59,15 @@ h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 /* A long inline selector wraps instead of widening the page on a phone. */
 .prose :not(pre) > code { overflow-wrap: anywhere; }
 
-/* Responsive tables scroll instead of widening the page */
-.prose table { display: block; overflow-x: auto; }
 
 /* Component preview: an inset frame holds the header, a themed stage, the footer and the code.
    The stage carries its own data-sp-mode-* attributes, so it can differ from the page. */
 /* Only the preview's own controls: the examples on the stage keep their own type and icon sizes. */
-:is(.sp-preview-head, .sp-preview-foot) :is(button, a, select) { font: inherit; }
-:is(.sp-preview-head, .sp-preview-foot) svg { width: 14px; height: 14px; flex: none; }
+:where(.sp-preview-head, .sp-preview-foot) :where(button, a, select) { font: inherit; }
 .sp-preview-name { margin: 0; font-size: 14px; font-weight: 600; color: var(--color-fd-foreground); }
 .sp-preview-desc { margin: 2px 0 0; font-size: 13px; color: var(--color-fd-muted-foreground); }
-.sp-preview-theme, .sp-preview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sp-preview-actions { display: flex; align-items: center; gap: 4px; }
+.sp-preview-actions .sp-docs-button { margin-inline-start: 4px; }
 
 .sp-preview-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--color-fd-muted); }
 .sp-preview-seg button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--color-fd-muted-foreground); font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 100ms ease-out, color 100ms ease-out; }
@@ -88,23 +84,13 @@ h1, h2, h3 { letter-spacing: var(--sp-font-tracking-heading); }
 @keyframes sp-preview-in { from { opacity: 0; translate: 0 4px; } }
 
 
-.sp-preview-actions button, .sp-preview-actions a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--color-fd-muted-foreground); font-size: 12.5px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 100ms ease-out, color 100ms ease-out, scale 150ms ease-out; }
-@media (hover: hover) and (pointer: fine) {
-  .sp-preview-actions button:hover, .sp-preview-actions a:hover, .sp-preview-seg button:hover { background: var(--color-fd-accent); color: var(--color-fd-foreground); }
-}
-.sp-preview-actions button:active, .sp-preview-actions a:active { scale: 0.97; }
-.sp-preview-chevron { transition: rotate 150ms ease-out; }
-.sp-preview-chevron[data-open] { rotate: 180deg; }
-
 /* The code opens without animating height: the row grows from 0fr to 1fr. */
 .sp-preview-code { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms cubic-bezier(0.32, 0.72, 0, 1); }
 .sp-preview-code[data-open] { grid-template-rows: 1fr; }
 .sp-preview-code > div { min-height: 0; overflow: hidden; }
-.sp-preview-code figure { margin: 0 0 0; border-radius: 12px; }
-.sp-preview-code[data-open] > div { padding-top: 4px; }
 .sp-preview-missing { margin: 1.5rem 0; padding: 12px 14px; border: 1px dashed var(--color-fd-border); border-radius: 12px; font-size: 13px; color: var(--color-fd-muted-foreground); }
 
-@media (max-width: 640px) { .sp-preview-stage { padding: 32px 16px; } .sp-preview-actions span { display: none; } }
+@media (max-width: 640px) { .sp-preview-stage { padding: 32px 16px; } }
 @media (prefers-reduced-motion: reduce) {
   .sp-preview-code { transition: none; }
   .sp-preview-stage[data-ready] .sp-preview-canvas { animation-name: sp-preview-fade; }
