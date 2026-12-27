@@ -1,4 +1,4 @@
-import { LitElement, html, nothing, svg, type PropertyValues } from 'lit';
+import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import '../../components/card/define.js';
 import '../../components/badge/define.js';
@@ -7,6 +7,7 @@ import '../../components/segmented-control/define.js';
 import type { BadgeTone } from '../../components/badge/sp-badge.js';
 import { durationMs, easing, jsonConverter, lerp, prefersReducedMotion, resample, tween } from './analytics-motion.js';
 import { statCardsStyles } from './sp-stat-cards.styles.js';
+import { arrowDownBold, arrowUpBold, minusBold } from '../../icons/phosphor.js';
 
 export type StatCardsVariant = 'default' | 'compact' | 'target';
 export type StatDirection = 'up' | 'down' | 'flat';
@@ -51,9 +52,7 @@ const FLAT = 0.0005;
 
 type Shown = { value: number; trend: number[] };
 
-const arrow = (direction: StatDirection) => direction === 'flat'
-  ? svg`<path d="M3 8h10" />`
-  : direction === 'up' ? svg`<path d="M8 13V3M4 7l4-4 4 4" />` : svg`<path d="M8 3v10M4 9l4 4 4-4" />`;
+const ARROWS: Record<StatDirection, string> = { flat: minusBold, up: arrowUpBold, down: arrowDownBold };
 
 /**
  * Stat cards: a row of two to four headline metrics, each with a formatted value, a delta badge against the
@@ -276,7 +275,7 @@ export class SpStatCards extends LitElement {
             <span class="value" part="value" aria-hidden="true">${this.#format(metric, shown.value)}</span>
             <span class="sr">${final}</span>
             ${delta ? html`<sp-badge class="delta" part="delta" size="sm" tone=${delta.tone} data-direction=${delta.direction}>
-              <svg slot="start" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${arrow(delta.direction)}</svg>
+              <svg slot="start" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d=${ARROWS[delta.direction]}></path></svg>
               <span aria-hidden="true">${delta.text}</span><span class="sr">${delta.words}${comparison ? ` ${comparison}` : ''}</span>
             </sp-badge>` : nothing}
           </div>

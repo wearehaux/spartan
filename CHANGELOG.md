@@ -4,6 +4,7 @@ What changed in the Spartan Design System, newest first. Tag each entry with its
 
 ## 2026-12-27
 
+- [Code] The icons inside every component and template are now Phosphor (MIT) instead of Lucide and hand-drawn shapes. Icon boxes, layout and behavior did not change. Figma keeps its library. (CODE-007, [SDS-233](https://linear.app/wearehaux/issue/SDS-233))
 - [Code] Storybook's Icons panel and all stories use Phosphor icons (MIT) instead of the licensed Central Icons set. The licensed package and its key are gone, and public Storybook builds now include the icons. The glyphs inside the components did not change. (CODE-006, [SDS-232](https://linear.app/wearehaux/issue/SDS-232))
 
 ## 2026-12-26

@@ -1,5 +1,7 @@
-import { LitElement, css, html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
+import { LitElement, css, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { stepperStyles } from './sp-stepper.styles.js';
+import { icon } from '../../icons/icon.js';
+import { checkBold, exclamationMarkBold } from '../../icons/phosphor.js';
 
 export type StepperOrientation = 'horizontal' | 'vertical';
 export type StepperLabelPlacement = 'below' | 'inline';
@@ -52,8 +54,6 @@ export interface StepperChangeDetail {
 
 const defaultLabels: StepperLabels = { complete: 'completed', error: 'has an error', upcoming: 'not started', optional: 'Optional', step: 'Step {current} of {total}' };
 
-const check = svg`<path d="m5 12.5 4.5 4.5L19 7.5"/>`;
-const alertGlyph = svg`<path d="M12 6.5v7"/><path d="M12 17.5h.01"/>`;
 
 let uid = 0;
 
@@ -288,8 +288,8 @@ export class SpStepper extends LitElement {
   }
 
   #glyph(status: StepStatus, index: number): TemplateResult | number {
-    if (status === 'complete') return html`<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">${check}</svg>`;
-    if (status === 'error') return html`<svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">${alertGlyph}</svg>`;
+    if (status === 'complete') return icon(checkBold);
+    if (status === 'error') return icon(exclamationMarkBold);
     return index + 1;
   }
 

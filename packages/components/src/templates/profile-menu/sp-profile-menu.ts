@@ -1,9 +1,11 @@
-import { LitElement, html, nothing, svg, type PropertyValues } from 'lit';
+import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { styles } from './sp-profile-menu.styles.js';
 import '../../components/dropdown-menu/define.js';
 import '../../components/avatar/define.js';
 import '../../components/kbd/define.js';
+import { icon as drawIcon } from '../../icons/icon.js';
+import { caretDownBold, circleHalfBold, creditCardBold, gearBold, keyboardBold, questionBold, signOutBold, userBold } from '../../icons/phosphor.js';
 
 export type ProfileMenuTheme = 'system' | 'light' | 'dark';
 export type ProfileMenuTrigger = 'full' | 'avatar';
@@ -27,16 +29,16 @@ export interface ProfileMenuWorkspaceDetail { workspace: string }
 export interface ProfileMenuThemeDetail { theme: ProfileMenuTheme }
 export interface ProfileMenuSelectDetail { value: string }
 
-const icon = (d: ReturnType<typeof svg>) => html`<span slot="start" style="display:grid;place-items:center"><svg viewBox="0 0 16 16" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg></span>`;
+const icon = (path: string) => html`<span slot="start" style="display:grid;place-items:center"><svg viewBox="0 0 256 256" width="100%" height="100%" fill="currentColor" aria-hidden="true" focusable="false"><path d=${path}></path></svg></span>`;
 const ICONS = {
-  profile: svg`<circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.4 2.6-3.5 5-3.5s4.4 1.1 5 3.5"/>`,
-  settings: svg`<circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/>`,
-  billing: svg`<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13M4 10h2"/>`,
-  theme: svg`<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/>`,
-  keyboard: svg`<rect x="1.5" y="4" width="13" height="8" rx="1.5"/><path d="M4 6.5h.01M6.5 6.5h.01M9 6.5h.01M11.5 6.5h.01M5 9.5h6"/>`,
-  help: svg`<circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.8c0 1.2-1.7 1.4-1.7 2.5M8 11.5h.01"/>`,
-  signOut: svg`<path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 11l3-3-3-3M13.5 8H6"/>`,
-  chevron: svg`<path d="M4.5 6.5L8 10l3.5-3.5"/>`,
+  profile: userBold,
+  settings: gearBold,
+  billing: creditCardBold,
+  theme: circleHalfBold,
+  keyboard: keyboardBold,
+  help: questionBold,
+  signOut: signOutBold,
+  chevron: caretDownBold,
 };
 // The menu clones these into its own shadow root, so their layout is inline and reads tokens only.
 const ROW_AVATAR = '--_size:100%;--_font-size:var(--sp-avatar-initials-font-size-16);--_line-height:var(--sp-avatar-initials-line-height-16)';
@@ -188,7 +190,7 @@ export class SpProfileMenu extends LitElement {
     const label = full ? nothing : `Account menu, ${this.name}`;
     return html`<button type="button" class="trigger" part="trigger" aria-label=${label}>
       <sp-avatar class="avatar" name=${this.name} src=${this.src || nothing} size="sm" aria-hidden="true"></sp-avatar>
-      ${full ? html`<span class="who"><span class="name" part="name">${this.name}</span>${current ? keyed(current.id, html`<span class="workspace" part="workspace" ?data-swap=${this.#changed}>${current.name}</span>`) : nothing}</span><span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONS.chevron}</svg></span>` : nothing}
+      ${full ? html`<span class="who"><span class="name" part="name">${this.name}</span>${current ? keyed(current.id, html`<span class="workspace" part="workspace" ?data-swap=${this.#changed}>${current.name}</span>`) : nothing}</span><span class="chevron" aria-hidden="true">${drawIcon(ICONS.chevron)}</span>` : nothing}
     </button>`;
   }
 

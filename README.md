@@ -44,7 +44,7 @@ Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>
 
 - `@phosphor-icons/core` is a dependency of `packages/story-icons`, a private package that only Storybook tooling uses, so no published package lists it. It needs no license key.
 - `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Storybook builds serve the Phosphor license at `licenses/phosphor-icons.txt`.
-- The glyphs inside the shipped components are [Lucide](https://lucide.dev) (ISC); see `packages/components/THIRD_PARTY_NOTICES.md`. Figma uses its own icon library.
+- The icons inside the shipped components are Phosphor too ([CODE-007](decisions/code.md)). Their paths are committed in `packages/components/src/icons/phosphor.ts`. To add one, add its name to `packages/components/scripts/generate-icons.mjs`, run `pnpm --filter @iroshandezilva/spartan-components icons:components`, and draw it with `icon()` from `src/icons/icon.ts`. Figma uses its own icon library.
 
 ## Figma Console MCP
 

@@ -1,4 +1,5 @@
-import { html, svg, type SVGTemplateResult } from 'lit';
+import { icon as drawIcon } from '../../icons/icon.js';
+import { arrowBendUpLeftBold, bellBold, caretDownBold, chatCircleBold, checkBold, checkCircleBold, checksBold, pencilSimpleBold, plusBold, smileyBold, trashBold, trayBold, uploadSimpleBold, userPlusBold, xBold } from '../../icons/phosphor.js';
 
 /**
  * Helpers the collaboration templates share (Notifications, Comments, Activity feed): time parsing,
@@ -85,24 +86,23 @@ export const reducedMotion = () => typeof matchMedia === 'function' && matchMedi
 
 export type CollabIcon = 'bell' | 'check' | 'check-all' | 'reply' | 'smile' | 'comment' | 'edit' | 'create' | 'delete' | 'status' | 'member' | 'upload' | 'chevron' | 'inbox' | 'x';
 
-const PATHS: Record<CollabIcon, SVGTemplateResult> = {
-  bell: svg`<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>`,
-  check: svg`<path d="M20 6 9 17l-5-5"/>`,
-  'check-all': svg`<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>`,
-  reply: svg`<path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>`,
-  smile: svg`<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>`,
-  comment: svg`<path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/>`,
-  edit: svg`<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`,
-  create: svg`<path d="M12 5v14M5 12h14"/>`,
-  delete: svg`<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>`,
-  status: svg`<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>`,
-  member: svg`<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>`,
-  upload: svg`<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>`,
-  chevron: svg`<path d="m6 9 6 6 6-6"/>`,
-  inbox: svg`<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>`,
-  x: svg`<path d="M18 6 6 18M6 6l12 12"/>`,
+const PATHS: Record<CollabIcon, string> = {
+  bell: bellBold,
+  check: checkBold,
+  'check-all': checksBold,
+  reply: arrowBendUpLeftBold,
+  smile: smileyBold,
+  comment: chatCircleBold,
+  edit: pencilSimpleBold,
+  create: plusBold,
+  delete: trashBold,
+  status: checkCircleBold,
+  member: userPlusBold,
+  upload: uploadSimpleBold,
+  chevron: caretDownBold,
+  inbox: trayBold,
+  x: xBold,
 };
 
-/** A decorative stroke icon. It is hidden from assistive technology; name the control that holds it. */
-export const icon = (name: CollabIcon) =>
-  html`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[name]}</svg>`;
+/** A decorative icon. It is hidden from assistive technology; name the control that holds it. */
+export const icon = (name: CollabIcon) => drawIcon(PATHS[name], 'icon');

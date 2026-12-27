@@ -4,6 +4,8 @@ import { styles } from './sp-plan-picker.styles.js';
 import '../../components/badge/define.js';
 import '../../components/button/define.js';
 import '../../components/segmented-control/define.js';
+import { icon } from '../../icons/icon.js';
+import { checkBold } from '../../icons/phosphor.js';
 
 export type PlanCycle = 'monthly' | 'annual';
 export type PlanPickerLayout = 'cards' | 'list';
@@ -30,7 +32,7 @@ export interface PlanPickerChangeDetail { plan: string; cycle: PlanCycle }
 export interface PlanPickerSelectDetail { plan: string; cycle: PlanCycle; price: number }
 export interface PlanPickerCycleDetail { cycle: PlanCycle }
 
-const CHECK = html`<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK = icon(checkBold);
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 /**

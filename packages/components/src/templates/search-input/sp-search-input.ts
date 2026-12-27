@@ -1,9 +1,11 @@
-import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
+import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { inBrowser } from '../../components/shared/ui-sdk.js';
 import '../../components/kbd/define.js';
 import '../../components/spinner/define.js';
 import { searchInputStyles } from './sp-search-input.styles.js';
+import { icon as drawIcon } from '../../icons/icon.js';
+import { arrowUpRightBold, clockBold, funnelSimpleBold, magnifyingGlassBold, xBold } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/autocomplete');
 
@@ -34,12 +36,7 @@ type UiAutocomplete = HTMLElement & {
 };
 type UiDetail<T = unknown> = { value: T; reason: string; event?: Event };
 
-const glyph = (body: unknown, cls = 'glyph') => html`<svg class=${cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
-const SEARCH = svg`<circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" />`;
-const CLOCK = svg`<circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" />`;
-const FILTER = svg`<path d="M4 6h16M7 12h10M10 18h4" />`;
-const ARROW = svg`<path d="M7 17 17 7M9 7h8v8" />`;
-const CLOSE = svg`<path d="M17 7 7 17M7 7l10 10" />`;
+const glyph = (path: string, className = 'glyph') => drawIcon(path, className);
 
 const same = (a: SearchFilter, b: SearchFilter) => a.key === b.key && a.value === b.value;
 const token = (f: SearchFilter) => `${f.key}:${f.value}`;
@@ -299,7 +296,7 @@ export class SpSearchInput extends LitElement {
 
   // ---- render ------------------------------------------------------------------------------------
 
-  #item(kind: 'r' | 's' | 'f', value: string, label: string, body: TemplateResult, icon: unknown) {
+  #item(kind: 'r' | 's' | 'f', value: string, label: string, body: TemplateResult, icon: string) {
     return html`<ui-autocomplete-item class="item" part="item" value=${kind + '\u0001' + value} label=${label}>
       <span class="item-icon" aria-hidden="true">${glyph(icon)}</span>${body}
     </ui-autocomplete-item>`;
@@ -314,23 +311,23 @@ export class SpSearchInput extends LitElement {
     const hasContent = !!q || filters.length > 0;
     const groups: TemplateResult[] = [];
     if (recent.length) groups.push(html`<ui-autocomplete-group class="group"><ui-autocomplete-group-label class="group-label" part="group-label">Recent searches</ui-autocomplete-group-label>
-      ${repeat(recent, r => 'r' + r, r => this.#item('r', r, r, html`<span class="item-text">${r}</span>`, CLOCK))}</ui-autocomplete-group>`);
+      ${repeat(recent, r => 'r' + r, r => this.#item('r', r, r, html`<span class="item-text">${r}</span>`, clockBold))}</ui-autocomplete-group>`);
     if (filterOptions.length) groups.push(html`<ui-autocomplete-group class="group"><ui-autocomplete-group-label class="group-label" part="group-label">Filter by</ui-autocomplete-group-label>
-      ${repeat(filterOptions, o => 'f' + token(o), o => this.#item('f', o.key + '\u0001' + o.value, token(o), html`<span class="item-text"><span class="filter-key">${mark(o.key + ':', q)}</span>${mark(o.label ?? o.value, q)}</span>`, FILTER))}</ui-autocomplete-group>`);
+      ${repeat(filterOptions, o => 'f' + token(o), o => this.#item('f', o.key + '\u0001' + o.value, token(o), html`<span class="item-text"><span class="filter-key">${mark(o.key + ':', q)}</span>${mark(o.label ?? o.value, q)}</span>`, funnelSimpleBold))}</ui-autocomplete-group>`);
     if (suggestions.length) groups.push(html`<ui-autocomplete-group class="group"><ui-autocomplete-group-label class="group-label" part="group-label">Suggestions</ui-autocomplete-group-label>
-      ${repeat(suggestions, s => 's' + s.value, s => this.#item('s', s.value, s.label ?? s.value, html`<span class="item-text">${mark(s.label ?? s.value, q)}${s.description ? html`<span class="item-description">${s.description}</span>` : nothing}</span>`, ARROW))}</ui-autocomplete-group>`);
+      ${repeat(suggestions, s => 's' + s.value, s => this.#item('s', s.value, s.label ?? s.value, html`<span class="item-text">${mark(s.label ?? s.value, q)}${s.description ? html`<span class="item-description">${s.description}</span>` : nothing}</span>`, arrowUpRightBold))}</ui-autocomplete-group>`);
     const showEmpty = !!q.trim() && !this.loading && !groups.length;
     return html`<ui-autocomplete class="root" open-on-focus filter="false" status=${this.loading ? 'loading' : 'idle'} ?disabled=${this.disabled} loop="false" modal="false"
         @valuechange=${this.#onValueChange} @highlight=${this.#onHighlight} @submit=${this.#onSubmit} @openchange=${this.#onOpenChange} @input=${stop} @change=${stop}>
       <div class="search" role="search" aria-label=${this.label || 'Search'}>
         <div class="field" part="field" data-size=${this.size} data-appearance="default" ?data-disabled=${this.disabled} ?data-loading=${this.loading} ?data-filled=${hasContent} @click=${this.#onFieldClick}>
-          <span class="icon lead" part="icon">${glyph(SEARCH, 'glyph search-glyph')}<sp-spinner class="spinner" size="sm" label="" aria-hidden="true"></sp-spinner></span>
+          <span class="icon lead" part="icon">${glyph(magnifyingGlassBold, 'glyph search-glyph')}<sp-spinner class="spinner" size="sm" label="" aria-hidden="true"></sp-spinner></span>
           <div class="chips" part="chips">
-            ${repeat(filters, f => token(f), f => html`<span class="chip" part="chip"><span class="chip-text"><span class="filter-key">${f.key}:</span>${f.value}</span><button class="chip-remove" part="chip-remove" type="button" aria-label=${`Remove filter ${token(f)}`} ?disabled=${this.disabled} @click=${() => this.#removeFilter(f)}>${glyph(CLOSE)}</button></span>`)}
+            ${repeat(filters, f => token(f), f => html`<span class="chip" part="chip"><span class="chip-text"><span class="filter-key">${f.key}:</span>${f.value}</span><button class="chip-remove" part="chip-remove" type="button" aria-label=${`Remove filter ${token(f)}`} ?disabled=${this.disabled} @click=${() => this.#removeFilter(f)}>${glyph(xBold)}</button></span>`)}
             <ui-autocomplete-input class="input-part"><input class="control" part="input" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label=${this.label || 'Search'} placeholder=${filters.length ? '' : this.placeholder} ?disabled=${this.disabled} @keydown=${this.#onKeyDown} /></ui-autocomplete-input>
           </div>
           <span class="trail">${this.shortcut ? html`<sp-kbd class="shortcut" part="shortcut" size="sm" aria-hidden="true">${this.shortcut}</sp-kbd>` : nothing}
-          <button class="clear" part="clear" type="button" aria-label="Clear search" ?disabled=${this.disabled} tabindex=${hasContent ? '0' : '-1'} aria-hidden=${hasContent ? nothing : 'true'} @click=${this.#clearAll}>${glyph(CLOSE)}</button></span>
+          <button class="clear" part="clear" type="button" aria-label="Clear search" ?disabled=${this.disabled} tabindex=${hasContent ? '0' : '-1'} aria-hidden=${hasContent ? nothing : 'true'} @click=${this.#clearAll}>${glyph(xBold)}</button></span>
         </div>
       </div>
       <ui-autocomplete-content class="popup" part="content" anchor=".field" side="bottom" align="start" side-offset="4" collision-padding="4">

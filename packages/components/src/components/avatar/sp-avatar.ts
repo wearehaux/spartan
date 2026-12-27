@@ -1,5 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import { avatarStyles } from './sp-avatar.styles.js';
+import { icon } from '../../icons/icon.js';
+import { userFill } from '../../icons/phosphor.js';
 
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 export type AvatarShape = 'circle' | 'square';
@@ -63,7 +65,7 @@ export class SpAvatar extends LitElement {
       <span class="frame" part="frame">
         <span class="fallback" part="fallback">${initials
           ? html`<span class="initials" part="initials" aria-hidden="true">${initials}</span>`
-          : html`<slot><span class="icon" part="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span></slot>`}</span>
+          : html`<slot><span class="icon" part="icon" aria-hidden="true">${icon(userFill)}</span></slot>`}</span>
         ${showImage ? html`<img class="image" part="image" src=${this.src} alt="" decoding="async" @load=${this.onLoad} @error=${this.onError} />` : nothing}
       </span>
       ${this.status ? html`<span class="status" part="status" data-status=${this.status}></span>` : nothing}

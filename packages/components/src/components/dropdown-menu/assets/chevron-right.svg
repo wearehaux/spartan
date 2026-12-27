@@ -1,4 +1,4 @@
-<!-- Lucide "chevron-right", ISC license. See THIRD_PARTY_NOTICES.md. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="2.5 2.5 19 19" fill="none" stroke="#000" stroke-width="1.1875" stroke-linecap="round" stroke-linejoin="round">
-  <path d="m9 18 6-6-6-6"/>
+<!-- Phosphor "caret-right" (Regular), MIT license. See THIRD_PARTY_NOTICES.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="8 0 256 256" fill="#000">
+  <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
 </svg>

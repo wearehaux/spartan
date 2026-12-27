@@ -1,8 +1,10 @@
-import { LitElement, html, nothing, svg, type PropertyValues } from 'lit';
+import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { html as staticHtml, unsafeStatic } from 'lit/static-html.js';
 import { paginationStyles } from './sp-pagination.styles.js';
 import { inBrowser } from '../shared/ui-sdk.js';
+import { icon } from '../../icons/icon.js';
+import { caretDoubleLeft, caretDoubleRight, caretLeft, caretRight, dotsThree } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/pagination');
 
@@ -23,12 +25,9 @@ export interface PaginationChangeDetail {
 
 type UiPagination = HTMLElement & { page: number; getHref?: (page: number) => string };
 
-const chevronLeft = svg`<path d="m14.5 6-6 6 6 6"/>`;
-const chevronRight = svg`<path d="m9.5 6 6 6-6 6"/>`;
-const doubleLeft = svg`<path d="m12.5 6-6 6 6 6"/><path d="m18.5 6-6 6 6 6"/>`;
-const doubleRight = svg`<path d="m5.5 6 6 6-6 6"/><path d="m11.5 6 6 6-6 6"/>`;
-const glyph = (shapes: unknown) =>
-  html`<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes}</svg>`;
+const glyph = (path: string) => icon(path, 'glyph');
+// ui-sdk copies the ellipsis from a <template>, where Lit cannot fill in values, so its icon is static markup.
+const dots = unsafeStatic(`<svg class="glyph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="${dotsThree}"/></svg>`);
 
 /**
  * Page navigation for lists and tables, built on ui-sdk Pagination. The whole `ui-pagination` tree renders
@@ -277,8 +276,8 @@ export class SpPagination extends LitElement {
             page-count=${count} default-page=${page} siblings=${Math.max(0, Math.floor(this.siblings))} boundaries=${Math.max(0, Math.floor(this.boundaries))}
             ?disabled=${this.disabled} .getHref=${href} @pagechange=${this.#onPageChange}>
             <ui-pagination-list class="list" part="list">
-              ${this.firstLast ? step('first', this.firstLabel, glyph(doubleLeft), false) : nothing}
-              ${step('previous', this.previousLabel, glyph(chevronLeft), labelled)}
+              ${this.firstLast ? step('first', this.firstLabel, glyph(caretDoubleLeft), false) : nothing}
+              ${step('previous', this.previousLabel, glyph(caretLeft), labelled)}
               <template>
                 <ui-pagination-item>
                   <ui-pagination-link>
@@ -288,12 +287,12 @@ export class SpPagination extends LitElement {
               </template>
               <template data-ellipsis>
                 <ui-pagination-item>
-                  <ui-pagination-ellipsis class="ellipsis" part="ellipsis"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/></svg></ui-pagination-ellipsis>
+                  <ui-pagination-ellipsis class="ellipsis" part="ellipsis">${dots}</ui-pagination-ellipsis>
                 </ui-pagination-item>
               </template>
               <ui-pagination-item class="status-item"><span class="status" part="status" aria-current="page" aria-live="polite">${this.#status(page, count)}</span></ui-pagination-item>
-              ${step('next', this.nextLabel, glyph(chevronRight), labelled)}
-              ${this.firstLast ? step('last', this.lastLabel, glyph(doubleRight), false) : nothing}
+              ${step('next', this.nextLabel, glyph(caretRight), labelled)}
+              ${this.firstLast ? step('last', this.lastLabel, glyph(caretDoubleRight), false) : nothing}
             </ui-pagination-list>
           </ui-pagination>`)}
       </div>`;

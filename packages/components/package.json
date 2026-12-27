@@ -514,6 +514,7 @@
     "typecheck": "pnpm tokens:dist && pnpm icons:generate && tsc --noEmit",
     "storybook": "pnpm tokens:dist && pnpm icons:generate && storybook dev --port ${PORT:-6006} --host 127.0.0.1 --no-open",
     "build-storybook": "pnpm tokens:dist && pnpm icons:generate && storybook build --output-dir storybook-static && node scripts/check-public-icons.mjs",
+    "icons:components": "node scripts/generate-icons.mjs",
     "icons:generate": "node scripts/generate-story-icons.mjs",
     "test:stories": "pnpm tokens:dist && pnpm icons:generate && vitest run --project storybook"
   },

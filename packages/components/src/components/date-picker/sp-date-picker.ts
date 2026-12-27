@@ -1,8 +1,9 @@
-import { LitElement, html, nothing, svg, type PropertyValues } from 'lit';
+import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { accessibleLabelText, watchLabelAssociations } from '../shared/accessible-label.js';
 import { inBrowser } from '../shared/ui-sdk.js';
-import { MonthTurn, calendarGlyph, formatValue, glyph, parseValue, renderCalendarBody, unavailableFromAttribute, type CalendarMode, type CalendarWeekdayFormat, type DateMatchers, type UiDetail } from '../calendar/calendar-parts.js';
+import { MonthTurn, formatValue, glyph, parseValue, renderCalendarBody, unavailableFromAttribute, type CalendarMode, type CalendarWeekdayFormat, type DateMatchers, type UiDetail } from '../calendar/calendar-parts.js';
 import { datePickerStyles } from './sp-date-picker.styles.js';
+import { calendarBlank, x } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/date-picker');
 
@@ -27,7 +28,6 @@ type UiDatePicker = HTMLElement & {
 
 const REQUIRED_MESSAGE = 'Choose a date.';
 const BAD_INPUT_MESSAGE = 'Enter a valid date.';
-const clearGlyph = svg`<path d="m7 7 10 10M17 7 7 17"/>`;
 
 /**
  * A date field with a typed input and a calendar popup, on ui-sdk Date Picker. The field, the inputs, the
@@ -472,8 +472,8 @@ export class SpDatePicker extends LitElement {
         ${input(false)}
         ${range ? html`<span class="separator" aria-hidden="true">–</span>${input(true)}` : nothing}
         <span class="end">
-          ${this.clearable ? html`<ui-date-picker-clear><button class="clear" part="clear" type="button" aria-label="Clear date" ?disabled=${off || this.readOnly}>${glyph(clearGlyph)}</button></ui-date-picker-clear>` : nothing}
-          <ui-date-picker-trigger><button class="trigger" part="trigger" type="button" aria-label=${this.triggerLabel} ?disabled=${off}>${glyph(calendarGlyph)}</button></ui-date-picker-trigger>
+          ${this.clearable ? html`<ui-date-picker-clear><button class="clear" part="clear" type="button" aria-label="Clear date" ?disabled=${off || this.readOnly}>${glyph(x)}</button></ui-date-picker-clear>` : nothing}
+          <ui-date-picker-trigger><button class="trigger" part="trigger" type="button" aria-label=${this.triggerLabel} ?disabled=${off}>${glyph(calendarBlank)}</button></ui-date-picker-trigger>
         </span>
       </div>
       <ui-date-picker-hint class="hint" id="hint"></ui-date-picker-hint>

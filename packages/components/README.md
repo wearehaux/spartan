@@ -49,4 +49,4 @@ Every component has a page with live previews at [spartan-docs.iroshandezilva.wo
 
 ## License
 
-[MIT](LICENSE). The icons inside the components come from Lucide; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). The icons inside the components come from [Phosphor](https://phosphoricons.com) (MIT); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

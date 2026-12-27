@@ -1,15 +1,17 @@
-import { LitElement, html, nothing, svg } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import '../../components/button/define.js';
 import { emptyStateStyles } from './sp-empty-state.styles.js';
+import { icon } from '../../icons/icon.js';
+import { arrowRightBold, magnifyingGlass, tray, warning } from '../../icons/phosphor.js';
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg';
 export type EmptyStateKind = 'default' | 'search' | 'error';
 export interface EmptyStateActionDetail { action: 'primary' | 'secondary' }
 
-const GLYPHS: Record<EmptyStateKind, unknown> = {
-  default: svg`<path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /><path d="M3.5 8.5 6 4.5h12l2.5 4" /><path d="M9.5 12.5h5" />`,
-  search: svg`<circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /><path d="M8.5 10.5h4" />`,
-  error: svg`<path d="M10.3 4.3 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" />`,
+const GLYPHS: Record<EmptyStateKind, string> = {
+  default: tray,
+  search: magnifyingGlass,
+  error: warning,
 };
 
 /**
@@ -126,7 +128,7 @@ export class SpEmptyState extends LitElement {
           <span class="art">
             <span class="ghost ghost-start"></span>
             <span class="ghost ghost-end"></span>
-            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">${GLYPHS[kind]}</svg></span>
+            <span class="tile">${icon(GLYPHS[kind])}</span>
           </span>
         </slot>
       </div>
@@ -137,7 +139,7 @@ export class SpEmptyState extends LitElement {
           ${secondary ? html`<sp-button class="secondary" part="secondary" size=${size === 'lg' ? 'base' : 'sm'} variant="secondary" @click=${() => this.#action('secondary')}>${secondary}</sp-button>` : nothing}
           ${primary ? html`<sp-button class="primary" part="primary" size=${size === 'lg' ? 'base' : 'sm'} variant="primary" @click=${() => this.#action('primary')}>${primary}</sp-button>` : nothing}
         </slot></div>` : nothing}
-        ${this.learnMoreHref ? html`<a class="learn-more" part="learn-more" href=${this.learnMoreHref}>${this.learnMoreLabel || 'Learn more'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>` : nothing}
+        ${this.learnMoreHref ? html`<a class="learn-more" part="learn-more" href=${this.learnMoreHref}>${this.learnMoreLabel || 'Learn more'}${icon(arrowRightBold)}</a>` : nothing}
       </div>
     </div>`;
   }

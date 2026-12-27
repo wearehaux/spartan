@@ -1,17 +1,14 @@
-import { LitElement, html, nothing, svg } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { alertStyles } from './sp-alert.styles.js';
+import { icon } from '../../icons/icon.js';
+import { checkCircle, info, warning, warningCircle, x } from '../../icons/phosphor.js';
 
 export type AlertTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 export type AlertVariant = 'soft' | 'outline' | 'solid';
 /** `auto` picks `alert` for the danger tone and `status` for every other tone. */
 export type AlertRole = 'auto' | 'alert' | 'status' | 'none';
 
-const glyphs = {
-  info: svg`<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>`,
-  success: svg`<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/>`,
-  warning: svg`<path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 10v4"/><path d="M12 16.5h.01"/>`,
-  danger: svg`<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>`,
-} as const;
+const glyphs = { info, success: checkCircle, warning, danger: warningCircle } as const;
 
 const toneNames = { info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' } as const;
 
@@ -145,7 +142,7 @@ export class SpAlert extends LitElement {
   get #glyph() {
     if (this.noIcon || this.tone === 'neutral') return nothing;
     const label = this.toneLabel.trim() || toneNames[this.tone as keyof typeof toneNames] || '';
-    return html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role=${label ? 'img' : nothing} aria-label=${label || nothing} aria-hidden=${label ? nothing : 'true'}>${glyphs[this.tone as keyof typeof glyphs]}</svg>`;
+    return html`<svg viewBox="0 0 256 256" fill="currentColor" role=${label ? 'img' : nothing} aria-label=${label || nothing} aria-hidden=${label ? nothing : 'true'}><path d=${glyphs[this.tone as keyof typeof glyphs]}></path></svg>`;
   }
 
   override render() {
@@ -162,7 +159,7 @@ export class SpAlert extends LitElement {
       </div>
       ${this.dismissible
         ? html`<button class="dismiss" part="dismiss" type="button" aria-label=${this.dismissLabel.trim() || 'Dismiss'} @click=${this.#dismiss}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            ${icon(x)}
           </button>`
         : nothing}
     </div>`;

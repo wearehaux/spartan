@@ -2,6 +2,7 @@ import { LitElement, html, type PropertyValues } from 'lit';
 import { toasterStyles } from './sp-toaster.styles.js';
 import { inBrowser } from '../shared/ui-sdk.js';
 import { coreOf, onToastDismiss, toast as sharedToast, toneOf, type ToastContent, type ToastDismissReason, type ToastExtras, type ToastItem, type ToastTone, type Toaster } from './toast.js';
+import { checkCircle, info, warning, warningCircle, x } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/toast');
 
@@ -24,15 +25,15 @@ const toneNames: Record<ToastTone, string> = { neutral: '', info: 'Information',
 
 // The tone icons share the alert glyphs. They are static markup inside the region's `<template>`, which ui-sdk
 // clones once per toast, so nothing in here can be a Lit binding. Names are set in `renderToast`.
-const glyph = (name: string, shapes: string) =>
-  `<svg data-icon="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img">${shapes}</svg>`;
+const glyph = (name: string, path: string) =>
+  `<svg data-icon="${name}" viewBox="0 0 256 256" fill="currentColor" role="img"><path d="${path}"/></svg>`;
 const template = `
   <ui-toast>
     <span class="media" data-slot="media" part="icon">
-      ${glyph('info', '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>')}
-      ${glyph('success', '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.8"/>')}
-      ${glyph('warning', '<path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 10v4"/><path d="M12 16.5h.01"/>')}
-      ${glyph('danger', '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>')}
+      ${glyph('info', info)}
+      ${glyph('success', checkCircle)}
+      ${glyph('warning', warning)}
+      ${glyph('danger', warningCircle)}
       <span class="ring" data-icon="loading" role="img"></span>
       <span data-slot="custom-icon"></span>
     </span>
@@ -41,7 +42,7 @@ const template = `
       <ui-toast-description part="description"></ui-toast-description>
     </div>
     <ui-toast-action part="action"><button type="button"></button></ui-toast-action>
-    <ui-toast-close part="close"><button type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></ui-toast-close>
+    <ui-toast-close part="close"><button type="button" aria-label="Dismiss"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${x}"/></svg></button></ui-toast-close>
   </ui-toast>`;
 
 /**
