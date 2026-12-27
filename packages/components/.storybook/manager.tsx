@@ -1,4 +1,4 @@
-// "Icons" panel: search the generated Central Icons set and pick one for the current
+// "Icons" panel: search the Phosphor icons and pick one for the current
 // story's icon arguments. Stories opt in with parameters.iconPicker.
 import React, { useMemo, useState } from 'react';
 import { AddonPanel, ToggleButton } from 'storybook/internal/components';
@@ -25,7 +25,6 @@ const Picker = () => {
   }, [query]);
 
   if (!config) return <p style={{ padding: 16 }}>This story has no icon arguments.</p>;
-  if (!entries.length) return <p style={{ padding: 16 }}>The licensed icon library is not installed. Set CENTRAL_LICENSE_KEY, run pnpm install, then restart Storybook.</p>;
 
   const target = config.targets[Math.min(targetIndex, config.targets.length - 1)];
   const current = (args as Record<string, string | undefined>)[target.arg];
@@ -67,7 +66,7 @@ const Picker = () => {
             style={{ ...button(name === current), display: 'grid', justifyItems: 'center', gap: 6, padding: '10px 4px', fontSize: 11, overflow: 'hidden' }}
           >
             <span style={{ width: 24, height: 24, display: 'block' }} dangerouslySetInnerHTML={{ __html: svg }} />
-            <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name.replace(/^Icon/, '')}</span>
+            <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
           </button>
         ))}
       </div>

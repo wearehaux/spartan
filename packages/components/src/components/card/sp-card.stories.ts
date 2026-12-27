@@ -43,7 +43,7 @@ const PHOTO =
     '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="480" cy="110" r="56" fill="#fff" fill-opacity=".55"/><path d="M0 360 180 170 300 290 420 210 640 360z" fill="#fff" fill-opacity=".4"/></svg>',
   );
 const media = html`<img slot="media" src=${PHOTO} alt="" style="aspect-ratio:16/9" />`;
-const MORE = 'IconDotGrid1x3Horizontal';
+const MORE = 'DotsThree';
 const moreButton = html`<sp-icon-button slot="action" variant="ghost" size="sm" label="More options">${iconNode(MORE)}</sp-icon-button>`;
 const noNav = (event: Event) => event.preventDefault();
 
@@ -662,7 +662,7 @@ export const Composition: Story = {
         <sp-badge slot="action" tone="primary" size="sm">Current plan</sp-badge>
         <p style="margin:0;${heading}">$24 <span style="font-size:var(--sp-type-body-size);font-weight:var(--sp-type-body-weight);${muted}">per seat, per month</span></p>
         <ul style="margin:var(--sp-density-space-3) 0 0;padding:0;list-style:none;display:grid;gap:var(--sp-density-space-2)">
-          ${features.map(f => html`<li style="display:flex;gap:var(--sp-density-space-2);align-items:center"><span style="inline-size:16px;block-size:16px;flex:none;display:inline-flex">${iconNode('IconCheckmark1')}</span>${f}</li>`)}
+          ${features.map(f => html`<li style="display:flex;gap:var(--sp-density-space-2);align-items:center"><span style="inline-size:16px;block-size:16px;flex:none;display:inline-flex">${iconNode('Check')}</span>${f}</li>`)}
         </ul>
         <sp-button slot="footer" style="flex:1 1 100%">Manage plan</sp-button>
       </sp-card>

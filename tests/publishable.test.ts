@@ -21,11 +21,6 @@ const SHIPPED = {
   'select/assets/chevron-down.svg': 'chevron-down',
   'select/assets/clear.svg': 'x',
 };
-const STORY_ONLY = {
-  'dropdown-menu/story-icons/plus.svg': 'plus',
-  'dropdown-menu/story-icons/settings.svg': 'sliders-vertical',
-  'dropdown-menu/story-icons/trash.svg': 'trash',
-};
 
 /** The shapes in the text as sorted `name="value"` lists, from Lucide's icon module or from an SVG file. */
 const shapes = (text: string) => [
@@ -36,9 +31,8 @@ const lucide = (name: string) => shapes(readFileSync(`node_modules/lucide-react/
 
 test('every SVG in the components package is unchanged Lucide artwork', () => {
   const root = `${COMPONENTS}/src/components`;
-  const icons = { ...SHIPPED, ...STORY_ONLY };
-  assert.deepEqual(relativeTo(root, svgs(COMPONENTS)), Object.keys(icons).sort());
-  for (const [file, name] of Object.entries(icons)) {
+  assert.deepEqual(relativeTo(root, svgs(COMPONENTS)), Object.keys(SHIPPED).sort());
+  for (const [file, name] of Object.entries(SHIPPED)) {
     const text = readFileSync(join(root, file), 'utf8');
     assert.doesNotMatch(text, LICENSED, `${file} names Central Icons`);
     assert.ok(lucide(name).length, `Lucide ${name} was not read`);
@@ -72,11 +66,12 @@ for (const dir of PUBLISHED) {
   });
 }
 
-test('the licensed package stays an optional dependency of a private package', () => {
-  const pkg = manifest('packages/story-icons');
-  assert.equal(pkg.private, true);
-  assert.match(Object.keys(pkg.optionalDependencies).join(), LICENSED);
-  assert.doesNotMatch(JSON.stringify({ ...pkg.dependencies, ...pkg.devDependencies }), LICENSED);
+test('nothing in the repository installs the licensed icon package', () => {
+  for (const dir of ['.', ...readdirSync('packages').map(name => join('packages', name))]) {
+    const file = join(dir, 'package.json');
+    if (existsSync(file)) assert.doesNotMatch(readFileSync(file, 'utf8'), LICENSED, file);
+  }
+  for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) assert.doesNotMatch(readFileSync(file, 'utf8'), LICENSED, file);
 });
 
 test('the components package ships the Lucide and Feather licenses', () => {
