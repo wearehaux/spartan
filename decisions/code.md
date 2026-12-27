@@ -2,6 +2,18 @@
 
 Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 
+## CODE-007: Icons inside the shipped components are Phosphor
+
+- **Date:** 2026-12-27
+- **Status:** Accepted
+- **Links:** [SDS-233](https://linear.app/wearehaux/issue/SDS-233), CODE-004, CODE-006, [icon paths](../packages/components/src/icons/phosphor.ts), [third-party notices](../packages/components/THIRD_PARTY_NOTICES.md)
+
+**Decision.** Every icon drawn by a component or template is unchanged [Phosphor](https://phosphoricons.com) artwork. This replaces the Lucide part of CODE-004 and the last sentence of CODE-006. Each icon uses the weight nearest to the line it replaced: Regular for 1.5px lines and Bold for 2px lines, on a 24px icon. Icon boxes, layout, states, motion and accessible names do not change. The paths are generated into `src/icons/phosphor.ts` and committed, so the published package has no icon dependency.
+
+**Why.** One icon set in Storybook, components and products looks consistent, and it needs one MIT notice instead of three licenses.
+
+**Consequences.** Charts, sparklines, banner art and the self-drawing check in Onboarding checklist are drawings, not icons, so they stay hand-drawn; that check follows the lines of Phosphor `check-circle`. `tests/publishable.test.ts` fails on any other hand-drawn SVG. Phosphor fills more of its box than Lucide, so some icons look slightly larger. Figma keeps its library, so glyph shapes differ until a Figma decision; a parity check should report this as known.
+
 ## CODE-006: Development uses Phosphor icons
 
 - **Date:** 2026-12-27

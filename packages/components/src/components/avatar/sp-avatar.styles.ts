@@ -17,7 +17,7 @@ export const avatarStyles = css`
   .initials { font-size: var(--_font-size); line-height: var(--_line-height); font-weight: var(--sp-font-weight-emphasis); letter-spacing: var(--sp-type-caption-letter-spacing); text-transform: uppercase; white-space: nowrap; }
   .icon { display: grid; place-items: center; inline-size: var(--_icon-size); block-size: var(--_icon-size); color: var(--sp-color-foreground-muted); }
   .icon svg, ::slotted(*) { max-inline-size: 100%; max-block-size: 100%; }
-  .icon svg { inline-size: 100%; block-size: 100%; fill: currentColor; }
+  .icon svg { inline-size: 100%; block-size: 100%; }
   .image { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity var(--_fade-duration) var(--_ease-fade); }
   .fallback { transition: visibility var(--_fade-duration); }
   .root[data-state=loaded] .image { opacity: 1; }

@@ -2,18 +2,19 @@ import { LitElement, html, nothing, svg } from 'lit';
 import '../../components/button/define.js';
 import type { ButtonVariant } from '../../components/button/sp-button.js';
 import { bannerStyles } from './sp-banner.styles.js';
+import { icon } from '../../icons/icon.js';
+import { checkCircleBold, infoBold, sparkleBold, warningBold, warningCircleBold, xBold } from '../../icons/phosphor.js';
 
 export type BannerTone = 'accent' | 'info' | 'success' | 'warning' | 'danger';
 export type BannerVariant = 'default' | 'compact';
 export interface BannerActionDetail { action: 'primary' | 'secondary' }
 
-const glyph = (body: unknown) => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
-const ICONS: Record<BannerTone, unknown> = {
-  accent: svg`<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z" /><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" />`,
-  info: svg`<circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />`,
-  success: svg`<circle cx="12" cy="12" r="9" /><path d="m8 12.5 3 3 5-6" />`,
-  warning: svg`<path d="M10.3 4.3 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 17h.01" />`,
-  danger: svg`<circle cx="12" cy="12" r="9" /><path d="M12 7.5v5M12 16h.01" />`,
+const ICONS: Record<BannerTone, string> = {
+  accent: sparkleBold,
+  info: infoBold,
+  success: checkCircleBold,
+  warning: warningBold,
+  danger: warningCircleBold,
 };
 const PRIMARY: Record<BannerTone, ButtonVariant> = { accent: 'primary', info: 'primary', success: 'primary', warning: 'warning', danger: 'danger' };
 
@@ -151,7 +152,7 @@ export class SpBanner extends LitElement {
         <svg class="art" part="art" viewBox="0 0 240 140" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true" focusable="false">
           ${ART.map((d, i) => svg`<path pathLength="1" style="--i:${i}" d=${d} />`)}
         </svg>
-        <span class="icon" part="icon" aria-hidden="true"><slot name="icon" @slotchange=${this.#onSlot}>${glyph(ICONS[tone])}</slot></span>
+        <span class="icon" part="icon" aria-hidden="true"><slot name="icon" @slotchange=${this.#onSlot}>${icon(ICONS[tone])}</slot></span>
         <div class="main">
           <div class="text">
             <div class="heading" id="heading" part="heading" ?hidden=${!hasHeading}><slot name="heading" @slotchange=${this.#onSlot}>${this.heading}</slot></div>
@@ -164,7 +165,7 @@ export class SpBanner extends LitElement {
             </slot>
           </div>
         </div>
-        ${this.dismissible ? html`<button class="dismiss" part="dismiss" type="button" aria-label="Dismiss" @click=${this.#dismiss}>${glyph(svg`<path d="M18 6 6 18M6 6l12 12" />`)}</button>` : nothing}
+        ${this.dismissible ? html`<button class="dismiss" part="dismiss" type="button" aria-label="Dismiss" @click=${this.#dismiss}>${icon(xBold)}</button>` : nothing}
       </div>
     </div></div>`;
   }

@@ -15,13 +15,13 @@ export type PlaygroundSpec = { tag: string; groups: { name: string; controls: Co
 /** The prop that holds the text between the tags. */
 export const LABEL = '(label)';
 
-/** Lucide paths, the icon set the components ship with. */
-export const ICONS: Record<string, { label: string; paths: string[] }> = {
-  plus: { label: 'Plus', paths: ['M5 12h14', 'M12 5v14'] },
-  check: { label: 'Check', paths: ['M20 6 9 17l-5-5'] },
-  download: { label: 'Download', paths: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'] },
-  trash: { label: 'Trash', paths: ['M3 6h18', 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6', 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'] },
-  arrow: { label: 'Arrow right', paths: ['M5 12h14', 'm12 5 7 7-7 7'] },
+/** Phosphor paths (Regular, MIT), the icon set the components ship with. */
+export const ICONS: Record<string, { label: string; path: string }> = {
+  plus: { label: 'Plus', path: 'M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z' },
+  check: { label: 'Check', path: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z' },
+  download: { label: 'Download', path: 'M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z' },
+  trash: { label: 'Trash', path: 'M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z' },
+  arrow: { label: 'Arrow right', path: 'M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z' },
 };
 
 const options = (...values: string[]): Option[] => values.map(value => ({ value, label: value.replace(/(^|-)(\w)/g, (_, dash, c) => (dash ? ' ' : '') + c.toUpperCase()) }));
@@ -66,7 +66,7 @@ export const defaultsOf = (spec: PlaygroundSpec): Values =>
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const icon = (slot: string, id: string) =>
-  `<svg slot="${slot}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[id].paths.map(d => `<path d="${d}" />`).join('')}</svg>`;
+  `<svg slot="${slot}" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="${ICONS[id].path}" /></svg>`;
 
 /** The HTML for the current values. Only what differs from the component's defaults is written, so the code stays short. */
 export function toHtml(spec: PlaygroundSpec, values: Values): string {

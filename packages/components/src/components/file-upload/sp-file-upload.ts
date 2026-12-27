@@ -1,7 +1,9 @@
-import { LitElement, html, nothing, svg, type PropertyValues, type TemplateResult } from 'lit';
+import { LitElement, html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { inBrowser } from '../shared/ui-sdk.js';
 import { fileUploadStyles } from './sp-file-upload.styles.js';
+import { icon as drawIcon } from '../../icons/icon.js';
+import { arrowCounterClockwiseBold, checkCircleBold, fileBold, fileTextBold, fileVideoBold, fileZipBold, imageBold, uploadSimpleBold, warningCircleBold, xBold } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/file-input');
 
@@ -57,18 +59,18 @@ const USER: readonly string[] = ['picker', 'drop', 'paste'];
 const STAGGER_CAP = 4;
 const REQUIRED_MESSAGE = 'Add a file.';
 
-const icon = (paths: TemplateResult) => html`<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+const icon = (path: string) => drawIcon(path, 'glyph');
 const ICONS = {
-  upload: svg`<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>`,
-  file: svg`<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>`,
-  document: svg`<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>`,
-  image: svg`<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>`,
-  media: svg`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>`,
-  archive: svg`<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 6h1"/><path d="M10 9h1"/><path d="M10 12h1"/><path d="M10 15h1v2h-1z"/>`,
-  x: svg`<path d="M7 7l10 10"/><path d="M17 7 7 17"/>`,
-  retry: svg`<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/>`,
-  success: svg`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>`,
-  error: svg`<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.25v.25"/>`,
+  upload: uploadSimpleBold,
+  file: fileBold,
+  document: fileTextBold,
+  image: imageBold,
+  media: fileVideoBold,
+  archive: fileZipBold,
+  x: xBold,
+  retry: arrowCounterClockwiseBold,
+  success: checkCircleBold,
+  error: warningCircleBold,
 };
 
 /** The built-in type icon for a file. */

@@ -29,7 +29,7 @@ pnpm storybook   # http://127.0.0.1:6006
 
 - Components use only the generated `--sp-*` variables for color, size and type.
 - A package may not import files from outside its own folder.
-- Use [Phosphor](https://phosphoricons.com) icons in stories and development. Never add Central Icons artwork: its license forbids sharing it. Glyphs inside the shipped components are from Lucide.
+- Use [Phosphor](https://phosphoricons.com) icons everywhere: in stories, in development and inside the shipped components. Never add Central Icons artwork: its license forbids sharing it. The README explains how to add an icon to a component.
 - Do not use em dashes in code or docs.
 
 Larger choices and their reasons are in [decisions/](decisions/README.md). By contributing, you agree that your work is under the [MIT license](LICENSE).

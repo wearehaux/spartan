@@ -1,6 +1,8 @@
 import { LitElement, html, nothing, type PropertyValues } from 'lit';
 import { drawerStyles } from './sp-drawer.styles.js';
 import { inBrowser } from '../shared/ui-sdk.js';
+import { icon } from '../../icons/icon.js';
+import { x } from '../../icons/phosphor.js';
 
 if (inBrowser) void import('@ui-sdk/web/drawer');
 
@@ -36,7 +38,7 @@ export interface DrawerDismissAttemptDetail {
 type UiDrawer = HTMLElement & { open: boolean; api?: { close(): void; open(): void } };
 type OpenChangeEvent = CustomEvent<{ value?: boolean; reason: string; source?: string }>;
 
-const CLOSE_ICON = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>`;
+const CLOSE_ICON = icon(x);
 
 /**
  * An edge-anchored panel built on ui-sdk Drawer. The whole `ui-drawer` tree renders in this element's

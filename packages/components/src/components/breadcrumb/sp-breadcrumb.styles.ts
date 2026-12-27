@@ -1,5 +1,6 @@
 import { css, unsafeCSS } from 'lit';
 import { elevationShadow } from '../shared/elevation.js';
+import { caretRightBold, dotsThreeBold } from '../../icons/phosphor.js';
 import { durationOf, motionDuration, motionEasing, pressScale } from '../shared/motion.js';
 
 // Breadcrumb. One shadow root holds the whole trail: the list, the separators and the overflow menu, so
@@ -14,8 +15,9 @@ import { durationOf, motionDuration, motionEasing, pressScale } from '../shared/
 //
 // The chevron and the three dots are masks over currentColor, so they follow the text color in every
 // scheme and contrast. They are inlined as data URIs so the package needs no asset copy step.
-const chevron = unsafeCSS(`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")`);
-const dots = unsafeCSS(`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='12' r='1.75' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.75' fill='black'/%3E%3Ccircle cx='19' cy='12' r='1.75' fill='black'/%3E%3C/svg%3E")`);
+const mask = (viewBox: string, path: string) => unsafeCSS(`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='${viewBox}'%3E%3Cpath d='${path}'/%3E%3C/svg%3E")`);
+const chevron = mask('-2 -10 276 276', caretRightBold);
+const dots = mask('13 13 230 230', dotsThreeBold);
 
 export const breadcrumbStyles = css`
   :host {

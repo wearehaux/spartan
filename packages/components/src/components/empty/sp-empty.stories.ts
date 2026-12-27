@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { html, nothing, svg } from 'lit';
+import { html, nothing } from 'lit';
 import { expect } from 'storybook/test';
 import { iconNode } from '../../../.storybook/icons.js';
 import './define.js';
@@ -22,9 +22,7 @@ type Args = {
 const TITLE = 'No projects yet';
 const DESCRIPTION = 'You have not created any projects yet. Get started by creating your first project.';
 
-// A folder glyph drawn to the Figma icon spec (outlined, stroke 1.5), so the stories do not need the licensed set.
-const folder = svg`<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>`;
-const glyph = () => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${folder}</svg>`;
+const glyph = () => iconNode('Folder');
 const iconMedia = (customIcon?: string) => html`<sp-empty-media slot="media" variant="icon">${customIcon ? iconNode(customIcon) : glyph()}</sp-empty-media>`;
 const actions = html`<div slot="content" style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-density-space-2)">
   <sp-button size="sm">Create project</sp-button>

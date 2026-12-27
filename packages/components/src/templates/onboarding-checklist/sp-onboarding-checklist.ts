@@ -1,9 +1,11 @@
-import { LitElement, html, nothing, svg } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import '../../components/button/define.js';
 import '../../components/icon-button/define.js';
 import '../../components/progress/define.js';
 import { onboardingChecklistStyles } from './sp-onboarding-checklist.styles.js';
+import { icon as drawIcon } from '../../icons/icon.js';
+import { caretDownBold, checkBold, clockBold, xBold } from '../../icons/phosphor.js';
 
 export type OnboardingChecklistVariant = 'default' | 'compact';
 
@@ -25,10 +27,7 @@ export interface OnboardingChecklistChangeDetail { step: OnboardingStep; done: b
 export interface OnboardingChecklistActionDetail { step: OnboardingStep }
 export interface OnboardingChecklistToggleDetail { collapsed: boolean }
 
-const chevron = svg`<path d="m6 9 6 6 6-6" />`;
-const close = svg`<path d="M18 6 6 18M6 6l12 12" />`;
-const clock = svg`<circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />`;
-const icon = (body: unknown, cls = 'glyph') => html`<svg class=${cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+const icon = (path: string, className = 'glyph') => drawIcon(path, className);
 
 /**
  * A "Get started" card: a progress reading, then an ordered list of setup steps. Each step has a check that
@@ -241,14 +240,14 @@ export class SpOnboardingChecklist extends LitElement {
             <div class="description" ?hidden=${!hasDescription || compact}><slot name="description">${this.description}</slot></div>
           </div>
           <div class="controls">
-            <sp-icon-button class="collapse" part="collapse" variant="ghost" size=${compact ? 'sm' : 'base'} label=${this.collapsed ? 'Show steps' : 'Hide steps'} aria-expanded=${String(!this.collapsed)} @click=${this.#collapse}>${icon(chevron, 'glyph chevron')}</sp-icon-button>
-            ${this.dismissible ? html`<sp-icon-button class="dismiss" part="dismiss" variant="ghost" size=${compact ? 'sm' : 'base'} label="Dismiss checklist" @click=${this.#dismiss}>${icon(close)}</sp-icon-button>` : nothing}
+            <sp-icon-button class="collapse" part="collapse" variant="ghost" size=${compact ? 'sm' : 'base'} label=${this.collapsed ? 'Show steps' : 'Hide steps'} aria-expanded=${String(!this.collapsed)} @click=${this.#collapse}>${icon(caretDownBold, 'glyph chevron')}</sp-icon-button>
+            ${this.dismissible ? html`<sp-icon-button class="dismiss" part="dismiss" variant="ghost" size=${compact ? 'sm' : 'base'} label="Dismiss checklist" @click=${this.#dismiss}>${icon(xBold)}</sp-icon-button>` : nothing}
           </div>
         </header>
         ${compact ? html`<div class="bar-row enter" style="--i:1">${progress}<span class="burst" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => html`<span style="--a:${i * 45}deg"></span>`)}</span></div>` : nothing}
         <div class="body" ?data-open=${!this.collapsed}><div class="body-inner" ?inert=${this.collapsed}>
           <div class="complete" part="complete" role="status" ?data-open=${allDone}><div class="complete-inner">
-            ${allDone ? html`<span class="complete-icon" aria-hidden="true">${icon(svg`<path d="M5 12.5 10 17 19 7" />`)}</span><div class="complete-text"><strong><slot name="complete">${this.completeHeading}</slot></strong><span>${this.completeDescription}</span></div>` : nothing}
+            ${allDone ? html`<span class="complete-icon" aria-hidden="true">${icon(checkBold)}</span><div class="complete-text"><strong><slot name="complete">${this.completeHeading}</slot></strong><span>${this.completeDescription}</span></div>` : nothing}
           </div></div>
           <ol class="steps" part="steps">
             ${repeat(list, s => s.id, (step, index) => {
@@ -257,14 +256,14 @@ export class SpOnboardingChecklist extends LitElement {
               const hasPanel = !!(step.description || step.action);
               return html`<li class="step enter" part="step" style="--i:${index + (compact ? 2 : 1)}" ?data-done=${!!step.done} ?data-open=${open && hasPanel}>
                 <button class="check" part="check" type="button" role="checkbox" aria-checked=${step.done ? 'true' : 'false'} aria-label=${step.title} @click=${(e: Event) => this.#toggleStep(step, e)}>
-                  <svg class="check-empty" viewBox="0 0 24 24" stroke-width="1.75" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /></svg>
-                  <svg class="check-done" viewBox="0 0 24 24" stroke-width="2.25" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path pathLength="1" d="M7.5 12.5 10.5 15.5 16.5 9" /></svg>
+                  <svg class="check-empty" viewBox="8 8 240 240" stroke-width="16" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="96" /></svg>
+                  <svg class="check-done" viewBox="8 8 240 240" stroke-width="24" aria-hidden="true" focusable="false"><circle cx="128" cy="128" r="104" /><path pathLength="1" d="M88 136 112 160 168 104" /></svg>
                 </button>
                 <div class="step-main">
                   <button class="step-toggle" part="step-title" type="button" aria-expanded=${hasPanel ? String(open) : nothing} aria-controls=${hasPanel ? panel : nothing} ?disabled=${!hasPanel} @click=${(e: Event) => this.#expand(step, e)}>
                     <span class="title">${step.title}</span>
-                    ${step.estimate ? html`<span class="estimate" part="estimate">${icon(clock, 'glyph clock')}<span class="sr">, estimated </span>${step.estimate}</span>` : nothing}
-                    ${hasPanel ? icon(chevron, 'glyph chevron') : nothing}
+                    ${step.estimate ? html`<span class="estimate" part="estimate">${icon(clockBold, 'glyph clock')}<span class="sr">, estimated </span>${step.estimate}</span>` : nothing}
+                    ${hasPanel ? icon(caretDownBold, 'glyph chevron') : nothing}
                   </button>
                   ${hasPanel ? html`<div class="step-panel" part="step-panel" id=${panel} ?data-open=${open}><div class="step-panel-inner" ?inert=${!open}>
                     ${step.description ? html`<p class="step-description">${step.description}</p>` : nothing}

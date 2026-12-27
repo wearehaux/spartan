@@ -8,6 +8,8 @@ import '../../components/select/define.js';
 import '../../components/skeleton/define.js';
 import '../../components/alert/define.js';
 import type { BadgeTone } from '../../components/badge/define.js';
+import { icon } from '../../icons/icon.js';
+import { downloadSimpleBold, receipt } from '../../icons/phosphor.js';
 
 export type InvoiceStatus = 'paid' | 'due' | 'overdue' | 'refunded';
 export type InvoiceFilter = 'all' | InvoiceStatus;
@@ -35,8 +37,8 @@ const STATUS: Record<InvoiceStatus, { label: string; tone: BadgeTone }> = {
   refunded: { label: 'Refunded', tone: 'neutral' },
 };
 const FILTERS: { value: InvoiceFilter; label: string }[] = [{ value: 'all', label: 'All statuses' }, ...(Object.keys(STATUS) as InvoiceStatus[]).map(s => ({ value: s, label: STATUS[s].label }))];
-const DOWNLOAD = html`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg>`;
-const EMPTY = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 9h6M9 13h4"/></svg>`;
+const DOWNLOAD = icon(downloadSimpleBold);
+const EMPTY = icon(receipt);
 
 /**
  * Billing history: one row per invoice with its date, number, amount, status and a download action, plus a

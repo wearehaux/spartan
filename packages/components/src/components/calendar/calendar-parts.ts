@@ -1,4 +1,6 @@
-import { html, nothing, svg } from 'lit';
+import { html, nothing } from 'lit';
+import { icon } from '../../icons/icon.js';
+import { caretLeft, caretRight } from '../../icons/phosphor.js';
 
 /** How a calendar selects: one date, or a range from a start to an end. */
 export type CalendarMode = 'single' | 'range';
@@ -45,11 +47,7 @@ export const unavailableFromAttribute = {
   toAttribute: () => null,
 };
 
-const chevronStart = svg`<path d="m14.5 6-6 6 6 6"/>`;
-const chevronEnd = svg`<path d="m9.5 6 6 6-6 6"/>`;
-export const glyph = (shapes: unknown, className = 'glyph') =>
-  html`<svg class=${className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes}</svg>`;
-export const calendarGlyph = svg`<rect x="3.75" y="5.25" width="16.5" height="15" rx="2.25"/><path d="M3.75 9.75h16.5M8.25 3v4.5M15.75 3v4.5"/>`;
+export const glyph = (path: string) => icon(path, 'glyph');
 
 /** Names of the month buttons, so a page can translate them. */
 export interface CalendarLabels {
@@ -66,9 +64,9 @@ export function renderCalendarBody(months: number, labels: CalendarLabels) {
   const count = Math.max(1, Math.min(2, Math.floor(months) || 1));
   return html`
     <div class="header" part="header">
-      <ui-calendar-previous class="nav-part"><button class="nav" part="previous" type="button" aria-label=${labels.previous}>${glyph(chevronStart)}</button></ui-calendar-previous>
+      <ui-calendar-previous class="nav-part"><button class="nav" part="previous" type="button" aria-label=${labels.previous}>${glyph(caretLeft)}</button></ui-calendar-previous>
       <ui-calendar-heading class="heading" part="heading"></ui-calendar-heading>
-      <ui-calendar-next class="nav-part"><button class="nav" part="next" type="button" aria-label=${labels.next}>${glyph(chevronEnd)}</button></ui-calendar-next>
+      <ui-calendar-next class="nav-part"><button class="nav" part="next" type="button" aria-label=${labels.next}>${glyph(caretRight)}</button></ui-calendar-next>
     </div>
     <div class="months" part="months">
       ${Array.from({ length: count }, (_, offset) => html`

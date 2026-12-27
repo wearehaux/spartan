@@ -135,7 +135,7 @@ export const stepperStyles = css`
     font-variant-numeric: tabular-nums;
     user-select: none;
   }
-  .indicator svg { inline-size: 70%; block-size: 70%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .indicator svg { inline-size: 60%; block-size: 60%; }
 
   .text { display: flex; flex-direction: column; gap: var(--_text-gap); min-inline-size: 0; padding-block: calc((var(--_indicator) - var(--_line)) / 2); }
   .label { font-size: var(--_font); line-height: var(--_line); font-weight: var(--_weight); color: var(--_muted); overflow-wrap: anywhere; }

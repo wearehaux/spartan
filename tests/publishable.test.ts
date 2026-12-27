@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 
 // The Central Icons license forbids redistribution, so its artwork and its package must stay out of everything we publish.
@@ -14,30 +16,59 @@ const relativeTo = (dir: string, files: string[]) => files.map(f => relative(dir
 const manifest = (dir: string) => JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
 
 const SHIPPED = {
-  'checkbox/assets/check.svg': 'check',
-  'checkbox/assets/mixed.svg': 'minus',
-  'dropdown-menu/assets/check.svg': 'check',
-  'dropdown-menu/assets/chevron-right.svg': 'chevron-right',
-  'select/assets/chevron-down.svg': 'chevron-down',
-  'select/assets/clear.svg': 'x',
+  'checkbox/assets/check.svg': 'bold/check-bold',
+  'checkbox/assets/mixed.svg': 'bold/minus-bold',
+  'dropdown-menu/assets/check.svg': 'bold/check-bold',
+  'dropdown-menu/assets/chevron-right.svg': 'regular/caret-right',
+  'select/assets/chevron-down.svg': 'bold/caret-down-bold',
+  'select/assets/clear.svg': 'bold/x-bold',
 };
 
-/** The shapes in the text as sorted `name="value"` lists, from Lucide's icon module or from an SVG file. */
-const shapes = (text: string) => [
-  ...[...text.matchAll(/\["(\w+)", \{ (.*?) \}\]/g)].map(m => [m[1], [...m[2].matchAll(/(\w+): "([^"]*)"/g)]] as const),
-  ...[...text.matchAll(/<(path|line|circle|rect|polyline|polygon|ellipse)\b([^>]*)>/g)].map(m => [m[1], [...m[2].matchAll(/([\w-]+)="([^"]*)"/g)]] as const),
-].map(([tag, attributes]) => `${tag} ${attributes.filter(a => a[1] !== 'key').map(a => `${a[1]}="${a[2]}"`).sort().join(' ')}`).sort();
-const lucide = (name: string) => shapes(readFileSync(`node_modules/lucide-react/dist/esm/icons/${name}.js`, 'utf8'));
+const drawing = (text: string) => [...text.matchAll(/<(?!svg|!--|\/)(\w+)([^>]*?)\/?>/g)].map(m => `${m[1]} ${m[2].trim()}`);
+const phosphor = (name: string) => drawing(readFileSync(`packages/story-icons/node_modules/@phosphor-icons/core/assets/${name}.svg`, 'utf8'));
+const sources = (dir: string): string[] => readdirSync(dir, { recursive: true, encoding: 'utf8' })
+  .filter(f => f.endsWith('.ts') && !f.endsWith('.stories.ts')).map(f => join(dir, f));
 
-test('every SVG in the components package is unchanged Lucide artwork', () => {
+test('every SVG in the components package is unchanged Phosphor artwork', () => {
   const root = `${COMPONENTS}/src/components`;
   assert.deepEqual(relativeTo(root, svgs(COMPONENTS)), Object.keys(SHIPPED).sort());
   for (const [file, name] of Object.entries(SHIPPED)) {
     const text = readFileSync(join(root, file), 'utf8');
     assert.doesNotMatch(text, LICENSED, `${file} names Central Icons`);
-    assert.ok(lucide(name).length, `Lucide ${name} was not read`);
-    assert.deepEqual(shapes(text), lucide(name), `${file} is not Lucide ${name}`);
+    assert.equal(phosphor(name).length, 1, `Phosphor ${name} was not read`);
+    assert.deepEqual(drawing(text), phosphor(name), `${file} is not Phosphor ${name}`);
   }
+});
+
+test('the icon paths are what the generator takes from Phosphor, and each one is used', () => {
+  const file = `${COMPONENTS}/src/icons/phosphor.ts`, committed = readFileSync(file, 'utf8');
+  const out = join(mkdtempSync(join(tmpdir(), 'spartan-icons-')), 'phosphor.ts');
+  const result = spawnSync(process.execPath, ['scripts/generate-icons.mjs', out], { cwd: COMPONENTS, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(committed, readFileSync(out, 'utf8'), 'run pnpm --filter @iroshandezilva/spartan-components icons:components');
+  const code = sources(`${COMPONENTS}/src`).filter(f => f !== file).map(f => readFileSync(f, 'utf8')).join('\n');
+  const names = [...committed.matchAll(/^export const (\w+)/gm)].map(m => m[1]);
+  assert.ok(names.length > 40);
+  for (const name of names) assert.match(code, new RegExp(`\\b${name}\\b`), `${name} is not used`);
+});
+
+// These draw data, art or an animated mark, not icons. Anything else must come from src/icons/phosphor.ts.
+const DRAWN = {
+  'templates/banner/sp-banner.ts': 1, // the background art
+  'templates/chart-card/sp-chart-card.ts': 2, // the legend keys and the chart
+  'templates/onboarding-checklist/sp-onboarding-checklist.ts': 2, // the step circle, and its check that draws itself
+  'templates/stat-cards/sp-stat-cards.ts': 1, // the sparkline
+};
+
+test('components and templates draw no icon by hand', () => {
+  const root = `${COMPONENTS}/src`, found: Record<string, number> = {};
+  for (const file of sources(root)) {
+    // A Phosphor icon is an <svg> on the 256 unit grid whose only content is a path taken from a value.
+    const drawn = [...readFileSync(file, 'utf8').matchAll(/<svg\b[^`]*?viewBox[^`]*/g)].flatMap(m => m[0].split(/(?=<svg\b)/))
+      .filter(svg => !/^<svg\b[^>]*viewBox="0 0 256 256"[^>]*><path d="?\$\{[^}]+\}"?(\/>|><\/path>)<\/svg>/.test(svg));
+    if (drawn.length) found[relative(root, file).split(sep).join('/')] = drawn.length;
+  }
+  assert.deepEqual(found, DRAWN);
 });
 
 test('the build ships exactly the icons the component styles load', () => {
@@ -74,10 +105,10 @@ test('nothing in the repository installs the licensed icon package', () => {
   for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) assert.doesNotMatch(readFileSync(file, 'utf8'), LICENSED, file);
 });
 
-test('the components package ships the Lucide and Feather licenses', () => {
+test('the components package ships the Phosphor license', () => {
   assert.ok(manifest(COMPONENTS).files.includes('THIRD_PARTY_NOTICES.md'));
   const notices = readFileSync(`${COMPONENTS}/THIRD_PARTY_NOTICES.md`, 'utf8');
-  for (const text of ['ISC License', 'Lucide Icons and Contributors', 'The MIT License (MIT)', 'Cole Bemis']) assert.ok(notices.includes(text), text);
+  assert.ok(notices.includes(readFileSync('packages/story-icons/node_modules/@phosphor-icons/core/LICENSE', 'utf8').replace(/\r\n/g, '\n').trim()));
 });
 
 test('published source maps contain their sources', () => {
