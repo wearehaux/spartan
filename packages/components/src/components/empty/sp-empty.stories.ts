@@ -37,7 +37,7 @@ const meta: Meta<Args> = {
   args: { title: TITLE, description: DESCRIPTION, media: 'icon', customIcon: undefined, actions: true, bordered: false, headingLevel: 3 },
   argTypes: {
     media: { control: 'inline-radio', options: ['none', 'icon', 'default'], description: '`icon` frames an icon in a tile; `default` shows an avatar unframed.' },
-    customIcon: { name: 'Custom icon', control: 'text', description: 'Icon in the icon media. Pick one in the Icons panel, or type a name such as IconFolder.' },
+    customIcon: { name: 'Custom icon', control: 'text', description: 'Icon in the icon media. Pick one in the Icons panel, or type a name such as Folder.' },
     actions: { control: 'boolean', description: 'Adds buttons to the `content` slot.' },
     bordered: { control: 'boolean', description: 'Draws a dashed border around the empty state.' },
     headingLevel: { control: 'select', options: [1, 2, 3, 4, 5, 6] },

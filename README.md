@@ -40,11 +40,11 @@ This directory preserves the previous workspace's pending deletions and does not
 
 ## Icons in Storybook
 
-Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>` works. Storybook offers the licensed [Central Icons](https://iconists.co/central) set (round, outlined, radius 2, stroke 1.5, the Figma icon spec) through an **Icons** panel: search by name or keyword, then pick a left and a right icon.
+Buttons take icons in the `start` (left) and `end` (right) slots, and any `<svg>` works. Storybook offers the [Phosphor](https://phosphoricons.com) icons (Regular weight, MIT license) through an **Icons** panel: search by name or keyword, then pick a left and a right icon. Use Phosphor for icons in development ([CODE-006](decisions/code.md)).
 
-- The icon package is an optional dependency of `packages/story-icons`, a private package that only Storybook tooling uses, so no published package lists it. Install with your license key in the environment: `CENTRAL_LICENSE_KEY=... pnpm install`. Never commit the key.
-- `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Nothing from the icon set is in `src`, `dist`, or git, and the license forbids redistributing it. The icons that components ship are [Lucide](https://lucide.dev) (ISC); see `packages/components/THIRD_PARTY_NOTICES.md`.
-- Without the package installed, stories fall back to a plain plus icon and the panel explains how to enable the library.
+- `@phosphor-icons/core` is a dependency of `packages/story-icons`, a private package that only Storybook tooling uses, so no published package lists it. It needs no license key.
+- `pnpm storybook` and `pnpm storybook:build` run `icons:generate`, which writes git-ignored `packages/components/.storybook/generated/icons.json`. Storybook builds serve the Phosphor license at `licenses/phosphor-icons.txt`.
+- The glyphs inside the shipped components are [Lucide](https://lucide.dev) (ISC); see `packages/components/THIRD_PARTY_NOTICES.md`. Figma uses its own icon library.
 
 ## Figma Console MCP
 
@@ -73,7 +73,7 @@ The docs site is live at https://spartan-docs.iroshandezilva.workers.dev. It is 
 ```sh
 pnpm docs:build    # Storybook, packages, static docs, then the Cloudflare rules in out/
 pnpm docs:serve    # serve out/ locally with Cloudflare's runtime on http://127.0.0.1:4310
-pnpm docs:deploy   # check for licensed icons, then publish; needs `wrangler login` once
+pnpm docs:deploy   # check for licensed Central Icons, then publish; needs `wrangler login` once
 ```
 
 - `scripts/cloudflare-files.mjs` writes `out/_redirects` (from `lib/linear-docs.json`) and `out/_headers`. `next dev` does not apply these rules.
@@ -81,7 +81,7 @@ pnpm docs:deploy   # check for licensed icons, then publish; needs `wrangler log
 - Deploys are by hand until the docs have their own repository (SDS-227). Pushing to Git does not update the Cloudflare site.
 - To undo a deploy, run `pnpm dlx wrangler@4.177.0 rollback`.
 
-Never publish a Storybook that contains the licensed icons. The Iconists license forbids sharing them. `pnpm docs:build` always writes an empty icon set, so embeds show the plain fallback icon, and `packages/components/scripts/check-public-icons.mjs` stops the build and the deploy if the set is present. Hosted builds on Cloudflare and Vercel are guarded the same way.
+Never publish a Storybook that contains the licensed Central Icons set. The Iconists license forbids sharing it. The repository no longer installs it, and `packages/components/scripts/check-public-icons.mjs` still stops a public build or a deploy if the set is present.
 
 The older Vercel projects `spartan-docs` and `spartan-storybook` stay online until Iroshan retires them (SDS-229). `vercel.json` goes with them.
 

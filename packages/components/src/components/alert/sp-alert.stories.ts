@@ -48,7 +48,7 @@ const meta: Meta<Args> = {
     alertRole: { control: 'inline-radio', options: ['auto', 'alert', 'status', 'none'], description: '`auto` is alert for danger and status for the other tones.' },
     noIcon: { control: 'boolean', description: 'Hides the default tone glyph.' },
     actions: { control: 'boolean', description: 'Adds buttons to the `actions` slot.' },
-    customIcon: { name: 'Custom icon', control: 'text', description: 'Icon in the `icon` slot. Pick one in the Icons panel, or type a name such as IconBell.' },
+    customIcon: { name: 'Custom icon', control: 'text', description: 'Icon in the `icon` slot. Pick one in the Icons panel, or type a name such as Bell.' },
     onDismiss: { table: { disable: true } },
   },
   render: ({ tone, variant, dismissible, open, alertRole, noIcon, title, description, actions, customIcon, onDismiss }) => html`
@@ -221,7 +221,7 @@ export const Icons: Story = {
   render: () => html`
     <div style=${stack}>
       <sp-alert tone="info" no-icon><span slot="title">No icon</span>The default glyph is hidden.</sp-alert>
-      <sp-alert tone="neutral">${iconNode('IconBell', 'icon')}<span slot="title">Custom icon</span>A slotted icon replaces the default glyph.</sp-alert>
+      <sp-alert tone="neutral">${iconNode('Bell', 'icon')}<span slot="title">Custom icon</span>A slotted icon replaces the default glyph.</sp-alert>
       <sp-alert tone="success" tone-label="Saved"><span slot="title">Named glyph</span>The default glyph is announced as Saved.</sp-alert>
     </div>
   `,

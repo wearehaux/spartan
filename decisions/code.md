@@ -2,6 +2,18 @@
 
 Lit components, public APIs, Storybook and testing. Format: [README](README.md).
 
+## CODE-006: Development uses Phosphor icons
+
+- **Date:** 2026-12-27
+- **Status:** Accepted
+- **Links:** [SDS-232](https://linear.app/wearehaux/issue/SDS-232), [SDS-223](https://linear.app/wearehaux/issue/SDS-223), CODE-004, [packages/story-icons](../packages/story-icons)
+
+**Decision.** Icons in development come from [Phosphor](https://phosphoricons.com), Regular weight. Storybook's Icons panel and all stories use it. The licensed Central Icons package and its `CENTRAL_LICENSE_KEY` setup are removed. This replaces the part of CODE-004 that kept the licensed package as Storybook tooling.
+
+**Why.** Phosphor is MIT licensed, so it can be installed, committed and published without a key or sharing limits. The Central Icons license forbids sharing, and the set had already reached public Storybook builds (SDS-223).
+
+**Consequences.** Public Storybook builds now show the real icons and carry the Phosphor license. The Icons panel tests run in CI instead of being skipped. `check-public-icons.mjs` stays as a guard against the licensed set. The glyphs inside the shipped components stay Lucide, and Figma keeps its library: moving either to Phosphor is a separate decision.
+
 ## CODE-005: npm names under @iroshandezilva, and the MIT license
 
 - **Date:** 2026-12-26

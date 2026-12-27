@@ -2,6 +2,10 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-27
+
+- [Code] Storybook's Icons panel and all stories use Phosphor icons (MIT) instead of the licensed Central Icons set. The licensed package and its key are gone, and public Storybook builds now include the icons. The glyphs inside the components did not change. (CODE-006, [SDS-232](https://linear.app/wearehaux/issue/SDS-232))
+
 ## 2026-12-26
 
 - [Process] GitHub will publish both packages to npm, with a changelog, tag and GitHub Release for each. Contributing and release guides are added. (PRO-011, [SDS-226](https://linear.app/wearehaux/issue/SDS-226))

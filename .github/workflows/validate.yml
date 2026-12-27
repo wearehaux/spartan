@@ -40,9 +40,6 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
 
-      # The licensed Central Icons package is an optional dependency whose install
-      # needs CENTRAL_LICENSE_KEY. CI does not have it, so Storybook uses the plain
-      # fallback icon and the Icons panel tests skip themselves.
       - run: pnpm install --frozen-lockfile
 
       # Figma drift is a separate reconciliation command, not a code CI gate.

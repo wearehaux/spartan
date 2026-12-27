@@ -104,7 +104,7 @@ jobs:
           publish-plan-artifact-id: ${{ needs.plan.outputs.publish-plan-artifact-id }}
 
       # The docs site serves the Storybook of the component version it installs.
-      - name: Build Storybook without the licensed icons
+      - name: Build Storybook and check it has no licensed icons
         run: pnpm storybook:build
         env:
           SPARTAN_PUBLIC_BUILD: 1

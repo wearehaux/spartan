@@ -24,9 +24,9 @@ const variants: ToggleVariant[] = ['ghost', 'outline'];
 const sizes: ToggleSize[] = ['sm', 'md', 'lg'];
 const row = 'display:flex;gap:12px;flex-wrap:wrap;align-items:center';
 const stack = 'display:grid;gap:16px;max-inline-size:100%;min-inline-size:0';
-const BOLD = 'IconBold';
-const ITALIC = 'IconItalic';
-const PIN = 'IconPin';
+const BOLD = 'TextB';
+const ITALIC = 'TextItalic';
+const PIN = 'PushPin';
 const inner = (host: Element) => host.shadowRoot!.querySelector('button')!;
 const first = (root: Element) => root.querySelector<SpToggle>('sp-toggle')!;
 
@@ -37,7 +37,7 @@ const meta: Meta<Args> = {
   argTypes: {
     variant: { control: 'inline-radio', options: variants },
     size: { control: 'inline-radio', options: sizes },
-    icon: { control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as IconBold.' },
+    icon: { control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as TextB.' },
     onInput: { table: { disable: true } },
     onChange: { table: { disable: true } },
   },

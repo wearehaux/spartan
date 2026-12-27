@@ -14,7 +14,7 @@ Figma MCP limits and importer runtime checks gate Figma writes only. Preserve ðŸ
 
 ## Repository state
 
-- All code lives at the repository root, with its own `package.json` and four packages: `packages/tokens`, `packages/components`, and the private `packages/token-tools` and `packages/story-icons` (the only place that may list the licensed icon package). The old React monorepo (`apps/`, the old `packages/`, old root config) shows as deletions or replaced files in `git status`. Keep those deletions and never restore the old project.
+- All code lives at the repository root, with its own `package.json` and four packages: `packages/tokens`, `packages/components`, and the private `packages/token-tools` and `packages/story-icons` (the only place that lists the Phosphor icon package). The old React monorepo (`apps/`, the old `packages/`, old root config) shows as deletions or replaced files in `git status`. Keep those deletions and never restore the old project.
 - Root `.npmrc` (`engine-strict`) and `.node-version` (Node 26) still apply.
 - `.changeset/` and `.github/workflows/release.yml` release the two npm packages; see [RELEASING.md](RELEASING.md). They are new. The React-era CI workflows, `.github/` guides, changesets, and the `spartan-component-builder` skill were deleted. Do not recreate them; the earlier React Linear issues are historical only.
 - `doc/` holds reference captures (Attio audits) and planning reports. It is not part of the build. `.doc/` holds the agent guides. `decisions/` holds the decision log by area, and `CHANGELOG.md` the dated changes.
@@ -38,7 +38,7 @@ pnpm plugin:build     # esbuild plugin/code.ts + ui.html -> plugin/dist
 pnpm components:build # packages/tokens -> dist, then packages/components -> dist (typed exports + tokens.css)
 pnpm storybook        # Lit Storybook on http://127.0.0.1:6006
 pnpm test:e2e         # builds Storybook, then real-keyboard Chromium tests (Playwright)
-pnpm icons:generate   # (in packages/components) licensed Central Icons -> git-ignored Storybook data
+pnpm icons:generate   # (in packages/components) Phosphor icons -> git-ignored Storybook data
 ```
 
 Run a single test file or test by name:
@@ -61,7 +61,7 @@ The token pipeline feeds the Lit components in `packages/components` (`@iroshand
 - `packages/token-tools/src/figma-tokens.ts` is the v2 contract: import, validation, cross-collection alias resolution, mode-aware CSS (`data-sp-mode-<collection>` attributes), and drift diff. It fails explicitly on unresolved aliases, type or unit mismatches, cycles, and unsupported values.
 - `packages/token-tools/src/token-contract.ts` is the v1 contract. It still drives the custom Figma plugin and its fixture `tokens/fixtures/lab.json`, and rejects cross-collection aliases. Changes there affect the plugin and its tests.
 - `plugin/code.ts` is the custom Figma plugin (no MCP). It validates input with the v1 contract, previews a diff, then applies it, persisting a token-key to Figma-ID map in root plugin data (`spartan-token-map-v1`). It cannot import the production v2 source yet. Import `plugin/manifest.json` into Figma; it has no network access.
-- Storybook has an Icons panel (`.storybook/manager.tsx`) over the licensed Central Icons set, generated into a git-ignored file. Never commit icon data or the license key; see `README.md`.
+- Storybook has an Icons panel (`.storybook/manager.tsx`) over the Phosphor icons (MIT), generated into a git-ignored file. Use Phosphor for icons in development, never Central Icons ([CODE-006](decisions/code.md)); see `README.md`.
 - Theme settings are five independent attributes (style, color scheme, contrast, hue, density); high contrast is a boolean, never a theme value. The CSS composes them with inherited toggle variables, `packages/tokens/src/theme.ts` is the runtime API (re-exported by `@iroshandezilva/spartan-components`), and Storybook has a control for each. See `tokens/figma/README.md`.
 - Components consume only generated `--sp-*` variables. Sizes, paddings, type, and icon sizes come from the Component and Density collections, so Relaxed and Compact density change them.
 - The Next.js + Fumadocs app publishes the design-system usage docs from `content/docs` (Getting started, Foundations, Theming, Components) with static search at `/api/search`. Retired project routes redirect to Linear via `lib/linear-docs.json` (written to `out/_redirects` by `scripts/cloudflare-files.mjs`). `content/archive` MDX are frozen migration snapshots; do not edit them as live docs. There is no local task tracker. `pnpm docs:build` also embeds the static Storybook at `/storybook`. The site is a static export on Cloudflare; build and deploy steps are in `README.md`.

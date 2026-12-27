@@ -23,8 +23,8 @@ const row = 'display:flex;gap:12px;flex-wrap:wrap;align-items:center';
 
 // Icons come from the licensed Central Icons set (round, outlined, radius 2, stroke 1.5, the Figma
 // icon spec) via the Icons panel; without the package installed a plain plus stands in.
-const ADD = 'IconPlusSmall';
-const NEXT = 'IconArrowRight';
+const ADD = 'Plus';
+const NEXT = 'ArrowRight';
 
 const meta: Meta<Args> = {
   title: 'Components/Button',
@@ -34,7 +34,7 @@ const meta: Meta<Args> = {
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: ['sm', 'base'] },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
-    startIcon: { name: 'Left icon', control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as IconPlusSmall.' },
+    startIcon: { name: 'Left icon', control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as Plus.' },
     endIcon: { name: 'Right icon', control: 'text', description: 'Icon in the `end` slot. Pick one in the Icons panel.' },
     onClick: { table: { disable: true } },
   },

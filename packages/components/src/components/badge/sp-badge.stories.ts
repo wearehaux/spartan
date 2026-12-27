@@ -22,7 +22,7 @@ const row = 'display:flex;gap:12px;flex-wrap:wrap;align-items:center';
 const label = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 // Icons come from the licensed Central Icons set via the Icons panel; without it a plain plus stands in.
-const CHECK = 'IconCheckmark1';
+const CHECK = 'Check';
 
 const meta: Meta<Args> = {
   title: 'Components/Badge',
@@ -33,7 +33,7 @@ const meta: Meta<Args> = {
     tone: { control: 'select', options: tones },
     size: { control: 'inline-radio', options: sizes },
     dot: { control: 'boolean', description: 'Leading dot indicator. Decorative.' },
-    startIcon: { name: 'Leading icon', control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as IconCheckmark1.' },
+    startIcon: { name: 'Leading icon', control: 'text', description: 'Icon in the `start` slot. Pick one in the Icons panel, or type a name such as Check.' },
   },
   render: ({ label, variant, tone, size, dot, startIcon }) => html`
     <sp-badge variant=${variant} tone=${tone} size=${size} ?dot=${dot}>${iconNode(startIcon, 'start')}${label}</sp-badge>

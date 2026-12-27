@@ -17,7 +17,7 @@ const row = 'display:flex;gap:12px;flex-wrap:wrap;align-items:center';
 const meta: Meta<Args> = {
   title: 'Components/Icon Button',
   component: 'sp-icon-button',
-  args: { label: 'Add item', variant: 'primary', size: 'base', type: 'button', name: '', value: '', icon: 'IconPlusMedium', disabled: false, onClick: fn() },
+  args: { label: 'Add item', variant: 'primary', size: 'base', type: 'button', name: '', value: '', icon: 'Plus', disabled: false, onClick: fn() },
   argTypes: {
     variant: { control: 'select', options: variants },
     size: { control: 'inline-radio', options: sizes },
@@ -54,15 +54,15 @@ export const Playground: Story = {
 };
 
 export const Variants: Story = {
-  render: ({ size }) => html`<div style=${row}>${variants.map(v => html`<sp-icon-button label=${v} variant=${v} size=${size}>${iconNode('IconPlusSmall')}</sp-icon-button>`)}</div>`,
+  render: ({ size }) => html`<div style=${row}>${variants.map(v => html`<sp-icon-button label=${v} variant=${v} size=${size}>${iconNode('Plus')}</sp-icon-button>`)}</div>`,
 };
 
 export const Sizes: Story = {
-  render: ({ variant }) => html`<div style=${row}>${sizes.map(s => html`<sp-icon-button label=${'Add ' + s} variant=${variant} size=${s}>${iconNode('IconPlusSmall')}</sp-icon-button>`)}</div>`,
+  render: ({ variant }) => html`<div style=${row}>${sizes.map(s => html`<sp-icon-button label=${'Add ' + s} variant=${variant} size=${s}>${iconNode('Plus')}</sp-icon-button>`)}</div>`,
 };
 
 export const Disabled: Story = {
-  render: ({ size, onClick }) => html`<div style=${row}>${variants.map(v => html`<sp-icon-button label=${v} variant=${v} size=${size} disabled @click=${onClick}>${iconNode('IconPlusSmall')}</sp-icon-button>`)}</div>`,
+  render: ({ size, onClick }) => html`<div style=${row}>${variants.map(v => html`<sp-icon-button label=${v} variant=${v} size=${size} disabled @click=${onClick}>${iconNode('Plus')}</sp-icon-button>`)}</div>`,
   play: async ({ canvasElement, args }) => {
     await userEvent.click(canvasElement.querySelector('sp-icon-button')!.shadowRoot!.querySelector('button')!);
     await expect(args.onClick).not.toHaveBeenCalled();
@@ -86,8 +86,8 @@ export const Directions: Story = {
       ${['ltr', 'rtl'].map(dir => html`
         <div dir=${dir} style=${row}>
           <span>${dir.toUpperCase()} · Artwork keeps its direction</span>
-          <sp-icon-button size=${size} variant=${variant} label="Next">${iconNode('IconArrowRight')}</sp-icon-button>
-          <sp-icon-button size=${size} variant="secondary" label="Add item">${iconNode('IconPlusMedium')}</sp-icon-button>
+          <sp-icon-button size=${size} variant=${variant} label="Next">${iconNode('ArrowRight')}</sp-icon-button>
+          <sp-icon-button size=${size} variant="secondary" label="Add item">${iconNode('Plus')}</sp-icon-button>
         </div>`)}
     </div>`,
   play: async ({ canvasElement }) => {
@@ -104,14 +104,14 @@ export const ThemeContract: Story = {
     <section data-sp-mode-style="Helios" data-sp-mode-primary="Purple" data-sp-mode-density="Compact" data-sp-mode-color-scheme="Dark" data-sp-mode-contrast="High" dir="rtl"
       style="display:grid;gap:var(--sp-form-group-gap);padding:var(--sp-surface-content-padding);background:var(--sp-color-surface-default);color:var(--sp-color-foreground-default)">
       <p style="margin:0">Helios · Purple Brand · Compact · Dark · High contrast · RTL. Tab to inspect System focus.</p>
-      <div style=${row}>${sizes.map(size => html`<sp-icon-button size=${size} label=${`Add ${size}`}>${iconNode('IconPlusMedium')}</sp-icon-button>`)}
-        <sp-icon-button variant="secondary" label="Next">${iconNode('IconArrowRight')}</sp-icon-button>
-        <sp-icon-button disabled label="Unavailable">${iconNode('IconPlusMedium')}</sp-icon-button>
+      <div style=${row}>${sizes.map(size => html`<sp-icon-button size=${size} label=${`Add ${size}`}>${iconNode('Plus')}</sp-icon-button>`)}
+        <sp-icon-button variant="secondary" label="Next">${iconNode('ArrowRight')}</sp-icon-button>
+        <sp-icon-button disabled label="Unavailable">${iconNode('Plus')}</sp-icon-button>
       </div>
       <section data-sp-mode-style="Ares" data-sp-mode-primary="Sky" data-sp-mode-density="Relaxed" dir="ltr"
         style="display:grid;gap:var(--sp-form-group-gap);padding:var(--sp-surface-content-padding);border:var(--sp-surface-border-width) solid var(--sp-surface-border)">
         <p style="margin:0">Nested Ares · Sky Brand · Relaxed · LTR. Dark and High contrast inherit.</p>
-        <div style=${row}>${variants.map(variant => html`<sp-icon-button variant=${variant} label=${variant}>${iconNode('IconPlusMedium')}</sp-icon-button>`)}</div>
+        <div style=${row}>${variants.map(variant => html`<sp-icon-button variant=${variant} label=${variant}>${iconNode('Plus')}</sp-icon-button>`)}</div>
       </section>
     </section>`,
 };
@@ -124,8 +124,8 @@ export const InForm: Story = {
       form.querySelector('output')!.value = `Submitted: ${[...new FormData(form, event.submitter)].map(([key, value]) => `${key}=${value}`).join(', ')}`;
     }}>
       <input aria-label="Title" name="title" value="Draft" required />
-      <sp-icon-button type="submit" label="Save" name="intent" value="save">${iconNode('IconPlusMedium')}</sp-icon-button>
-      <sp-icon-button type="reset" label="Reset" variant="secondary">${iconNode('IconArrowRight')}</sp-icon-button>
+      <sp-icon-button type="submit" label="Save" name="intent" value="save">${iconNode('Plus')}</sp-icon-button>
+      <sp-icon-button type="reset" label="Reset" variant="secondary">${iconNode('ArrowRight')}</sp-icon-button>
       <output></output>
     </form>`,
   play: async ({ canvasElement }) => {
@@ -147,7 +147,7 @@ export const Density: Story = {
         mode => html`
           <div data-sp-mode-density=${mode} style=${row}>
             <span style="width:72px">${mode}</span>
-            ${sizes.map(s => html`<sp-icon-button label=${'Add ' + s} variant=${variant} size=${s}>${iconNode('IconPlusSmall')}</sp-icon-button>`)}
+            ${sizes.map(s => html`<sp-icon-button label=${'Add ' + s} variant=${variant} size=${s}>${iconNode('Plus')}</sp-icon-button>`)}
           </div>
         `,
       )}

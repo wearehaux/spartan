@@ -25,7 +25,7 @@ const meta: Meta<Args> = {
   },
   render: a => html`<div style=${pad}>
     <sp-tooltip content=${a.content} placement=${a.placement} open-delay=${a.openDelay} close-delay=${a.closeDelay} offset=${a.offset} ?disabled=${a.disabled} ?arrow=${a.arrow} @sp-open-change=${a.onOpenChange}>
-      <sp-icon-button label="Add to library" variant="secondary">${iconNode('IconPlusMedium')}</sp-icon-button>
+      <sp-icon-button label="Add to library" variant="secondary">${iconNode('Plus')}</sp-icon-button>
     </sp-tooltip>
   </div>`,
   parameters: { layout: 'fullscreen', docs: { description: { component: 'A short, non-interactive label for its trigger, shown on hover and keyboard focus, on ui-sdk Tooltip. The whole ui-tooltip tree renders in the shadow root. The default slot is the trigger (any control); the text is `content`, or inline markup in the `content` slot. The trigger gets `aria-describedby`; an icon-only trigger still needs its own name. It opens after `open-delay` on hover and at once on keyboard focus, stays open while the pointer is over it, and closes on Escape, on pointer or focus leaving, and when the trigger is pressed. A touch-only press shows nothing, so never put essential information in a tooltip. `sp-open-change` is cancelable. Style sets the corner radius and elevation, scheme, contrast and hue set the colors, and motion follows reduced motion.' } } },
@@ -123,7 +123,7 @@ export const Hover: Story = {
 };
 
 export const DelayAndLeave: Story = {
-  render: () => html`<div style=${pad}><sp-tooltip content="Archive" open-delay="400"><sp-icon-button label="Archive" variant="secondary">${iconNode('IconPlusMedium')}</sp-icon-button></sp-tooltip></div>`,
+  render: () => html`<div style=${pad}><sp-tooltip content="Archive" open-delay="400"><sp-icon-button label="Archive" variant="secondary">${iconNode('Plus')}</sp-icon-button></sp-tooltip></div>`,
   play: async ({ canvasElement }) => {
     const host = hostOf(canvasElement);
     await ready(host);
@@ -207,7 +207,7 @@ export const PressCloses: Story = {
 };
 
 const toolbar = (native: boolean) => html`<div style=${pad}><div role="toolbar" aria-label="Formatting" style=${row}>
-  ${['Bold', 'Italic', 'Underline'].map(label => html`<sp-tooltip content=${label} open-delay="0">${native ? html`<button type="button">${label}</button>` : html`<sp-icon-button label=${label} variant="ghost">${iconNode('IconPlusMedium')}</sp-icon-button>`}</sp-tooltip>`)}
+  ${['Bold', 'Italic', 'Underline'].map(label => html`<sp-tooltip content=${label} open-delay="0">${native ? html`<button type="button">${label}</button>` : html`<sp-icon-button label=${label} variant="ghost">${iconNode(`Text${label === 'Bold' ? 'B' : label}`)}</sp-icon-button>`}</sp-tooltip>`)}
 </div></div>`;
 const walk = async (canvasElement: HTMLElement, next: () => Promise<void> | void, back: () => Promise<void> | void) => {
   const [first, second, third] = [...canvasElement.querySelectorAll<SpTooltip>('sp-tooltip')];
@@ -421,7 +421,7 @@ export const DisabledAction: Story = {
 
 export const RichContent: Story = {
   render: () => html`<div style=${pad}><sp-tooltip open-delay="0">
-    <sp-icon-button label="Save" variant="secondary">${iconNode('IconPlusMedium')}</sp-icon-button>
+    <sp-icon-button label="Save" variant="secondary">${iconNode('Plus')}</sp-icon-button>
     <span slot="content" style="display:inline-flex;gap:var(--sp-space-control-gap);align-items:center">Save <sp-kbd keys="mod+s" size="sm"></sp-kbd></span>
   </sp-tooltip></div>`,
   play: async ({ canvasElement }) => {
@@ -446,7 +446,7 @@ export const RichContent: Story = {
 export const Accessibility: Story = {
   render: () => html`<div style=${pad}><div style=${row}>
     <sp-tooltip content="Save your changes" open-delay="0"><button type="button">Save</button></sp-tooltip>
-    <sp-tooltip content="Add a new item" open-delay="0"><sp-icon-button label="Add" variant="secondary">${iconNode('IconPlusMedium')}</sp-icon-button></sp-tooltip>
+    <sp-tooltip content="Add a new item" open-delay="0"><sp-icon-button label="Add" variant="secondary">${iconNode('Plus')}</sp-icon-button></sp-tooltip>
     <sp-tooltip content="Open the changelog" open-delay="0"><a href="#changelog">Changelog</a></sp-tooltip>
   </div></div>`,
   play: async ({ canvasElement }) => {
@@ -547,7 +547,7 @@ export const Buttons: Story = {
   render: () => html`<div style=${pad}><div style=${row}>
     <sp-tooltip content="Create a new document" open-delay="0"><sp-button>New</sp-button></sp-tooltip>
     <sp-tooltip content="Delete forever" open-delay="0"><sp-button variant="danger">Delete</sp-button></sp-tooltip>
-    <sp-tooltip content="Search" open-delay="0"><sp-icon-button label="Search" variant="ghost">${iconNode('IconPlusMedium')}</sp-icon-button></sp-tooltip>
+    <sp-tooltip content="Search" open-delay="0"><sp-icon-button label="Search" variant="ghost">${iconNode('MagnifyingGlass')}</sp-icon-button></sp-tooltip>
   </div></div>`,
   play: async ({ canvasElement }) => {
     const hosts = [...canvasElement.querySelectorAll<SpTooltip>('sp-tooltip')];

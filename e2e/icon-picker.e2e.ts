@@ -1,14 +1,10 @@
 // Drives the full Storybook UI: search the Icons panel, pick left and right icons, and
-// check the Button in the preview iframe. Skipped when the licensed library is not installed.
+// check the Button in the preview iframe.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import type { Browser, Page } from 'playwright-core';
 import type { Server } from 'node:http';
 import { launch, startServer } from './harness';
-
-const icons: unknown[] = JSON.parse(readFileSync('packages/components/.storybook/generated/icons.json', 'utf8'));
-const skip = icons.length === 0 && 'licensed icon library not installed';
 
 let server: Server, browser: Browser, base: string;
 before(async () => { ({ server, base } = await startServer()); browser = await launch(); });
@@ -22,7 +18,7 @@ async function openStory(path: string): Promise<Page> {
 }
 const slotted = (page: Page, slot: string) => page.frameLocator('#storybook-preview-iframe').locator(`sp-button > svg[slot="${slot}"]`);
 
-describe('Icons panel', { skip }, () => {
+describe('Icons panel', () => {
   test('searches by keyword, picks a left and a right icon, and clears one', async () => {
     const page = await openStory('components-button--playground');
     const search = page.getByRole('searchbox', { name: 'Search icons' });
@@ -34,8 +30,8 @@ describe('Icons panel', { skip }, () => {
     assert.equal(await slotted(page, 'end').count(), 0);
 
     await page.getByRole('button', { name: /^Right icon/ }).click();
-    await search.fill('checkmark');
-    await page.getByRole('option', { name: /^Checkmark1$/ }).click();
+    await search.fill('check');
+    await page.getByRole('option', { name: /^Check$/ }).click();
     await slotted(page, 'end').waitFor();
     assert.equal(await slotted(page, 'start').count(), 1, 'left icon stays');
 
@@ -46,10 +42,10 @@ describe('Icons panel', { skip }, () => {
     await page.close();
   });
 
-  test('keywords from the vendor label find icons whose name does not contain the word', async () => {
+  test('Phosphor tags find icons whose name does not contain the word', async () => {
     const page = await openStory('components-button--playground');
-    await page.getByRole('searchbox', { name: 'Search icons' }).fill('switch horizontal');
-    assert.ok((await page.getByRole('option', { name: /^ArrowRightLeft$/ }).count()) >= 1);
+    await page.getByRole('searchbox', { name: 'Search icons' }).fill('delete garbage');
+    assert.ok((await page.getByRole('option', { name: /^Trash$/ }).count()) >= 1);
     await page.getByRole('searchbox', { name: 'Search icons' }).fill('zzzzqq');
     await page.getByText('No icons match').waitFor();
     await page.close();
@@ -57,8 +53,8 @@ describe('Icons panel', { skip }, () => {
 
   test('the picked icon is sized by the icon frame and follows density', async () => {
     const page = await openStory('components-button--playground');
-    await page.getByRole('searchbox', { name: 'Search icons' }).fill('plus-small');
-    await page.getByRole('option', { name: /^PlusSmall$/ }).click();
+    await page.getByRole('searchbox', { name: 'Search icons' }).fill('plus');
+    await page.getByRole('option', { name: /^Plus$/ }).click();
     const svg = slotted(page, 'start');
     await svg.waitFor();
     assert.equal((await svg.boundingBox())!.width, 20);

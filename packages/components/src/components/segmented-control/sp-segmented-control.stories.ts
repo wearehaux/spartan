@@ -159,11 +159,11 @@ export const WithIcons: Story = {
   render: () => html`<div style=${stack}>
     <sp-segmented-control aria-label="Layout" value="list">
       <sp-segmented-control-option value="list" label="List"></sp-segmented-control-option><sp-segmented-control-option value="grid" label="Grid"></sp-segmented-control-option><sp-segmented-control-option value="board" label="Board"></sp-segmented-control-option>
-      ${iconNode('IconBulletList', 'icon-list')}${iconNode('IconGrid', 'icon-grid')}${iconNode('IconKanbanView', 'icon-board')}
+      ${iconNode('ListBullets', 'icon-list')}${iconNode('SquaresFour', 'icon-grid')}${iconNode('Kanban', 'icon-board')}
     </sp-segmented-control>
     <sp-segmented-control aria-label="Theme" value="light" size="sm">
       <sp-segmented-control-option value="light" label="Light" icon-only></sp-segmented-control-option><sp-segmented-control-option value="dark" label="Dark" icon-only></sp-segmented-control-option>
-      ${iconNode('IconSun', 'icon-light')}${iconNode('IconMoon', 'icon-dark')}
+      ${iconNode('Sun', 'icon-light')}${iconNode('Moon', 'icon-dark')}
     </sp-segmented-control>
   </div>`,
   play: async ({ canvasElement }) => {

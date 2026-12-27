@@ -128,7 +128,7 @@ export const Sizes: Story = {
 export const WithIcons: Story = {
   parameters: { docs: { description: { story: 'A leading icon is a child with `slot="icon-<value>"`, where `value` is the item value or its index. Icons are decorative and hidden from assistive technology. This example reads `sp-breadcrumb-item` carriers.' } } },
   render: () => html`<sp-breadcrumb label="Project">
-    ${iconNode('IconHome', 'icon-workspace')}${iconNode('IconFolder1', 'icon-projects')}${iconNode('IconSettingsGear1', 'icon-settings')}
+    ${iconNode('House', 'icon-workspace')}${iconNode('Folder', 'icon-projects')}${iconNode('Gear', 'icon-settings')}
     <sp-breadcrumb-item value="workspace" label="Workspace" href="#/workspace"></sp-breadcrumb-item>
     <sp-breadcrumb-item value="projects" label="Projects" href="#/workspace/projects"></sp-breadcrumb-item>
     <sp-breadcrumb-item value="aurora" href="#/workspace/projects/aurora">Aurora redesign</sp-breadcrumb-item>

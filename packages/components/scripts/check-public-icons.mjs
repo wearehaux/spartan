@@ -1,6 +1,6 @@
 // Fails when a built Storybook contains the licensed Central Icons set, which may not be shared publicly.
-// Runs after every Storybook build and only blocks public builds (docs site, Cloudflare or Vercel), because a local build may hold
-// the set for private use. Pass a folder to check it anywhere: node scripts/check-public-icons.mjs <folder>
+// Runs after every Storybook build and only blocks public builds (docs site, Cloudflare or Vercel), so a local build is not
+// checked. Pass a folder to check it anywhere: node scripts/check-public-icons.mjs <folder>
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
