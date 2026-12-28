@@ -22,7 +22,7 @@ Each component has exactly one page. Before building, search the whole file for 
 
 1. Read `.doc/figma.md` and `decisions/figma.md`.
 2. Load `figma:figma-use`. Call `create_session` and pass its id on every Figma call.
-3. Read the code contract: `packages/components/src/components/<name>/` (source and stories) and `content/docs/components/<name>.mdx` if it exists. Write down properties, values, slots, states and the keyboard behavior. Every sentence on the page comes from these files. If the code does not say it, the page does not say it.
+3. Read the code contract: `packages/components/src/components/<name>/` (source and stories) and, if it exists, `content/docs/components/<name>.mdx` in the [spartan-docs](https://github.com/iroshandezilva/spartan-docs) repository. Write down properties, values, slots, states and the keyboard behavior. Every sentence on the page comes from these files. If the code does not say it, the page does not say it.
 4. Find the Figma component: `get_metadata` on its library page, then read `componentPropertyDefinitions` on the set (one node, never across a list). Write down the set id and the exact property names with their `#id` suffix.
 5. Compare code and Figma. List every mismatch: a missing variant, state, size or property, a wrong name, a hard-coded color.
 

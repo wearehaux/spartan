@@ -5,6 +5,5 @@ verifyDepsBeforeRun: false
 allowBuilds:
   esbuild: true
   sharp: true
-  '@tailwindcss/oxide': true
 overrides:
   vite: 8.2.2

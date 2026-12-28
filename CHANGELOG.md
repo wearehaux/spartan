@@ -2,6 +2,10 @@
 
 What changed in the Spartan Design System, newest first. Tag each entry with its area: `[Figma]`, `[Tokens]`, `[Code]`, `[Docs]` or `[Process]`. Link the decision ID, issue or pull request when there is one. Decisions and their reasons live in [decisions/](decisions/README.md).
 
+## 2026-12-29
+
+- [Docs] The old copy of the docs site is removed from this repository: the Next.js app, its content and examples, and the Cloudflare build and deploy commands. The site lives in [spartan-docs](https://github.com/iroshandezilva/spartan-docs). The frozen project snapshots in `content/archive` were not moved and remain in Git history. (PRO-010, [SDS-227](https://linear.app/wearehaux/issue/SDS-227))
+
 ## 2026-12-27
 
 - [Code] The icons inside every component and template are now Phosphor (MIT) instead of Lucide and hand-drawn shapes. Icon boxes, layout and behavior did not change. Figma keeps its library. (CODE-007, [SDS-233](https://linear.app/wearehaux/issue/SDS-233))

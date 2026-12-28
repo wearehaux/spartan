@@ -10,7 +10,7 @@ Work restarted on 2026-12-07 with Figma foundations first ([FIG-001](../decision
 
 1. Figma: audit the file, define its structure, lay down foundations (variables, modes, text and effect styles), build a documentation template, then bring components across in batches. Follow [figma-workflow.md](figma-workflow.md).
 2. Code: keep components working in Storybook. Code changes that a Figma step uncovers go through a Code components issue and, where they change a contract, a decision in `decisions/`.
-3. Docs site: each component ships with its usage page.
+3. Docs site: each component gets its usage page in [spartan-docs](https://github.com/iroshandezilva/spartan-docs), after the release that contains it.
 
 Figma and code must end in the same contract, whichever side a change started on. If a pattern cannot map into maintainable Figma variables or components, record the mismatch and resolve it explicitly. Do not silently patch either side or invent a second token contract. Figma access limits gate Figma writes only, not code work or a verified code release.
 
@@ -25,7 +25,7 @@ The [Spartan Design System initiative](https://linear.app/wearehaux/initiative/s
 - Docs site: primary, the published usage docs.
 - Token pipeline and Figma token sync plugin: supporting projects.
 
-Issues created before the restart are canceled or Done and are history only. Linear is the only task tracker and holds tasks only ([PRO-003](../decisions/process.md)); there is no local board or work-order file. The retired local project routes redirect to Linear. `content/archive` MDX are frozen migration snapshots.
+Issues created before the restart are canceled or Done and are history only. Linear is the only task tracker and holds tasks only ([PRO-003](../decisions/process.md)); there is no local board or work-order file.
 
 Project documentation, status and history live in the vault folder `~/Documents/brainer/02 Projects/Spartan/` (hub `Spartan.md`, [PRO-005](../decisions/process.md)). The Linear project documents are frozen history.
 
@@ -45,7 +45,7 @@ When a Figma step stops before it is finished, leave a resume checkpoint on its 
 
 ## Documentation
 
-Maintain the vault notes for setup, architecture, tokens, plugin workflow, component development, Storybook, validation, status and history (folders `Dev`, `Figma`, `Decisions`, `Log`, `Research`). Keep notes small and in simple English. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site (`content/docs`, published at https://spartan-docs.iroshandezilva.workers.dev) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps, ownership, and Cloudflare deployment are in `README.md`.
+Maintain the vault notes for setup, architecture, tokens, plugin workflow, component development, Storybook, validation, status and history (folders `Dev`, `Figma`, `Decisions`, `Log`, `Research`). Keep notes small and in simple English. Decisions and the changelog live in Git: `decisions/` and `CHANGELOG.md`. Distinguish implemented behavior from planned capabilities. The Fumadocs site ([spartan-docs](https://github.com/iroshandezilva/spartan-docs), published at https://spartan-docs.iroshandezilva.workers.dev) is the design-system usage documentation: getting started, tokens, theming, and component references linked to Storybook and Figma. It is not the project documentation source. Authoring steps and deployment are in that repository.
 
 ## Token sync
 

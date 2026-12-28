@@ -15,7 +15,7 @@ You write documentation pages in the Spartan DS Figma file (`fileKey PhcMPmdpkpg
 ## Content sources
 
 - Component behavior, properties and accessibility: the Lit source and stories in `packages/components/src/components/<name>/`.
-- Usage guidance: the docs site page in `content/docs/components/<name>.mdx` when it exists. Keep Figma and the docs site saying the same thing.
+- Usage guidance: the component's page on the docs site, `content/docs/components/<name>.mdx` in the [spartan-docs](https://github.com/iroshandezilva/spartan-docs) repository, when it exists. Keep Figma and the docs site saying the same thing.
 - Tokens: the Figma variables bound to the component.
 
 ## Rules
