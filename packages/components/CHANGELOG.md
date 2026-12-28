@@ -1,5 +1,11 @@
 # @iroshandezilva/spartan-components
 
+## 0.1.2
+
+### Patch Changes
+
+- d87fd14: The icons inside the components and templates are now [Phosphor](https://phosphoricons.com) icons (MIT). Icon boxes, layout and behavior do not change. The package no longer contains Lucide or Feather artwork.
+
 ## 0.1.1
 
 ### Patch Changes
