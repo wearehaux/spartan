@@ -8,8 +8,6 @@ build/
 .artifacts/
 coverage/
 storybook-static/
-.next/
-out/
 *.tgz
 
 # pnpm is the only supported package manager for this repository.
@@ -23,23 +21,23 @@ bun.lockb
 .env.*
 !.env.example
 
-# Next.js and generated sources
-.source/
+# Generated plugin bundle and local caches
 plugin/dist/
 .pnpm-store/
 .vercel
 .env*
-
-# Storybook copied into the docs site by `pnpm docs:storybook`
-public/storybook/
 
 # Audit captures
 doc/audits/*.json
 
 # Generated Figma migration candidate; never a build input
 tokens/figma/import-candidate.json
-.previews-check/
 .e2e-rerun.json
 
-# Local Cloudflare state
+# Left on disk by the docs site before it moved to spartan-docs, and by older branches
+.next/
+out/
+.source/
+public/storybook/
+.previews-check/
 .wrangler/

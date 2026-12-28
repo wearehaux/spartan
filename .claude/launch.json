@@ -7,12 +7,6 @@
       "runtimeArgs": ["storybook"],
       "port": 6006,
       "autoPort": true
-    },
-    {
-      "name": "docs",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
-      "port": 4310
     }
   ]
 }

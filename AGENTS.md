@@ -28,7 +28,7 @@ This repository is the Spartan Design System. Its Lit components, Storybook, tok
 - Feature work: branch from `dev`, open a pull request into `dev`, and squash merge after the required checks pass. The current `validate` workflow runs on pull requests and pushes to both `dev` and `main`; run the applicable checks locally as well.
 - Add a changeset (`pnpm changeset`) to every pull request that changes a published package for its users. Follow [RELEASING.md](RELEASING.md) for the size.
 - Release: squash merge the **Version packages** pull request into `dev`, then open a pull request from `dev` into `main` and merge it with a **merge commit**. GitHub then publishes to npm ([PRO-011](decisions/process.md)). Release only when Iroshan asks. Never publish from a computer.
-- The docs site is on Cloudflare ([DOC-003](decisions/docs.md)). Deploy it with `pnpm docs:build` then `pnpm docs:deploy`; see `README.md`. The older Vercel projects stay online until Iroshan retires them.
+- The docs site has its own repository, [spartan-docs](https://github.com/iroshandezilva/spartan-docs), and deploys from there ([DOC-004](decisions/docs.md)). Change usage pages there, after the release that contains the component change. The older Vercel projects stay online until Iroshan retires them.
 
 ## Components
 
@@ -49,13 +49,3 @@ This repository is the Spartan Design System. Its Lit components, Storybook, tok
 For Figma, use Figma Console MCP (`figma-console`) first and the official Figma MCP as the fallback ([PRO-008](decisions/process.md), [.doc/figma-workflow.md](.doc/figma-workflow.md#which-figma-mcp)). Use the relevant installed skill when a task needs more detail: `figma:figma-use` before any official `use_figma` call, the Southleft Figma skills in `.claude/skills/` (`*-figma`, for tokens, component analysis, parity, linting and accessibility through `use_figma`), `design:design-system` for system audits or documentation, and `better-accessibility` for component behavior. Adapt framework-specific examples to Lit. The linked project guides contain the local conventions.
 
 Do not use em dashes. If asked for `design.html`, make a browser-viewable design guideline with real swatches and component samples, not a Markdown file or website mockup.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->

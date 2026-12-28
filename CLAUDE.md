@@ -25,9 +25,8 @@ Run everything from the repository root with pnpm (the only supported package ma
 
 ```sh
 pnpm install
-pnpm dev              # Next.js on http://127.0.0.1:4310
 pnpm test             # node:test over tests/*.test.ts via tsx
-pnpm build            # tokens:build, plugin:build, components:build, then next build --webpack
+pnpm build            # tokens:build, plugin:build, components:build
 pnpm typecheck        # app tsconfig plus plugin/tsconfig.json
 pnpm tokens:build     # Git-authored tokens/source.json -> packages/tokens/tokens.css, no Figma import
 pnpm tokens:check     # validate authored source and fail if generated CSS is stale
@@ -64,7 +63,7 @@ The token pipeline feeds the Lit components in `packages/components` (`@iroshand
 - Storybook has an Icons panel (`.storybook/manager.tsx`) over the Phosphor icons (MIT), generated into a git-ignored file. Use Phosphor for every icon, also inside components, never Central Icons ([CODE-006 and CODE-007](decisions/code.md)); see `README.md`.
 - Theme settings are five independent attributes (style, color scheme, contrast, hue, density); high contrast is a boolean, never a theme value. The CSS composes them with inherited toggle variables, `packages/tokens/src/theme.ts` is the runtime API (re-exported by `@iroshandezilva/spartan-components`), and Storybook has a control for each. See `tokens/figma/README.md`.
 - Components consume only generated `--sp-*` variables. Sizes, paddings, type, and icon sizes come from the Component and Density collections, so Relaxed and Compact density change them.
-- The Next.js + Fumadocs app publishes the design-system usage docs from `content/docs` (Getting started, Foundations, Theming, Components) with static search at `/api/search`. Retired project routes redirect to Linear via `lib/linear-docs.json` (written to `out/_redirects` by `scripts/cloudflare-files.mjs`). `content/archive` MDX are frozen migration snapshots; do not edit them as live docs. There is no local task tracker. `pnpm docs:build` also embeds the static Storybook at `/storybook`. The site is a static export on Cloudflare; build and deploy steps are in `README.md`.
+- The docs site is not in this repository. It lives in [spartan-docs](https://github.com/iroshandezilva/spartan-docs), installs the published npm packages, takes Storybook from the GitHub Release of that components version, and deploys itself on every push to its `main` ([DOC-004](decisions/docs.md)).
 
 ## Session logs
 

@@ -1,12 +1,12 @@
 # Docs decisions
 
-The published docs site (`content/docs`, Next.js and Fumadocs). Format: [README](README.md).
+The published docs site (Next.js and Fumadocs). It moved to its own repository, [spartan-docs](https://github.com/iroshandezilva/spartan-docs), on 2026-12-26, and its code was removed from here on 2026-12-29. New docs decisions, from DOC-004 (Storybook comes from the component release) on, are recorded in [its decisions folder](https://github.com/iroshandezilva/spartan-docs/tree/main/decisions). The entries below are history. Format: [README](README.md).
 
 ## DOC-003: The docs site is static files on Cloudflare, and Storybook has no site of its own
 
 - **Date:** 2026-12-25
 - **Status:** Accepted
-- **Links:** [SDS-229](https://linear.app/wearehaux/issue/SDS-229), [wrangler.jsonc](../wrangler.jsonc), [cloudflare-files.mjs](../scripts/cloudflare-files.mjs)
+- **Links:** [SDS-229](https://linear.app/wearehaux/issue/SDS-229), `wrangler.jsonc` and `scripts/cloudflare-files.mjs` in the docs repository
 
 **Decision.** The docs site moves from Vercel to Cloudflare Workers static assets. Next.js exports it to static files, so no server code runs. Only the docs site is hosted. The docs keep a copy of Storybook at `/storybook`, because their pages embed and link to stories.
 

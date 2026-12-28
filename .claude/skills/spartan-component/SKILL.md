@@ -51,10 +51,10 @@ Use `switch` and `HAUX-100` as the reference commit (`ba6dc21`). Touch all of th
 | `packages/components/package.json` | `./<name>` and `./<name>/class` exports. Add to `sideEffects` only through the existing globs. |
 | `tokens/source.json` + `packages/tokens/tokens.css` | New aliases only. Run `pnpm tokens:build`. Never edit the CSS by hand. |
 | `tokens/THEME-CONTRACT.md` | An "<Name> adoption (HAUX-n)" section: alias count before and after, metrics, decisions. |
-| `content/docs/foundations/index.mdx`, `content/docs/theming/contract.mdx` | Update the total token count. |
-| `content/docs/components/<name>.mdx` + `meta.json` | Usage page. Add the page to the list. |
-| `tests/components.test.ts`, `tests/docs.test.ts` | Add the element, the styles file and the story ID to the existing lists. |
+| `tests/components.test.ts` | Add the element and the styles file to the existing lists. |
 | `e2e/<name>.e2e.ts` | Real-keyboard Playwright cases. |
+
+The usage page is a separate pull request in the [spartan-docs](https://github.com/iroshandezilva/spartan-docs) repository, after the release that contains the component. There, add `content/docs/components/<name>.mdx`, list it in `meta.json`, and update the total token count in `content/docs/foundations/index.mdx` and `content/docs/theming/contract.mdx`.
 
 ## 4. Token rules
 
