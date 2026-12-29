@@ -4,5 +4,8 @@
       "mcp__Figma__*",
       "mcp__claude_ai_Figma__*"
     ]
+  },
+  "enabledPlugins": {
+    "portfolio-shots@iroshan-personal": true
   }
 }
